@@ -17,6 +17,7 @@ die zugehörige Untersuchung ist `LR-0003`.
 | X-2 | `brittleSystem` | „ein einmaliger Zustandswechsel ist bereits Gedächtnis" | `brittle_not_G2` |
 | X-3 | `growingSystem` | „Stabilität ergibt sich von selbst" | `growing_not_G0` |
 | X-4 | gleichförmige Aktualisierung | „eine gleichförmige Lernregel kann selektiv assoziieren" | `uniform_update_no_selectivity` |
+| X-5 | gekoppelte Kanäle im TAM-Modell | „Lokalität allein genügt für unabhängige Lernkanäle" | `Research.Tam.milestone_update_coupled`, `Research.Tam.locality_not_sufficient` |
 
 ## X-1 — Das unbewegliche System (`rigidSystem`)
 
@@ -66,6 +67,37 @@ Der Zustand ist eine natürliche Zahl, die mit jedem Reiz um eins wächst.
   Entartung aus.
 * **Nicht** widerlegt: die verschärfte Fassung. Das Gegenbeispiel belegt die
   Notwendigkeit der Verschärfung, nicht ihre Unmöglichkeit.
+
+## X-5 — Gekoppelte Lernkanäle im TAM-Modell
+
+* **widerlegt:** die Behauptung, die formale Kanaltrennung (`A5`) und die
+  Lokalität (`A6`) zusammen seien hinreichend für *unabhängige* Lernprozesse.
+* **Mechanik:** Im Zwei-Assoziations-Modell ist der Lerndruck eines Kanals
+  `eta · drive · (trace − theta)`. Der Antrieb `drive` hängt an der
+  *postsynaptischen* Aktivität, und die stimmt für beide Kanäle teilweise
+  überein: Sie wächst mit dem jeweils anderen Gewicht. Formal bewiesen in
+  `Research.Model.Coupling`:
+
+  | Satz | Inhalt |
+  |---|---|
+  | `Research.Tam.drive_mono_wB` | der postsynaptische Antrieb ist monoton in `wB` |
+  | `Research.Tam.drive_strict_wB` | er ist streng monoton, sobald die Spur des fremden Kanals positiv ist |
+  | `Research.Tam.updateA_strict` | die Aktualisierung von `wA` ist streng monoton in `wB` |
+  | `Research.Tam.milestone_update_coupled` | **Gegenbeispiel**: `wA` ändert sich mit `wB` |
+  | `Research.Tam.milestone_channel_dependent` | das TAM erfüllt `ChannelIndependence` **nicht** |
+  | `Research.Tam.locality_not_sufficient` | **`Locality` ist nicht hinreichend** für Kanalunabhängigkeit |
+
+* **Bedeutung:** Die Kopplung über die postsynaptische Aktivität ist *kein*
+  Verstoß gegen die Rahmenbedingungen — postsynaptische Aktivität ist ein
+  lokales Signal, und dass beide Kanäle auf dasselbe Zielneuron synapsieren,
+  ist physiologisch unvermeidbar. Der Gegenbeispiel betrifft eine *stärkere*
+  Behauptung, die in der bisherigen Dokumentation stillschweigend mitgeführt
+  wurde: dass getrennte Kanäle auch getrennte Lernprozesse sind. Das ist
+  falsch, und die mathematische Konsequenz ist, dass G3 und G5 eine
+  **zusätzliche** Forderung brauchen — `ChannelIndependence` —, die als
+  eigener Sollzustand in `Research.Goals` formuliert ist.
+* **Nicht** widerlegt: `ChannelIndependence` selbst. Das Gegenbeispiel zeigt
+  die *Notwendigkeit* der Verschärfung, nicht ihre Unmöglichkeit.
 
 ## Regeln für Gegenbeispiele
 

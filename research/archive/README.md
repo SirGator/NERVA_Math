@@ -30,7 +30,35 @@ Ein Gegenstand kommt hierher, wenn
 
 ## Inhalt
 
-*(bisher leer)*
+### A-1 — Die „Erhaltung über einen Schritt" als dauerhafte Speicherung
+
+* **Gegenstand:** die Lesart des Meilensteins, `Retention(A after B)` als
+  Aussage über *dauerhafte* Speicherung.
+* **Abschließende Untersuchung:** `LR-0011`
+* **Befund:** [`../findings/F-10.md`](../findings/F-10.md) — die Erhaltung über
+  einen B-Schritt ist eine Aussage über *einen* Zeitschritt. Unter `theta > 0`
+  fällt der Inhalt von A nach endlich vielen B-Schritten exakt auf Null
+  (`Research.Tam.tam_no_durable_retention_A`).
+* **Grund der Nichtverfolgung:** Die Richtung „ein Schritt genügt" ist
+  widerlegt und wird nicht weiterverfolgt. An ihre Stelle tritt die
+  offene Frage nach einem Mechanismus für dauerhafte Erhaltung
+  (Kandidat M-8 in [`../mechanisms/`](../mechanisms/)).
+* **Datum:** 27. November 2026
+
+### A-2 — Lokalität als Kanalunabhängigkeit
+
+* **Gegenstand:** die Lesart von `Locality` als Zusicherung, die Lernkanäle
+  seien unabhängig voneinander.
+* **Abschließende Untersuchung:** `LR-0012`
+* **Befund:** [`../findings/F-11.md`](../findings/F-11.md) und die Korrektur in
+  [`../findings/F-8.md`](../findings/F-8.md) — `Locality` schließt nur
+  *direkte* Kreuzrede aus; die Kopplung über den postsynaptischen Antrieb
+  bleibt möglich (`Research.Tam.locality_not_sufficient`).
+* **Grund der Nichtverfolgung:** Die Gleichsetzung ist widerlegt. Die
+  *gültige* Forderung — `Research.ChannelIndependence` — ist als eigener
+  Sollzustand in `Research.Goals` festgehalten und wird in
+  [`../reachability/`](../reachability/) weiterverfolgt.
+* **Datum:** 27. November 2026
 
 ## Protokoll für die Aufnahme
 

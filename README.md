@@ -104,6 +104,15 @@ Sollzustände G0–G7, die Herleitung ihrer notwendigen Bedingungen, den ersten
 Forschungsmeilenstein (zwei nacheinander erworbene und gemeinsam abgerufene
 Assoziationen) sowie die Anknüpfung an die Bibliotheksverifikation.
 
+Der Meilenstein ist in der verschärften Fassung bewiesen: beide Assoziationen
+werden aus **einer** Lernhistorie erworben und gemeinsam abgerufen, und die
+Erfolgsschwelle ist an eine Referenzskala gebunden, damit nicht jede
+beliebig kleine Verbesserung als Erfolg zählt. Ebenso wichtig sind die
+dokumentierten **Grenzen** des Modells: es speichert den ersten Inhalt unter
+wiederholter Reizung *nicht dauerhaft*, und seine Lernkanäle sind über den
+postsynaptischen Antrieb gekoppelt — Lokalität allein schließt das nicht aus.
+Beide sind Unmöglichkeitssätze, keine Implementierungsfehler.
+
 Einstiegspunkt: [`research/README.md`](research/README.md).
 
 ## Abstraktion

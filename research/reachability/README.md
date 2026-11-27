@@ -20,17 +20,43 @@ hergestellt werden — und wenn ja, durch welche Regeln?
 |---|---|---|---|
 | G0 | **ja** | `Research.Tam.soft_stability` | gilt unter `Tam.Params.Valid` |
 | G1 | **ja** | `Research.Tam.milestone_two_association` | die Reize A und B sind unterscheidbar |
-| G2 | **ja** | `Research.Tam.milestone_two_association` | Kanal A bzw. B trägt die Erfahrung |
+| G2 | **ja** (bedingt) | `Research.Tam.milestone_two_association`, `Research.Tam.milestone_joint` | Kanal A bzw. B trägt die Erfahrung — aber **nicht dauerhaft** (`Research.Tam.tam_no_durable_retention_A`) |
 | G3 | **ja** (teilweise) | `Research.Tam.milestone_two_association` | die `Selectivity`-Klauseln; eine volle `G3`-Instanz ist noch nicht konstruiert |
 | G4 | **offen** | — | kein System formal konstruiert |
 | G5 | **ja** (teilweise) | `Research.Tam.milestone_two_association` | `Acquisition`/`Retention` implizieren G5-Klauseln, aber eine `G5Witness`-Instanz ist nicht explizit |
 | G6 | **offen** | — | kein System formal konstruiert |
 | G7 | **offen** | — | kein System formal konstruiert |
+| G3 (Kanalunabhängigkeit) | **offen** | — | `ChannelIndependence` ist spezifiziert, aber **nicht erfüllt** — im TAM gilt das Gegenteil (`Research.Tam.milestone_channel_dependent`) |
 
 Der Eintrag „teilweise" ist wichtig: der Meilenstein beweist *konkrete
 Meilenstein-Prädikate*, nicht die vollen Sollzustände G3 und G5. Die
 vollständigen `G3`- und `G5`-Zeugen zu konstruieren ist eine offene, kleine
 Arbeit — sie ist in [`../ROADMAP.md`](../ROADMAP.md) unter M2 vermerkt.
+
+## Die Leiter zur Erreichbarkeit
+
+Aus der Prüfung des ersten Meilensteins hat sich eine **Leiter** von fünf
+Stufen ergeben. Sie beschreibt, wie weit das Zwei-Assoziations-Modell vom
+eigentlichen Ziel entfernt ist:
+
+| Stufe | Inhalt | Stand |
+|---|---|---|
+| 01 | zwei vorgegebene Gedächtniskanäle | erreicht (`Research.Model.TwoAssociation`) |
+| 02 | vollständiger sequenzieller A/B-Nachweis | **erreicht** (`Research.Model.Sequential`, `Research.Tam.milestone_joint`) |
+| 03 | unabhängige Reize mit überlappenden Eingängen, keine feste Zuordnung | teilweise — die *Unabhängigkeit der Lernprozesse* ist widerlegt (`Research.Model.Coupling`) |
+| 04 | **emergente** Gedächtniszuordnung | offen |
+| 05 | strukturelle Plastizität und Interferenz | offen |
+| 06 | Übertragung auf das Rust-Netzwerk | offen (Experimente E-1 … E-8) |
+
+Stufe 03 hat eine **negative** Antwort in der Kanalfrage erhalten: getrennte
+Kanäle sind nicht automatisch unabhängige Lernprozesse. Das ist kein Rückschritt,
+sondern eine Vorklärung — die Anforderung lautet jetzt präzise
+(`Research.ChannelIndependence`), und der Weg zu ihrer Erfüllung ist
+*eingegrenzt* (Kandidat M-9 in [`../mechanisms/`](../mechanisms/)).
+
+Stufe 04 ist damit zur eigentlichen offenen Aufgabe geworden: die Zuordnung
+zwischen Reiz und Gedächtnis darf nicht mehr vorgegeben sein. Das ist der
+Schritt, der NERVA von einem Lehrbuchmodell unterscheidet.
 
 ## Erreichbarkeit vs. Erhaltung
 

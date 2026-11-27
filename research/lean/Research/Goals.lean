@@ -421,4 +421,132 @@ def Locality {Obs : Type} (s : System Obs)
     s.memory (s.advance st o) k - s.memory st k
       = f (pre st o k) (post st o) (s.memory st k)
 
+/-! ## Die verschärften Meilenstein-Prädikate
+
+Die folgenden drei Prädikate schließen die Lücken, die die Prüfung des
+ersten Meilensteins aufgedeckt hat (siehe `research/investigations/LR-0010.md`):
+
+* `JointAcquisition` fordert den Erwerb *beider* Assoziationen aus **einer**
+  Lernhistorie und den **gemeinsamen** Abruf beider Inhalte.
+* `ScaleRelative` bindet die Erfolgsschwelle an eine Referenzskala, damit
+  nicht jede beliebig kleine Verbesserung als Erfolg zählt.
+* `RetrievalSeparable` fordert, dass der Abruf des einen Inhalts durch den
+  anderen Inhalt nicht verfälscht wird. -/
+
+/-- **Skalenrelative Nichtentartung.**
+
+Ein funktionaler Erfolg zählt nur dann als Erfolg, wenn er einen festen
+Anteil `ε` der Referenzskala `scale` erreicht.
+
+*Begründung.* Die Prädikate G0–G7 und die Meilenstein-Prädikate sind
+quantitativ, aber ihre Schwellen sind frei. Formal ist damit auch ein
+System „erfolgreich", das um `10⁻¹²` besser ist als eines, das nichts
+gelernt hat. `ScaleRelative` bindet die Schwelle an eine Größe, die vom
+System selbst stammt — im TAM-Modell die Spuramplitude `peak`, also die
+Stärke des präsynaptischen Signals.
+
+*Gültigkeitsbereich.* `scale > 0` (die Referenzskala ist eine physikalische
+Größe), `ε > 0` (der geforderte Anteil ist positiv) und `gap ≥ ε · scale`
+(der Erwerb erreicht den geforderten Anteil).
+
+*Nichtentartung.* `ε > 0` schließt „Erfolg durch eine verschwindend kleine
+Verbesserung" aus. -/
+def ScaleRelative (scale gap ε : ℝ) : Prop :=
+  0 < scale ∧ 0 < ε ∧ gap ≥ ε * scale
+
+/-- **Gemeinsamer Erwerb und gemeinsamer Abruf.**
+
+Zwei Assoziationen werden *nacheinander in derselben Lernhistorie* erworben
+und anschließend *gemeinsam* abgerufen. Das ist die Verschärfung des ersten
+Meilensteins: die bisherige Fassung beweist den Erwerb von A und von B aus
+jeweils *eigenen* Läufen, nicht aus einer gemeinsamen Historie.
+
+*Gültigkeitsbereich.* `env₁` ist der erste Teil der Lernhistorie, `env₂` der
+zweite; die gemeinsame Historie ist `env₁ ++ env₂`. `k₁` und `k₂` sind die
+Gedächtniskanäle, `o₁` und `o₂` die zugehörigen Reize.
+
+*Erfolgskriterium.*
+
+* `mem₁` — der erste Teil der Historie trägt den ersten Inhalt mit `gap`.
+* `cross` — der erste Teil lässt den zweiten Kanal **unberührt**: der erste
+  Erwerb ist keine Kreuzrede.
+* `mem₂` — am Ende der *gemeinsamen* Historie trägt der zweite Kanal den
+  zweiten Inhalt mit `gap`.
+* `ret` — der erste Inhalt überlebt bis zum Ende der gemeinsamen Historie
+  (mit der relativen Toleranz `ε`).
+* `resp₁`, `resp₂` — am Ende der gemeinsamen Historie sind **beide** Reize
+  gleichzeitig repräsentiert: beide Inhalte sind abrufbar.
+* `sep` — die beiden Reize sind repräsentativ unterscheidbar.
+
+*Nichtentartung.* `o₁ ≠ o₂` und `k₁ ≠ k₂` schließen den trivialen Fall aus,
+daß „beide Inhalte" derselbe sind. `cross` schließt aus, daß ein einziger
+skalarer Wert beide Erfahrungen trägt (vgl. `Research.Counterexamples`). -/
+def JointAcquisition (s : System Obs) (env₁ env₂ : List Obs) (o₁ o₂ : Obs)
+    (k₁ k₂ : Channel) (gap ε : ℝ) : Prop :=
+  0 < gap ∧ 0 ≤ ε ∧ o₁ ≠ o₂ ∧ k₁ ≠ k₂ ∧
+    |s.memory (s.run env₁) k₁ - s.memory s.initial k₁| ≥ gap ∧
+    s.memory (s.run env₁) k₂ = s.memory s.initial k₂ ∧
+    |s.memory (s.run (env₁ ++ env₂)) k₂ - s.memory s.initial k₂| ≥ gap ∧
+    s.memory (s.run (env₁ ++ env₂)) k₁ ≥ (1 - ε) * s.memory (s.run env₁) k₁ ∧
+    |s.respond (s.run (env₁ ++ env₂)) o₁ - s.respond s.initial o₁| ≥ gap ∧
+    |s.respond (s.run (env₁ ++ env₂)) o₂ - s.respond s.initial o₂| ≥ gap ∧
+    s.Separates o₁ o₂ gap
+
+/-- **Unverfälschter Abruf.**
+
+Die interne Repräsentation des Reizes `o₁` ist *genau* der Inhalt des
+Gedächtniskanals `k₁` — und nicht etwa die Summe über mehrere Kanäle.
+
+*Begründung.* Der Meilenstein verlangt, daß zwei Inhalte nebeneinander
+abrufbar sind. Das genügt aber nicht: wenn der Abruf des einen Inhalts den
+anderen einschließt, ist die Trennung der Assoziationen nicht gesichert.
+Dieses Prädikat fordert die Trennung *auf der Abrufseite*.
+
+*Nichtentartung.* Ohne dieses Prädikat wäre „Selektivität" allein nicht
+genug: ein System, das bei jedem Reiz alle Kanäle ausliest, erfüllt
+`Selectivity` (die Kanäle tragen verschiedene Werte) und ist trotzdem nicht
+in der Lage, gezielt einen Inhalt abzurufen. -/
+def RetrievalSeparable (s : System Obs) (env : List Obs) (o₁ o₂ : Obs)
+    (k₁ k₂ : Channel) : Prop :=
+  s.respond (s.run env) o₁ = s.memory (s.run env) k₁ ∧
+  s.respond (s.run env) o₂ = s.memory (s.run env) k₂
+
+set_option linter.unusedVariables false in
+/-- **Kanalunabhängige Aktualisierung.**
+
+Zwei Zustände, die sich *nur* im Gedächtnisinhalt des Kanals `k₂` unterscheiden,
+müssen nach einem Schritt denselben Gedächtnisinhalt des Kanals `k₁` tragen.
+
+Dies ist die *stärkere* Forderung gegenüber `Locality` (SPEC R5). `Locality`
+verlangt nur, daß **eine** Regel für alle Kanäle gilt und der Lernpfad keine
+globalen Größen, Labels oder Bewertungen sieht. Sie schließt *indirekte*
+Wechselwirkungen über einen gemeinsamen postsynaptischen Antrieb **nicht** aus:
+zwei Kanäle können formal getrennt sein und dennoch gegenseitig lernen.
+
+*Begründung der Aufnahme.* Für G3 (Assoziation) und G5 (kontinuierliches
+Lernen) genügt es nicht, daß zwei Kanäle *formal* getrennt sind: hängt die
+Aktualisierung eines Kanals vom Zustand des anderen ab, so ist die Trennung
+der Lernprozesse nicht gewährleistet — die zweite Erfahrung verändert die
+erste auch dort, wo sie es nicht sollte.
+
+*Gültigkeitsbereich.* Die Prämisse vergleicht die Zustände über *alle* Kanäle
+außer `k₂`; `hne : k₁ ≠ k₂` stellt sicher, daß der geprüfte Kanal nicht selbst
+der gestörte ist.
+
+*Erfolgskriterium.* Die Gedächtnisinhalte von `k₁` stimmen nach dem Schritt
+überein.
+
+*Nichtentartung.* Ohne die Prämisse wäre die Aussage trivial (der Kanal `k₁`
+kann sich auch ohne `k₂` ändern). Mit der Prämisse ist der Fall
+ausgeschlossen, in dem sich `k₁` *aus anderen Gründen* ändert.
+
+*Beziehung zu `Locality`.* `Locality` ist eine *Voraussetzung* der hier
+formulierten Eigenschaft, aber keine *Folgerung* aus ihr. Die Gegenrichtung
+— `Locality` ist *nicht hinreichend* — ist in `Research.Model.Coupling`
+bewiesen. -/
+def ChannelIndependence (s : System Obs) (k₁ k₂ : Channel) (hne : k₁ ≠ k₂) : Prop :=
+  ∀ (st st' : s.State) (o : Obs),
+    (∀ k, k ≠ k₂ → s.memory st k = s.memory st' k) →
+    s.memory (s.advance st o) k₁ = s.memory (s.advance st' o) k₁
+
 end Research

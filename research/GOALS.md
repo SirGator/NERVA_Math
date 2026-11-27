@@ -188,6 +188,12 @@ unmittelbar nach der Erfahrung, sondern nach *beliebiger* Fortsetzung bleibt
 der Kanal um `d` vom Anfangszustand entfernt. Das ist bewusst stärker als
 „unverändert nach der Erfahrung" — unverändert könnte auch Zufall sein.
 
+> **Befund aus `LR-0011`.** Diese Klausel ist im TAM-Modell für `theta > 0`
+> **unerfüllbar**: die zuerst gelernte Assoziation fällt nach endlich vielen
+> Schritten exakt auf Null (`abSeq_wA_zero`, `tam_no_durable_retention_A`).
+> G2 verlangt also von einem lernenden System mehr als das TAM-Modell leisten
+> kann — die Klausel ist damit *scharf*, nicht zu streng.
+
 **Robustheit.** Die Formulierung ist quantitativ und damit tolerant gegenüber
 Rauschen; sie fordert keine exakte Reproduktion.
 
@@ -415,6 +421,72 @@ Kanäle. Damit sind aufgabenspezifisch vorgegebene Gedächtnisverbindungen
 Die postsynaptische Aktivität ist die Aktivität des *Zielneurons* — ein lokales
 Signal wie in der klassischen STDP-Regel.
 
+> **Präzisierung zu R5** (`LR-0012`). `Locality` garantiert **keine**
+> Unabhängigkeit der Lernprozesse. Zwei Kanäle, die auf dasselbe postsynaptische
+> Neuron synapsieren, beeinflussen sich über dessen Aktivität — das ist lokal
+> und damit erlaubt, aber es ist *Kopplung*. Der Satz `locality_not_sufficient`
+> beweist formal, dass ein System `Locality` erfüllen und
+> `ChannelIndependence` dennoch verletzen kann. Für G3 und G5 ist daher eine
+> **zusätzliche** Forderung nötig (siehe unten).
+
+## Zusätzliche Forderungen (aus `LR-0010` bis `LR-0012`)
+
+Die folgenden Prädikate sind aus den Beanstandungen der Prüfung entstanden.
+Sie sind **keine** neuen Sollzustände, sondern Zusatzforderungen an die
+Modellierung und an die Meilensteinformulierung.
+
+| Prädikat | Bedeutung | Herkunft |
+|---|---|---|
+| `ScaleRelative scale gap ε` | der Erwerb erreicht einen festen Anteil `ε` der Referenzskala `scale` | `LR-0010` |
+| `JointAcquisition s env₁ env₂ o₁ o₂ k₁ k₂ gap ε` | beide Assoziationen aus **einer** Lernhistorie, gemeinsamer Abruf, kanalreiner Abruf | `LR-0010` |
+| `RetrievalSeparable s env o₁ o₂ k₁ k₂` | der Abruf von `o₁` ist *exakt* der Inhalt von `k₁` | `LR-0010` |
+| `ChannelIndependence s k₁ k₂ hne` | die Aktualisierung von `k₁` hängt nicht vom Zustand von `k₂` ab | `LR-0012` |
+| `NoDurableRetention s k env` | *negative* Form der `persists`-Klausel von G2 | `LR-0011` |
+
+### `ScaleRelative` — die Schwellen sind nicht mehr frei
+
+```lean
+def ScaleRelative (scale gap ε : ℝ) : Prop :=
+  0 < scale ∧ 0 < ε ∧ gap ≥ ε * scale
+```
+
+`gap`, `d` und `err` sind in G0–G7 frei wählbar; damit ist auch ein System
+„erfolgreich", das um `10⁻¹²` besser ist als eines, das nichts gelernt hat.
+`ScaleRelative` bindet die Schwelle an eine Größe, die vom System selbst
+stammt — im TAM die Spuramplitude `peak`. `ε > 0` schließt den Erfolg durch
+eine verschwindend kleine Verbesserung aus. Für die Meilensteinparameter ist
+`ε = 1/2` erreichbar (`milestone_joint_concrete`).
+
+### `ChannelIndependence` — die stärkere Forderung
+
+```lean
+def ChannelIndependence (s : System Obs) (k₁ k₂ : Channel) (hne : k₁ ≠ k₂) : Prop :=
+  ∀ (st st' : s.State) (o : Obs),
+    (∀ k, k ≠ k₂ → s.memory st k = s.memory st' k) →
+    s.memory (s.advance st o) k₁ = s.memory (s.advance st' o) k₁
+```
+
+Zwei Zustände, die sich *nur* im Gedächtnisinhalt von `k₂` unterscheiden,
+müssen nach einem Schritt denselben Inhalt von `k₁` tragen. Die Prämisse
+verhindert, dass sich `k₁` aus anderen Gründen ändert.
+
+Diese Forderung ist **nicht** aus `Locality` ableitbar, und sie ist im TAM
+**verletzt** (`milestone_channel_dependent`). Ihre Erreichbarkeit ist offen —
+sie ist das Gegenstand der offenen Punkte O-6.
+
+### `NoDurableRetention` — die negative Form von G2s Erhaltung
+
+```lean
+def NoDurableRetention (s : System Obs) (k : Channel) (env : List Obs) : Prop :=
+  ∀ d > 0, ∃ tail : List Obs,
+    |s.memory (s.run (env ++ tail)) k - s.memory s.initial k| < d
+```
+
+Zu *jedem* positiven Schwellwert gibt es eine Fortsetzung, unter der der
+Gedächtnisinhalt darunter fällt. Das ist die Negation der `persists`-Klausel
+von G2 — und sie ist im TAM für `theta > 0` erfüllt
+(`tam_no_durable_retention_A`).
+
 ## Abhängigkeiten zwischen den Zielen
 
 Bewiesen in `Research.Dependencies` (Untersuchung `LR-0006`):
@@ -470,3 +542,6 @@ lokalen Regeln prüfen, ohne den globalen Zustandsraum zu enumerieren.
 | O-3 | Kopplung zwischen G4 und G6 (Vorhersage *und* Generalisierung) — bislang nur einzeln behandelt | offen, `ROADMAP.md` |
 | O-4 | Ob `Selectivity` ohne die `sep`-Klauseln (nur Kreuzrede-Ausschluss) bereits ausreicht | `LR-0006` |
 | O-5 | Erreichbarkeit von G4, G6, G7 — bislang ist kein System formal konstruiert, das diese Ziele erfüllt | `ROADMAP.md`, Meilenstein M2 |
+| O-6 | Erreichbarkeit von `ChannelIndependence` — existiert überhaupt eine lokale Regel, die die Lernkanäle entkoppelt? | `LR-0012` (O-3), `ROADMAP.md` M3 |
+| O-7 | Die Zuordnung Reiz → Gedächtniskanal ist in allen bisherigen Modellen *vorgegeben*; wie sie entsteht, ist formal unberührt | `ROADMAP.md` M2 |
+| O-8 | Gilt das unausweichliche Vergessen (`LR-0011`) auch bei gemischten Reizfolgen? | `LR-0011` (O-1) |

@@ -18,6 +18,9 @@ maschinelle Fassung.
 | `LR-0007` | Stärkeres G1 und die Bindung der Schwellen | G1, G6 | — | **offen** |
 | `LR-0008` | Übertragung des Meilensteins auf die weiche Landung | G0, G2, G3, G5 | `Research.Model.SoftLanding` | abgeschlossen |
 | `LR-0009` | Die Brücke zur Bibliotheksverifikation | G0, G2 | `Research.NERVALink` | abgeschlossen |
+| `LR-0010` | Sequenzieller Erwerb und gemeinsamer Abruf | G1, G2, G3, G5 | `Research.Model.Sequential` | abgeschlossen |
+| `LR-0011` | Der Erhaltungshorizont: unausweichliches Vergessen | G2, G5 | `Research.Model.Horizon` | abgeschlossen |
+| `LR-0012` | Die Kopplung der Lernkanäle | G3, G5 | `Research.Model.Coupling` | abgeschlossen |
 
 ## Vorlage
 

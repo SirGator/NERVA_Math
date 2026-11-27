@@ -39,7 +39,7 @@ Beide Bereiche teilen sich nur die Lean-Toolchain und Mathlib.
 |---|---|
 | [`lean/`](lean/) | die Lean-Quellen des Forschungsbereichs (Bibliothek `Research`) |
 | [`investigations/`](investigations/) | die Untersuchungsberichte `LR-0001` … |
-| [`assumptions/`](assumptions/) | die mathematischen Annahmen A1–A8 |
+| [`assumptions/`](assumptions/) | die mathematischen Annahmen A1–A9 |
 | [`specifications/`](specifications/) | die formale Spezifikation der Sollzustände |
 | [`requirements/`](requirements/) | die Anforderungen an die Forschungstätigkeit (F, B, P) |
 | [`interactions/`](interactions/) | Wechselwirkungen zwischen Mechanismen |
@@ -47,7 +47,7 @@ Beide Bereiche teilen sich nur die Lean-Toolchain und Mathlib.
 | [`counterexamples/`](counterexamples/) | Gegenbeispiele zu widerlegten Hypothesen |
 | [`mechanisms/`](mechanisms/) | Kandidaten für neue Mechanismen |
 | [`experiments/`](experiments/) | geplante und ausgewertete Experimente |
-| [`findings/`](findings/) | die Erkenntnisse F-1 bis F-8 |
+| [`findings/`](findings/) | die Erkenntnisse F-1 bis F-11 |
 | [`proofs/`](proofs/) | der Beweiskatalog (welcher Satz steht wo) |
 | [`validation/`](validation/) | Abgleich Lean ↔ Rust sowie die automatisierten Prüfskripte `check_names.py` und `check_links.py` |
 | [`archive/`](archive/) | abgeschlossene, nicht mehr weiterverfolgte Teile |
@@ -122,6 +122,9 @@ der Bericht. Alle in den Berichten genannten Namen lassen sich mit
 | `Research.Counterexamples` | Gegenbeispiele: starre, brüchige, wachsende, gleichförmige Systeme | abgeschlossen |
 | `Research.Model.TwoAssociation` | das Zwei-Assoziations-Modell und der erste Meilenstein | abgeschlossen |
 | `Research.Model.SoftLanding` | Übertragung des Meilensteins auf die weiche Landung der Bibliothek | abgeschlossen |
+| `Research.Model.Sequential` | vollständiger sequenzieller A/B-Nachweis und maßstabsrelative Nichtentartung | abgeschlossen |
+| `Research.Model.Horizon` | Erhaltungshorizont, zwangsläufiges Vergessen, keine dauerhafte Speicherung | abgeschlossen |
+| `Research.Model.Coupling` | Kanalkopplung über postsynaptische Aktivität; Lokalität impliziert keine Kanalunabhängigkeit | abgeschlossen |
 | `Research.NERVALink` | die Anknüpfung an die vorhandene Bibliotheksverifikation | abgeschlossen |
 
 Kein Modul enthält `sorry` oder `admit`; es gibt keine zusätzlichen Axiome.
@@ -192,6 +195,23 @@ Er ist bewiesen in
 Die Formalisierung, die Annahmen und die Grenzen der Übertragbarkeit sind in
 [`investigations/LR-0005.md`](investigations/LR-0005.md) und
 [`investigations/LR-0008.md`](investigations/LR-0008.md) dokumentiert.
+
+### Die verschärfte Fassung
+
+Die Prüfung des Meilensteins hat gezeigt, dass die obige Formulierung drei
+Lücken lässt. Sie sind in `LR-0010` bis `LR-0012` geschlossen worden:
+
+| Lücke | verschärfte Fassung | Lean-Satz |
+|---|---|---|
+| Der Erwerb von B wurde getrennt vom Anfangszustand bewiesen | `JointAcquisition` — beide Assoziationen aus **einer** Lernhistorie, gemeinsamer Abruf | `Research.Tam.milestone_joint` |
+| Erfolgsschwellen waren frei wählbar | `ScaleRelative` — die Schwelle ist relativ zu einer Referenzskala | `Research.Tam.milestone_joint_retrieval_separable` |
+| „Erhalten über einen Schritt" wurde als „dauerhaft gespeichert" gelesen | `NoDurableRetention` — der Gegenbeweis | `Research.Tam.tam_no_durable_retention_A` |
+| Getrennte Kanäle wurden für unabhängige Lernprozesse gehalten | `ChannelIndependence` — die stärkere Forderung | `Research.Tam.locality_not_sufficient` |
+
+Die beiden letzten Punkte sind **negative** Ergebnisse: sie sagen, was das
+Modell *nicht* leistet. Beide sind in [`STATUS.md`](STATUS.md) §4 als
+Engpässe geführt — das TAM-Modell speichert nicht dauerhaft, und seine
+Lernkanäle sind gekoppelt.
 
 ## Lesehinweis zur Methodik
 

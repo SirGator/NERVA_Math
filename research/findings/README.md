@@ -18,7 +18,10 @@ Untersuchung und den Lean-Satz, der sie trägt).
 | `F-5` | „Zwei große Kanäle" ist keine Assoziation | `LR-0003` | G3, G5 |
 | `F-6` | Stabilität ist global, aber lokal prüfbar | `LR-0004` | G0 |
 | `F-7` | Vorhersage setzt beschränkte Reizmessungen voraus | `LR-0004` | G4 |
-| `F-8` | Lokalität impliziert die Abwesenheit von Kreuzrede | `LR-0004` | G3, G5, R5/R8 |
+| `F-8` | Lokalität impliziert die Abwesenheit *direkter* Kreuzrede — durch `LR-0012` korrigiert | `LR-0004`, `LR-0012` | G3, G5, R5/R8 |
+| `F-9` | Der zweite Erwerb profitiert von der Kopplung, der erste leidet darunter | `LR-0010` | G2, G3, G5 |
+| `F-10` | Erhaltung über einen Schritt ist keine dauerhafte Speicherung | `LR-0011` | G2, G5 |
+| `F-11` | Lokalität impliziert keine Unabhängigkeit der Lernkanäle | `LR-0012` | G3, G5, R5/R8 |
 
 ## Regeln
 

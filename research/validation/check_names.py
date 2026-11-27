@@ -36,6 +36,8 @@ EXCEPTIONS: dict[str, str] = {
         "geplantes Modul (ROADMAP M1.2), existiert noch nicht",
     "Research.Model.Combined":
         "geplantes Modul (ROADMAP M1.3), existiert noch nicht",
+    "Research.Model.Assignment":
+        "geplantes Modul (ROADMAP M1.4), existiert noch nicht",
     "Research.Interactions":
         "geplantes Modul (ROADMAP M1.3), existiert noch nicht",
     "Research.Tam":
@@ -52,6 +54,9 @@ EXCEPTIONS: dict[str, str] = {
 MODULE_NAMESPACES = {
     "Research.Model.TwoAssociation": "Research.Tam",
     "Research.Model.SoftLanding": "Research.Tam",
+    "Research.Model.Sequential": "Research.Tam",
+    "Research.Model.Horizon": "Research.Tam",
+    "Research.Model.Coupling": "Research.Tam",
 }
 
 DOTTED = re.compile(r"^[A-Za-z][A-Za-z0-9_']*(?:\.[A-Za-z_][A-Za-z0-9_']*)+$")
@@ -111,6 +116,11 @@ def candidates(name: str) -> list[str]:
     else:
         out.append(f"Research.{name}")
         out.append(f"NERVA.{name}")
+        # Die thematischen Unter-Namespaces: `Params.Valid` ist die Kurzform
+        # von `Research.Tam.Params.Valid`, `State.deltaB` die von
+        # `Research.Tam.State.deltaB`.
+        for namespace in dict.fromkeys(MODULE_NAMESPACES.values()):
+            out.append(f"{namespace}.{name}")
     return list(dict.fromkeys(out))
 
 

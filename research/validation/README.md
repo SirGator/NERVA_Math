@@ -55,6 +55,7 @@ wird.
 | maskierter STDP-Kern | `pair_stdp.rs` | `NERVA.windowMaskReal` | ✓ | ✓ | **offen** | **offen** | **offen** |
 | Dämpfung | `decay.rs` | `NERVA.decayFactor` | ✓ | ✓ | **offen** | **offen** | **offen** |
 | BCM-Regel des TAM-Modells | **nur Forschung** | `Research.Tam.State.delta` | n/a | **A2 offen** | **offen** | n/a | **offen** |
+| postsynaptischer Antrieb (Kanalkopplung) | **nur Forschung** | `Research.Tam.State.drive`, `Research.Tam.State.deltaA` | n/a | n/a | n/a | **offen** | **offen** |
 
 `✓` = geprüft und in der jeweiligen Zeile begründet; **offen** = noch nicht
 geprüft.
@@ -89,6 +90,41 @@ der Meilenstein im Modell gelingt.
 
 Die Prüfung der aktuellen Parameterwerte ist Teil des Experiments E-3/E-4.
 
+### Die Annahme A9 in der Rust-Konfiguration
+
+`A9` (`theta > 0`) ist im Rust-Code nicht als Invariante hinterlegt. `theta`
+ist eine Konfigurationsgröße der BCM-artigen Regel. Der Grenzfall
+`theta = 0` ist in der Modellparameterisierung (`Research.Tam.Params.Valid`)
+zwar zugelassen, er ist aber ein **Entartungsfall**: ohne Depression kann der
+Kanal nicht vergessen. Für die Übertragbarkeit von `LR-0011` ist deshalb
+entscheidend, dass die produktive Konfiguration `theta > 0` verwendet.
+
+### Die Kanalkopplung im Rust-Netzwerk
+
+`Research.Model.Coupling` zeigt, dass die Lernkanäle in einem Modell mit
+gemeinsamem postsynaptischem Antrieb gekoppelt sind. Für NERVA ist das die
+naheliegendste Stelle, an der sich die Frage stellt, ob die Kanäle praktisch
+unabhängig lernen: mehrere Neuronentypen, die auf gemeinsame postsynaptische
+Ziele projizieren, zeigen genau diese Kopplung.
+
+Diese Prüfung ist **offen** und gehört zum Experiment E-7/E-8. Sie ist
+wichtig, weil `ChannelIndependence` derzeit *nicht* erfüllt ist — im Modell
+wie möglicherweise auch in der Bibliothek. Ein positiver Befund wäre kein
+Fehler der Bibliothek, sondern eine Klarstellung darüber, welche zusätzliche
+Forderung (Kandidat M-9) für G3 und G5 nötig ist.
+
+### Die Zuordnung Reiz → Gedächtniskanal
+
+Das TAM-Modell ordnet den Reiz `.a` dem Kanal `wA` und `.b` dem Kanal `wB` zu
+— strukturell, nicht gelernt. Das ist als *mathematisches Grundlagenmodell*
+legitim, aber es ist ausdrücklich **keine** Aussage über NERVA: die Bibliothek
+kennt keine Vorab-Zuordnung von Reiz zu Kanal. Die Stufe 04 der Leiter
+(siehe [`../reachability/`](../reachability/)) untersucht genau diese
+Zuordnung. Solange sie offen ist, gilt: **kein** Ergebnis dieses
+Forschungsbereichs, das den Meilenstein betrifft, ist auf NERVA übertragbar —
+nicht nur mangels Experiment, sondern auch mangels existierender
+Zuordnungssemantik.
+
 ### Die harte Klemmung im Modell vs. die Produktivregel
 
 Das TAM-Modell verwendet `clamp 0 wMax`; die Bibliothek verwendet die weiche
@@ -98,7 +134,7 @@ Bibliothek (Homöostase, Wettbewerb, Dämpfung, mehrere Neuronentypen).
 
 ### Kein Experiment vorhanden
 
-Bis die Experimente E-1 bis E-5 aus [`../experiments/`](../experiments/)
+Bis die Experimente E-1 bis E-8 aus [`../experiments/`](../experiments/)
 vorliegen, ist **keine** Aussage dieses Forschungsbereichs als Aussage über
 NERVA übertragbar. Die formalen Ergebnisse gelten für die formalisierten
 Modelle.

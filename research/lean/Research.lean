@@ -13,6 +13,9 @@ Lean-Modul. Dieses Wurzelmodul führt alle Forschungsteile zusammen, damit
 | `Research.Necessary` | notwendige Bedingungen und Unmöglichkeitsaussagen |
 | `Research.Counterexamples` | explizite Gegenbeispiele zu widerlegten Hypothesen |
 | `Research.Model.TwoAssociation` | das Zwei-Assoziations-Modell und der erste Meilenstein |
+| `Research.Model.Sequential` | der verschärfte Meilenstein: sequenzieller Erwerb und gemeinsamer Abruf |
+| `Research.Model.Horizon` | der Erhaltungshorizont: unausweichliches Vergessen im TAM |
+| `Research.Model.Coupling` | die Kopplung der Lernkanäle: `Locality` ist nicht hinreichend |
 | `Research.Model.SoftLanding` | die Übertragung des Meilensteins auf die weiche Landung der Bibliothek |
 | `Research.NERVALink` | die Brücke zur vorhandenen NERVA-Verifikation |
 
@@ -24,5 +27,8 @@ import Research.Dependencies
 import Research.Necessary
 import Research.Counterexamples
 import Research.Model.TwoAssociation
+import Research.Model.Sequential
+import Research.Model.Horizon
+import Research.Model.Coupling
 import Research.Model.SoftLanding
 import Research.NERVALink

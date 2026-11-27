@@ -1,8 +1,8 @@
 # STATUS — Der aktuelle Forschungsstand
 
-Stand: initialer Zustand des Forschungsbereichs. Alle Angaben beziehen sich
-auf die Lean-Module unter [`lean/`](lean/) in diesem Repository sowie auf die
-Rust-Bibliothek `main/NERVA/` (Git-Stand `455a1e4`).
+Stand: nach den Untersuchungen `LR-0010` bis `LR-0012`. Alle Angaben beziehen
+sich auf die Lean-Module unter [`lean/`](lean/) in diesem Repository sowie auf
+die Rust-Bibliothek `main/NERVA/` (Git-Stand `455a1e4`).
 
 > **Lesehinweis.** „Bewiesen" bedeutet: von Lean geprüft, ohne `sorry`,
 > ohne `admit`, ohne zusätzliche Axiome. „Offen" bedeutet: als offenes
@@ -93,6 +93,54 @@ Artefakt des vereinfachten Klemm-Modells.
 | `soft_landing_preserves_bounds` | die Schranken bleiben erhalten |
 | `soft_landing_no_drive` | ohne Lerndruck findet keine Bewegung statt |
 
+### 1.7 Sequenzieller Erwerb und gemeinsamer Abruf (`Research.Model.Sequential`, `LR-0010`)
+
+| Satz | Inhalt |
+|---|---|
+| `run_ab_wB_ge` | die zweite Assoziation wird **innerhalb** der gemeinsamen Historie `run ([.a] ++ [.b])` erworben — **ohne** die Annahme `rho · peak ≥ theta` |
+| `milestone_joint` | beide Assoziationen stammen aus **einer** Lernhistorie, der erste Inhalt überlebt (relative Toleranz `ε`), beide Inhalte sind am Ende **gleichzeitig** abrufbar |
+| `milestone_joint_superposition` | der Abruf der Kombination liefert die Summe der Einzelinhalte |
+| `milestone_joint_retrieval_separable` | der Abruf eines Inhalts ist *exakt* der Inhalt seines Kanals |
+| `milestone_joint_concrete` | derselbe Nachweis für ein konkretes Parameterset mit **skalenrelativer** Schwelle (`ε = 1/2` der Spuramplitude) |
+
+Neu definiert in `Research.Goals`: `Research.ScaleRelative`,
+`Research.JointAcquisition`, `Research.RetrievalSeparable`.
+
+Der bisherige Satz `milestone_two_association` beweist den Erwerb von A und von
+B aus **jeweils eigenen** Läufen. `milestone_joint` beweist die *gemeinsame*
+Historie und den *gemeinsamen* Abruf — das war die offene Lücke „unvollständiger
+A/B-Nachweis" der Prüfung.
+
+### 1.8 Der Erhaltungshorizont (`Research.Model.Horizon`, `LR-0011`)
+
+| Satz | Inhalt |
+|---|---|
+| `exists_n_trace_below` | die präsynaptische Spur fällt zwangsläufig unter die Depressionsschwelle (`0 < rho < 1`, `theta > 0`) |
+| `retention_horizon` | der Retention-Horizont ist **endlich** |
+| `abSeq_pressure_le` | der Lerndruck auf A ist nach unten beschränkt durch `− eta·d·theta/2` |
+| `abSeq_wA_bound` | der Inhalt fällt **linear**: `wA(N+m) ≤ max 0 (wA(N) − m·eta·d·theta/2)` |
+| `abSeq_wA_zero` | der Inhalt von A erreicht **exakt Null** |
+| `tam_no_durable_retention_A` | **Unmöglichkeitssatz**: dauerhafte Erhaltung von A ist im TAM ausgeschlossen (`Research.Tam.NoDurableRetention`) |
+
+Das ist die Antwort auf die Beanstandung „Langzeitgedächtnis": die Erhaltung
+über *einen* B-Schritt (`LR-0005`) ist keine dauerhafte Speicherung.
+
+### 1.9 Die Kopplung der Lernkanäle (`Research.Model.Coupling`, `LR-0012`)
+
+| Satz | Inhalt |
+|---|---|
+| `drive_mono_wB` / `drive_strict_wB` | der postsynaptische Antrieb ist (streng) monoton in `wB` |
+| `delta_mono_wB` / `delta_strict_wB` | der Lerndruck folgt der Richtung des Antriebs |
+| `updateA_mono` / `updateA_strict` | die begrenzte Aktualisierung ist monoton — streng, solange keine Sättigung eintritt |
+| `milestone_delta_a` | quantitativ: ein um `1` größeres `wB` erhöht den Lerndruck von A um `1/4` |
+| `milestone_update_coupled` | **Gegenbeispiel**: die Aktualisierung von A hängt von `wB` ab |
+| `milestone_channel_dependent` | das TAM erfüllt `Research.ChannelIndependence` **nicht** |
+| `locality_not_sufficient` | **`Locality` (SPEC R5) ist nicht hinreichend** für Kanalunabhängigkeit |
+
+Neu definiert: `Research.ChannelIndependence` (in `Research.Goals`),
+`Research.Tam.UpdateCoupled`, `Research.Tam.State.updateA`,
+`Research.Tam.State.updateB`.
+
 ## 2. Widerlegte Hypothesen
 
 Widerlegt heißt: es existiert ein formalisiertes Gegenbeispiel.
@@ -105,6 +153,8 @@ Widerlegt heißt: es existiert ein formalisiertes Gegenbeispiel.
 | H-4 | „Zwei Kanäle mit großem Gedächtniswert sind bereits selektiv." | `uniform_update_no_selectivity` — ein einziger skalarer Wert erfüllt die naive Fassung von `Selectivity`, nicht aber die verschärfte |
 | H-5 | „Der Klemm-Schritt kann die obere Schranke erreichen." | `soft_landing_never_reaches_bound` — im Gegenteil: die weiche Landung erreicht sie *nie* |
 | H-6 | „Retention ist eine Eigenschaft des Prinzips." | `run_ab_wA_lt` — Retention hängt an `rho · peak ≥ theta` und ist damit **bedingt**, nicht universell |
+| H-7 | „Erhaltung über einen Schritt ist dauerhafte Speicherung." | `tam_no_durable_retention_A` — bei `theta > 0` fällt der Inhalt von A nach endlich vielen Schritten **exakt auf Null** (`LR-0011`) |
+| H-8 | „Lokalität impliziert, dass die Lernkanäle unabhängig sind." | `locality_not_sufficient` — das TAM erfüllt `Locality` und verletzt dennoch `ChannelIndependence` (`LR-0012`) |
 
 ## 3. Offene Beweisziele
 
@@ -119,6 +169,9 @@ Widerlegt heißt: es existiert ein formalisiertes Gegenbeispiel.
 | P-7 | Kopplung G4 ∧ G6 — Vorhersage *und* Generalisierung | G4, G6 | `ROADMAP.md` M2 |
 | P-8 | Konvergenz statt nur Stabilität: strebt das System unter wiederholter Reizung einen Fixpunkt an? | G0 | `ROADMAP.md` M1 |
 | P-9 | Strukturelle Anpassung (R7) formal abbilden: Kanalentstehung/-entfernung | alle | `ROADMAP.md` M3 |
+| P-10 | Gilt die Unmöglichkeit dauerhafter Erhaltung auch bei **gemischten** Reizfolgen (`a, b, a, b, …`)? | G2 | `LR-0011` (O-1) |
+| P-11 | Gilt `ChannelIndependence` für die weiche Landung? | G3, G5 | `LR-0012` (O-1) |
+| P-12 | Erreichbarkeit von `ChannelIndependence` für ein lokal lernendes System — existiert überhaupt eine Regel, die sie erfüllt? | G3, G5 | `ROADMAP.md` M3 |
 
 ## 4. Aktuelle Engpässe
 
@@ -139,6 +192,36 @@ Widerlegt heißt: es existiert ein formalisiertes Gegenbeispiel.
 4. **Wechselwirkungen.** Bisher ist jeweils eine Regel isoliert betrachtet. Die
    Bibliothek kombiniert STDP, Homöostase, Wettbewerb und Dämpfung — die
    *gemeinsame* Wirkung ist formal nicht analysiert (`ROADMAP.md` M3).
+5. **Die Zuordnung Reiz → Gedächtniskanal ist vorgegeben.** `respond .a = wA`
+   und `respond .b = wB` sind im Modell *eingebaut*. Die entscheidende Frage
+   von NERVA — wie entsteht diese Zuordnung aus lokalen Mechanismen? — ist
+   damit formal **nicht** berührt (`ROADMAP.md` M2, Mechanismus M-9).
+6. **Die Lernkanäle sind gekoppelt.** `ChannelIndependence` ist definiert und
+   im TAM widerlegt (`LR-0012`). Ein System, das sie erfüllt, ist bisher nicht
+   konstruiert; die Erreichbarkeit ist offen (P-12).
+
+### 4.7 Die Leiter zur Erreichbarkeit
+
+Aus der Prüfung des ersten Meilensteins hat sich eine **Leiter** ergeben, die
+den Abstand zwischen dem mathematischen Grundlagenmodell und dem eigentlichen
+Ziel von NERVA beschreibt:
+
+| Stufe | Inhalt | Stand |
+|---|---|---|
+| 01 | zwei vorgegebene Gedächtniskanäle | erreicht (`Research.Model.TwoAssociation`) |
+| 02 | vollständiger sequenzieller A/B-Nachweis | **erreicht** (`Research.Model.Sequential`) |
+| 03 | unabhängige Reize mit überlappenden Eingängen | teilweise — die Unabhängigkeit der *Lernprozesse* ist widerlegt (`Research.Model.Coupling`) |
+| 04 | **emergente** Gedächtniszuordnung | offen |
+| 05 | strukturelle Plastizität und Interferenz | offen |
+| 06 | Übertragung auf das Rust-Netzwerk | offen (Experimente E-1 … E-8) |
+
+Stufe 03 hat eine **negative** Antwort in der Kanalfrage erhalten: getrennte
+Kanäle sind nicht automatisch unabhängige Lernprozesse. Das ist eine
+Vorklärung, kein Rückschritt — die Anforderung lautet jetzt präzise
+(`Research.ChannelIndependence`), und der Weg zu ihrer Erfüllung ist
+*eingegrenzt* (Kandidat M-9). Stufe 04 — die *emergente* Zuordnung — ist damit
+die eigentliche offene Aufgabe: die Zuordnung zwischen Reiz und Gedächtnis darf
+nicht mehr vorgegeben sein.
 
 ## 5. Laufende Untersuchungen
 
@@ -147,6 +230,7 @@ Widerlegt heißt: es existiert ein formalisiertes Gegenbeispiel.
 | `LR-0007` | stärkere Form von G1, Schwellenbindung | offen |
 | — | Erreichbarkeit G4/G6/G7 | nicht begonnen |
 | — | strukturelle Dynamik | nicht begonnen |
+| — | emergence der Kanalzuordnung (P-12, `LR-0012` O-3) | nicht begonnen |
 
 ## 6. Relevante Erkenntnisse
 
@@ -162,7 +246,10 @@ Die folgenden Erkenntnisse sind der eigentliche Ertrag; sie sind in
 | F-5 | „Zwei große Kanäle" ist keine Assoziation | `uniform_update_no_selectivity` |
 | F-6 | Stabilität ist global, aber *lokal prüfbar* | `G0_local_update_bound` |
 | F-7 | Vorhersage setzt beschränkte Reizmessungen voraus | `G4_reading_bound` |
-| F-8 | Lokalität impliziert die Abwesenheit von Kreuzrede | `Locality_no_cross_talk` |
+| F-8 | Lokalität impliziert die Abwesenheit *direkter* Kreuzrede (durch `LR-0012` korrigiert: indirekte Kopplung über `post` ist möglich) | `Locality_no_cross_talk`, `locality_not_sufficient` |
+| F-9 | Der zweite Erwerb profitiert von der Kopplung, der erste leidet darunter | `run_ab_wB_ge` |
+| F-10 | Erhaltung über einen Schritt ist **keine** dauerhafte Speicherung | `tam_no_durable_retention_A` |
+| F-11 | Lokalität impliziert **keine** Unabhängigkeit der Lernkanäle | `locality_not_sufficient` |
 
 ## 7. Übereinstimmung zwischen Lean und Rust
 
@@ -198,13 +285,17 @@ Nachweise (`ROADMAP.md` M3) und eine dokumentierte Abweichungsanalyse.
 
 ## 8. Zusammenfassung
 
-* **Bewiesen:** 8 Fachmodule mit 122 Sätzen und 65 Definitionen, kein `sorry`, kein `admit`, keine
-  zusätzlichen Axiome; ein vollständig bewiesener erster Meilenstein, sowohl
-  mit Klemm-Schritt als auch mit der weichen Landung der Produktivbibliothek.
-* **Widerlegt:** sechs Hypothesen durch formale Gegenbeispiele.
-* **Offen:** neun Beweisziele, davon vier mit verantwortlicher Untersuchung.
-* **Engpässe:** freie Schwellen, ein Kanalmodell, keine strukturelle Dynamik,
-  keine Wechselwirkungsanalyse.
+* **Bewiesen:** 11 Fachmodule mit 183 Sätzen und 76 Definitionen, kein `sorry`, kein `admit`, keine
+  zusätzlichen Axiome; ein vollständig bewiesener erster Meilenstein — sowohl
+  mit Klemm-Schritt als auch mit der weichen Landung der Produktivbibliothek —
+  und in der verschärften Fassung *einer* Lernhistorie mit gemeinsamem Abruf.
+* **Widerlegt:** acht Hypothesen durch formale Gegenbeispiele.
+* **Offen:** zwölf Beweisziele, davon vier mit verantwortlicher Untersuchung.
+* **Engpässe:** ein Kanalmodell, vorgegebene Kanalzuordnung, gekoppelte
+  Lernkanäle, keine dauerhafte Erhaltung, keine strukturelle Dynamik,
+  keine Wechselwirkungsanalyse der Bibliotheksregeln. Die *freien Schwellen*
+  sind für den Meilenstein durch `ScaleRelative` entschärft; für G6 bleiben
+  sie die entscheidende offene Frage.
 * **Übereinstimmung Lean ↔ Rust:** in den geprüften Punkten inhaltlich gleich;
   die oben genannten Einschränkungen bleiben bestehen.
 
@@ -223,8 +314,12 @@ cd NERVA_lean && ./check.sh
 | 3 | `lake build Research` (Forschungsbereich übersetzt) | erfolgreich |
 | 4 | kein `sorry`, kein `admit` in `NERVA/` und `research/lean/` | erfüllt |
 | 5 | keine zusätzlich deklarierten Axiome | erfüllt |
-| 6 | alle 162 zitierten Lean-Namen auflösbar | erfüllt |
-| 7 | alle 80 internen Dokumentverweise gültig | erfüllt |
+| 6 | alle zitierten Lean-Namen auflösbar | erfüllt |
+| 7 | alle internen Dokumentverweise gültig | erfüllt |
+
+> **Zählweise.** „Sätze" sind `theorem`/`lemma`-Deklarationen ohne vorangestelltes
+> Attribut, „Definitionen" sind `def`/`abbrev`/`structure`/`inductive`. Die
+> Zahlen werden mit [`validation/`](validation/) reproduzierbar gehalten.
 
 Die Prüfungen 6 und 7 laufen über `research/validation/check_names.py` und
 `research/validation/check_links.py`. Sie sichern die in SPEC §9 geforderte

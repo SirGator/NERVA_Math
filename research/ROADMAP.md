@@ -21,10 +21,25 @@ Bequemlichkeit: Was formal nichts beiträgt, kommt nach hinten.
 | Meilenstein | Inhalt | Zielzustand |
 |---|---|---|
 | **M0** | Rahmen, Sollzustände, notwendige Bedingungen, erster Meilenstein | **abgeschlossen** |
-| **M1** | Schwellen, Konvergenz, Struktur der Annahmen | in Arbeit |
+| **M1** | Schwellen, Konvergenz, Struktur der Annahmen | in Arbeit (M1.1–M1.3 abgeschlossen) |
+| **M1.5** | Kanalentkopplung, Erhaltungshorizont, Sequenznachweis | **abgeschlossen** |
 | **M2** | Erreichbarkeit G4, G6, G7 | offen |
 | **M3** | Mechanismeninteraktionen, strukturelle Dynamik, Lean↔Rust-Abgleich | offen |
 | **M4** | Übertragung auf NERVA mit experimenteller Validierung | offen |
+
+### Stand der abgeschlossenen Untersuchungen
+
+| Untersuchung | Thema | Modul | Ergebnis |
+|---|---|---|---|
+| `LR-0010` | vollständiger sequenzieller A/B-Nachweis, maßstabsrelative Nichtentartung | `Research.Model.Sequential` | `milestone_joint` |
+| `LR-0011` | Erhaltungshorizont, zwangsläufiges Vergessen | `Research.Model.Horizon` | `tam_no_durable_retention_A` |
+| `LR-0012` | Kanalkopplung über postsynaptische Aktivität | `Research.Model.Coupling` | `locality_not_sufficient` |
+
+Die Stufen **02** (vollständiger sequenzieller A/B-Nachweis) und **03**
+(Unabhängigkeit der Kanäle) der Leiter in
+[`STATUS.md`](STATUS.md) §4.7 sind damit geschlossen. Offen bleiben die Stufen
+**04** (emergente Gedächtniszuordnung), **05** (strukturelle Plastizität) und
+**06** (Übertragung auf das Rust-Netzwerk).
 
 ---
 
@@ -62,15 +77,49 @@ Bequemlichkeit: Was formal nichts beiträgt, kommt nach hinten.
 * **Offen, ob erreichbar:** die weiche Landung ist ein diskreter
   Relaxationsschritt; Konvergenz ist plausibel, aber nicht bewiesen.
 
-### M1.3 Katalog der Annahmen `A1–A8`
+### M1.3 Katalog der Annahmen `A1–A9`
 
 * **Bezug:** alle
 * **Abhängigkeiten:** keine
 * **Aufgabe:** Die in allen Modulen verwendeten Annahmen in
-  [`assumptions/`](assumptions/) zu `A1–A8` bündeln, jeweils mit:
+  [`assumptions/`](assumptions/) zu `A1–A9` bündeln, jeweils mit:
   mathematischer Form, Verwendungsstelle, Prüfstatus gegen die Rust-Implementierung
   und der Frage, ob die Annahme *notwendig* oder nur *technisch* ist.
 * **Ergebnis:** `assumptions/A1.md` … `A8.md`; Verweise in den Lean-Kommentaren.
+
+### M1.4 Erreichbarkeit der Kanalunabhängigkeit (`ChannelIndependence`)
+
+* **Bezug:** G3, G5 (mittelbar G2)
+* **Abhängigkeiten:** M1.1 (Schwellen), M1.3 (Annahmen)
+* **Aufgabe:** `Research.Goals` definiert `ChannelIndependence` als *eigenes*
+  Prädikat neben `Locality`. `LR-0012` hat gezeigt, dass `Locality` die
+  Kanalunabhängigkeit **nicht** impliziert: im TAM-Modell koppelt die
+  postsynaptische Aktivität des Kanals B die Aktualisierung von Kanal A.
+  Offen ist die umgekehrte Frage: *existiert* ein System, das
+  `ChannelIndependence` erfüllt, ohne die Zuordnung A↔Kanal, B↔Kanal
+  vorzugeben? Das ist genau die Stufe 04 der Leiter (emergente Zuordnung).
+* **Zwischenergebnis:** `Research.Model.Coupling` zeigt die Kopplung
+  quantitativ (`drive_strict_wB`, `deltaA_strict_wB`) und liefert die
+  *Nicht*-Implikation `Research.Tam.locality_not_sufficient`.
+* **Ergebnis:** Konstruktion oder Unmöglichkeitssatz — als
+  `Research.Model.Assignment` (geplant).
+* **Hinweis:** Bis dahin ist `ChannelIndependence` eine *spezifizierte*
+  Anforderung ohne erfüllendes Beispiel. Das ist in
+  [`STATUS.md`](STATUS.md) §3 als offenes Beweisziel geführt.
+
+### M1.5 Dauerhafte Erhaltung und Erhaltungshorizont
+
+* **Bezug:** G2, G5
+* **Abhängigkeiten:** M1.1
+* **Aufgabe:** Der Meilenstein beweist die Erhaltung über *einen* B-Schritt.
+  `LR-0011` hat gezeigt, dass das TAM-Modell unter wiederholter B-Erfahrung
+  zwangsläufig vergisst (`Research.Tam.tam_no_durable_retention_A`): die
+  Depressionsdruck-Akkumulation ist unvermeidbar. Zu untersuchen ist daher:
+  Welche *zusätzliche* Bedingungen — etwa ein von `theta` unabhängiger
+  Erhaltungspfad, ein nichtlinearer Depressionsdruck oder eine
+  reziproke Stabilisierung — sind nötig, damit G2 dauerhaft erfüllt ist?
+* **Ergebnis:** Konstruktion oder Unmöglichkeitssatz; Kandidat M-8 in
+  [`mechanisms/`](mechanisms/).
 
 ---
 

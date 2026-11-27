@@ -18,6 +18,9 @@ sie und ordnet sie ein.
 | `Research.Model.TwoAssociation` | Zwei-Assoziations-Modell, erster Meilenstein | `LR-0005` |
 | `Research.Model.SoftLanding` | Übertragung auf die weiche Landung | `LR-0008` |
 | `Research.NERVALink` | Anknüpfung an die Bibliotheksverifikation | `LR-0009` |
+| `Research.Model.Sequential` | vollständiger sequenzieller A/B-Nachweis | `LR-0010` |
+| `Research.Model.Horizon` | Erhaltungshorizont, zwangsläufiges Vergessen | `LR-0011` |
+| `Research.Model.Coupling` | Kanalkopplung über den postsynaptischen Antrieb | `LR-0012` |
 
 ## Satzregister
 
@@ -131,6 +134,65 @@ sie und ordnet sie ein.
 | `NERVALink.soft_landing_never_reaches_bound` | Unmöglichkeit | — |
 | `NERVALink.soft_landing_preserves_bounds` | Schrankenerhaltung | — |
 | `NERVALink.soft_landing_no_drive` | Nicht-Beeinträchtigung | — |
+
+### Sequenzieller Nachweis — `LR-0010`
+
+| Satz | Art | Annahmen |
+|---|---|---|
+| `Research.Tam.respA_eq_mem0`, `respB_eq_mem1` | Abruf | — |
+| `Research.Tam.initial_wA`, `initial_wB` | Anfangszustand | — |
+| `Research.Tam.run_a_wA`, `run_a_wB` | Zustandsübergänge | A1 |
+| `Research.Tam.run_ab` | **Sequenz** (A und B aus *einer* Lernhistorie) | A1 |
+| `Research.Tam.run_ab_traceA`, `run_ab_traceB`, `run_ab_drive` | Spuren und Antrieb | A1 |
+| `Research.Tam.run_ab_wB_ge` | Erhaltung des zweiten Kanals | A1, A2 |
+| `Research.Tam.milestone_joint` | **Meilenstein**: Erwerb *beider* Assoziationen, Erhaltung von A nach B, Selektivität | A1, A2 |
+| `Research.Tam.milestone_joint_superposition` | gemeinsamer Abruf | A1, A2 |
+| `Research.Tam.milestone_joint_retrieval_separable` | **Trennschärfe** des Abrufs | A1, A2 |
+| `Research.Tam.milestone_joint_concrete` | Meilenstein (konkretes Parameterset) | A1, A2 |
+
+Die Prädikate `Research.ScaleRelative`, `Research.JointAcquisition` und
+`Research.RetrievalSeparable` in `Research.Goals` sind die zugehörigen
+Spezifikationen. `ScaleRelative` bindet die Erfolgsschwelle an eine
+Referenzskala — damit sind die Meilenstein-Klauseln nicht mehr durch
+beliebig kleine Verbesserungen erfüllbar.
+
+### Erhaltungshorizont — `LR-0011`
+
+| Satz | Art | Annahmen |
+|---|---|---|
+| `Research.Tam.abSeq` | Definition (Zustandsfolge) | — |
+| `Research.Tam.abSeq_eq_run`, `runList_eq_runFrom`, `runList_replicate_succ`, `abSeq_succ` | Rechenregeln | — |
+| `Research.Tam.abSeq_traceA`, `abSeq_preA` | Spurform | A1 |
+| `Research.Tam.abSeq_inv` | Invariante über der Folge | A1 |
+| `Research.Tam.abSeq_pressure_nonneg`, `abSeq_pressure_neg` | Vorzeichen des Depressionsdrucks | A1 |
+| `Research.Tam.abSeq_wA_decreases` | `wA` fällt, sobald der Druck negativ ist | A1 |
+| `Research.Tam.exists_n_trace_below` | die Spur unterschreitet `theta` | A1, **A9** |
+| `Research.Tam.retention_horizon` | **Erhaltungshorizont** | A1, A9 |
+| `Research.Tam.depression_pos` | der Depressionsdruck ist strikt positiv | A1, A9 |
+| `Research.Tam.abSeq_pressure_le` | quantitative Druckabschätzung | A1, A9 |
+| `Research.Tam.abSeq_wA_step` | Schrittformel | A1 |
+| `Research.Tam.exists_N_trace_le_half` | die Spur halbiert sich | A1, A9 |
+| `Research.Tam.abSeq_wA_bound`, `abSeq_wA_zero` | `wA` fällt auf null | A1, A9 |
+| `Research.Tam.NoDurableRetention` | Definition | — |
+| `Research.Tam.tam_no_durable_retention_A` | **Unmöglichkeit dauerhafter Speicherung** | A1, A9 |
+
+### Kanalkopplung — `LR-0012`
+
+| Satz | Art | Annahmen |
+|---|---|---|
+| `Research.Tam.State.deltaA`, `deltaB` | Definition (Lerndruck je Kanal) | — |
+| `Research.Tam.State.updateA`, `updateB` | Definition (begrenzte Aktualisierung) | — |
+| `Research.Tam.advance_wA_eq`, `advance_wB_eq`, `updateA_eq`, `updateB_eq` | Zustandsübergänge | — |
+| `Research.Tam.drive_mono_wB` | Antrieb monoton in `wB` | — |
+| `Research.Tam.drive_strict_wB` | Antrieb **streng** monoton in `wB` | — |
+| `Research.Tam.delta_mono_wB`, `delta_strict_wB` | Lerndruck monoton | — |
+| `Research.Tam.deltaA_mono_wB`, `deltaA_strict_wB` | Lerndruck von A reagiert auf `wB` | — |
+| `Research.Tam.clamp_mono`, `updateA_mono`, `updateA_strict` | Aktualisierung monoton | — |
+| `Research.Tam.UpdateCoupled` | Definition | — |
+| `Research.Tam.milestone_delta_a` | konkrete Kopplungsrechnung | — |
+| `Research.Tam.milestone_update_coupled` | **Gegenbeispiel**: `wA` ändert sich mit `wB` | — |
+| `Research.Tam.milestone_channel_dependent` | das TAM erfüllt `ChannelIndependence` **nicht** | — |
+| `Research.Tam.locality_not_sufficient` | **`Locality` ist nicht hinreichend** | A6 |
 
 ## Zertifizierung
 
