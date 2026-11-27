@@ -1,0 +1,200 @@
+# ROADMAP — Priorisierte Forschungsaufgaben
+
+Der Roadmap folgt die Methodik des [`SPEC.md`](SPEC.md) §6: Rückwärts vom
+Sollzustand zur notwendigen Bedingung, vorwärts von der Regel zur
+Systemeigenschaft, und dann der Abgleich. Jede Aufgabe nennt ihre
+Abhängigkeiten, die betroffenen Sollzustände und ihr Ergebnisformat.
+
+Die Reihenfolge ist nach **Erkenntnisgewinn** sortiert, nicht nach
+Bequemlichkeit: Was formal nichts beiträgt, kommt nach hinten.
+
+> **Lesehinweis zu Modulnamen.** Modulnamen, die in dieser Roadmap als
+> *Ergebnis* einer noch offenen Aufgabe genannt werden (etwa
+> `Research.Model.Convergence`, `Research.Model.Combined`,
+> `Research.Interactions`, `Research/GoalsStrong.lean`), sind **geplante**
+> Module. Sie existieren noch nicht und lassen sich entsprechend noch nicht
+> mit `#check` auflösen. Die Liste der tatsächlich vorhandenen Module steht
+> in [`README.md`](README.md) → „Die Lean-Module".
+
+## Meilensteine
+
+| Meilenstein | Inhalt | Zielzustand |
+|---|---|---|
+| **M0** | Rahmen, Sollzustände, notwendige Bedingungen, erster Meilenstein | **abgeschlossen** |
+| **M1** | Schwellen, Konvergenz, Struktur der Annahmen | in Arbeit |
+| **M2** | Erreichbarkeit G4, G6, G7 | offen |
+| **M3** | Mechanismeninteraktionen, strukturelle Dynamik, Lean↔Rust-Abgleich | offen |
+| **M4** | Übertragung auf NERVA mit experimenteller Validierung | offen |
+
+---
+
+## M1 — Schwellen, Konvergenz, Annahmenstruktur
+
+### M1.1 `LR-0007` — Stärkeres G1 und die Bindung der Schwellen
+
+* **Bezug:** G1 (und mittelbar G4, G6, G7)
+* **Abhängigkeiten:** keine — kann sofort begonnen werden
+* **Aufgabe:**
+  1. Die stärkere Form von G1 definieren: `∀ st, Reachable st → |respond st a − respond st b| ≥ gap`.
+  2. Untersuchen, ob die gegenwärtige (schwache) Form daraus folgt — und wenn
+     nicht, ein Gegenbeispiel suchen.
+  3. Festlegen, welche Mindestwerte für `gap`, `d`, `err` als „nichttrivial"
+     gelten, und diese an eine Referenzskala binden (etwa: Anteil der
+     Reizdynamik).
+  4. Für G6 zeigen: Generalisierung mit einem *absoluten* Mindestabstand ist
+     von Nichtwissen unterscheidbar; ohne ihn ist die gegenwärtige Fassung
+     zu schwach.
+* **Ergebnis:** neues Modul `Research/GoalsStrong.lean`; ein Bericht `LR-0007`;
+  mindestens ein Gegenbeispiel oder Unmöglichkeitssatz zur starken Form.
+* **Abgeschlossen, wenn:** die starke Form definiert und ihr Verhältnis zur
+  schwachen *entschieden* ist (Beweis oder Gegenbeispiel).
+
+### M1.2 Konvergenz statt nur Stabilität
+
+* **Bezug:** G0
+* **Abhängigkeiten:** M1.1 (Schwellen)
+* **Aufgabe:** Für das TAM-Modell die Konvergenz der Gewichte unter wiederholter
+  Reizung formalisieren: existiert `n` mit `∀ m ≥ n`, `w(m) = w(n)`? Da die
+  weiche Landung den Wert nie ganz erreicht, ist Konvergenz (im Gegensatz zur
+  Stabilität) die *richtige* Anforderung an ein lernendes System.
+* **Ergebnis:** Satz in `Research.Model.SoftLanding` oder neues Modul
+  `Research.Model.Convergence`.
+* **Offen, ob erreichbar:** die weiche Landung ist ein diskreter
+  Relaxationsschritt; Konvergenz ist plausibel, aber nicht bewiesen.
+
+### M1.3 Katalog der Annahmen `A1–A8`
+
+* **Bezug:** alle
+* **Abhängigkeiten:** keine
+* **Aufgabe:** Die in allen Modulen verwendeten Annahmen in
+  [`assumptions/`](assumptions/) zu `A1–A8` bündeln, jeweils mit:
+  mathematischer Form, Verwendungsstelle, Prüfstatus gegen die Rust-Implementierung
+  und der Frage, ob die Annahme *notwendig* oder nur *technisch* ist.
+* **Ergebnis:** `assumptions/A1.md` … `A8.md`; Verweise in den Lean-Kommentaren.
+
+---
+
+## M2 — Erreichbarkeit der offenen Sollzustände
+
+### M2.1 Erreichbarkeit G4 (Vorhersage)
+
+* **Bezug:** G4
+* **Abhängigkeiten:** M1.1
+* **Aufgabe:** Ein System konstruieren, in dem `readout (run pre)` den nächsten
+  Reiz der Umgebung vorhersagt. Ansatz: eine *Vorwärtsmodell*-Kanal, der den
+  letzten beobachteten Reiz auf den nächsten abbildet, kombiniert mit der
+  Kopplung `G0 ∧ G4 ⇒ |reading| ≤ B + err`.
+* **Ergebnis:** Konstruktion oder Unmöglichkeitssatz.
+* **Risiko:** G4 verlangt Vorhersage *innerhalb einer festen Umgebung*. Ob das
+  ohne „überlernte Sequenz" (was R5/R7 berühren könnte) erreichbar ist, ist
+  offen und *wichtiger* als die Existenz selbst.
+
+### M2.2 Erreichbarkeit G6 (Generalisierung)
+
+* **Bezug:** G6
+* **Abhängigkeiten:** M1.1 (Schwellen! ohne absolute Mindestdistanz ist G6
+  nicht von Nichtwissen zu unterscheiden)
+* **Aufgabe:** Ein System, in dem ein unbekannter Reiz `c` strukturell näher
+  an `a` als an `b` repräsentiert wird. Ansatz: Repräsentation über
+  *Merkmalsvektoren* statt über Skalare; Ähnlichkeit als Projektion.
+* **Ergebnis:** Konstruktion oder Unmöglichkeitssatz.
+* **Hinweis:** Die aktuelle Architektur repräsentiert über ein *einzelnes*
+  Skalar pro Kanal. Das ist strukturell gegen Generalisierung — der
+  Verdacht ist, dass G6 mit der rein skalaren Repräsentation **nicht**
+  erreichbar ist. Diese Hypothese ist vor der Konstruktion zu prüfen.
+
+### M2.3 Erreichbarkeit G7 (Rekombination)
+
+* **Bezug:** G7
+* **Abhängigkeiten:** M2.2
+* **Aufgabe:** Ein System, dessen Antwort auf `envA ++ envB ++ combo` die Summe
+  der Einzelantworten ist. Ansatz: Linearität des Abrufs.
+* **Ergebnis:** Konstruktion oder Unmöglichkeitssatz.
+
+### M2.4 Kopplung G4 ∧ G6
+
+* **Bezug:** G4, G6
+* **Abhängigkeiten:** M2.1, M2.2
+* **Aufgabe:** Vorhersage *und* Generalisierung gleichzeitig.
+
+---
+
+## M3 — Wechselwirkungen, Struktur, Anbindung an NERVA
+
+### M3.1 Mechanismeninteraktionen
+
+* **Bezug:** alle
+* **Abhängigkeiten:** M1
+* **Aufgabe:** Die Regeln der Bibliothek gemeinsam statt isoliert formalisieren:
+  STDP-Kern, glattes Homöostase-Gate, Wettbewerb/Budget, Dämpfung.
+  Fragen:
+  1. Erhalten sich die Schranken unter der Kombination aller Regeln?
+  2. Kann die Dämpfung das Gedächtnis unter die Schwelle `d` drücken — und
+     wann genau?
+  3. Konkurrieren die Kanäle um ein Budget, und ist das mit G3/G5 verträglich?
+* **Ergebnis:** neues Modul `Research.Model.Combined` oder
+  `Research.Interactions`.
+
+### M3.2 Strukturelle Dynamik (R7)
+
+* **Bezug:** alle
+* **Abhängigkeiten:** M1.1
+* **Aufgabe:** Der Rahmen erlaubt bereits, dass `advance` die *Struktur* des
+  Zustands verändert. Explizit machen: Kanalentstehung bei wiederholter
+  Aktivierung, Kanalentfernung bei anhaltender Inaktivität.
+* **Ergebnis:** Erweiterung von `Research.Framework` um eine
+  `Structure`-Schnittstelle und eine Spezifikation der strukturellen Regeln.
+* **Achtung:** Der Rahmen darf nur so erweitert werden, dass die bereits
+  bewiesenen Sätze erhalten bleiben.
+
+### M3.3 Experimentelle Validierung
+
+* **Bezug:** alle
+* **Abhängigkeiten:** M2, M3.1
+* **Aufgabe:** Für jede formal bewiesene *funktionale* Aussage ein
+  Rust-Experiment, das sie prüft. Kein Experiment ohne zugehörige
+  formale Aussage — und keine Änderung der Rust-Bibliothek ohne
+  vorheriges Experiment.
+* **Ergebnis:** `experiments/`-Berichte mit Protokoll und
+  `validation/`-Einträgen.
+
+---
+
+## M4 — Übertragung auf NERVA
+
+### M4.1 End-to-End-Modell
+
+* **Abhängigkeiten:** M3.1, M3.2
+* **Aufgabe:** Eine formale Abbildung der *vollständigen* NERVA-Dynamik auf den
+  Rahmen `Research.System` und die Prüfung der Sollzustände G0, G1, G2, G3,
+  G5 an ihr.
+
+### M4.2 Vergleich der Meilensteine
+
+* **Abhängigkeiten:** M4.1
+* **Aufgabe:** Ist der im TAM-Modell bewiesene Meilenstein in der vollen
+  Bibliothek erreichbar? Die Antwort ist eine *Annahme*, kein Ergebnis, bis
+  sie bewiesen ist.
+
+---
+
+## Dauerhaftes Gerüst
+
+Unabhängig von den Meilensteinen:
+
+| Aufgabe | Rhythmus | Inhalt |
+|---|---|---|
+| Aktualisierung der Kerndokumente | nach jeder Untersuchung | `SPEC.md`, `GOALS.md`, `STATUS.md`, `ROADMAP.md` |
+| `check.sh` | bei jeder Änderung | `lake build` über `NERVA` **und** `Research`; Suche nach `sorry`/`admit` in beiden Bereichen |
+| Beweiskatalog | fortlaufend | `proofs/` — jeder Satz mit Modul, Zeile und Untersuchungs-ID |
+| Lean↔Rust-Abgleich | bei jeder Regeländerung in Rust | `validation/` |
+
+## Nicht-Ziele
+
+Ausdrücklich **nicht** angestrebt:
+
+* die Maximierung der Zahl bewiesener Sätze (SPEC §8);
+* unbegründete Parameteroptimierung;
+* die Konstruktion umfangreicher Modelle ohne konkrete Forschungsfrage;
+* Änderungen an der produktiven Rust-Bibliothek allein aufgrund eines
+  isolierten mathematischen Beweises.

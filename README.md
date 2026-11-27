@@ -1,0 +1,124 @@
+# NERVA_lean — formale Verifikation und mathematische Verbesserung der NERVA-Regeln
+
+Lean-4-Projekt zur formalen Prüfung der Regeln aus [`../main/NERVA/`](../main/NERVA/README.md).
+
+> **Maßgebliches Dokument:** [`docs/LEAN.md`](docs/LEAN.md) beschreibt
+> Aufbau, Theoremkatalog, Befunde, Verbesserungsvorschläge und das Vorgehen beim
+> Erweitern. Dieses README enthält nur den technischen Überblick.
+
+* Lean 4 `v4.36.0` mit Mathlib `v4.36.0`
+* 123 Sätze, vollständig bewiesen — kein `sorry`, kein `admit`
+  (`#print axioms` zeigt nur `propext`, `Classical.choice`, `Quot.sound`)
+
+## Bauen und Prüfen
+
+```bash
+cd NERVA_lean
+lake update      # einmalig: Toolchain und Mathlib holen
+./check.sh       # alles übersetzen, prüfen und auf unvollständige Beweise achten
+```
+
+Voraussetzung ist die Lean-Toolchain `leanprover/lean4:v4.36.0` aus
+[`elan`](https://elan.lean-lang.org/). Der Aufruf braucht Netzwerk nur beim
+ersten `lake update`; danach arbeitet er offline. `check.sh` erzeugt Builddateien
+unter `.lake/` und verändert keine Messdaten.
+
+Zum Nachvollziehen einzelner Sätze:
+
+```bash
+lake env lean
+# in der REPL:
+#check NERVA.expectedUpdate_eq
+#print axioms NERVA.expectedUpdate_eq
+```
+
+## Module
+
+| Modul | Rust-Gegenstück | Inhalt |
+| --- | --- | --- |
+| `NERVA.Basic` | `src/primitives/*`, `src/config/*` | Zeit, Polarität, Gewichtsmagnitude, Grenzwerte, Konfigurationsaxiome |
+| `NERVA.Decay` | `src/math/decay.rs` | `exp(-Δt/τ)`, LIF-Schritt, räumliche Dämpfung |
+| `NERVA.Dynamics` | `src/core/dynamics.rs` | Gleichgewicht, Membranfortschreibung, Schwelle, Refraktärzeit |
+| `NERVA.STDP` | `src/learning/pair_stdp.rs` | STDP-Kern, stetige Fenstermaske, maskierte Ratenkorrektur |
+| `NERVA.WeightUpdate` | `src/primitives/weight.rs`, `src/learning/bounds.rs`, `src/learning/weight_update.rs` | Beschneidung, Publikation mit Rest |
+| `NERVA.Utility` | `src/learning/utility.rs`, `src/development/pruning.rs` | Nutzbarkeitsgedächtnis, analytische Kreuzungszeit |
+| `NERVA.Homeostasis` | `src/learning/homeostasis.rs` | Zelluläre und strukturelle Wartung |
+| `NERVA.Competition` | `src/learning/competition.rs` | Eingehendes Budget, Wettbewerbsprojektion |
+| `NERVA.Events` | `src/runtime/scheduler.rs`, `src/runtime/simulation.rs` | Ereignisordnung, Kausalität, gleichzeitige Beiträge |
+| `NERVA.Improvements` | — | vier formalisierte Verbesserungsvorschläge |
+
+**Namenskonvention.** Die erste Spalte nennt die *Module* (die Dateien unter
+`NERVA/`). Die Deklarationen selbst liegen alle im *einen* Namespace `NERVA`.
+Ein Zitat wie `NERVA.STDP.expectedUpdate_eq` bedeutet daher: die Deklaration
+`expectedUpdate_eq` aus dem Modul `NERVA/STDP.lean`; der auflösbare
+Lean-Name lautet `NERVA.expectedUpdate_eq`.
+
+## Kurzfassung der Befunde
+
+Die vollständige Beschreibung mit Beweisstellen steht in
+[`docs/LEAN.md`](docs/LEAN.md#befunde).
+
+1. **Die Ratenkorrektur des Pair-STDP ist nicht erwartungstreu.** Sie zieht den
+   unbedingten Erwartungswert `K` ab; erwartungstreu wäre `K/(1-e^{-λW})`.
+   Es verbleibt der Drift `A·K·e^{-λW}` (`NERVA.expectedUpdate_pos_of_pos`).
+2. **Die harte Beschneidung quantisiert den Lerndruck** — alle Schritte jenseits
+   der Grenze ergeben denselben Wert (`NERVA.applyDelta_quantizes`).
+3. **Die Homöostase springt am Feuerratenziel** um `k·(i*−ī)`
+   (`NERVA.excessFiringPenalty_jump`).
+4. **Der Wettbewerbsrückfall belebt tote Synapsen wieder**
+   (`NERVA.fallbackShare_pos`).
+5. **Die Ratenkorrektur integriert einen anderen Kernel als die Regel anwendet.**
+   Seit der stetigen Fenstermaske wendet die Regel `M(t)·e^{-t/τ}` an, die
+   Korrektur aber weiterhin `e^{-t/τ}`; zusätzlich teilte sie durch die
+   Partnerwahrscheinlichkeit und überkorrigierte damit
+   (`NERVA.maskedKernelReal_le_kernel`, `NERVA.maskedRateCorrection_le_conditional`).
+
+Dazu sind vier Verbesserungen formalisiert und bewiesen: weiche Landung der
+Gewichtsänderung, erwartungstreue Ratenkorrektur, stetiges STDP-Fenster und
+stetige Homöostase mit wirksamem Wettbewerbsbudget.
+
+**Alle fünf Befunde sind am 25.11.2026 in der Rust-Library behoben**
+([Fixes V1](docs/fixes/FIXES_V1.md)): weiche Landung statt harter Klemmung,
+erwartungstreue Ratenkorrektur über den **maskierten** Kernel, stetige
+Fenstermaske, geglätteter Homöstase-Übergang und ein Wettbewerbsbudget ohne
+Wiederbelebung. Die Lean-Module beschreiben damit den umgesetzten Code.
+
+## Forschungsbereich
+
+Neben der Verifikation der *implementierten Regeln* enthält dieses Projekt einen
+eigenständigen **Forschungsbereich** unter [`research/`](research/). Er
+untersucht NERVA als mathematisches System: welche funktionalen Fähigkeiten
+besitzt ein Netzwerk, das ausschließlich aus lokalen Regeln lernt?
+
+Die beiden Bereiche sind getrennt:
+
+| | Bibliotheksverifikation (`NERVA/`) | Forschungsbereich (`research/`) |
+|---|---|---|
+| Fragestellung | Ist die implementierte Regel richtig? | Welche Fähigkeiten sind möglich und notwendig? |
+| Gegenstand | feste Regeln (STDP, Homöostase, Wettbewerb) | Sollzustände G0–G7, mechanismusunabhängig |
+| Bibliothek | `NERVA` | `Research` (eigenes Quellverzeichnis `research/lean`) |
+| Ergebnis | Sätze über die konkrete Regel | Notwendigkeits-, Unmöglichkeits- und Erreichbarkeitsaussagen |
+
+Der Forschungsbereich enthält die formale Spezifikation der funktionalen
+Sollzustände G0–G7, die Herleitung ihrer notwendigen Bedingungen, den ersten
+Forschungsmeilenstein (zwei nacheinander erworbene und gemeinsam abgerufene
+Assoziationen) sowie die Anknüpfung an die Bibliotheksverifikation.
+
+Einstiegspunkt: [`research/README.md`](research/README.md).
+
+## Abstraktion
+
+Die Rust-Bibliothek rechnet in `f32`; hier wird auf `ℝ` abstrahiert. Diskrete
+Invarianten (Grenzwerte, Vorzeichen, Budget, Reihenfolgeunabhängigkeit) sind
+darstellungsunabhängig und exakt bewiesen. Die analytischen Aussagen gelten auf
+der exakten reellen Ebene; die `f32`-Genauigkeit bleibt Sache der numerischen
+Prüfung. Simulationszeit ist `Nat` in Mikrosekunden.
+
+## Verwandte Dokumente
+
+* [Lean-Verifikation (maßgeblich)](docs/LEAN.md)
+* [Forschungsbereich (mathematische Untersuchung)](research/README.md)
+* [Dokumentationsübersicht](docs/README.md)
+* [Bericht V1](docs/bericht/BERICHT_V1.md) und [Fixes V1](docs/fixes/FIXES_V1.md)
+* [Projektstartseite](../main/README.md)
+* [Entwicklungsablauf](../main/docs/Doku/ENTWICKLUNG.md)

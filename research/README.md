@@ -1,0 +1,203 @@
+# NERVA Research — mathematische Forschung am lokalen Lernen
+
+Dieser Ordner ist der **eigenständige Forschungsbereich** von NERVA. Er
+untersucht NERVA nicht als Programmierobjekt, sondern als mathematisches
+System: Welche funktionalen Fähigkeiten besitzt ein Netzwerk, das
+ausschließlich aus *lokalen* Regeln lernt? Welche Mechanismen sind dafür
+notwendig, welche sind überflüssig, und wo liegen die prinzipiellen Grenzen?
+
+Lean ist dabei nicht nur Werkzeug der Beweiskontrolle, sondern das
+Forschungsinstrument: Definitionen, Notwendigkeitsaussagen, Unmöglichkeits-
+nachweise und Existenzbeweise werden formal geführt und sind damit
+maschinell nachprüfbar.
+
+> **Maßgebliche Dokumente**
+> * [`SPEC.md`](SPEC.md) — verbindliche Anforderungen und Rahmenbedingungen
+> * [`GOALS.md`](GOALS.md) — der Katalog der funktionalen Sollzustände G0–G7
+> * [`STATUS.md`](STATUS.md) — der aktuelle Forschungsstand
+> * [`ROADMAP.md`](ROADMAP.md) — priorisierte Aufgaben und Meilensteine
+
+## Beziehung zur Bibliotheksverifikation
+
+Die vorhandene Verifikation in [`../NERVA/`](../NERVA/) bleibt unverändert und
+unabhängig. Sie prüft die *implementierten Regeln* der Rust-Bibliothek. Der
+Forschungsbereich prüft *funktionale Fähigkeiten* — und er ist ausdrücklich
+nicht an eine konkrete Implementierung gebunden.
+
+| | Bibliotheksverifikation (`../NERVA/`) | Forschungsbereich (`research/`) |
+|---|---|---|
+| Fragestellung | Ist die implementierte Regel richtig? | Welche Fähigkeiten sind möglich und notwendig? |
+| Gegenstand | feste Regeln (STDP, Homöostase, Wettbewerb) | Sollzustände G0–G7, mechanismusunabhängig |
+| Ergebnis | Sätze über die konkrete Regel | Notwendigkeits-, Unmöglichkeits- und Erreichbarkeitsaussagen |
+| Unabhängigkeit | — | eigene Bibliothek `Research`, eigene Quelldateien |
+
+Beide Bereiche teilen sich nur die Lean-Toolchain und Mathlib.
+
+## Verzeichnisse
+
+| Ordner | Inhalt |
+|---|---|
+| [`lean/`](lean/) | die Lean-Quellen des Forschungsbereichs (Bibliothek `Research`) |
+| [`investigations/`](investigations/) | die Untersuchungsberichte `LR-0001` … |
+| [`assumptions/`](assumptions/) | die mathematischen Annahmen A1–A8 |
+| [`specifications/`](specifications/) | die formale Spezifikation der Sollzustände |
+| [`requirements/`](requirements/) | die Anforderungen an die Forschungstätigkeit (F, B, P) |
+| [`interactions/`](interactions/) | Wechselwirkungen zwischen Mechanismen |
+| [`reachability/`](reachability/) | Erreichbarkeitsfragen |
+| [`counterexamples/`](counterexamples/) | Gegenbeispiele zu widerlegten Hypothesen |
+| [`mechanisms/`](mechanisms/) | Kandidaten für neue Mechanismen |
+| [`experiments/`](experiments/) | geplante und ausgewertete Experimente |
+| [`findings/`](findings/) | die Erkenntnisse F-1 bis F-8 |
+| [`proofs/`](proofs/) | der Beweiskatalog (welcher Satz steht wo) |
+| [`validation/`](validation/) | Abgleich Lean ↔ Rust sowie die automatisierten Prüfskripte `check_names.py` und `check_links.py` |
+| [`archive/`](archive/) | abgeschlossene, nicht mehr weiterverfolgte Teile |
+
+## Namenskonvention
+
+Alle Module des Forschungsbereichs liegen im **einen** Lean-Namespace
+`Research`; es gibt keine Unter-Namespaces je Modul. `Research.Necessary` ist
+also der *Name des Moduls* (der Datei
+`lean/Research/Necessary.lean`), **kein** Namespace — ein Satz daraus heißt
+`Research.G0_local_update_bound`, nicht `Research.Necessary.G0_local_update_bound`.
+
+Es gibt aber vier bewusst gesetzte Unter-Namespaces:
+
+| Namespace | Zweck |
+|---|---|
+| `Research.System` | die Zugriffe auf das Rahmen-`System` (`Reachable`, `Separates`, `CloserTo`, `LocalRule`, …) |
+| `Research.Tam` | das Zwei-Assoziations-Modell und die weiche Landung |
+| `Research.NERVALink` | die Anknüpfung an die Bibliotheksverifikation |
+| `Research.G0` | die Sätze, die unmittelbar zu G0 gehören (`G0.local_step`) |
+
+Die ersten drei sind *thematische* Unter-Namespaces; `Research.G0` entsteht
+dadurch, dass in `Research/Goals.lean` ein Satz unmittelbar unter dem Namen
+des Sollzustands notiert wird.
+
+Zitate in diesem Bereich verwenden daher die tatsächlichen Lean-Namen:
+
+| Schreibweise | Bedeutung |
+|---|---|
+| `Research.G0_local_update_bound` | vollständiger Lean-Name — im Beweiskatalog und in den Untersuchungsberichten verwendet |
+| `Research.Necessary` | das Modul (die Datei), in dem die Deklaration steht |
+| `G0_local_update_bound` | Kurzform im Fließtext, unter `open Research` eindeutig |
+
+Die Namen der produktiven Bibliothek liegen entsprechend im Namespace `NERVA`.
+Die Bibliotheksdokumente (`docs/LEAN.md`, `docs/bericht/`, `docs/fixes/`)
+zitieren sie *modulqualifiziert*, also `NERVA.STDP.expectedUpdate_eq`. Das ist
+kein Lean-Name, sondern eine Lesekonvention: `expectedUpdate_eq` ist die
+Deklaration aus dem Modul `NERVA/STDP.lean`; der tatsächliche Lean-Name lautet
+`NERVA.expectedUpdate_eq`. Dieselbe Regel gilt für `NERVA.WeightUpdate.softUpdate`
+(→ `NERVA.softUpdate`), `NERVA.Homeostasis.smoothGate` (→
+`NERVA.smoothGate`) und `NERVA.Competition.effectiveBudget` (→
+`NERVA.effectiveBudget`).
+
+### Konvention für Codezitate
+
+Die Lean-Ausschnitte in den Untersuchungsberichten (`investigations/`),
+Erkenntnissen (`findings/`) und Spezifikationen sind **Übersichten, nicht
+wortgetreue Transkripte** der Quelldateien. Damit die Berichte lesbar bleiben,
+gilt:
+
+* Der Beweiskörper wird durch `…` ersetzt.
+* Implizite Binder (`{Obs : Type}`) und implizite Typparameter
+  (`{p : Params}`) werden weggelassen, wenn sie im Kontext bereits feststehen.
+* Binder werden zuweilen gruppiert (`(st target : s.State)` statt
+  `(st : s.State) (target : s.State)`).
+* `def` und `abbrev` werden nicht unterschieden, sofern nur die Signatur
+  wiedergegeben wird.
+
+Die **verbindliche** Fassung jeder Definition und jedes Satzes steht in den
+Modulen unter `research/lean/`. Bei Abweichung gilt das Lean-Modul — nicht
+der Bericht. Alle in den Berichten genannten Namen lassen sich mit
+`#check` auflösen (siehe `validation/README.md`).
+
+## Die Lean-Module
+
+| Modul | Inhalt | Zustand |
+|---|---|---|
+| `Research.Framework` | der mechanismusunabhängige Rahmen: `System`, `run`, `System.Reachable`, `System.LocalRule` | abgeschlossen |
+| `Research.Goals` | die Sollzustände G0–G7 und die Meilenstein-Prädikate | abgeschlossen |
+| `Research.Dependencies` | bewiesene Abhängigkeiten zwischen den Sollzuständen | abgeschlossen |
+| `Research.Necessary` | notwendige Bedingungen und Unmöglichkeitsaussagen | abgeschlossen |
+| `Research.Counterexamples` | Gegenbeispiele: starre, brüchige, wachsende, gleichförmige Systeme | abgeschlossen |
+| `Research.Model.TwoAssociation` | das Zwei-Assoziations-Modell und der erste Meilenstein | abgeschlossen |
+| `Research.Model.SoftLanding` | Übertragung des Meilensteins auf die weiche Landung der Bibliothek | abgeschlossen |
+| `Research.NERVALink` | die Anknüpfung an die vorhandene Bibliotheksverifikation | abgeschlossen |
+
+Kein Modul enthält `sorry` oder `admit`; es gibt keine zusätzlichen Axiome.
+
+## Ausführen
+
+```bash
+cd NERVA_lean
+lake update          # einmalig: Toolchain und Mathlib holen
+lake build Research  # den Forschungsbereich übersetzen und prüfen
+./check.sh           # die vollständige Prüfung (siehe unten)
+```
+
+Voraussetzung ist die Lean-Toolchain `leanprover/lean4:v4.36.0`
+(Mathlib `v4.36.0`). Der Build arbeitet offline, sobald `lake update` einmal
+ausgeführt wurde.
+
+### Was `./check.sh` prüft
+
+| # | Prüfung | Werkzeug |
+|---|---|---|
+| 1 | Alle formalen Module übersetzen | `lake build` |
+| 2 | Die Bibliotheksverifikation ist unbeschädigt | `lake build NERVA` |
+| 3 | Der Forschungsbereich ist übersetzt | `lake build Research` |
+| 4 | Kein `sorry`, kein `admit` | `grep` über `NERVA/` und `research/lean/` |
+| 5 | Keine zusätzlich deklarierten Axiome | `grep` über dieselben Bäume |
+| 6 | Jeder zitierte Lean-Name ist auflösbar | `research/validation/check_names.py` |
+| 7 | Jeder interne Dokumentverweis zeigt auf eine existierende Datei | `research/validation/check_links.py` |
+
+Die Prüfungen 6 und 7 sichern die *Verknüpfung* von Beweisen und Erkenntnissen
+(SPEC §9): Ein Zitat, das auf keinen Lean-Satz zeigt, wäre ein toter Verweis.
+Beide Skripte lassen sich auch einzeln laufen:
+
+```bash
+python3 research/validation/check_names.py
+python3 research/validation/check_links.py
+```
+
+Nachvollziehen einzelner Sätze:
+
+```bash
+lake env lean
+# in der REPL:
+#check Research.Tam.milestone_two_association
+#check Research.Tam.soft_milestone
+#print axioms Research.Tam.soft_milestone
+```
+
+## Der erste Meilenstein
+
+`SPEC.md` §8 nennt als ersten Meilenstein ein lokal lernendes System, das
+zwei unabhängige Assoziationen nacheinander erwerben und anschließend
+gemeinsam abrufen kann:
+
+```text
+Acquisition(A) AND Acquisition(B) AND Retention(A after B)
+AND Selectivity AND Stability AND Locality
+```
+
+Er ist bewiesen in
+
+* `Research.Tam.milestone_two_association` — für alle zulässigen Parameter
+  mit der Zusatzannahme `rho · peak ≥ theta`,
+* `Research.Tam.milestone_concrete` — für ein konkret angegebenes Parameterset,
+* `Research.Tam.soft_milestone` — für die **weiche Landung**, also die Regel,
+  die die produktive Bibliothek tatsächlich verwendet.
+
+Die Formalisierung, die Annahmen und die Grenzen der Übertragbarkeit sind in
+[`investigations/LR-0005.md`](investigations/LR-0005.md) und
+[`investigations/LR-0008.md`](investigations/LR-0008.md) dokumentiert.
+
+## Lesehinweis zur Methodik
+
+Ein gescheiterter Beweisversuch ist **kein** Widerlegungsbeweis. Er wird in
+den Untersuchungsberichten unter „Fehlgeschlagene Ansätze“ festgehalten und
+als offene Frage weitergegeben, nicht als Ergebnis interpretiert. Umgekehrt
+gelten alle Sätze ausschließlich unter den im jeweiligen Bericht genannten
+Annahmen. Die gewünschte Systemeigenschaft wird an keiner Stelle als
+Annahme vorausgesetzt.

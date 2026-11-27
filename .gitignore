@@ -1,0 +1,6 @@
+# Build artifacts of the Lean toolchain
+.lake/
+
+# Python cache of the validation scripts
+__pycache__/
+*.pyc
