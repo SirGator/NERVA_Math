@@ -14,8 +14,70 @@ maschinell nachprüfbar.
 > **Maßgebliche Dokumente**
 > * [`SPEC.md`](SPEC.md) — verbindliche Anforderungen und Rahmenbedingungen
 > * [`GOALS.md`](GOALS.md) — der Katalog der funktionalen Sollzustände G0–G7
+> * [`KNOWLEDGE_MAP.md`](KNOWLEDGE_MAP.md) — die mathematische Wissenskarte
 > * [`STATUS.md`](STATUS.md) — der aktuelle Forschungsstand
 > * [`ROADMAP.md`](ROADMAP.md) — priorisierte Aufgaben und Meilensteine
+
+## Die mathematische Wissenskarte
+
+Der Forschungsbereich formalisiert zwei Dinge gleichzeitig: die Regeln, die
+NERVA heute implementiert, und die Fähigkeiten, die NERVA erreichen soll. Beides
+erzeugt Beweise — aber Beweise sind nicht Erkenntnisse. Aus hunderten
+bewiesenen Sätzen lässt sich sonst nicht ablesen, was eine Grundregel ist, was
+daraus folgt und was tatsächlich eine neue Erkenntnis über neuronale Systeme
+darstellt.
+
+[`KNOWLEDGE_MAP.md`](KNOWLEDGE_MAP.md) schafft diese Übersicht. Sie ordnet das
+Wissen **nach Art und Gültigkeit der Aussage**, nicht nach Datei, und beantwortet
+die fünf Fragen:
+
+| Frage | Beantwortet durch |
+|---|---|
+| Was wissen wir? | die 104 katalogisierten Aussagen mit ihrem Geltungsbereich |
+| Woher wissen wir es? | der Lean-Verweis je Eintrag |
+| Unter welchen Bedingungen gilt es? | Geltungsbereich und Annahmen je Eintrag |
+| Was folgt daraus? | die Abhängigkeitsketten von Definition zu Mechanismus |
+| Was fehlt dem System? | die Liste der offenen Ziele, Mechanismen und Hypothesen |
+
+### Die sechs Ebenen
+
+| # | Ebene | Frage | Lean |
+|---|---|---|---|
+| 1 | **Mathematische Grundlagen** | Was ist ein System, ein Zustand, ein Übergang, eine lokale Regel? | `Research.Framework` |
+| 2 | **Funktionale Sollzustände** | Was bedeutet Gedächtnis, Lernen, Vorhersage, Generalisierung? | `Research.Goals` |
+| 3 | **Allgemeine Systemgesetze** | Welche Eigenschaften folgen unabhängig von einer konkreten Implementierung? | `Research.Necessary`, `Research.Dependencies`, `Research.Counterexamples` |
+| 4 | **Mathematische Systemmodelle** | Wie verhalten sich konkrete Kombinationen von Regeln? | `Research.Model.*` |
+| 5 | **Forschungserkenntnisse** | Was ist möglich, was ist unmöglich, was ist notwendig? | F-1 … F-11 |
+| 6 | **Neue Mechanismen** | Was müssen wir entwickeln, damit das System seine Ziele erreicht? | M-1 … M-9 |
+
+### Die neun Kategorien
+
+Jede Aussage trägt eine Kategorie: **DEF** Definition · **ASM** Annahme ·
+**LAW** Allgemeines Gesetz · **NEC** Notwendige Bedingung · **SUF** Hinreichende
+Bedingung · **IMP** Unmöglichkeitsnachweis · **HYP** Offene Hypothese ·
+**MEC** Mechanismus · **LEM** Hilfssatz.
+
+Ein Hilfssatz ist kein gleichwertiger Beitrag neben einer
+Unmöglichkeitsaussage — er ist ihr Träger. Deshalb werden die 132 Hilfssätze
+je Modul gezählt statt einzeln aufgeführt:
+
+```text
+ 306  bewiesene Sätze im Gesamtrepository
+      ├── 123  Bibliotheksverifikation (NERVA/)       → nicht Teil der Karte
+      └── 183  Forschungsbereich
+              ├──  51  in die Karte aufgenommen
+              └── 132  Hilfssätze (LEM)
+ 104  katalogisierte Einträge
+  11  Forschungserkenntnisse (F-1 … F-11)
+   9  Mechanismen (M-1 … M-9)
+```
+
+Die maschinenlesbare Fassung liegt in
+[`knowledge/catalog.yaml`](knowledge/catalog.yaml) und ist die Quelle der
+Wahrheit; `validation/check_catalog.py` prüft beide Fassungen gegeneinander und
+gegen die Lean-Quellen. Der Auflistungsteil der Karte wird aus dem Katalog
+erzeugt (`knowledge/render_map.py`) — die Karte kann deshalb nicht
+veralten, ohne dass die Prüfung fehlschlägt.
 
 ## Beziehung zur Bibliotheksverifikation
 
@@ -49,7 +111,8 @@ Beide Bereiche teilen sich nur die Lean-Toolchain und Mathlib.
 | [`experiments/`](experiments/) | geplante und ausgewertete Experimente |
 | [`findings/`](findings/) | die Erkenntnisse F-1 bis F-11 |
 | [`proofs/`](proofs/) | der Beweiskatalog (welcher Satz steht wo) |
-| [`validation/`](validation/) | Abgleich Lean ↔ Rust sowie die automatisierten Prüfskripte `check_names.py` und `check_links.py` |
+| [`knowledge/`](knowledge/) | die maschinenlesbare Wissenskarte (`catalog.yaml`) |
+| [`validation/`](validation/) | Abgleich Lean ↔ Rust sowie die automatisierten Prüfskripte `check_names.py`, `check_links.py` und `check_catalog.py` |
 | [`archive/`](archive/) | abgeschlossene, nicht mehr weiterverfolgte Teile |
 
 ## Namenskonvention
@@ -153,6 +216,7 @@ ausgeführt wurde.
 | 5 | Keine zusätzlich deklarierten Axiome | `grep` über dieselben Bäume |
 | 6 | Jeder zitierte Lean-Name ist auflösbar | `research/validation/check_names.py` |
 | 7 | Jeder interne Dokumentverweis zeigt auf eine existierende Datei | `research/validation/check_links.py` |
+| 8 | Die Wissenskarte stimmt mit dem Katalog und den Lean-Quellen überein | `research/validation/check_catalog.py` |
 
 Die Prüfungen 6 und 7 sichern die *Verknüpfung* von Beweisen und Erkenntnissen
 (SPEC §9): Ein Zitat, das auf keinen Lean-Satz zeigt, wäre ein toter Verweis.
@@ -161,6 +225,7 @@ Beide Skripte lassen sich auch einzeln laufen:
 ```bash
 python3 research/validation/check_names.py
 python3 research/validation/check_links.py
+python3 research/validation/check_catalog.py
 ```
 
 Nachvollziehen einzelner Sätze:

@@ -1,0 +1,1748 @@
+# =====================================================================
+# Die mathematische Wissenskarte von NERVA — maschinenlesbare Fassung
+# =====================================================================
+#
+# Diese Datei ist die *einzige* Quelle der Wahrheit für die Wissenskarte.
+# `../KNOWLEDGE_MAP.md` ist die menschlich lesbare Fassung und wird von
+# `../validation/check_catalog.py` gegen diese Datei geprüft.
+#
+# Der Katalog ist bewusst *nicht* nach Dateien gegliedert, sondern nach der
+# Art der Aussage (Kategorie) und ihrer Gültigkeitsbereich. Ein Hilfssatz
+# (LEM) ist kein gleichwertiger Beitrag neben einer Unmöglichkeitsaussage
+# (IMP) — er ist ihr Träger. Deshalb werden Hilfssätze nicht einzeln
+# aufgeführt, sondern je Modul gezählt.
+#
+# Felder je Eintrag
+# -----------------
+#   id          stabile Kennung `KM-###`
+#   level       1..6 — siehe `levels` unten
+#   category    DEF | ASM | LAW | NEC | SUF | IMP | HYP | MEC | LEM
+#   title       Kurzbezeichnung
+#   claim       die Aussage selbst, in einem Satz
+#   lean        vollständiger Lean-Name (optional, bei Ergebnissen)
+#   finding     Kennung einer Erkenntnis `F-#` (optional)
+#   mechanism   Kennung eines Mechanismus `M-#` (optional)
+#   scope       Gültigkeitsbereich: für welche Systeme gilt die Aussage?
+#   assumptions Kennungen der Annahmen `A#`, auf denen sie beruht
+#   goals       betroffene Sollzustände `G0`..`G7`
+#   depends_on  Kennungen anderer Katalogeinträge (`KM-###`) oder Ziele
+#   nerva       Bedeutung für NERVA — was ändert sich, wenn das gilt?
+#   status      proved | open | refuted
+#   support     Anzahl der Hilfssätze, die diese Aussage tragen (nur L4)
+#
+# ---------------------------------------------------------------------
+
+meta:
+  version: 1
+  theorem_total: 306          # 123 (Bibliothek) + 183 (Forschungsbereich)
+  research_theorems: 183
+  library_theorems: 123
+  findings: 11
+  note: >-
+    Die Zahl der Beweise ist nicht die Zahl der Erkenntnisse. Von den 183
+    Sätzen des Forschungsbereichs sind nur 51 in die Wissenskarte
+    aufgenommen; die übrigen 132 sind Hilfssätze (LEM), die eine Aussage
+    tragen, aber selbst keine Aussage über neuronale Systeme sind.
+    Die 51 katalogisierten Aussagen verdichten sich zu 11 dokumentierten
+    Forschungserkenntnissen (F-1 bis F-11) und 9 offenen Mechanismen.
+
+# Rechnerische Herkunft der Zahlen in `lemma_accounting`:
+#   je Modul alle `theorem`/`lemma`-Deklarationen zählen und diejenigen
+#   abziehen, deren kurzer Name in `entries[].lean` zitiert wird.
+lemma_accounting:
+  - module: "Research.Framework"
+    theorems: 4
+    cited: 2
+    helper: 2
+  - module: "Research.Goals"
+    theorems: 1
+    cited: 1
+    helper: 0
+  - module: "Research.Necessary"
+    theorems: 11
+    cited: 11
+    helper: 0
+  - module: "Research.Dependencies"
+    theorems: 15
+    cited: 8
+    helper: 7
+  - module: "Research.Counterexamples"
+    theorems: 8
+    cited: 4
+    helper: 4
+  - module: "Research.Model.TwoAssociation"
+    theorems: 50
+    cited: 8
+    helper: 42
+  - module: "Research.Model.SoftLanding"
+    theorems: 25
+    cited: 4
+    helper: 21
+  - module: "Research.Model.Sequential"
+    theorems: 15
+    cited: 3
+    helper: 12
+  - module: "Research.Model.Horizon"
+    theorems: 22
+    cited: 3
+    helper: 19
+  - module: "Research.Model.Coupling"
+    theorems: 24
+    cited: 4
+    helper: 20
+  - module: "Research.NERVALink"
+    theorems: 8
+    cited: 3
+    helper: 5
+
+levels:
+  1:
+    name: "Mathematische Grundlagen"
+    question: "Was ist ein System, ein Zustand, ein Übergang, eine lokale Regel?"
+    modules: ["Research.Framework"]
+    sources: ["research/lean/Research/Framework.lean"]
+  2:
+    name: "Funktionale Sollzustände"
+    question: "Was bedeutet Gedächtnis, Lernen, Vorhersage, Generalisierung?"
+    modules: ["Research.Goals"]
+    sources: ["research/lean/Research/Goals.lean"]
+  3:
+    name: "Allgemeine Systemgesetze"
+    question: "Welche Eigenschaften folgen unabhängig von einer konkreten Implementierung?"
+    modules: ["Research.Necessary", "Research.Dependencies", "Research.Counterexamples"]
+    sources:
+      - "research/lean/Research/Necessary.lean"
+      - "research/lean/Research/Dependencies.lean"
+      - "research/lean/Research/Counterexamples.lean"
+  4:
+    name: "Mathematische Systemmodelle"
+    question: "Wie verhalten sich konkrete Kombinationen von Regeln?"
+    modules:
+      - "Research.Model.TwoAssociation"
+      - "Research.Model.SoftLanding"
+      - "Research.Model.Sequential"
+      - "Research.Model.Horizon"
+      - "Research.Model.Coupling"
+    sources:
+      - "research/lean/Research/Model/TwoAssociation.lean"
+      - "research/lean/Research/Model/SoftLanding.lean"
+      - "research/lean/Research/Model/Sequential.lean"
+      - "research/lean/Research/Model/Horizon.lean"
+      - "research/lean/Research/Model/Coupling.lean"
+  5:
+    name: "Forschungserkenntnisse"
+    question: "Was ist möglich, was ist unmöglich, was ist notwendig?"
+    modules: []
+    sources: ["research/findings/"]
+  6:
+    name: "Neue Mechanismen"
+    question: "Was müssen wir entwickeln, damit das System seine Ziele erreicht?"
+    modules: []
+    sources: ["research/mechanisms/"]
+
+# ---------------------------------------------------------------------
+# Ebene 1 — Mathematische Grundlagen
+# ---------------------------------------------------------------------
+entries:
+
+  - id: KM-001
+    level: 1
+    category: DEF
+    title: "Der Systembegriff"
+    claim: >-
+      Ein System ist eine Zustandsmenge, ein Anfangszustand, ein elementarer
+      Schritt, eine Reizmessung, eine interne Repräsentation, ein Gedächtnis
+      und eine Antwortfunktion.
+    lean: "Research.System"
+    scope: "Der Rahmen selbst; unabhängig von jeder Lernregel."
+    assumptions: []
+    goals: []
+    depends_on: []
+    nerva: >-
+      Die Signatur von `advance` hat bewusst keinen Platz für eine externe
+      Bewertung. Damit sind R1-R4, R6 und R8 strukturell nicht darstellbar
+      statt geprüft.
+    status: proved
+
+  - id: KM-002
+    level: 1
+    category: DEF
+    title: "Der elementare Schritt"
+    claim: >-
+      `advance : State → Obs → State` ist der einzige Ort, an dem sich der
+      Zustand ändert. Es gibt keine zweite, globale Zustandsänderung.
+    lean: "Research.System.advance"
+    scope: "Der Rahmen."
+    assumptions: []
+    goals: []
+    depends_on: [KM-001]
+    nerva: "Verhindert, dass Außenstehendes (Belohnung, Label) in das System gelangt."
+    status: proved
+
+  - id: KM-003
+    level: 1
+    category: DEF
+    title: "Die Reizmessung"
+    claim: >-
+      `reading : Obs → ℝ` gehört zur *Umwelt*, nicht zum System: der Reiz wird
+      gemessen, nicht vom System erzeugt.
+    lean: "Research.System.reading"
+    scope: "Der Rahmen."
+    assumptions: []
+    goals: [G4]
+    depends_on: [KM-001]
+    nerva: "Trennt Umgebungsrauschen systematisch von der internen Dynamik."
+    status: proved
+
+  - id: KM-004
+    level: 1
+    category: DEF
+    title: "Erreichbarkeit"
+    claim: >-
+      `Reachable st` bedeutet: es gibt eine Reizfolge, die `st` erzeugt. Die
+      Sollzustände quantifizieren über *alle* solchen Zustände.
+    lean: "Research.System.Reachable"
+    scope: "Der Rahmen; Definition von A3."
+    assumptions: [A3]
+    goals: []
+    depends_on: [KM-001]
+    nerva: "Verhindert, dass ein Sollzustand durch einen günstigen Moment erfüllt wird."
+    status: proved
+
+  - id: KM-005
+    level: 1
+    category: DEF
+    title: "Die lokale Regel"
+    claim: >-
+      `LocalRule` bündelt, was eine lokale Lernregel strukturell ist: eine
+      Funktion von präsynaptischer Aktivität, postsynaptischer Aktivität und
+      eigenem Gewicht.
+    lean: "Research.System.LocalRule"
+    scope: "Der Rahmen."
+    assumptions: [A6]
+    goals: []
+    depends_on: [KM-001]
+    nerva: "Formale Fassung von R5/R6/R8."
+    status: proved
+
+  - id: KM-006
+    level: 1
+    category: LAW
+    title: "Erreichbarkeit ist lokal abgeschlossen"
+    claim: >-
+      Ist `st` erreichbar, so ist auch `advance st o` erreichbar. Damit genügt
+      es, Eigenschaften an lokalen Schritten zu zeigen, um sie über alle
+      Reizfolgen auszuweisen.
+    lean: "Research.System.reachable_advance"
+    scope: "Jedes `Research.System`; ohne weitere Annahmen."
+    assumptions: []
+    goals: []
+    depends_on: [KM-004]
+    nerva: "Die Brücke von der globalen zur lokalen Analyse — der Kern von SPEC §6."
+    status: proved
+
+  - id: KM-007
+    level: 1
+    category: LAW
+    title: "Der Anfangszustand und jede Reizfolge sind erreichbar"
+    claim: >-
+      Der Anfangszustand und das Ergebnis jeder Reizfolge sind erreichbar.
+    lean: "Research.System.reachable_initial"
+    scope: "Jedes `Research.System`."
+    assumptions: []
+    goals: []
+    depends_on: [KM-004]
+    nerva: "Sichert, dass die Anfangslage nicht außerhalb der Betrachtung liegt."
+    status: proved
+
+# ---------------------------------------------------------------------
+# Ebene 2 — Funktionale Sollzustände
+# ---------------------------------------------------------------------
+  - id: KM-010
+    level: 2
+    category: DEF
+    title: "G0 — Stabilität"
+    claim: >-
+      Die Ausgabe des Systems ist über alle erreichbaren Zustände beschäftigt.
+    lean: "Research.G0"
+    scope: "Jedes `Research.System`; die Schranke `B` ist ein Parameter."
+    assumptions: []
+    goals: [G0]
+    depends_on: [KM-004]
+    nerva: "Ohne beschäftigte Dynamik ist das Netz nicht dauerhaft einsatzbereit."
+    status: proved
+
+  - id: KM-011
+    level: 2
+    category: DEF
+    title: "G1 — Repräsentation"
+    claim: >-
+      Es gibt zwei Reize, die das System intern unterscheidet: ihre
+      Repräsentationen liegen um mindestens `gap` auseinander.
+    lean: "Research.G1"
+    scope: "Jedes `Research.System`."
+    assumptions: []
+    goals: [G1]
+    depends_on: [KM-004]
+    nerva: "Voraussetzung für jede inhaltliche Fähigkeit."
+    status: proved
+
+  - id: KM-012
+    level: 2
+    category: DEF
+    title: "G2 — Gedächtnis"
+    claim: >-
+      Der Gedächtnisinhalt des Kanals `k` ändert sich erfahrungsabhängig um
+      mindestens `d` *und* die Änderung überdauert eine Fortsetzung
+      (`persists`).
+    lean: "Research.G2"
+    scope: "Jedes `Research.System`."
+    assumptions: []
+    goals: [G2]
+    depends_on: [KM-004]
+    nerva: "Ohne `persists` wäre bereits jede Zustandsänderung ein 'Gedächtnis'."
+    status: proved
+
+  - id: KM-013
+    level: 2
+    category: DEF
+    title: "G3 — Assoziation"
+    claim: >-
+      Zwei Reizumgebungen werden selektiv verknüpft: jede belastet genau einen
+      Gedächtniskanal, und die Antwort auf einen Reiz enthält den Inhalt des
+      passenden Kanals.
+    lean: "Research.G3"
+    scope: "Jedes `Research.System`."
+    assumptions: []
+    goals: [G3]
+    depends_on: [KM-004]
+    nerva: "Kern der Assoziationsfähigkeit von NERVA."
+    status: proved
+
+  - id: KM-014
+    level: 2
+    category: DEF
+    title: "G4 — Vorhersage"
+    claim: >-
+      Die Antwort des Systems auf den *nächsten* Reiz weicht höchstens um
+      `err` von der tatsächlichen Fortsetzung ab.
+    lean: "Research.G4"
+    scope: "Jedes `Research.System`; setzt beschäftigte Reizmessung voraus."
+    assumptions: [A4]
+    goals: [G4]
+    depends_on: [KM-004]
+    nerva: "Die nötige Grundlage für antizipierendes Verhalten."
+    status: proved
+
+  - id: KM-015
+    level: 2
+    category: DEF
+    title: "G5 — Kontinuierliches Lernen"
+    claim: >-
+      Neue Information wird erworben, ohne bestehende Information zu verlieren.
+    lean: "Research.G5"
+    scope: "Jedes `Research.System`."
+    assumptions: []
+    goals: [G5]
+    depends_on: [KM-004]
+    nerva: "Das Ziel, an dem NERVA in der Praxis gemessen wird."
+    status: proved
+
+  - id: KM-016
+    level: 2
+    category: DEF
+    title: "G6 — Generalisierung"
+    claim: >-
+      Ein unbekannter Reiz wird strukturell näher an einem bekannten als an
+      einem anderen repräsentiert.
+    lean: "Research.G6"
+    scope: "Jedes `Research.System`."
+    assumptions: []
+    goals: [G6]
+    depends_on: [KM-004]
+    nerva: "Der Schritt von Merken zu Verstehen."
+    status: proved
+
+  - id: KM-017
+    level: 2
+    category: DEF
+    title: "G7 — Rekombination"
+    claim: >-
+      Die Antwort auf eine Kombination zweier bekannter Reizumgebungen setzt
+      sich aus den Einzelantworten zusammen.
+    lean: "Research.G7"
+    scope: "Jedes `Research.System`."
+    assumptions: []
+    goals: [G7]
+    depends_on: [KM-004]
+    nerva: "Der Weg von erlernten Bestandteilen zu neuer Ganzheit."
+    status: proved
+
+  - id: KM-018
+    level: 2
+    category: DEF
+    title: "Lokalität (Meilensteinform)"
+    claim: >-
+      Es gibt *eine* Regel `f` für alle Kanäle: die Änderung des
+      Gedächtniskanals `k` ist `f (präsynaptisch, postsynaptisch, eigenes
+      Gewicht)`.
+    lean: "Research.Locality"
+    scope: "Jedes `Research.System` mit gewählten `pre`, `post`, `f`."
+    assumptions: [A6]
+    goals: []
+    depends_on: [KM-002]
+    nerva: "Die mathematische Fassung von R5: keine aufgabenspezifischen Verbindungen."
+    status: proved
+
+  - id: KM-019
+    level: 2
+    category: DEF
+    title: "Skalenrelative Nichtentartung"
+    claim: >-
+      Der Erwerb erreicht mindestens den Anteil `ε` einer Referenzskala `scale`:
+      `gap ≥ ε · scale` mit `ε > 0`.
+    lean: "Research.ScaleRelative"
+    scope: "Die Meilensteinformulierung; unabhängig vom Modell."
+    assumptions: []
+    goals: []
+    depends_on: []
+    nerva: "Schließt aus, dass eine beliebig kleine Verbesserung als Erfolg zählt."
+    status: proved
+
+  - id: KM-020
+    level: 2
+    category: DEF
+    title: "Gemeinsamer Erwerb und gemeinsamer Abruf"
+    claim: >-
+      Beide Assoziationen werden *nacheinander in derselben Lernhistorie*
+      erworben und anschließend gemeinsam abgerufen.
+    lean: "Research.JointAcquisition"
+    scope: "Die Meilensteinformulierung."
+    assumptions: []
+    goals: []
+    depends_on: []
+    nerva: "Die Verschärfung, die der erste Meilenstein über die Definition von `Acquisition` vermissen ließ."
+    status: proved
+
+  - id: KM-021
+    level: 2
+    category: DEF
+    title: "Trennschärfe des Abrufs"
+    claim: >-
+      Der Abruf des einen Inhalts wird durch den Abruf des anderen nicht
+      verfälscht: jeder Inhalt ist exakt der Inhalt seines Kanals.
+    lean: "Research.RetrievalSeparable"
+    scope: "Die Meilensteinformulierung."
+    assumptions: []
+    goals: []
+    depends_on: []
+    nerva: "Trennt 'die Inhalte sind da' von 'die Inhalte sind unterscheidbar'."
+    status: proved
+
+  - id: KM-022
+    level: 2
+    category: DEF
+    title: "Kanalunabhängigkeit"
+    claim: >-
+      Zwei Zustände, die sich nur im Gedächtnisinhalt von `k₂` unterscheiden,
+      tragen nach einem Schritt denselben Inhalt von `k₁`.
+    lean: "Research.ChannelIndependence"
+    scope: "Jedes `Research.System`; **nicht** aus `Locality` ableitbar."
+    assumptions: []
+    goals: [G3, G5]
+    depends_on: [KM-018]
+    nerva: "Die stärkere Forderung, die G3 und G5 tatsächlich brauchen (KM-082)."
+    status: proved
+
+  - id: KM-023
+    level: 2
+    category: DEF
+    title: "Die Meilenstein-Prädikate"
+    claim: >-
+      `Acquisition`, `Retention`, `Selectivity`, `Stability`, `Locality`
+      fassen den ersten Meilenstein von SPEC §8 zusammen.
+    lean: "Research.Acquisition"
+    scope: "Die Meilensteinformulierung."
+    assumptions: []
+    goals: []
+    depends_on: [KM-018]
+    nerva: "Der Auftrag, an dem die Übertragbarkeit auf NERVA gemessen wird."
+    status: proved
+
+  - id: KM-024
+    level: 2
+    category: LAW
+    title: "G0 gilt lokal"
+    claim: >-
+      Ist das System global stabil, so bleibt jeder einzelne lokale Schritt im
+      stabilen Bereich.
+    lean: "Research.G0.local_step"
+    scope: "Jedes `Research.System` mit `G0 s B`."
+    assumptions: []
+    goals: [G0]
+    depends_on: [KM-006, KM-010]
+    nerva: "Macht Stabilität an lokalen Regeln prüfbar (F-6)."
+    status: proved
+
+# ---------------------------------------------------------------------
+# Ebene 3 — Allgemeine Systemgesetze
+# ---------------------------------------------------------------------
+  - id: KM-030
+    level: 3
+    category: NEC
+    title: "G0 begrenzt den Abstand von G1"
+    claim: >-
+      Ist das System stabil mit Schranke `B` und repräsentiert es zwei Reize
+      mit Abstand `gap`, so gilt `gap ≤ B`.
+    lean: "Research.G0_G1_gap_le"
+    scope: "Jedes `Research.System`; ohne Annahmen über den Lernmechanismus."
+    assumptions: []
+    goals: [G0, G1]
+    depends_on: [KM-010, KM-011]
+    nerva: "Stabilität und Repräsentation sind nicht unabhängig wählbar."
+    status: proved
+
+  - id: KM-031
+    level: 3
+    category: NEC
+    title: "G0 begrenzt die Gedächtnisstärke"
+    claim: >-
+      Aus `G0 s B` und `G2 s d` folgt `d ≤ B`.
+    lean: "Research.G0_G2_gap_le"
+    scope: "Jedes `Research.System`."
+    assumptions: []
+    goals: [G0, G2]
+    depends_on: [KM-010, KM-012]
+    nerva: "Ein zu enges Stabilitätsband erlaubt kein Gedächtnis."
+    status: proved
+
+  - id: KM-032
+    level: 3
+    category: NEC
+    title: "G0 begrenzt den Lernfortschritt"
+    claim: >-
+      Aus `G0 s B` und `G5 s gap` folgt `gap ≤ B`.
+    lean: "Research.G0_G5_gap_le"
+    scope: "Jedes `Research.System`."
+    assumptions: []
+    goals: [G0, G5]
+    depends_on: [KM-010, KM-015]
+    nerva: "Lernen und Stabilität teilen sich dieselbe Schranke."
+    status: proved
+
+  - id: KM-033
+    level: 3
+    category: NEC
+    title: "Gedächtnis erfordert eine erreichbare Zustandsänderung"
+    claim: >-
+      Ist `G2 s d` erfüllt, so gibt es einen erreichbaren Zustand, dessen
+      Gedächtnisinhalt sich vom Anfangszustand unterscheidet.
+    lean: "Research.G2_requires_reachable_change"
+    scope: "Jedes `Research.System`; benötigt die Definition von A3."
+    assumptions: [A3]
+    goals: [G2]
+    depends_on: [KM-004, KM-012]
+    nerva: "Die `persists`-Klausel ist nicht Kosmetik (X-2)."
+    status: proved
+
+  - id: KM-034
+    level: 3
+    category: NEC
+    title: "G4 legt eine Randbedingung an die Umwelt fest"
+    claim: >-
+      Aus `G0 s B` und `G4 s err gap` folgt: die Reizmessungen der Umgebung
+      müssen beschäftigt sein, mit `|reading next| ≤ B + err`.
+    lean: "Research.G4_reading_bound"
+    scope: "Jedes `Research.System`; setzt endliche Meßbarkeit voraus."
+    assumptions: [A4]
+    goals: [G0, G4]
+    depends_on: [KM-010, KM-014]
+    nerva: "Vorhersage ist ohne *boundedness* der Umwelt nicht formulierbar."
+    status: proved
+
+  - id: KM-035
+    level: 3
+    category: NEC
+    title: "Kontinuierliches Lernen setzt Gedächtnis voraus"
+    claim: "Aus `G5 s gap` folgt `G2 s gap`."
+    lean: "Research.G5_implies_G2"
+    scope: "Jedes `Research.System`."
+    assumptions: []
+    goals: [G2, G5]
+    depends_on: [KM-012, KM-015]
+    nerva: "Ohne bestehendes Gedächtnis gibt es nichts zu erweitern."
+    status: proved
+
+  - id: KM-036
+    level: 3
+    category: NEC
+    title: "Kontinuierliches Lernen setzt Repräsentation voraus"
+    claim: "Aus `G5 s gap` folgt `G1 s gap`."
+    lean: "Research.G5_implies_G1"
+    scope: "Jedes `Research.System`."
+    assumptions: []
+    goals: [G1, G5]
+    depends_on: [KM-011, KM-015]
+    nerva: "Lernen setzt voraus, dass das Gelernte unterscheidbar ist."
+    status: proved
+
+  - id: KM-037
+    level: 3
+    category: NEC
+    title: "Assoziation setzt Repräsentation voraus"
+    claim: "Aus `G3 s gap` folgt `G1 s gap`."
+    lean: "Research.G3_implies_G1"
+    scope: "Jedes `Research.System`."
+    assumptions: []
+    goals: [G1, G3]
+    depends_on: [KM-011, KM-013]
+    nerva: "Verknüpfung setzt unterscheidbare Bausteine voraus."
+    status: proved
+
+  - id: KM-038
+    level: 3
+    category: NEC
+    title: "Assoziation setzt ein Gedächtnis voraus"
+    claim: "Aus `G3 s gap` folgt: es gibt eine erreichbare Umgebung, in der `G2` gilt."
+    lean: "Research.G3_implies_G2_exists"
+    scope: "Jedes `Research.System`."
+    assumptions: []
+    goals: [G2, G3]
+    depends_on: [KM-012, KM-013]
+    nerva: "Assoziation ist eine *Änderung* von Gedächtnis, nicht dessen Ersatz."
+    status: proved
+
+  - id: KM-039
+    level: 3
+    category: NEC
+    title: "Vorhersage setzt Repräsentation voraus"
+    claim: "Aus `G4 s err gap` folgt `G1 s gap`."
+    lean: "Research.G4_implies_G1"
+    scope: "Jedes `Research.System`."
+    assumptions: []
+    goals: [G1, G4]
+    depends_on: [KM-011, KM-014]
+    nerva: "Vorhersagen setzt voraus, dass der nächste Reiz intern unterscheidbar ist."
+    status: proved
+
+  - id: KM-040
+    level: 3
+    category: NEC
+    title: "Generalisierung setzt Repräsentation voraus"
+    claim: "Aus `G6 s gap` folgt `G1 s gap`."
+    lean: "Research.G6_implies_G1"
+    scope: "Jedes `Research.System`."
+    assumptions: []
+    goals: [G1, G6]
+    depends_on: [KM-011, KM-016]
+    nerva: "Ohne internen Merkmalsraum gibt es keine Ähnlichkeit."
+    status: proved
+
+  - id: KM-041
+    level: 3
+    category: NEC
+    title: "Rekombination setzt Repräsentation voraus"
+    claim: "Aus `G7 s err gap` folgt `G1 s gap`."
+    lean: "Research.G7_implies_G1"
+    scope: "Jedes `Research.System`."
+    assumptions: []
+    goals: [G1, G7]
+    depends_on: [KM-011, KM-017]
+    nerva: "Superposition setzt unterscheidbare Bestandteile voraus."
+    status: proved
+
+  - id: KM-042
+    level: 3
+    category: LAW
+    title: "Stabilität impliziert eine lokale Gewichtsschranke"
+    claim: >-
+      Ist das System stabil, so ändert sich der Gedächtnisinhalt eines
+      erreichbaren Kanals pro Schritt um höchstens `2B`.
+    lean: "Research.G0_local_update_bound"
+    scope: "Jedes `Research.System` mit `G0 s B`."
+    assumptions: []
+    goals: [G0]
+    depends_on: [KM-006, KM-010]
+    nerva: "Stabilität ist global, aber lokal prüfbar — der Schritt zur Übertragbarkeit."
+    status: proved
+
+  - id: KM-043
+    level: 3
+    category: LAW
+    title: "Stabilität impliziert eine lokale Ausgabeschranke"
+    claim: >-
+      Ist das System stabil, so bleibt die Ausgabe jedes erreichbaren Zustands
+      bei `B`.
+    lean: "Research.G0_local_readout_bound"
+    scope: "Jedes `Research.System` mit `G0 s B`."
+    assumptions: []
+    goals: [G0]
+    depends_on: [KM-006, KM-010]
+    nerva: "Die Ausgabeseite derselben Brücke."
+    status: proved
+
+  - id: KM-044
+    level: 3
+    category: LAW
+    title: "Lokalität schließt direkte Kanalkreuzrede aus"
+    claim: >-
+      Sind präsynaptische Aktivität, postsynaptische Aktivität und eigenes
+      Gewicht gleich, so ist die Aktualisierung des Kanals gleich. Eine Regel,
+      die `k₂` *als Argument* sieht, erfüllt `Locality` nicht.
+    lean: "Research.Locality_no_cross_talk"
+    scope: "Jedes `Research.System` mit `Locality`."
+    assumptions: [A6]
+    goals: []
+    depends_on: [KM-018]
+    nerva: "Macht 'der Mechanismus ist lokal' zu einer prüfbaren Eigenschaft. **Achtung:** die Aussage gilt nur für *direkte* Kreuzrede (F-8, F-11)."
+    status: proved
+
+  - id: KM-045
+    level: 3
+    category: LAW
+    title: "Lokalität bestimmt die Aktualisierung vollständig"
+    claim: >-
+      Die Änderung eines Kanals ist eine Funktion der drei lokalen Größen —
+      und nichts sonst.
+    lean: "Research.Locality_update_determined"
+    scope: "Jedes `Research.System` mit `Locality`."
+    assumptions: [A6]
+    goals: []
+    depends_on: [KM-018]
+    nerva: "Die zweite Hälfte der Folgesätze aus `Locality`."
+    status: proved
+
+  - id: KM-046
+    level: 3
+    category: LAW
+    title: "Die Abhängigkeiten zwischen den Zielen sind azyklisch"
+    claim: >-
+      Die acht Abhängigkeiten zwischen G0-G7 bilden einen azyklischen Graphen;
+      es gibt keine zyklische Begründung zwischen den Zielen.
+    lean: "Research.dependencyEdges_acyclic"
+    scope: "Die Zielprädikate als abstrakte Implikationen."
+    assumptions: []
+    goals: [G0, G1, G2, G3, G4, G5, G6, G7]
+    depends_on: [KM-035, KM-036, KM-037, KM-038, KM-039, KM-040, KM-041]
+    nerva: "Erlaubt, die Ziele in einer Reihenfolge zu bearbeiten statt zyklisch."
+    status: proved
+
+  - id: KM-047
+    level: 3
+    category: IMP
+    title: "Eine konstante Antwort repräsentiert nichts"
+    claim: >-
+      Ein System mit konstanter Antwort erfüllt G1 nicht, unabhängig vom
+      gewählten Abstand.
+    lean: "Research.constant_response_no_G1"
+    scope: "Jedes `Research.System` mit konstanter Antwortfunktion."
+    assumptions: []
+    goals: [G1]
+    depends_on: [KM-011]
+    nerva: "Die Randbedingung, an der sich 'es hat gelernt' messen lässt."
+    status: proved
+
+  - id: KM-048
+    level: 3
+    category: IMP
+    title: "Ein eingefrorenes Gedächtnis ist kein Gedächtnis"
+    claim: >-
+      Ein System, dessen Gedächtnis sich nie ändert, erfüllt G2 nicht.
+    lean: "Research.frozen_memory_no_G2"
+    scope: "Jedes `Research.System` mit konstantem Gedächtnis."
+    assumptions: []
+    goals: [G2]
+    depends_on: [KM-012]
+    nerva: "Trennt 'das System hat Speicher' von 'das System nutzt ihn'."
+    status: proved
+
+  - id: KM-049
+    level: 3
+    category: IMP
+    title: "Das unbewegliche System erfüllt weder G1 noch G2"
+    claim: >-
+      Ein System mit einem einzigen Zustand ist stabil, erfüllt aber weder
+      G1 noch G2.
+    lean: "Research.rigid_not_G1"
+    scope: "Das konkrete System `rigidSystem`."
+    assumptions: []
+    goals: [G1, G2]
+    depends_on: [KM-047, KM-048]
+    nerva: "Zeigt: die Rahmenbedingungen allein sind kein Funktionalitätsnachweis (X-1)."
+    status: proved
+
+  - id: KM-050
+    level: 3
+    category: IMP
+    title: "Das brüchige System erfüllt G2 nicht"
+    claim: >-
+      Ein System, dessen Repräsentation mit jedem Reiz alterniert, erfüllt G2
+      nicht: es ändert sich, aber die Änderung überdauert keine Fortsetzung.
+    lean: "Research.brittle_not_G2"
+    scope: "Das konkrete System `brittleSystem`."
+    assumptions: []
+    goals: [G2]
+    depends_on: [KM-012]
+    nerva: "Begründet die `persists`-Klausel in G2 (X-2)."
+    status: proved
+
+  - id: KM-051
+    level: 3
+    category: IMP
+    title: "Das wachsende System erfüllt G0 nicht"
+    claim: >-
+      Ein System, dessen Zustand mit jedem Reiz wächst, besitzt keine
+      Schranke `B`.
+    lean: "Research.growing_not_G0"
+    scope: "Das konkrete System `growingSystem`."
+    assumptions: []
+    goals: [G0]
+    depends_on: [KM-010]
+    nerva: "Die mathematische Begründung dafür, dass NERVA Schranken braucht (X-3)."
+    status: proved
+
+  - id: KM-052
+    level: 3
+    category: IMP
+    title: "Gleichförmige Aktualisierung kann nicht assoziieren"
+    claim: >-
+      Wenn alle Gedächtniskanäle denselben Wert tragen, ist die naive
+      Selektivitätsbedingung erfüllt, ohne dass zwei Erfahrungen existieren.
+    lean: "Research.uniform_update_no_selectivity"
+    scope: "Jedes `Research.System` mit gleichförmiger Kanalaktualisierung."
+    assumptions: []
+    goals: [G3, G5]
+    depends_on: [KM-013]
+    nerva: "Begründet die verschärfte Formulierung von `Selectivity` (X-4, F-5)."
+    status: proved
+
+# ---------------------------------------------------------------------
+# Ebene 4 — Mathematische Systemmodelle
+#
+# Die Zahl `support` nennt die Hilfssätze, die die jeweilige Aussage
+# tragen. Sie macht sichtbar, wieviel mathematische Arbeit eine einzelne
+# Erkenntnis kostet — und dass 306 Sätze nicht 306 Erkenntnisse sind.
+# ---------------------------------------------------------------------
+  - id: KM-060
+    level: 4
+    category: DEF
+    title: "Das Zwei-Assoziations-Modell (TAM)"
+    claim: >-
+      Das kleinste Modell, das den ersten Meilenstein trägt: zwei
+      Gedächtniskanäle, eine BCM-artige Lernregel, eine harte Klemmung.
+    lean: "Research.Tam.system"
+    scope: "Nur das TAM; nicht NERVA."
+    assumptions: [A1, A2]
+    goals: []
+    depends_on: [KM-001]
+    nerva: "Das mathematische Grundlagenmodell des Forschungsbereichs."
+    status: proved
+    support: 30
+
+  - id: KM-061
+    level: 4
+    category: DEF
+    title: "Die BCM-artige Lernregel des TAM"
+    claim: >-
+      `delta = eta · drive · (spur − theta)`, anschließend auf `[0, wMax]`
+      geklemmt. Der Lerndruck ist positiv oberhalb und negativ unterhalb der
+      Depressionsschwelle `theta`.
+    lean: "Research.Tam.State.delta"
+    scope: "Nur das TAM."
+    assumptions: [A1]
+    goals: []
+    depends_on: [KM-060]
+    nerva: "Das Modell, in dem der Meilenstein und seine Grenzen untersucht werden."
+    status: proved
+
+  - id: KM-062
+    level: 4
+    category: LAW
+    title: "Der postsynaptische Antrieb ist positiv"
+    claim: >-
+      Der Antrieb `traceA·wA + traceB·wB + d` ist unter der Invariante
+      strikt positiv; das Vorzeichen des Lerndrucks wird allein durch
+      `spur − theta` bestimmt.
+    lean: "Research.Tam.drive_pos"
+    scope: "Nur das TAM; unter `Params.Valid` und der Zustandsinvariante."
+    assumptions: [A1]
+    goals: []
+    depends_on: [KM-060, KM-061]
+    nerva: "Trennt die Rolle der Schwelle von der Rolle des Antriebs."
+    status: proved
+
+  - id: KM-063
+    level: 4
+    category: LAW
+    title: "Die Invarianten des TAM"
+    claim: >-
+      Über alle erreichbaren Zustände bleiben Spur, Gewicht und
+      Gewichtsgrenzen in ihren Schranken.
+    lean: "Research.Tam.inv_reachable"
+    scope: "Nur das TAM; alle Reizfolgen."
+    assumptions: [A1]
+    goals: [G0]
+    depends_on: [KM-060]
+    nerva: "Die formale Grundlage dafür, dass das Modell stabil ist."
+    status: proved
+    support: 8
+
+  - id: KM-064
+    level: 4
+    category: LAW
+    title: "Die Schranken des TAM"
+    claim: >-
+      Gedächtnisinhalt, Ausgabe und Antwort des TAM sind durch `wMax`
+      beschäftigt.
+    lean: "Research.Tam.mem_le"
+    scope: "Nur das TAM; erreichbare Zustände."
+    assumptions: [A1]
+    goals: [G0]
+    depends_on: [KM-063]
+    nerva: "G0 des Modells in quantitativer Form."
+    status: proved
+
+  - id: KM-065
+    level: 4
+    category: LAW
+    title: "Das TAM erfüllt Lokalität"
+    claim: >-
+      Es gibt *eine* Regel für alle Kanäle; der Lernpfad sieht keine globale
+      Größe, kein Label, keine Belohnung.
+    lean: "Research.Tam.tam_locality"
+    scope: "Nur das TAM."
+    assumptions: [A6]
+    goals: []
+    depends_on: [KM-018, KM-060]
+    nerva: "Das TAM erfüllt die Rahmenbedingung R5 — und scheitert trotzdem an Kanalunabhängigkeit (KM-082)."
+    status: proved
+
+  - id: KM-066
+    level: 4
+    category: IMP
+    title: "Unter `rho·peak < theta` scheitert die Erhaltung"
+    claim: >-
+      Fällt die Spur der zuerst gelernten Assoziation unter die
+      Depressionsschwelle, so wird der Kanal beim Erwerb der zweiten Assoziation
+      deprimiert; der Meilenstein ist in diesem Fall **nicht** erfüllbar.
+    lean: "Research.Tam.run_ab_wA_lt"
+    scope: "Nur das TAM; unter `Params.Valid`."
+    assumptions: [A1]
+    goals: [G2, G5]
+    depends_on: [KM-060, KM-061]
+    nerva: "Die Erhaltung ist an eine *quantitative* Randbedingung geknüpft, nicht an das Prinzip (F-2)."
+    status: proved
+
+  - id: KM-067
+    level: 4
+    category: SUF
+    title: "Unter `rho·peak ≥ theta` gelingt die Erhaltung"
+    claim: >-
+      Erreicht die Spur der ersten Assoziation die Depressionsschwelle, so
+      überlebt ihr Kanal den Erwerb der zweiten Assoziation.
+    lean: "Research.Tam.run_ab_wA_ge"
+    scope: "Nur das TAM; unter `Params.Valid`."
+    assumptions: [A1, A2]
+    goals: [G2, G5]
+    depends_on: [KM-066]
+    nerva: "Die hinreichende Seite derselben Bedingung."
+    status: proved
+
+  - id: KM-068
+    level: 4
+    category: SUF
+    title: "Der erste Meilenstein ist erfüllbar"
+    claim: >-
+      Es gibt Parameter, unter denen ein lokal lernendes System zwei
+      unabhängige Assoziationen nacheinander erwirbt und gemeinsam abruft.
+    lean: "Research.Tam.milestone_two_association"
+    scope: "Nur das TAM; unter `Params.Valid` und `rho·peak ≥ theta`."
+    assumptions: [A1, A2, A6]
+    goals: [G2, G3, G5]
+    depends_on: [KM-019, KM-023, KM-065, KM-067]
+    nerva: "Der erste Meilenstein von SPEC §8 in quantifizierter Form."
+    status: proved
+    support: 6
+
+  - id: KM-069
+    level: 4
+    category: SUF
+    title: "Der Meilenstein mit konkretem Parameterset"
+    claim: >-
+      Für `eta=1, rho=1/2, peak=1, theta=1/2, d=1, wMax=1` ist der Meilenstein
+      erfüllt.
+    lean: "Research.Tam.milestone_concrete"
+    scope: "Nur das TAM; ein konkretes Parameterset."
+    assumptions: [A1, A2]
+    goals: [G2, G3, G5]
+    depends_on: [KM-068]
+    nerva: "Macht die Erhaltungsbedingung numerisch überprüfbar."
+    status: proved
+
+  - id: KM-070
+    level: 4
+    category: LAW
+    title: "Die weiche Landung trägt denselben Meilenstein"
+    claim: >-
+      Ersetzt man die harte Klemmung durch die weiche Landung der
+      Produktivbibliothek (`NERVA.softUpdate`), so bleibt der Meilenstein unter
+      derselben Einzelannahme `rho·peak ≥ theta` bestehen.
+    lean: "Research.Tam.soft_milestone"
+    scope: "Nur das TAM mit weicher Landung."
+    assumptions: [A1, A2, A6]
+    goals: [G0, G2, G3, G5]
+    depends_on: [KM-068]
+    nerva: >-
+      Entscheidend für die Übertragbarkeit: der Meilenstein ist kein
+      Artefakt der Klemm-Modellierung (F-3).
+    status: proved
+    support: 12
+
+  - id: KM-071
+    level: 4
+    category: LAW
+    title: "Die weiche Landung erhält die Schranken"
+    claim: >-
+      Die weiche Landung hält die Gewichte in ihren Grenzen und erhält die
+      Stabilität des Modells.
+    lean: "Research.Tam.soft_stability"
+    scope: "Nur das TAM mit weicher Landung."
+    assumptions: [A1]
+    goals: [G0]
+    depends_on: [KM-063]
+    nerva: "G0 des Modells unter der Regel der Produktivbibliothek."
+    status: proved
+
+  - id: KM-072
+    level: 4
+    category: IMP
+    title: "Die weiche Landung erreicht die obere Schranke nie"
+    claim: >-
+      Unter der weichen Landung ist die obere Gewichtsschranke unerreichbar.
+    lean: "Research.Tam.softUpdate_lt_max"
+    scope: "Die Regel `NERVA.softUpdate` für beliebige Schranken."
+    assumptions: []
+    goals: [G0]
+    depends_on: [KM-070]
+    nerva: "Der verbleibende Spielraum für strukturelle Plastizität (F-4, M-7)."
+    status: proved
+
+  - id: KM-073
+    level: 4
+    category: LAW
+    title: "Ohne Lerndruck bleibt ein Kanal unverändert"
+    claim: >-
+      Ohne Lerndruck bleibt das Gewicht eines Kanals exakt unverändert; die
+      weiche Landung wirkt nicht *revitalisierend*.
+    lean: "Research.Tam.softUpdate_at_zero_nonpos"
+    scope: "Nur das TAM mit weicher Landung."
+    assumptions: [A1]
+    goals: []
+    depends_on: [KM-070]
+    nerva: "Die Grundlage der Kreuzrede-Ausschlüsse in `Selectivity`."
+    status: proved
+
+  - id: KM-074
+    level: 4
+    category: SUF
+    title: "Beide Assoziationen aus *einer* Lernhistorie"
+    claim: >-
+      Es gibt Parameter, unter denen beide Assoziationen nacheinander in
+      derselben Lernhistorie erworben, anschließend gemeinsam abgerufen und
+      dabei kanalrein getrennt werden.
+    lean: "Research.Tam.milestone_joint"
+    scope: "Nur das TAM; unter `Params.Valid` und `rho·peak ≥ theta`."
+    assumptions: [A1, A2, A6]
+    goals: [G2, G3, G5]
+    depends_on: [KM-020, KM-021, KM-068]
+    nerva: >-
+      Schließt die Lücke, dass der ursprüngliche Meilenstein den Erwerb von
+      B aus dem *Anfangszustand* bewies, nicht aus der Historie nach A.
+    status: proved
+    support: 8
+
+  - id: KM-075
+    level: 4
+    category: SUF
+    title: "Der gemeinsame Meilenstein mit skalenrelativer Schwelle"
+    claim: >-
+      Für die Meilensteinparameter erreicht der Erwerb die Hälfte der
+      Spuramplitude (`ε = 1/2`) — eine feste Größe relativ zum Signal, nicht
+      eine beliebig kleine Verbesserung.
+    lean: "Research.Tam.milestone_joint_concrete"
+    scope: "Nur das TAM; ein konkretes Parameterset."
+    assumptions: [A1, A2]
+    goals: [G2, G3, G5]
+    depends_on: [KM-019, KM-074]
+    nerva: "Schließt die Lücke der frei wählbaren Erfolgsschwellen."
+    status: proved
+
+  - id: KM-076
+    level: 4
+    category: LAW
+    title: "Der Depressionsdruck kippt unterhalb der Schwelle"
+    claim: >-
+      Liegt die Spur des Kanals A unter der Depressionsschwelle, so ist der
+      Lerndruck auf A negativ; liegt sie hinreichend weit darunter, ist er
+      mindestens `− eta·d·theta/2`.
+    lean: "Research.Tam.abSeq_pressure_neg"
+    scope: "Nur das TAM; unter `Params.Valid`."
+    assumptions: [A1]
+    goals: []
+    depends_on: [KM-061, KM-062]
+    nerva: "Der erste Schritt zum zwangsläufigen Vergessen (KM-078)."
+    status: proved
+
+  - id: KM-077
+    level: 4
+    category: LAW
+    title: "Das Gewicht fällt linear gegen null"
+    claim: >-
+      Ab dem Punkt, an dem der Spur die Hälfte der Schwelle unterschreitet,
+      fällt `wA` in jedem weiteren B-Schritt um mindestens `eta·d·theta/2` und
+      bleibt bei null.
+    lean: "Research.Tam.abSeq_wA_bound"
+    scope: "Nur das TAM; unter `Params.Valid` und `theta > 0`."
+    assumptions: [A1, A9]
+    goals: [G2]
+    depends_on: [KM-076]
+    nerva: "Die quantitative Form des Vergessens."
+    status: proved
+    support: 4
+
+  - id: KM-078
+    level: 4
+    category: IMP
+    title: "Das TAM speichert A nicht dauerhaft"
+    claim: >-
+      Unter `theta > 0` gibt es zu jedem positiven Schwellwert eine
+      Fortsetzung, unter der der Inhalt des Kanals A darunter fällt; der
+      Gedächtnisinhalt erreicht sogar exakt null.
+    lean: "Research.Tam.tam_no_durable_retention_A"
+    scope: "Nur das TAM; unter `Params.Valid` und `theta > 0`."
+    assumptions: [A1, A9]
+    goals: [G2, G5]
+    depends_on: [KM-076, KM-077]
+    nerva: >-
+      Die Erhaltung des Meilensteins gilt für *einen* Schritt, nicht für
+      die Zeit. Das ist eine Grenze des Modells, kein Fehler (F-10).
+    status: proved
+    support: 6
+
+  - id: KM-079
+    level: 4
+    category: LAW
+    title: "Der Antrieb wächst streng mit dem fremden Kanal"
+    claim: >-
+      Der postsynaptische Antrieb ist monoton im Gewicht `wB` des anderen
+      Kanals und bei positiver Spur sogar streng monoton.
+    lean: "Research.Tam.drive_strict_wB"
+    scope: "Nur das TAM; die Kopplung ist symmetrisch."
+    assumptions: []
+    goals: []
+    depends_on: [KM-062]
+    nerva: "Die quantifizierte Ursache der Kanalkopplung (KM-082)."
+    status: proved
+
+  - id: KM-080
+    level: 4
+    category: LAW
+    title: "Die Aktualisierung von Kanal A folgt Kanal B"
+    claim: >-
+      Die begrenzte Aktualisierung von `wA` ist monoton in `wB` und streng
+      monoton, solange beide Rohwerte strikt zwischen den Schranken liegen.
+    lean: "Research.Tam.updateA_strict"
+    scope: "Nur das TAM."
+    assumptions: []
+    goals: []
+    depends_on: [KM-079]
+    nerva: "Die Kopplung wirkt sich messbar auf die Aktualisierung aus."
+    status: proved
+
+  - id: KM-081
+    level: 4
+    category: IMP
+    title: "Die Kanäle des TAM sind gekoppelt"
+    claim: >-
+      Zwei Zustände, die sich ausschließlich im Gewicht `wB` unterscheiden,
+      führen zu verschiedenen Aktualisierungen von `wA` (`1/2` gegen `3/4`).
+    lean: "Research.Tam.milestone_update_coupled"
+    scope: "Nur das TAM; bei den Meilensteinparametern."
+    assumptions: []
+    goals: [G3, G5]
+    depends_on: [KM-079, KM-080]
+    nerva: "Das formale Gegenbeispiel X-5."
+    status: proved
+
+  - id: KM-082
+    level: 4
+    category: IMP
+    title: "Das TAM erfüllt Kanalunabhängigkeit nicht"
+    claim: >-
+      Das TAM erfüllt `Locality` und verletzt dennoch `ChannelIndependence`.
+    lean: "Research.Tam.locality_not_sufficient"
+    scope: "Nur das TAM; bei den Meilensteinparametern."
+    assumptions: [A6]
+    goals: [G3, G5]
+    depends_on: [KM-065, KM-081]
+    nerva: >-
+      Die Antwort auf die offene Frage: Lokalität schließt *indirekte*
+      Wechselwirkungen über die postsynaptische Aktivität nicht aus
+      (F-8, F-11).
+    status: proved
+
+  - id: KM-083
+    level: 4
+    category: LAW
+    title: "Der Spurabfall der Bibliothek ist der des Modells"
+    claim: >-
+      `NERVA.decayFactor` liegt in `(0,1]`, ist monoton in der verstrichenen
+      Zeit und halbiert sich nach der Zeitkonstante `tau·ln2`.
+    lean: "NERVALink.decayFactor_half"
+    scope: "Die Bibliotheksregel `NERVA.decayFactor`; setzt `tau > 0` voraus."
+    assumptions: [A7]
+    goals: []
+    depends_on: [KM-060]
+    nerva: "Die Brücke: der Parameter `rho` des TAM ist in NERVA realisierbar."
+    status: proved
+
+  - id: KM-084
+    level: 4
+    category: LAW
+    title: "Die weiche Landung erhält die Schranken der Bibliothek"
+    claim: >-
+      `NERVA.softUpdate` hält die Gewichte in den von `NERVA.WeightBounds`
+      gesetzten Grenzen und erzeugt ohne Lerndruck keine Revitalisierung.
+    lean: "NERVALink.soft_landing_preserves_bounds"
+    scope: "Die Bibliotheksregel `NERVA.softUpdate`."
+    assumptions: []
+    goals: [G0]
+    depends_on: [KM-070]
+    nerva: "Die Brücke für die Schrankenerhaltung unter der Produktivregel."
+    status: proved
+
+  - id: KM-085
+    level: 4
+    category: IMP
+    title: "Die Produktivregel erreicht die Schranke nie"
+    claim: >-
+      Auch `NERVA.softUpdate` erreicht die obere Schranke nicht.
+    lean: "NERVALink.soft_landing_never_reaches_bound"
+    scope: "Die Bibliotheksregel `NERVA.softUpdate`."
+    assumptions: []
+    goals: [G0]
+    depends_on: [KM-084]
+    nerva: "Der Spielraum für strukturelle Plastizität ist auch in der Bibliothek vorhanden."
+    status: proved
+
+# ---------------------------------------------------------------------
+# Ebene 5 — Forschungserkenntnisse
+#
+# Diese Ebene ist die *Interpretationsschicht*: sie sagt, was die
+# Aussagen der Ebenen 1-4 über NERVA bedeuten. Sie enthält keine
+# neuen Lean-Sätze, sondern verweist auf sie.
+# ---------------------------------------------------------------------
+  - id: KM-100
+    level: 5
+    category: LAW
+    title: "Der Rahmen selbst erzwingt die Rahmenbedingungen"
+    claim: >-
+      Die Einhaltung der lokalen Lernbedingungen ist im Forschungsbereich
+      nicht zu *prüfen*, sondern strukturell nicht darstellbar: `advance` hat
+      keinen Platz für eine externe Bewertung.
+    finding: "F-1"
+    lean: "Research.System"
+    scope: "Der Rahmen; unabhängig von jeder konkreten Regel."
+    assumptions: []
+    goals: []
+    depends_on: [KM-001, KM-002]
+    nerva: "R1-R4, R6, R8 sind keine Checkliste, sondern eine Eigenschaft der Form."
+    status: proved
+
+  - id: KM-101
+    level: 5
+    category: NEC
+    title: "Erhaltung ist bedingt, nicht universell"
+    claim: >-
+      Die Erhaltung einer zuerst gelernten Assoziation beim Erwerb einer
+      zweiten ist keine Eigenschaft des Prinzips 'lokal lernen', sondern an
+      `rho·peak ≥ theta` geknüpft.
+    finding: "F-2"
+    lean: "Research.Tam.run_ab_wA_lt"
+    scope: "Nur das TAM."
+    assumptions: [A1, A2]
+    goals: [G2, G5]
+    depends_on: [KM-066, KM-067]
+    nerva: "Die Bedingung muss in der Rust-Konfiguration *sichergestellt* sein (A2)."
+    status: proved
+
+  - id: KM-102
+    level: 5
+    category: LAW
+    title: "Der Meilenstein ist kein Artefakt der Klemm-Modellierung"
+    claim: >-
+      Der Meilenstein gilt auch mit der weichen Landung, also der Regel, die
+      die produktive Bibliothek tatsächlich verwendet.
+    finding: "F-3"
+    lean: "Research.Tam.soft_milestone"
+    scope: "Nur das TAM mit weicher Landung."
+    assumptions: [A1, A2]
+    goals: [G0, G3, G5]
+    depends_on: [KM-070]
+    nerva: "Die zentrale Voraussetzung für die Übertragbarkeit auf NERVA."
+    status: proved
+
+  - id: KM-103
+    level: 5
+    category: LAW
+    title: "Spielraum an der Grenze"
+    claim: >-
+      Unter der weichen Landung wird die obere Gewichtsschranke nie erreicht:
+      es bleibt Raum für strukturelle Plastizität.
+    finding: "F-4"
+    lean: "Research.Tam.softUpdate_lt_max"
+    scope: "Die weiche Landung."
+    assumptions: []
+    goals: [G0]
+    depends_on: [KM-072]
+    nerva: "Der mathematische Spielraum, in dem R7 (strukturelle Anpassung) wirken könnte."
+    status: proved
+
+  - id: KM-104
+    level: 5
+    category: IMP
+    title: "'Zwei große Kanäle' ist keine Assoziation"
+    claim: >-
+      Die naive Formulierung von Selektivität ist durch ein System erfüllbar,
+      das nur *eine* Erfahrung trägt; die verschärfte Form schließt das aus.
+    finding: "F-5"
+    lean: "Research.uniform_update_no_selectivity"
+    scope: "Jedes `Research.System` mit gleichförmiger Kanalaktualisierung."
+    assumptions: []
+    goals: [G3, G5]
+    depends_on: [KM-052]
+    nerva: "Verhindert, dass die Erfolgsmeldung einer Größenmessung mit einer Fähigkeit verwechselt wird."
+    status: proved
+
+  - id: KM-105
+    level: 5
+    category: LAW
+    title: "Die Rückführungsbrücke"
+    claim: >-
+      G0 ist global formuliert, impliziert aber eine lokale Aussage: die
+      Schranke kann an jedem einzelnen Schritt geprüft werden.
+    finding: "F-6"
+    lean: "Research.G0_local_update_bound"
+    scope: "Jedes `Research.System` mit `G0 s B`."
+    assumptions: []
+    goals: [G0]
+    depends_on: [KM-006, KM-042]
+    nerva: "Erlaubt, eine lokale Rust-Regel gegen eine globale Zusage zu prüfen."
+    status: proved
+
+  - id: KM-106
+    level: 5
+    category: NEC
+    title: "G4 legt eine Randbedingung an die Umwelt fest"
+    claim: >-
+      Vorhersage setzt beschäftigte Reizmessungen voraus: `|reading| ≤ B + err`.
+    finding: "F-7"
+    lean: "Research.G4_reading_bound"
+    scope: "Jedes `Research.System` mit `G0 s B` und `G4 s err gap`."
+    assumptions: [A4]
+    goals: [G4]
+    depends_on: [KM-034]
+    nerva: "Vor der Implementierung von G4 ist zu klären, wie die Umwelt begrenzt ist."
+    status: proved
+
+  - id: KM-107
+    level: 5
+    category: LAW
+    title: "Was Lokalität an Konsequenzen hat"
+    claim: >-
+      Aus `Locality` folgt: keine *direkte* Kanalkreuzrede und vollständige
+      Bestimmung der Aktualisierung durch die drei lokalen Größen.
+    finding: "F-8"
+    lean: "Research.Locality_no_cross_talk"
+    scope: "Jedes `Research.System` mit `Locality`."
+    assumptions: [A6]
+    goals: []
+    depends_on: [KM-044, KM-045]
+    nerva: "Macht 'der Mechanismus ist lokal' zu einer im Experiment prüfbaren Eigenschaft."
+    status: proved
+
+  - id: KM-108
+    level: 5
+    category: LAW
+    title: "Der zweite Erwerb profitiert von der Kopplung, der erste leidet darunter"
+    claim: >-
+      In der BCM-artigen Regel des TAM hängt der Lerndruck eines Kanals vom
+      Gewicht des *anderen* Kanals ab: der zweite Erwerb fällt leichter, der
+      erste wird geschwächt.
+    finding: "F-9"
+    lean: "Research.Tam.run_ab_wB_ge"
+    scope: "Nur das TAM."
+    assumptions: [A1, A2]
+    goals: [G2, G3, G5]
+    depends_on: [KM-074, KM-079]
+    nerva: "Erklärt die Asymmetrie des Meilensteins und verweist auf die Kopplung (KM-082)."
+    status: proved
+
+  - id: KM-109
+    level: 5
+    category: IMP
+    title: "Erhaltung über einen Schritt ist keine dauerhafte Speicherung"
+    claim: >-
+      Im TAM gibt es unter `theta > 0` keine dauerhafte Erhaltung: der Inhalt
+      des ersten Kanals fällt nach endlich vielen Schritten exakt auf null.
+    finding: "F-10"
+    lean: "Research.Tam.tam_no_durable_retention_A"
+    scope: "Nur das TAM; unter `Params.Valid` und `theta > 0`."
+    assumptions: [A1, A9]
+    goals: [G2, G5]
+    depends_on: [KM-076, KM-077, KM-078]
+    nerva: "Trennt die Modellzusage von der Zeit — und benennt die offene Frage nach dauerhafter Speicherung (M-8)."
+    status: proved
+
+  - id: KM-110
+    level: 5
+    category: LAW
+    title: "Lokalität impliziert keine Unabhängigkeit der Lernkanäle"
+    claim: >-
+      Es gibt ein System, das `Locality` erfüllt und dennoch gekoppelte
+      Lernkanäle hat: die Kopplung verläuft über die postsynaptische
+      Aktivität und ist damit nicht *direkte* Kreuzrede.
+    finding: "F-11"
+    lean: "Research.Tam.locality_not_sufficient"
+    scope: "Nur das TAM; allgemein: für `Locality` im Allgemeinen."
+    assumptions: [A6]
+    goals: [G3, G5]
+    depends_on: [KM-065, KM-081, KM-082]
+    nerva: "Erfordert die zusätzliche Forderung `ChannelIndependence` und den Mechanismus M-9."
+    status: proved
+
+# ---------------------------------------------------------------------
+# Ebene 6 — Neue Mechanismen und offene Wege
+# ---------------------------------------------------------------------
+  - id: KM-120
+    level: 6
+    category: MEC
+    title: "Kanalabhängige Lernregel"
+    claim: >-
+      Eine Lernregel, die sich je Kanal unterscheidet, erlaubt selektive
+      Assoziation; eine gleichförmige Regel nicht.
+    mechanism: "M-1"
+    lean: "Research.Tam.tamRule"
+    scope: "Umgesetzt im TAM."
+    assumptions: [A6]
+    goals: [G3, G5]
+    depends_on: [KM-052]
+    nerva: "Bereits im Modell umgesetzt; in NERVA durch Neuronentypen realisiert."
+    status: proved
+
+  - id: KM-121
+    level: 6
+    category: MEC
+    title: "Spurenerhaltung über Lernereignisse hinweg"
+    claim: >-
+      Die präsynaptische Spur muss die Depressionsschwelle erreichen, damit
+      der zuerst gelernte Kanal nicht deprimiert wird.
+    mechanism: "M-2"
+    lean: "Research.Tam.run_ab_wA_ge"
+    scope: "Umgesetzt im TAM."
+    assumptions: [A1, A2]
+    goals: [G2, G5]
+    depends_on: [KM-066, KM-067]
+    nerva: "In Rust zu *sichern* — die Bedingung ist keine Konsequenz des Prinzips."
+    status: proved
+
+  - id: KM-122
+    level: 6
+    category: MEC
+    title: "Weiche Landung statt Klemmung"
+    claim: >-
+      Eine stetige, monotone Landung erhält die Schranken ohne Quantisierung
+      und trägt denselben Meilenstein.
+    mechanism: "M-3"
+    lean: "NERVA.softUpdate"
+    scope: "Umgesetzt in der Produktivbibliothek."
+    assumptions: []
+    goals: [G0, G2]
+    depends_on: [KM-070, KM-084]
+    nerva: "Bereits in NERVA umgesetzt und im Modell nachgewiesen."
+    status: proved
+
+  - id: KM-123
+    level: 6
+    category: MEC
+    title: "Vorwärtsmodell-Kanal"
+    claim: >-
+      Ein Kanal, der den letzten beobachteten Reiz auf den nächsten abbildet,
+      könnte G4 tragen.
+    mechanism: "M-4"
+    scope: "Noch nicht konstruiert."
+    assumptions: []
+    goals: [G4]
+    depends_on: [KM-034]
+    nerva: "Der Kandidat für Vorhersage (ROADMAP M2.1)."
+    status: open
+
+  - id: KM-124
+    level: 6
+    category: MEC
+    title: "Merkmalsraum-Repräsentation"
+    claim: >-
+      Repräsentation über einen Merkmalsvektor statt über einen skalaren
+      Kanal könnte G6 erfüllen.
+    mechanism: "M-5"
+    scope: "Noch nicht konstruiert; die skalare Darstellung des TAM ist strukturell dagegen."
+    assumptions: []
+    goals: [G6]
+    depends_on: [KM-040]
+    nerva: "Der Kandidat für Generalisierung (ROADMAP M2.2)."
+    status: open
+
+  - id: KM-125
+    level: 6
+    category: MEC
+    title: "Linearer Abruf"
+    claim: "Ein linearer Abruf könnte G7 erfüllen."
+    mechanism: "M-6"
+    scope: "Noch nicht konstruiert."
+    assumptions: []
+    goals: [G7]
+    depends_on: [KM-041]
+    nerva: "Der Kandidat für Rekombination (ROADMAP M2.3)."
+    status: open
+
+  - id: KM-126
+    level: 6
+    category: MEC
+    title: "Strukturelle Kanalentstehung und -entfernung"
+    claim: >-
+      Kanäle könnten bei wiederholter Aktivierung entstehen und bei
+      anhaltender Inaktivität verschwinden.
+    mechanism: "M-7"
+    scope: "Der Rahmen erlaubt es strukturell; kein untersuchtes Modell macht davon Gebrauch."
+    assumptions: []
+    goals: [G0]
+    depends_on: [KM-072, KM-103]
+    nerva: "Der Kandidat für R7 (strukturelle Anpassungsfähigkeit) (ROADMAP M3.2)."
+    status: open
+
+  - id: KM-127
+    level: 6
+    category: MEC
+    title: "Dauerhafte Erhaltung"
+    claim: >-
+      Die Depressionsdruck-Akkumulation muss umgangen oder kompensiert werden:
+      durch nichtlinearen Depressionsdruck, reziproke Stabilisierung,
+      getrennte Erwerbs- und Erhaltungsschwellen oder strukturelle Sicherung.
+    mechanism: "M-8"
+    scope: "Noch nicht konstruiert."
+    assumptions: [A1, A9]
+    goals: [G2, G5]
+    depends_on: [KM-078, KM-109]
+    nerva: "Die offene Frage hinter G2 in der Zeitdimension (ROADMAP M1.5)."
+    status: open
+
+  - id: KM-128
+    level: 6
+    category: MEC
+    title: "Kanalgetrennte postsynaptische Ziele"
+    claim: >-
+      Kanalunabhängigkeit setzt voraus, dass die Kopplung über die
+      postsynaptische Aktivität unterbrochen wird — etwa durch eigene
+      postsynaptische Ziele je Kanal.
+    mechanism: "M-9"
+    scope: "Noch nicht konstruiert."
+    assumptions: [A6]
+    goals: [G3, G5]
+    depends_on: [KM-082, KM-110]
+    nerva: "Der Kandidat hinter der offenen Frage nach Kanalunabhängigkeit (ROADMAP M1.4)."
+    status: open
+
+  - id: KM-130
+    level: 6
+    category: HYP
+    title: "Hypothese: Konsolidierung ermöglicht dauerhafte Speicherung"
+    claim: >-
+      Eine zeitlich verteilte, nichtlinear abklingende Konsolidierung könnte
+      die Depressionsdruck-Akkumulation umgehen.
+    scope: "Unbewiesen; ergibt sich aus der Struktur von KM-077."
+    assumptions: []
+    goals: [G2, G5]
+    depends_on: [KM-078, KM-127]
+    nerva: "Der naheliegendste Weg zu G2 in der Zeitdimension."
+    status: open
+
+  - id: KM-131
+    level: 6
+    category: HYP
+    title: "Hypothese: die Kanalzuordnung kann emergieren"
+    claim: >-
+      Die Zuordnung von Reiz zu Gedächtniskanal könnte aus lokalen Regeln
+      entstehen, statt vorgegeben zu sein — sofern Kanalunabhängigkeit
+      gesichert ist.
+    scope: "Unbewiesen; die zentrale offene Frage des Forschungsbereichs."
+    assumptions: []
+    goals: [G3, G5]
+    depends_on: [KM-022, KM-128]
+    nerva: "Der Unterschied zwischen einem Lehrbuchmodell und NERVA (Leiterstufe 04)."
+    status: open
+
+  - id: KM-132
+    level: 6
+    category: HYP
+    title: "Hypothese: Vorhersage ohne überlernte Sequenz"
+    claim: >-
+      G4 ist möglicherweise nur erreichbar, wenn die Umgebung als Sequenz
+      vorhersehbar ist; die Bedingungen dafür sind noch nicht bestimmt.
+    scope: "Unbewiesen; Ergebnis von KM-034 und KM-123."
+    assumptions: [A4]
+    goals: [G4]
+    depends_on: [KM-034, KM-123]
+    nerva: "Die wichtigere Frage als die Existenz einer Vorhersage (ROADMAP M2.1)."
+    status: open
+
+  - id: KM-133
+    level: 6
+    category: HYP
+    title: "Hypothese: Generalisierung braucht eine absolute Mindestdistanz"
+    claim: >-
+      G6 ist von Nichtwissen nur unterscheidbar, wenn der geforderte Abstand
+      nicht beliebig klein sein darf.
+    scope: "Unbewiesen; folgt aus der Analyse von `LR-0007`."
+    assumptions: []
+    goals: [G6]
+    depends_on: [KM-040, KM-124]
+    nerva: "Die entscheidende offene Frage für G6 (ROADMAP M2.2)."
+    status: open
+
+# ---------------------------------------------------------------------
+# Annahmen (Kategorie ASM)
+#
+# Annahmen sind keine Beweise, sondern *Bedingungen*. Sie stehen dort,
+# wo sie das Ergebnis einschränken — das macht ihren Geltungsbereich
+# sichtbar. Ihre Herkunft und Prüfung gegen Rust steht in
+# `research/assumptions/README.md`.
+# ---------------------------------------------------------------------
+  - id: KM-140
+    level: 1
+    category: ASM
+    title: "A3 — Erreichbarkeit umfasst alle Reizfolgen"
+    claim: >-
+      `System.Reachable st` bedeutet: es gibt *irgendeine* Reizfolge, die `st`
+      erzeugt. Die Sollzustände quantifizieren über alle solchen Zustände.
+    scope: "Definitionsentscheidung; betrifft alle Sollzustände."
+    assumptions: [A3]
+    goals: []
+    depends_on: [KM-004]
+    nerva: "Verhindert, dass ein Ziel durch einen günstigen Moment erfüllt wird."
+    status: proved
+
+  - id: KM-141
+    level: 1
+    category: ASM
+    title: "A8 — Keine externe Bewertung im Lernpfad"
+    claim: >-
+      `advance : State → Obs → State` hat keinen Platz für Fehlersignal,
+      Belohnung oder Label; die Abwesenheit ist *strukturell*.
+    scope: "Der Rahmen; fundamental."
+    assumptions: [A8]
+    goals: []
+    depends_on: [KM-002]
+    nerva: "R1-R4, R6, R8 in der Bibliotheksverifikation nachgewiesen."
+    status: proved
+
+  - id: KM-142
+    level: 2
+    category: ASM
+    title: "A4 — Endliche Meßbarkeit der Reize"
+    claim: "Jeder Reiz hat einen endlichen Messwert `reading : Obs → ℝ`."
+    scope: "Betrifft alle quantitativen Aussagen, insbesondere G4."
+    assumptions: [A4]
+    goals: [G4]
+    depends_on: [KM-003]
+    nerva: "Die Endlichkeit ist gegeben; die *Beschränktheit* ist eine Annahme über die Umwelt."
+    status: proved
+
+  - id: KM-143
+    level: 2
+    category: ASM
+    title: "A6 — Lokalität"
+    claim: >-
+      Es gibt *eine* Regel für alle Kanäle; der Lernpfad sieht keine globalen
+      Größen, Labels oder Bewertungen.
+    scope: "Betrifft G3, G5 und den Meilenstein."
+    assumptions: [A6]
+    goals: [G3, G5]
+    depends_on: [KM-018]
+    nerva: "Formal überprüft für die isolierten Regeln; für die Kombination noch offen."
+    status: proved
+
+  - id: KM-144
+    level: 2
+    category: ASM
+    title: "A5 — Getrennte Kanäle"
+    claim: >-
+      Eine Assoziation benötigt einen eigenen Kanal; zwei Kanäle unterscheiden
+      sich (`k₁ ≠ k₂`) und der Lerndruck eines Kanals wird nicht von einem
+      *fremden Reiz* ausgelöst.
+    scope: "Betrifft G3, G5 und G7."
+    assumptions: [A5]
+    goals: [G3, G5, G7]
+    depends_on: [KM-052]
+    nerva: >-
+      **Wichtig:** A5 trägt die *Unabhängigkeit der Lernprozesse* nicht
+      (KM-082). Die inhaltliche Forderung ist `ChannelIndependence`.
+    status: proved
+
+  - id: KM-145
+    level: 4
+    category: ASM
+    title: "A1 — Zulässige Parameter des TAM"
+    claim: >-
+      `0 < eta`, `0 < rho < 1`, `0 ≤ theta < peak`, `0 < d`, `0 < wMax`.
+    scope: "Nur das TAM; der Rahmen selbst ist parameterfrei."
+    assumptions: [A1]
+    goals: []
+    depends_on: [KM-060]
+    nerva: "Technische Zulässigkeitsbedingung; `rho < 1` ist *nicht* beliebig."
+    status: proved
+
+  - id: KM-146
+    level: 4
+    category: ASM
+    title: "A2 — Die Spur überlebt die Depressionsschwelle"
+    claim: "`rho · peak ≥ theta`."
+    scope: "Nur das TAM; die entscheidende Randbedingung des Meilensteins."
+    assumptions: [A2]
+    goals: [G2, G5]
+    depends_on: [KM-066, KM-067]
+    nerva: "In der Rust-Konfiguration **nicht** explizit garantiert — ein Übergabepunkt an die Praxis."
+    status: proved
+
+  - id: KM-147
+    level: 4
+    category: ASM
+    title: "A9 — Positive Depressionsschwelle"
+    claim: "`0 < theta`."
+    scope: "Nur das TAM; `Params.Valid` erlaubt bisher nur `0 ≤ theta`."
+    assumptions: [A9]
+    goals: [G2, G5]
+    depends_on: [KM-078]
+    nerva: "`theta = 0` wäre ein Entartungsfall: ohne Depression kann der Kanal nicht vergessen."
+    status: proved
+
+  - id: KM-148
+    level: 4
+    category: ASM
+    title: "A7 — Positive Dämpfungszeitkonstante"
+    claim: "`tau > 0` bei der Dämpfung."
+    scope: "Die Bibliotheksregel `NERVA.decayFactor`."
+    assumptions: [A7]
+    goals: []
+    depends_on: [KM-083]
+    nerva: "Technische Zulässigkeitsbedingung; in der Bibliothek geprüft."
+    status: proved

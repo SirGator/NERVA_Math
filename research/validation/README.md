@@ -7,13 +7,36 @@ enthält auch die Fälle, in denen das **nicht** zulässig ist.
 
 ## Automatisierte Prüfungen
 
-In diesem Ordner liegen die beiden Skripte, die die formale *Verknüpfung*
-prüfen (SPEC §9, §11). Beide werden von `NERVA_lean/check.sh` aufgerufen:
+In diesem Ordner liegen die Skripte, die die formale *Verknüpfung* prüfen
+(SPEC §9, §11). Alle werden von `NERVA_lean/check.sh` aufgerufen:
 
 | Skript | Prüft | Abbruch bei |
 |---|---|---|
 | `check_names.py` | jeder in der Dokumentation zitierte Lean-Name ist in Lean auflösbar | einem unauflösbaren Namen |
 | `check_links.py` | jeder interne Markdown-Verweis zeigt auf eine existierende Datei | einem kaputten Verweis |
+| `check_catalog.py` | die mathematische Wissenskarte stimmt mit dem Katalog und mit den Lean-Quellen überein | einer Abweichung |
+
+### `check_catalog.py` — die Wissenskarte
+
+Die Wissenskarte besteht aus zwei Teilen, die sich gegenseitig prüfen:
+`../knowledge/catalog.yaml` (maschinenlesbar, die Quelle der Wahrheit) und
+[`../KNOWLEDGE_MAP.md`](../KNOWLEDGE_MAP.md) (menschlich lesbar). Das Skript
+prüft:
+
+1. jeder zitierte Lean-Name ist in Lean auflösbar,
+2. jede Annahme, jedes Ziel, jede Erkenntnis und jeder Mechanismus existiert,
+3. jede Abhängigkeit — auch jede im Fließtext genannte `KM-###`-Kennung —
+   zeigt auf einen existierenden Katalogeintrag,
+4. alle sechs Ebenen und alle neun Kategorien sind belegt,
+5. die Hilfssatz-Rechnung stimmt mit den Lean-Quellen überein (Satzzahlen je
+   Modul, zitierte Sätze, Hilfssätze),
+6. Karte und Katalog nennen genau dieselben Einträge,
+7. der generierte Teil der Karte stimmt mit dem Katalog überein (er wird mit
+   `research/knowledge/render_map.py --check` nachgerechnet).
+
+Punkt 5 ist der Grund, warum die Karte nicht veralten kann: die Zahl der
+Sätze wird je Modul aus den Lean-Quellen nachgerechnet, nicht aus der
+Dokumentation übernommen. Weicht sie ab, schlägt die Prüfung fehl.
 
 `check_names.py` liest die Namen aus allen Markdown-Dateien des
 Forschungsbereichs und lässt sie von Lean auflösen. Berücksichtigt werden

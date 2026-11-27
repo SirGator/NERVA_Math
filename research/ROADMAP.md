@@ -8,6 +8,10 @@ Abhängigkeiten, die betroffenen Sollzustände und ihr Ergebnisformat.
 Die Reihenfolge ist nach **Erkenntnisgewinn** sortiert, nicht nach
 Bequemlichkeit: Was formal nichts beiträgt, kommt nach hinten.
 
+Der jeweils erreichte Erkenntnisstand steht in der
+[`KNOWLEDGE_MAP.md`](KNOWLEDGE_MAP.md) (§5 die Aussagen, §6 die Ketten, §7
+die Lücken); dieser Roadmap nennt nur die Aufgaben.
+
 > **Lesehinweis zu Modulnamen.** Modulnamen, die in dieser Roadmap als
 > *Ergebnis* einer noch offenen Aufgabe genannt werden (etwa
 > `Research.Model.Convergence`, `Research.Model.Combined`,
@@ -40,6 +44,10 @@ Die Stufen **02** (vollständiger sequenzieller A/B-Nachweis) und **03**
 [`STATUS.md`](STATUS.md) §4.7 sind damit geschlossen. Offen bleiben die Stufen
 **04** (emergente Gedächtniszuordnung), **05** (strukturelle Plastizität) und
 **06** (Übertragung auf das Rust-Netzwerk).
+
+Der Erkenntnisstand dieser Aufgaben ist in der
+[`KNOWLEDGE_MAP.md`](KNOWLEDGE_MAP.md) verdichtet: §6 zeigt die Ketten, §7
+zeigt die Lücken.
 
 ---
 
@@ -237,6 +245,28 @@ Unabhängig von den Meilensteinen:
 | `check.sh` | bei jeder Änderung | `lake build` über `NERVA` **und** `Research`; Suche nach `sorry`/`admit` in beiden Bereichen |
 | Beweiskatalog | fortlaufend | `proofs/` — jeder Satz mit Modul, Zeile und Untersuchungs-ID |
 | Lean↔Rust-Abgleich | bei jeder Regeländerung in Rust | `validation/` |
+| **Wissenskarte** | nach jeder Untersuchung | `knowledge/catalog.yaml` (Quelle der Wahrheit) und `KNOWLEDGE_MAP.md` (menschlich lesbar); `validation/check_catalog.py` prüft beide gegeneinander und gegen die Lean-Quellen |
+
+### Pflege der Wissenskarte
+
+Die Karte ist Teil des Gerüsts, nicht ein Nebenprodukt. Beim Abschluss einer
+Untersuchung gilt:
+
+1. Die neuen Aussagen werden zuerst in `knowledge/catalog.yaml` eingetragen —
+   mit Kategorie, Geltungsbereich, Annahmen, Abhängigkeiten und der Bedeutung
+   für NERVA.
+2. Eine neue Erkenntnis bekommt eine `F-#` in `findings/`, ein neuer
+   Mechanismus eine `M-#` in `mechanisms/`; beide werden im Katalog
+   verknüpft.
+3. `KNOWLEDGE_MAP.md` wird aus dem Katalog regeneriert.
+4. `check_catalog.py` muss durchlaufen: es rechnet die Satzzahlen je Modul aus
+   den Lean-Quellen nach und prüft, dass Karte und Katalog dieselben
+   Einträge nennen.
+
+Die Zahl der Sätze ist dabei **kein** Fortschrittsmaß. Maßstab ist, welche
+neuen Aussagen über die Fähigkeiten, Grenzen und notwendigen Mechanismen von
+NERVA gewonnen wurden — also ob eine neue Kategorie, ein neues `F-` oder ein
+neues `M-` entstanden ist.
 
 ## Nicht-Ziele
 

@@ -1,0 +1,1357 @@
+# Die mathematische Wissenskarte von NERVA
+
+> **Was wissen wir? Woher wissen wir es? Unter welchen Bedingungen gilt es?
+> Was folgt daraus? Was fehlt dem System?**
+>
+> Diese Karte beantwortet diese fünf Fragen. Sie ist die menschlich lesbare
+> Fassung von `research/knowledge/catalog.yaml`; beide Dateien werden von
+> `research/validation/check_catalog.py` gegeneinander geprüft.
+
+Die Karte ordnet das mathematische Wissen des Forschungsbereichs **nach Art und
+Gültigkeit der Aussage**, nicht nach Datei. Sie ist damit die Antwort auf eine
+Gefahr, die mit der Größe des Formalismus wächst: Aus hunderten bewiesenen
+Sätzen lässt sich auf den ersten Blick nicht ablesen, was eine Grundregel ist,
+was daraus folgt und was tatsächlich eine neue Erkenntnis über neuronale
+Systeme darstellt.
+
+---
+
+## 1 Wozu diese Karte
+
+Der Forschungsbereich formalisiert zwei Dinge gleichzeitig: die Regeln, die
+NERVA heute implementiert, und die Fähigkeiten, die NERVA erreichen soll
+(SPEC §6). Beides erzeugt Beweise. Beweise allein sind aber kein Erkenntnisstand.
+
+Diese Karte trennt deshalb streng:
+
+| Frage | Beantwortet durch |
+|---|---|
+| **Was wissen wir?** | §5 — alle 104 katalogisierten Aussagen mit Geltungsbereich |
+| **Woher wissen wir es?** | §5 (*Lean:*-Feld) — jeder Eintrag nennt den bewiesenen Satz |
+| **Unter welchen Bedingungen gilt es?** | §5 (*Geltung:*- und *Annahmen:*-Feld) |
+| **Was folgt daraus?** | §6 — die Abhängigkeitsketten von Definition zu Mechanismus |
+| **Was fehlt dem System?** | §7 — die offenen Ziele, Mechanismen und Experimente |
+
+Die Karte ersetzt den Code nicht. Sie macht ihn lesbar. Wer eine einzelne
+mathematische Aussage im Detail nachvollziehen will, folgt dem *Lean:*-Verweis
+in die Quelle.
+
+### Abgrenzung zur Bibliotheksverifikation
+
+Die Karte erfasst **nur** den Forschungsbereich unter `research/`. Die
+Bibliotheksverifikation unter `NERVA/` untersucht die mathematischen
+Eigenschaften der bereits implementierten Rust-Regeln und ist ein eigener
+Bereich. Beide sind verbunden: die Ebene 4 enthält die Schnittstelle
+(`Research.NERVALink`), die aussagt, wo die mathematische Modellierung und der
+produktive Code auseinandergehen.
+
+---
+
+## 2 Die sechs Ebenen
+
+Die sechs Ebenen ordnen das Wissen von unten nach oben. Jede Ebene beantwortet
+eine eigene Frage und stützt sich auf die darunterliegende.
+
+| # | Ebene | Frage | Lean | Einträge |
+|---|---|---|---|---|
+| 1 | **Mathematische Grundlagen** | Was ist ein System, ein Zustand, ein Übergang, eine lokale Regel? | `Research.Framework` | 9 |
+| 2 | **Funktionale Sollzustände** | Was bedeutet Gedächtnis, Lernen, Vorhersage, Generalisierung? | `Research.Goals` | 18 |
+| 3 | **Allgemeine Systemgesetze** | Welche Eigenschaften folgen unabhängig von einer konkreten Implementierung? | `Research.Necessary`, `Research.Dependencies`, `Research.Counterexamples` | 23 |
+| 4 | **Mathematische Systemmodelle** | Wie verhalten sich konkrete Kombinationen von Regeln? | `Research.Model.*` | 30 |
+| 5 | **Forschungserkenntnisse** | Was ist möglich, was ist unmöglich, was ist notwendig? | — (dokumentarisch) | 11 |
+| 6 | **Neue Mechanismen** | Was müssen wir entwickeln, damit das System seine Ziele erreicht? | — (dokumentarisch) | 13 |
+
+**Summe: 104 Einträge.**
+
+Die Ebenen 5 und 6 haben bewusst kein eigenes Lean-Modul: sie sind Verdichtungen
+der Ebenen 1–4 zu benannten, referenzierbaren Aussagen. Ebene 5 verdichtet zu
+*Erkenntnissen* (`F-1` … `F-11`, siehe `research/findings/`), Ebene 6 zu
+*Mechanismen* (`M-1` … `M-9`, siehe `research/mechanisms/`).
+
+### Warum die Ebene 3 wichtig ist
+
+Ebene 3 ist der Ort, an dem *nicht* über eine konkrete Implementierung
+gesprochen wird. Aussagen dort gelten für **jedes** `Research.System` und sind
+damit die eigentliche mathematische Theorie von NERVA. Sie sind zugleich das,
+was eine zukünftige Implementation ändern darf, ohne die Theorie zu verlieren —
+und umgekehrt das, was eine neue Implementation erfüllen *muss*.
+
+---
+
+## 3 Beweise sind nicht Erkenntnisse
+
+Die Zahlen des Forschungsbereichs dürfen nicht miteinander verwechselt werden:
+
+```text
+ 306  bewiesene Sätze im Gesamtrepository
+      ├── 123  in der Bibliotheksverifikation (NERVA/)      → nicht Teil dieser Karte
+      └── 183  im Forschungsbereich (research/lean/)
+              ├──  51  in die Karte aufgenommen  (zitierte Lean-Sätze)
+              └── 132  Hilfssätze (LEM), die eine Aussage tragen
+ 104  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
+  11  Forschungserkenntnisse (F-1 … F-11)
+   9  Mechanismen (M-1 … M-9)
+```
+
+Ein einzelner Satz kann Dutzende Hilfssätze benötigen. Deshalb sind die 132
+Hilfssätze **nicht** gleichrangig neben einer Unmöglichkeitsaussage: sie sind
+deren Träger. Sie werden deshalb je Modul gezählt statt einzeln aufgeführt
+(Rechenmethode: `theorem`/`lemma` ohne vorangestelltes Attribut = Satz; die
+Zählung wird von `check_catalog.py` gegen die Lean-Quellen nachgerechnet).
+
+### Verteilung der Hilfssätze je Modul
+
+| Modul | Sätze | zitiert | Hilfssätze (LEM) |
+|---|---|---|---|
+| `Research.Framework` | 4 | 2 | 2 |
+| `Research.Goals` | 1 | 1 | 0 |
+| `Research.Necessary` | 11 | 11 | 0 |
+| `Research.Dependencies` | 15 | 8 | 7 |
+| `Research.Counterexamples` | 8 | 4 | 4 |
+| `Research.Model.TwoAssociation` | 50 | 8 | 42 |
+| `Research.Model.SoftLanding` | 25 | 4 | 21 |
+| `Research.Model.Sequential` | 22 | 4 | 18 |
+| `Research.Model.Horizon` | 12 | 3 | 9 |
+| `Research.Model.Coupling` | 16 | 3 | 13 |
+| `Research.NERVALink` | 20 | 5 | 15 |
+| **Summe** | **183** | **51** | **132** |
+
+---
+
+## 4 Die neun Kategorien
+
+Jede Aussage in dieser Karte trägt eine Kategorie. Die Kategorie beantwortet die
+Frage, *was für eine Art von Aussage* das ist — nicht, in welcher Datei sie steht.
+
+| Kürzel | Kategorie | Bedeutung | Prüffrage | Beispiel |
+|---|---|---|---|---|
+| **DEF** | Definition | Was *ist* etwas? | Gibt es eine formale Definition? | `KM-012` G2 — Gedächtnis |
+| **ASM** | Annahme | Was wird vorausgesetzt? | Steht die Annahme in `research/assumptions/`? | `KM-146` A2 |
+| **LAW** | Allgemeines Gesetz | Was gilt *immer*? | Gilt es ohne weitere Annahmen? | `KM-006` Erreichbarkeit ist lokal abgeschlossen |
+| **NEC** | Notwendige Bedingung | Was muss gelten, damit ein Ziel erreichbar ist? | Ist das Gegenstück (SUF oder IMP) auch belegt? | `KM-035` G5 setzt G2 voraus |
+| **SUF** | Hinreichende Bedingung | Was *genügt*, damit ein Ziel erreicht ist? | Ist die Bedingung selbst überprüfbar? | `KM-067` `rho·peak ≥ theta` |
+| **IMP** | Unmöglichkeitsnachweis | Was kann *nicht* gelten? | Ist der Widerlegungsgegenstand präzise benannt? | `KM-078` TAM speichert A nicht dauerhaft |
+| **HYP** | Offene Hypothese | Was vermutet, aber unbewiesen ist? | Ist die Widerlegungsschwelle angebbar? | `KM-131` Kanalzuordnung kann emergieren |
+| **MEC** | Mechanismus | Welche konkrete lokale Regel erfüllt eine notwendige Bedingung? | Ist die notwendige Bedingung referenziert? | `KM-121` Spurenerhaltung |
+| **LEM** | Hilfssatz | Welcher Zwischenschritt trägt eine Aussage? | Wird er je einzeln geführt? **Nein** — je Modul gezählt. | 132 Stück |
+
+### Die Nichtentartung der Kategorien
+
+Damit die Karte keine neuen trivialen Aussagen aufnimmt, gilt je Kategorie:
+
+- **NEC** ohne **SUF** oder **IMP** ist unvollständig: eine notwendige
+  Bedingung ohne Gegenstück ist keine Information.
+- **SUF** muss die Bedingung *quantitativ* fassen. Ein „unter bestimmten
+  Bedingungen gelingt es" ist keine hinreichende Bedingung.
+- **IMP** muss den Widerlegungsgegenstand so genau fassen, dass der
+  Unmöglichkeitssatz überprüfbar bleibt.
+- **HYP** ist kein Beweis und wird nirgends als Beleg verwendet. Sie steht
+  deshalb immer am Ende einer Kette, nie am Anfang.
+- **DEF** und **ASM** dürfen nicht dasselbe sein: eine Annahme, die als
+  Definition getarnt wird, würde das Ziel als Voraussetzung unterstellen —
+  was SPEC §7 verbietet.
+
+---
+
+## 5 Die Einträge Ebene für Ebene
+
+Die folgenden Abschnitte listen alle 104 Einträge. Die Reihenfolge innerhalb einer
+Ebene ist thematisch, nicht alphabetisch; die Ebene selbst ist die
+Gliederung, weil sie den Erkenntnisstand von unten nach oben abbildet.
+
+Jeder Eintrag nennt:
+
+- **Lean:** den bewiesenen Satz (oder das Modul, in dem er steht),
+- **Geltung:** für welche Systeme die Aussage gilt,
+- **Annahmen:** die `A#` aus `research/assumptions/`, unter denen sie gilt,
+- **Ziele:** die `G0` … `G7`, um die es geht,
+- **Hängt ab von:** die `KM-###`, aus denen sie folgt,
+- **Status:** *bewiesen*, *offen* oder *widerlegt*,
+- **NERVA:** was sich in der praktischen Entwicklung ändert, wenn das gilt.
+
+<!-- BEGIN: generierter Teil — nicht von Hand bearbeiten -->
+
+### 5.1 Mathematische Grundlagen
+
+*Was ist ein System, ein Zustand, ein Übergang, eine lokale Regel?*
+
+**Lean-Module:** `Research.Framework`
+
+**Quellen:** `research/lean/Research/Framework.lean`
+
+**KM-001 · DEF · Der Systembegriff**
+
+> Ein System ist eine Zustandsmenge, ein Anfangszustand, ein elementarer Schritt, eine Reizmessung, eine interne Repräsentation, ein Gedächtnis und eine Antwortfunktion.
+
+*Lean:* `Research.System` · *Geltung:* Der Rahmen selbst; unabhängig von jeder Lernregel. · *Annahmen:* — · *Ziele:* — · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Signatur von `advance` hat bewusst keinen Platz für eine externe Bewertung. Damit sind R1-R4, R6 und R8 strukturell nicht darstellbar statt geprüft.
+
+**KM-002 · DEF · Der elementare Schritt**
+
+> `advance : State → Obs → State` ist der einzige Ort, an dem sich der Zustand ändert. Es gibt keine zweite, globale Zustandsänderung.
+
+*Lean:* `Research.System.advance` · *Geltung:* Der Rahmen. · *Annahmen:* — · *Ziele:* — · *Hängt ab von:* KM-001 · *Status:* bewiesen
+
+*NERVA:* Verhindert, dass Außenstehendes (Belohnung, Label) in das System gelangt.
+
+**KM-003 · DEF · Die Reizmessung**
+
+> `reading : Obs → ℝ` gehört zur *Umwelt*, nicht zum System: der Reiz wird gemessen, nicht vom System erzeugt.
+
+*Lean:* `Research.System.reading` · *Geltung:* Der Rahmen. · *Annahmen:* — · *Ziele:* G4 Vorhersage · *Hängt ab von:* KM-001 · *Status:* bewiesen
+
+*NERVA:* Trennt Umgebungsrauschen systematisch von der internen Dynamik.
+
+**KM-004 · DEF · Erreichbarkeit**
+
+> `Reachable st` bedeutet: es gibt eine Reizfolge, die `st` erzeugt. Die Sollzustände quantifizieren über *alle* solchen Zustände.
+
+*Lean:* `Research.System.Reachable` · *Geltung:* Der Rahmen; Definition von A3. · *Annahmen:* A3 Erreichbarkeit umfasst alle Reizfolgen · *Ziele:* — · *Hängt ab von:* KM-001 · *Status:* bewiesen
+
+*NERVA:* Verhindert, dass ein Sollzustand durch einen günstigen Moment erfüllt wird.
+
+**KM-005 · DEF · Die lokale Regel**
+
+> `LocalRule` bündelt, was eine lokale Lernregel strukturell ist: eine Funktion von präsynaptischer Aktivität, postsynaptischer Aktivität und eigenem Gewicht.
+
+*Lean:* `Research.System.LocalRule` · *Geltung:* Der Rahmen. · *Annahmen:* A6 Lokalität · *Ziele:* — · *Hängt ab von:* KM-001 · *Status:* bewiesen
+
+*NERVA:* Formale Fassung von R5/R6/R8.
+
+**KM-006 · LAW · Erreichbarkeit ist lokal abgeschlossen**
+
+> Ist `st` erreichbar, so ist auch `advance st o` erreichbar. Damit genügt es, Eigenschaften an lokalen Schritten zu zeigen, um sie über alle Reizfolgen auszuweisen.
+
+*Lean:* `Research.System.reachable_advance` · *Geltung:* Jedes `Research.System`; ohne weitere Annahmen. · *Annahmen:* — · *Ziele:* — · *Hängt ab von:* KM-004 · *Status:* bewiesen
+
+*NERVA:* Die Brücke von der globalen zur lokalen Analyse — der Kern von SPEC §6.
+
+**KM-007 · LAW · Der Anfangszustand und jede Reizfolge sind erreichbar**
+
+> Der Anfangszustand und das Ergebnis jeder Reizfolge sind erreichbar.
+
+*Lean:* `Research.System.reachable_initial` · *Geltung:* Jedes `Research.System`. · *Annahmen:* — · *Ziele:* — · *Hängt ab von:* KM-004 · *Status:* bewiesen
+
+*NERVA:* Sichert, dass die Anfangslage nicht außerhalb der Betrachtung liegt.
+
+**KM-140 · ASM · A3 — Erreichbarkeit umfasst alle Reizfolgen**
+
+> `System.Reachable st` bedeutet: es gibt *irgendeine* Reizfolge, die `st` erzeugt. Die Sollzustände quantifizieren über alle solchen Zustände.
+
+*Geltung:* Definitionsentscheidung; betrifft alle Sollzustände. · *Annahmen:* A3 Erreichbarkeit umfasst alle Reizfolgen · *Ziele:* — · *Hängt ab von:* KM-004 · *Status:* bewiesen
+
+*NERVA:* Verhindert, dass ein Ziel durch einen günstigen Moment erfüllt wird.
+
+**KM-141 · ASM · A8 — Keine externe Bewertung im Lernpfad**
+
+> `advance : State → Obs → State` hat keinen Platz für Fehlersignal, Belohnung oder Label; die Abwesenheit ist *strukturell*.
+
+*Geltung:* Der Rahmen; fundamental. · *Annahmen:* A8 keine externe Bewertung · *Ziele:* — · *Hängt ab von:* KM-002 · *Status:* bewiesen
+
+*NERVA:* R1-R4, R6, R8 in der Bibliotheksverifikation nachgewiesen.
+
+### 5.2 Funktionale Sollzustände
+
+*Was bedeutet Gedächtnis, Lernen, Vorhersage, Generalisierung?*
+
+**Lean-Module:** `Research.Goals`
+
+**Quellen:** `research/lean/Research/Goals.lean`
+
+**KM-010 · DEF · G0 — Stabilität**
+
+> Die Ausgabe des Systems ist über alle erreichbaren Zustände beschäftigt.
+
+*Lean:* `Research.G0` · *Geltung:* Jedes `Research.System`; die Schranke `B` ist ein Parameter. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* KM-004 · *Status:* bewiesen
+
+*NERVA:* Ohne beschäftigte Dynamik ist das Netz nicht dauerhaft einsatzbereit.
+
+**KM-011 · DEF · G1 — Repräsentation**
+
+> Es gibt zwei Reize, die das System intern unterscheidet: ihre Repräsentationen liegen um mindestens `gap` auseinander.
+
+*Lean:* `Research.G1` · *Geltung:* Jedes `Research.System`. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* KM-004 · *Status:* bewiesen
+
+*NERVA:* Voraussetzung für jede inhaltliche Fähigkeit.
+
+**KM-012 · DEF · G2 — Gedächtnis**
+
+> Der Gedächtnisinhalt des Kanals `k` ändert sich erfahrungsabhängig um mindestens `d` *und* die Änderung überdauert eine Fortsetzung (`persists`).
+
+*Lean:* `Research.G2` · *Geltung:* Jedes `Research.System`. · *Annahmen:* — · *Ziele:* G2 Gedächtnis · *Hängt ab von:* KM-004 · *Status:* bewiesen
+
+*NERVA:* Ohne `persists` wäre bereits jede Zustandsänderung ein 'Gedächtnis'.
+
+**KM-013 · DEF · G3 — Assoziation**
+
+> Zwei Reizumgebungen werden selektiv verknüpft: jede belastet genau einen Gedächtniskanal, und die Antwort auf einen Reiz enthält den Inhalt des passenden Kanals.
+
+*Lean:* `Research.G3` · *Geltung:* Jedes `Research.System`. · *Annahmen:* — · *Ziele:* G3 Assoziation · *Hängt ab von:* KM-004 · *Status:* bewiesen
+
+*NERVA:* Kern der Assoziationsfähigkeit von NERVA.
+
+**KM-014 · DEF · G4 — Vorhersage**
+
+> Die Antwort des Systems auf den *nächsten* Reiz weicht höchstens um `err` von der tatsächlichen Fortsetzung ab.
+
+*Lean:* `Research.G4` · *Geltung:* Jedes `Research.System`; setzt beschäftigte Reizmessung voraus. · *Annahmen:* A4 endliche Meßbarkeit · *Ziele:* G4 Vorhersage · *Hängt ab von:* KM-004 · *Status:* bewiesen
+
+*NERVA:* Die nötige Grundlage für antizipierendes Verhalten.
+
+**KM-015 · DEF · G5 — Kontinuierliches Lernen**
+
+> Neue Information wird erworben, ohne bestehende Information zu verlieren.
+
+*Lean:* `Research.G5` · *Geltung:* Jedes `Research.System`. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen · *Hängt ab von:* KM-004 · *Status:* bewiesen
+
+*NERVA:* Das Ziel, an dem NERVA in der Praxis gemessen wird.
+
+**KM-016 · DEF · G6 — Generalisierung**
+
+> Ein unbekannter Reiz wird strukturell näher an einem bekannten als an einem anderen repräsentiert.
+
+*Lean:* `Research.G6` · *Geltung:* Jedes `Research.System`. · *Annahmen:* — · *Ziele:* G6 Generalisierung · *Hängt ab von:* KM-004 · *Status:* bewiesen
+
+*NERVA:* Der Schritt von Merken zu Verstehen.
+
+**KM-017 · DEF · G7 — Rekombination**
+
+> Die Antwort auf eine Kombination zweier bekannter Reizumgebungen setzt sich aus den Einzelantworten zusammen.
+
+*Lean:* `Research.G7` · *Geltung:* Jedes `Research.System`. · *Annahmen:* — · *Ziele:* G7 Rekombination · *Hängt ab von:* KM-004 · *Status:* bewiesen
+
+*NERVA:* Der Weg von erlernten Bestandteilen zu neuer Ganzheit.
+
+**KM-018 · DEF · Lokalität (Meilensteinform)**
+
+> Es gibt *eine* Regel `f` für alle Kanäle: die Änderung des Gedächtniskanals `k` ist `f (präsynaptisch, postsynaptisch, eigenes Gewicht)`.
+
+*Lean:* `Research.Locality` · *Geltung:* Jedes `Research.System` mit gewählten `pre`, `post`, `f`. · *Annahmen:* A6 Lokalität · *Ziele:* — · *Hängt ab von:* KM-002 · *Status:* bewiesen
+
+*NERVA:* Die mathematische Fassung von R5: keine aufgabenspezifischen Verbindungen.
+
+**KM-019 · DEF · Skalenrelative Nichtentartung**
+
+> Der Erwerb erreicht mindestens den Anteil `ε` einer Referenzskala `scale`: `gap ≥ ε · scale` mit `ε > 0`.
+
+*Lean:* `Research.ScaleRelative` · *Geltung:* Die Meilensteinformulierung; unabhängig vom Modell. · *Annahmen:* — · *Ziele:* — · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Schließt aus, dass eine beliebig kleine Verbesserung als Erfolg zählt.
+
+**KM-020 · DEF · Gemeinsamer Erwerb und gemeinsamer Abruf**
+
+> Beide Assoziationen werden *nacheinander in derselben Lernhistorie* erworben und anschließend gemeinsam abgerufen.
+
+*Lean:* `Research.JointAcquisition` · *Geltung:* Die Meilensteinformulierung. · *Annahmen:* — · *Ziele:* — · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Verschärfung, die der erste Meilenstein über die Definition von `Acquisition` vermissen ließ.
+
+**KM-021 · DEF · Trennschärfe des Abrufs**
+
+> Der Abruf des einen Inhalts wird durch den Abruf des anderen nicht verfälscht: jeder Inhalt ist exakt der Inhalt seines Kanals.
+
+*Lean:* `Research.RetrievalSeparable` · *Geltung:* Die Meilensteinformulierung. · *Annahmen:* — · *Ziele:* — · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Trennt 'die Inhalte sind da' von 'die Inhalte sind unterscheidbar'.
+
+**KM-022 · DEF · Kanalunabhängigkeit**
+
+> Zwei Zustände, die sich nur im Gedächtnisinhalt von `k₂` unterscheiden, tragen nach einem Schritt denselben Inhalt von `k₁`.
+
+*Lean:* `Research.ChannelIndependence` · *Geltung:* Jedes `Research.System`; **nicht** aus `Locality` ableitbar. · *Annahmen:* — · *Ziele:* G3 Assoziation, G5 kontinuierliches Lernen · *Hängt ab von:* KM-018 · *Status:* bewiesen
+
+*NERVA:* Die stärkere Forderung, die G3 und G5 tatsächlich brauchen (KM-082).
+
+**KM-023 · DEF · Die Meilenstein-Prädikate**
+
+> `Acquisition`, `Retention`, `Selectivity`, `Stability`, `Locality` fassen den ersten Meilenstein von SPEC §8 zusammen.
+
+*Lean:* `Research.Acquisition` · *Geltung:* Die Meilensteinformulierung. · *Annahmen:* — · *Ziele:* — · *Hängt ab von:* KM-018 · *Status:* bewiesen
+
+*NERVA:* Der Auftrag, an dem die Übertragbarkeit auf NERVA gemessen wird.
+
+**KM-024 · LAW · G0 gilt lokal**
+
+> Ist das System global stabil, so bleibt jeder einzelne lokale Schritt im stabilen Bereich.
+
+*Lean:* `Research.G0.local_step` · *Geltung:* Jedes `Research.System` mit `G0 s B`. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* KM-006, KM-010 · *Status:* bewiesen
+
+*NERVA:* Macht Stabilität an lokalen Regeln prüfbar (F-6).
+
+**KM-142 · ASM · A4 — Endliche Meßbarkeit der Reize**
+
+> Jeder Reiz hat einen endlichen Messwert `reading : Obs → ℝ`.
+
+*Geltung:* Betrifft alle quantitativen Aussagen, insbesondere G4. · *Annahmen:* A4 endliche Meßbarkeit · *Ziele:* G4 Vorhersage · *Hängt ab von:* KM-003 · *Status:* bewiesen
+
+*NERVA:* Die Endlichkeit ist gegeben; die *Beschränktheit* ist eine Annahme über die Umwelt.
+
+**KM-143 · ASM · A6 — Lokalität**
+
+> Es gibt *eine* Regel für alle Kanäle; der Lernpfad sieht keine globalen Größen, Labels oder Bewertungen.
+
+*Geltung:* Betrifft G3, G5 und den Meilenstein. · *Annahmen:* A6 Lokalität · *Ziele:* G3 Assoziation, G5 kontinuierliches Lernen · *Hängt ab von:* KM-018 · *Status:* bewiesen
+
+*NERVA:* Formal überprüft für die isolierten Regeln; für die Kombination noch offen.
+
+**KM-144 · ASM · A5 — Getrennte Kanäle**
+
+> Eine Assoziation benötigt einen eigenen Kanal; zwei Kanäle unterscheiden sich (`k₁ ≠ k₂`) und der Lerndruck eines Kanals wird nicht von einem *fremden Reiz* ausgelöst.
+
+*Geltung:* Betrifft G3, G5 und G7. · *Annahmen:* A5 getrennte Kanäle · *Ziele:* G3 Assoziation, G5 kontinuierliches Lernen, G7 Rekombination · *Hängt ab von:* KM-052 · *Status:* bewiesen
+
+*NERVA:* **Wichtig:** A5 trägt die *Unabhängigkeit der Lernprozesse* nicht (KM-082). Die inhaltliche Forderung ist `ChannelIndependence`.
+
+### 5.3 Allgemeine Systemgesetze
+
+*Welche Eigenschaften folgen unabhängig von einer konkreten Implementierung?*
+
+**Lean-Module:** `Research.Necessary`, `Research.Dependencies`, `Research.Counterexamples`
+
+**Quellen:** `research/lean/Research/Necessary.lean`, `research/lean/Research/Dependencies.lean`, `research/lean/Research/Counterexamples.lean`
+
+**KM-030 · NEC · G0 begrenzt den Abstand von G1**
+
+> Ist das System stabil mit Schranke `B` und repräsentiert es zwei Reize mit Abstand `gap`, so gilt `gap ≤ B`.
+
+*Lean:* `Research.G0_G1_gap_le` · *Geltung:* Jedes `Research.System`; ohne Annahmen über den Lernmechanismus. · *Annahmen:* — · *Ziele:* G0 Stabilität, G1 Repräsentation · *Hängt ab von:* KM-010, KM-011 · *Status:* bewiesen
+
+*NERVA:* Stabilität und Repräsentation sind nicht unabhängig wählbar.
+
+**KM-031 · NEC · G0 begrenzt die Gedächtnisstärke**
+
+> Aus `G0 s B` und `G2 s d` folgt `d ≤ B`.
+
+*Lean:* `Research.G0_G2_gap_le` · *Geltung:* Jedes `Research.System`. · *Annahmen:* — · *Ziele:* G0 Stabilität, G2 Gedächtnis · *Hängt ab von:* KM-010, KM-012 · *Status:* bewiesen
+
+*NERVA:* Ein zu enges Stabilitätsband erlaubt kein Gedächtnis.
+
+**KM-032 · NEC · G0 begrenzt den Lernfortschritt**
+
+> Aus `G0 s B` und `G5 s gap` folgt `gap ≤ B`.
+
+*Lean:* `Research.G0_G5_gap_le` · *Geltung:* Jedes `Research.System`. · *Annahmen:* — · *Ziele:* G0 Stabilität, G5 kontinuierliches Lernen · *Hängt ab von:* KM-010, KM-015 · *Status:* bewiesen
+
+*NERVA:* Lernen und Stabilität teilen sich dieselbe Schranke.
+
+**KM-033 · NEC · Gedächtnis erfordert eine erreichbare Zustandsänderung**
+
+> Ist `G2 s d` erfüllt, so gibt es einen erreichbaren Zustand, dessen Gedächtnisinhalt sich vom Anfangszustand unterscheidet.
+
+*Lean:* `Research.G2_requires_reachable_change` · *Geltung:* Jedes `Research.System`; benötigt die Definition von A3. · *Annahmen:* A3 Erreichbarkeit umfasst alle Reizfolgen · *Ziele:* G2 Gedächtnis · *Hängt ab von:* KM-004, KM-012 · *Status:* bewiesen
+
+*NERVA:* Die `persists`-Klausel ist nicht Kosmetik (X-2).
+
+**KM-034 · NEC · G4 legt eine Randbedingung an die Umwelt fest**
+
+> Aus `G0 s B` und `G4 s err gap` folgt: die Reizmessungen der Umgebung müssen beschäftigt sein, mit `|reading next| ≤ B + err`.
+
+*Lean:* `Research.G4_reading_bound` · *Geltung:* Jedes `Research.System`; setzt endliche Meßbarkeit voraus. · *Annahmen:* A4 endliche Meßbarkeit · *Ziele:* G0 Stabilität, G4 Vorhersage · *Hängt ab von:* KM-010, KM-014 · *Status:* bewiesen
+
+*NERVA:* Vorhersage ist ohne *boundedness* der Umwelt nicht formulierbar.
+
+**KM-035 · NEC · Kontinuierliches Lernen setzt Gedächtnis voraus**
+
+> Aus `G5 s gap` folgt `G2 s gap`.
+
+*Lean:* `Research.G5_implies_G2` · *Geltung:* Jedes `Research.System`. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* KM-012, KM-015 · *Status:* bewiesen
+
+*NERVA:* Ohne bestehendes Gedächtnis gibt es nichts zu erweitern.
+
+**KM-036 · NEC · Kontinuierliches Lernen setzt Repräsentation voraus**
+
+> Aus `G5 s gap` folgt `G1 s gap`.
+
+*Lean:* `Research.G5_implies_G1` · *Geltung:* Jedes `Research.System`. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G5 kontinuierliches Lernen · *Hängt ab von:* KM-011, KM-015 · *Status:* bewiesen
+
+*NERVA:* Lernen setzt voraus, dass das Gelernte unterscheidbar ist.
+
+**KM-037 · NEC · Assoziation setzt Repräsentation voraus**
+
+> Aus `G3 s gap` folgt `G1 s gap`.
+
+*Lean:* `Research.G3_implies_G1` · *Geltung:* Jedes `Research.System`. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G3 Assoziation · *Hängt ab von:* KM-011, KM-013 · *Status:* bewiesen
+
+*NERVA:* Verknüpfung setzt unterscheidbare Bausteine voraus.
+
+**KM-038 · NEC · Assoziation setzt ein Gedächtnis voraus**
+
+> Aus `G3 s gap` folgt: es gibt eine erreichbare Umgebung, in der `G2` gilt.
+
+*Lean:* `Research.G3_implies_G2_exists` · *Geltung:* Jedes `Research.System`. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G3 Assoziation · *Hängt ab von:* KM-012, KM-013 · *Status:* bewiesen
+
+*NERVA:* Assoziation ist eine *Änderung* von Gedächtnis, nicht dessen Ersatz.
+
+**KM-039 · NEC · Vorhersage setzt Repräsentation voraus**
+
+> Aus `G4 s err gap` folgt `G1 s gap`.
+
+*Lean:* `Research.G4_implies_G1` · *Geltung:* Jedes `Research.System`. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G4 Vorhersage · *Hängt ab von:* KM-011, KM-014 · *Status:* bewiesen
+
+*NERVA:* Vorhersagen setzt voraus, dass der nächste Reiz intern unterscheidbar ist.
+
+**KM-040 · NEC · Generalisierung setzt Repräsentation voraus**
+
+> Aus `G6 s gap` folgt `G1 s gap`.
+
+*Lean:* `Research.G6_implies_G1` · *Geltung:* Jedes `Research.System`. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G6 Generalisierung · *Hängt ab von:* KM-011, KM-016 · *Status:* bewiesen
+
+*NERVA:* Ohne internen Merkmalsraum gibt es keine Ähnlichkeit.
+
+**KM-041 · NEC · Rekombination setzt Repräsentation voraus**
+
+> Aus `G7 s err gap` folgt `G1 s gap`.
+
+*Lean:* `Research.G7_implies_G1` · *Geltung:* Jedes `Research.System`. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G7 Rekombination · *Hängt ab von:* KM-011, KM-017 · *Status:* bewiesen
+
+*NERVA:* Superposition setzt unterscheidbare Bestandteile voraus.
+
+**KM-042 · LAW · Stabilität impliziert eine lokale Gewichtsschranke**
+
+> Ist das System stabil, so ändert sich der Gedächtnisinhalt eines erreichbaren Kanals pro Schritt um höchstens `2B`.
+
+*Lean:* `Research.G0_local_update_bound` · *Geltung:* Jedes `Research.System` mit `G0 s B`. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* KM-006, KM-010 · *Status:* bewiesen
+
+*NERVA:* Stabilität ist global, aber lokal prüfbar — der Schritt zur Übertragbarkeit.
+
+**KM-043 · LAW · Stabilität impliziert eine lokale Ausgabeschranke**
+
+> Ist das System stabil, so bleibt die Ausgabe jedes erreichbaren Zustands bei `B`.
+
+*Lean:* `Research.G0_local_readout_bound` · *Geltung:* Jedes `Research.System` mit `G0 s B`. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* KM-006, KM-010 · *Status:* bewiesen
+
+*NERVA:* Die Ausgabeseite derselben Brücke.
+
+**KM-044 · LAW · Lokalität schließt direkte Kanalkreuzrede aus**
+
+> Sind präsynaptische Aktivität, postsynaptische Aktivität und eigenes Gewicht gleich, so ist die Aktualisierung des Kanals gleich. Eine Regel, die `k₂` *als Argument* sieht, erfüllt `Locality` nicht.
+
+*Lean:* `Research.Locality_no_cross_talk` · *Geltung:* Jedes `Research.System` mit `Locality`. · *Annahmen:* A6 Lokalität · *Ziele:* — · *Hängt ab von:* KM-018 · *Status:* bewiesen
+
+*NERVA:* Macht 'der Mechanismus ist lokal' zu einer prüfbaren Eigenschaft. **Achtung:** die Aussage gilt nur für *direkte* Kreuzrede (F-8, F-11).
+
+**KM-045 · LAW · Lokalität bestimmt die Aktualisierung vollständig**
+
+> Die Änderung eines Kanals ist eine Funktion der drei lokalen Größen — und nichts sonst.
+
+*Lean:* `Research.Locality_update_determined` · *Geltung:* Jedes `Research.System` mit `Locality`. · *Annahmen:* A6 Lokalität · *Ziele:* — · *Hängt ab von:* KM-018 · *Status:* bewiesen
+
+*NERVA:* Die zweite Hälfte der Folgesätze aus `Locality`.
+
+**KM-046 · LAW · Die Abhängigkeiten zwischen den Zielen sind azyklisch**
+
+> Die acht Abhängigkeiten zwischen G0-G7 bilden einen azyklischen Graphen; es gibt keine zyklische Begründung zwischen den Zielen.
+
+*Lean:* `Research.dependencyEdges_acyclic` · *Geltung:* Die Zielprädikate als abstrakte Implikationen. · *Annahmen:* — · *Ziele:* G0 Stabilität, G1 Repräsentation, G2 Gedächtnis, G3 Assoziation, G4 Vorhersage, G5 kontinuierliches Lernen, G6 Generalisierung, G7 Rekombination · *Hängt ab von:* KM-035, KM-036, KM-037, KM-038, KM-039, KM-040, KM-041 · *Status:* bewiesen
+
+*NERVA:* Erlaubt, die Ziele in einer Reihenfolge zu bearbeiten statt zyklisch.
+
+**KM-047 · IMP · Eine konstante Antwort repräsentiert nichts**
+
+> Ein System mit konstanter Antwort erfüllt G1 nicht, unabhängig vom gewählten Abstand.
+
+*Lean:* `Research.constant_response_no_G1` · *Geltung:* Jedes `Research.System` mit konstanter Antwortfunktion. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* KM-011 · *Status:* bewiesen
+
+*NERVA:* Die Randbedingung, an der sich 'es hat gelernt' messen lässt.
+
+**KM-048 · IMP · Ein eingefrorenes Gedächtnis ist kein Gedächtnis**
+
+> Ein System, dessen Gedächtnis sich nie ändert, erfüllt G2 nicht.
+
+*Lean:* `Research.frozen_memory_no_G2` · *Geltung:* Jedes `Research.System` mit konstantem Gedächtnis. · *Annahmen:* — · *Ziele:* G2 Gedächtnis · *Hängt ab von:* KM-012 · *Status:* bewiesen
+
+*NERVA:* Trennt 'das System hat Speicher' von 'das System nutzt ihn'.
+
+**KM-049 · IMP · Das unbewegliche System erfüllt weder G1 noch G2**
+
+> Ein System mit einem einzigen Zustand ist stabil, erfüllt aber weder G1 noch G2.
+
+*Lean:* `Research.rigid_not_G1` · *Geltung:* Das konkrete System `rigidSystem`. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G2 Gedächtnis · *Hängt ab von:* KM-047, KM-048 · *Status:* bewiesen
+
+*NERVA:* Zeigt: die Rahmenbedingungen allein sind kein Funktionalitätsnachweis (X-1).
+
+**KM-050 · IMP · Das brüchige System erfüllt G2 nicht**
+
+> Ein System, dessen Repräsentation mit jedem Reiz alterniert, erfüllt G2 nicht: es ändert sich, aber die Änderung überdauert keine Fortsetzung.
+
+*Lean:* `Research.brittle_not_G2` · *Geltung:* Das konkrete System `brittleSystem`. · *Annahmen:* — · *Ziele:* G2 Gedächtnis · *Hängt ab von:* KM-012 · *Status:* bewiesen
+
+*NERVA:* Begründet die `persists`-Klausel in G2 (X-2).
+
+**KM-051 · IMP · Das wachsende System erfüllt G0 nicht**
+
+> Ein System, dessen Zustand mit jedem Reiz wächst, besitzt keine Schranke `B`.
+
+*Lean:* `Research.growing_not_G0` · *Geltung:* Das konkrete System `growingSystem`. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* KM-010 · *Status:* bewiesen
+
+*NERVA:* Die mathematische Begründung dafür, dass NERVA Schranken braucht (X-3).
+
+**KM-052 · IMP · Gleichförmige Aktualisierung kann nicht assoziieren**
+
+> Wenn alle Gedächtniskanäle denselben Wert tragen, ist die naive Selektivitätsbedingung erfüllt, ohne dass zwei Erfahrungen existieren.
+
+*Lean:* `Research.uniform_update_no_selectivity` · *Geltung:* Jedes `Research.System` mit gleichförmiger Kanalaktualisierung. · *Annahmen:* — · *Ziele:* G3 Assoziation, G5 kontinuierliches Lernen · *Hängt ab von:* KM-013 · *Status:* bewiesen
+
+*NERVA:* Begründet die verschärfte Formulierung von `Selectivity` (X-4, F-5).
+
+### 5.4 Mathematische Systemmodelle
+
+*Wie verhalten sich konkrete Kombinationen von Regeln?*
+
+**Lean-Module:** `Research.Model.TwoAssociation`, `Research.Model.SoftLanding`, `Research.Model.Sequential`, `Research.Model.Horizon`, `Research.Model.Coupling`
+
+**Quellen:** `research/lean/Research/Model/TwoAssociation.lean`, `research/lean/Research/Model/SoftLanding.lean`, `research/lean/Research/Model/Sequential.lean`, `research/lean/Research/Model/Horizon.lean`, `research/lean/Research/Model/Coupling.lean`
+
+**KM-060 · DEF · Das Zwei-Assoziations-Modell (TAM)**
+
+> Das kleinste Modell, das den ersten Meilenstein trägt: zwei Gedächtniskanäle, eine BCM-artige Lernregel, eine harte Klemmung.
+
+*Lean:* `Research.Tam.system` · *Geltung:* Nur das TAM; nicht NERVA. · *Annahmen:* A1 zulässige Parameter, A2 Spur überlebt Depressionsschwelle · *Ziele:* — · *Hängt ab von:* KM-001 · *Träger:* 30 Hilfssätze · *Status:* bewiesen
+
+*NERVA:* Das mathematische Grundlagenmodell des Forschungsbereichs.
+
+**KM-061 · DEF · Die BCM-artige Lernregel des TAM**
+
+> `delta = eta · drive · (spur − theta)`, anschließend auf `[0, wMax]` geklemmt. Der Lerndruck ist positiv oberhalb und negativ unterhalb der Depressionsschwelle `theta`.
+
+*Lean:* `Research.Tam.State.delta` · *Geltung:* Nur das TAM. · *Annahmen:* A1 zulässige Parameter · *Ziele:* — · *Hängt ab von:* KM-060 · *Status:* bewiesen
+
+*NERVA:* Das Modell, in dem der Meilenstein und seine Grenzen untersucht werden.
+
+**KM-062 · LAW · Der postsynaptische Antrieb ist positiv**
+
+> Der Antrieb `traceA·wA + traceB·wB + d` ist unter der Invariante strikt positiv; das Vorzeichen des Lerndrucks wird allein durch `spur − theta` bestimmt.
+
+*Lean:* `Research.Tam.drive_pos` · *Geltung:* Nur das TAM; unter `Params.Valid` und der Zustandsinvariante. · *Annahmen:* A1 zulässige Parameter · *Ziele:* — · *Hängt ab von:* KM-060, KM-061 · *Status:* bewiesen
+
+*NERVA:* Trennt die Rolle der Schwelle von der Rolle des Antriebs.
+
+**KM-063 · LAW · Die Invarianten des TAM**
+
+> Über alle erreichbaren Zustände bleiben Spur, Gewicht und Gewichtsgrenzen in ihren Schranken.
+
+*Lean:* `Research.Tam.inv_reachable` · *Geltung:* Nur das TAM; alle Reizfolgen. · *Annahmen:* A1 zulässige Parameter · *Ziele:* G0 Stabilität · *Hängt ab von:* KM-060 · *Träger:* 8 Hilfssätze · *Status:* bewiesen
+
+*NERVA:* Die formale Grundlage dafür, dass das Modell stabil ist.
+
+**KM-064 · LAW · Die Schranken des TAM**
+
+> Gedächtnisinhalt, Ausgabe und Antwort des TAM sind durch `wMax` beschäftigt.
+
+*Lean:* `Research.Tam.mem_le` · *Geltung:* Nur das TAM; erreichbare Zustände. · *Annahmen:* A1 zulässige Parameter · *Ziele:* G0 Stabilität · *Hängt ab von:* KM-063 · *Status:* bewiesen
+
+*NERVA:* G0 des Modells in quantitativer Form.
+
+**KM-065 · LAW · Das TAM erfüllt Lokalität**
+
+> Es gibt *eine* Regel für alle Kanäle; der Lernpfad sieht keine globale Größe, kein Label, keine Belohnung.
+
+*Lean:* `Research.Tam.tam_locality` · *Geltung:* Nur das TAM. · *Annahmen:* A6 Lokalität · *Ziele:* — · *Hängt ab von:* KM-018, KM-060 · *Status:* bewiesen
+
+*NERVA:* Das TAM erfüllt die Rahmenbedingung R5 — und scheitert trotzdem an Kanalunabhängigkeit (KM-082).
+
+**KM-066 · IMP · Unter `rho·peak < theta` scheitert die Erhaltung**
+
+> Fällt die Spur der zuerst gelernten Assoziation unter die Depressionsschwelle, so wird der Kanal beim Erwerb der zweiten Assoziation deprimiert; der Meilenstein ist in diesem Fall **nicht** erfüllbar.
+
+*Lean:* `Research.Tam.run_ab_wA_lt` · *Geltung:* Nur das TAM; unter `Params.Valid`. · *Annahmen:* A1 zulässige Parameter · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* KM-060, KM-061 · *Status:* bewiesen
+
+*NERVA:* Die Erhaltung ist an eine *quantitative* Randbedingung geknüpft, nicht an das Prinzip (F-2).
+
+**KM-067 · SUF · Unter `rho·peak ≥ theta` gelingt die Erhaltung**
+
+> Erreicht die Spur der ersten Assoziation die Depressionsschwelle, so überlebt ihr Kanal den Erwerb der zweiten Assoziation.
+
+*Lean:* `Research.Tam.run_ab_wA_ge` · *Geltung:* Nur das TAM; unter `Params.Valid`. · *Annahmen:* A1 zulässige Parameter, A2 Spur überlebt Depressionsschwelle · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* KM-066 · *Status:* bewiesen
+
+*NERVA:* Die hinreichende Seite derselben Bedingung.
+
+**KM-068 · SUF · Der erste Meilenstein ist erfüllbar**
+
+> Es gibt Parameter, unter denen ein lokal lernendes System zwei unabhängige Assoziationen nacheinander erwirbt und gemeinsam abruft.
+
+*Lean:* `Research.Tam.milestone_two_association` · *Geltung:* Nur das TAM; unter `Params.Valid` und `rho·peak ≥ theta`. · *Annahmen:* A1 zulässige Parameter, A2 Spur überlebt Depressionsschwelle, A6 Lokalität · *Ziele:* G2 Gedächtnis, G3 Assoziation, G5 kontinuierliches Lernen · *Hängt ab von:* KM-019, KM-023, KM-065, KM-067 · *Träger:* 6 Hilfssätze · *Status:* bewiesen
+
+*NERVA:* Der erste Meilenstein von SPEC §8 in quantifizierter Form.
+
+**KM-069 · SUF · Der Meilenstein mit konkretem Parameterset**
+
+> Für `eta=1, rho=1/2, peak=1, theta=1/2, d=1, wMax=1` ist der Meilenstein erfüllt.
+
+*Lean:* `Research.Tam.milestone_concrete` · *Geltung:* Nur das TAM; ein konkretes Parameterset. · *Annahmen:* A1 zulässige Parameter, A2 Spur überlebt Depressionsschwelle · *Ziele:* G2 Gedächtnis, G3 Assoziation, G5 kontinuierliches Lernen · *Hängt ab von:* KM-068 · *Status:* bewiesen
+
+*NERVA:* Macht die Erhaltungsbedingung numerisch überprüfbar.
+
+**KM-070 · LAW · Die weiche Landung trägt denselben Meilenstein**
+
+> Ersetzt man die harte Klemmung durch die weiche Landung der Produktivbibliothek (`NERVA.softUpdate`), so bleibt der Meilenstein unter derselben Einzelannahme `rho·peak ≥ theta` bestehen.
+
+*Lean:* `Research.Tam.soft_milestone` · *Geltung:* Nur das TAM mit weicher Landung. · *Annahmen:* A1 zulässige Parameter, A2 Spur überlebt Depressionsschwelle, A6 Lokalität · *Ziele:* G0 Stabilität, G2 Gedächtnis, G3 Assoziation, G5 kontinuierliches Lernen · *Hängt ab von:* KM-068 · *Träger:* 12 Hilfssätze · *Status:* bewiesen
+
+*NERVA:* Entscheidend für die Übertragbarkeit: der Meilenstein ist kein Artefakt der Klemm-Modellierung (F-3).
+
+**KM-071 · LAW · Die weiche Landung erhält die Schranken**
+
+> Die weiche Landung hält die Gewichte in ihren Grenzen und erhält die Stabilität des Modells.
+
+*Lean:* `Research.Tam.soft_stability` · *Geltung:* Nur das TAM mit weicher Landung. · *Annahmen:* A1 zulässige Parameter · *Ziele:* G0 Stabilität · *Hängt ab von:* KM-063 · *Status:* bewiesen
+
+*NERVA:* G0 des Modells unter der Regel der Produktivbibliothek.
+
+**KM-072 · IMP · Die weiche Landung erreicht die obere Schranke nie**
+
+> Unter der weichen Landung ist die obere Gewichtsschranke unerreichbar.
+
+*Lean:* `Research.Tam.softUpdate_lt_max` · *Geltung:* Die Regel `NERVA.softUpdate` für beliebige Schranken. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* KM-070 · *Status:* bewiesen
+
+*NERVA:* Der verbleibende Spielraum für strukturelle Plastizität (F-4, M-7).
+
+**KM-073 · LAW · Ohne Lerndruck bleibt ein Kanal unverändert**
+
+> Ohne Lerndruck bleibt das Gewicht eines Kanals exakt unverändert; die weiche Landung wirkt nicht *revitalisierend*.
+
+*Lean:* `Research.Tam.softUpdate_at_zero_nonpos` · *Geltung:* Nur das TAM mit weicher Landung. · *Annahmen:* A1 zulässige Parameter · *Ziele:* — · *Hängt ab von:* KM-070 · *Status:* bewiesen
+
+*NERVA:* Die Grundlage der Kreuzrede-Ausschlüsse in `Selectivity`.
+
+**KM-074 · SUF · Beide Assoziationen aus *einer* Lernhistorie**
+
+> Es gibt Parameter, unter denen beide Assoziationen nacheinander in derselben Lernhistorie erworben, anschließend gemeinsam abgerufen und dabei kanalrein getrennt werden.
+
+*Lean:* `Research.Tam.milestone_joint` · *Geltung:* Nur das TAM; unter `Params.Valid` und `rho·peak ≥ theta`. · *Annahmen:* A1 zulässige Parameter, A2 Spur überlebt Depressionsschwelle, A6 Lokalität · *Ziele:* G2 Gedächtnis, G3 Assoziation, G5 kontinuierliches Lernen · *Hängt ab von:* KM-020, KM-021, KM-068 · *Träger:* 8 Hilfssätze · *Status:* bewiesen
+
+*NERVA:* Schließt die Lücke, dass der ursprüngliche Meilenstein den Erwerb von B aus dem *Anfangszustand* bewies, nicht aus der Historie nach A.
+
+**KM-075 · SUF · Der gemeinsame Meilenstein mit skalenrelativer Schwelle**
+
+> Für die Meilensteinparameter erreicht der Erwerb die Hälfte der Spuramplitude (`ε = 1/2`) — eine feste Größe relativ zum Signal, nicht eine beliebig kleine Verbesserung.
+
+*Lean:* `Research.Tam.milestone_joint_concrete` · *Geltung:* Nur das TAM; ein konkretes Parameterset. · *Annahmen:* A1 zulässige Parameter, A2 Spur überlebt Depressionsschwelle · *Ziele:* G2 Gedächtnis, G3 Assoziation, G5 kontinuierliches Lernen · *Hängt ab von:* KM-019, KM-074 · *Status:* bewiesen
+
+*NERVA:* Schließt die Lücke der frei wählbaren Erfolgsschwellen.
+
+**KM-076 · LAW · Der Depressionsdruck kippt unterhalb der Schwelle**
+
+> Liegt die Spur des Kanals A unter der Depressionsschwelle, so ist der Lerndruck auf A negativ; liegt sie hinreichend weit darunter, ist er mindestens `− eta·d·theta/2`.
+
+*Lean:* `Research.Tam.abSeq_pressure_neg` · *Geltung:* Nur das TAM; unter `Params.Valid`. · *Annahmen:* A1 zulässige Parameter · *Ziele:* — · *Hängt ab von:* KM-061, KM-062 · *Status:* bewiesen
+
+*NERVA:* Der erste Schritt zum zwangsläufigen Vergessen (KM-078).
+
+**KM-077 · LAW · Das Gewicht fällt linear gegen null**
+
+> Ab dem Punkt, an dem der Spur die Hälfte der Schwelle unterschreitet, fällt `wA` in jedem weiteren B-Schritt um mindestens `eta·d·theta/2` und bleibt bei null.
+
+*Lean:* `Research.Tam.abSeq_wA_bound` · *Geltung:* Nur das TAM; unter `Params.Valid` und `theta > 0`. · *Annahmen:* A1 zulässige Parameter, A9 positive Depressionsschwelle · *Ziele:* G2 Gedächtnis · *Hängt ab von:* KM-076 · *Träger:* 4 Hilfssätze · *Status:* bewiesen
+
+*NERVA:* Die quantitative Form des Vergessens.
+
+**KM-078 · IMP · Das TAM speichert A nicht dauerhaft**
+
+> Unter `theta > 0` gibt es zu jedem positiven Schwellwert eine Fortsetzung, unter der der Inhalt des Kanals A darunter fällt; der Gedächtnisinhalt erreicht sogar exakt null.
+
+*Lean:* `Research.Tam.tam_no_durable_retention_A` · *Geltung:* Nur das TAM; unter `Params.Valid` und `theta > 0`. · *Annahmen:* A1 zulässige Parameter, A9 positive Depressionsschwelle · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* KM-076, KM-077 · *Träger:* 6 Hilfssätze · *Status:* bewiesen
+
+*NERVA:* Die Erhaltung des Meilensteins gilt für *einen* Schritt, nicht für die Zeit. Das ist eine Grenze des Modells, kein Fehler (F-10).
+
+**KM-079 · LAW · Der Antrieb wächst streng mit dem fremden Kanal**
+
+> Der postsynaptische Antrieb ist monoton im Gewicht `wB` des anderen Kanals und bei positiver Spur sogar streng monoton.
+
+*Lean:* `Research.Tam.drive_strict_wB` · *Geltung:* Nur das TAM; die Kopplung ist symmetrisch. · *Annahmen:* — · *Ziele:* — · *Hängt ab von:* KM-062 · *Status:* bewiesen
+
+*NERVA:* Die quantifizierte Ursache der Kanalkopplung (KM-082).
+
+**KM-080 · LAW · Die Aktualisierung von Kanal A folgt Kanal B**
+
+> Die begrenzte Aktualisierung von `wA` ist monoton in `wB` und streng monoton, solange beide Rohwerte strikt zwischen den Schranken liegen.
+
+*Lean:* `Research.Tam.updateA_strict` · *Geltung:* Nur das TAM. · *Annahmen:* — · *Ziele:* — · *Hängt ab von:* KM-079 · *Status:* bewiesen
+
+*NERVA:* Die Kopplung wirkt sich messbar auf die Aktualisierung aus.
+
+**KM-081 · IMP · Die Kanäle des TAM sind gekoppelt**
+
+> Zwei Zustände, die sich ausschließlich im Gewicht `wB` unterscheiden, führen zu verschiedenen Aktualisierungen von `wA` (`1/2` gegen `3/4`).
+
+*Lean:* `Research.Tam.milestone_update_coupled` · *Geltung:* Nur das TAM; bei den Meilensteinparametern. · *Annahmen:* — · *Ziele:* G3 Assoziation, G5 kontinuierliches Lernen · *Hängt ab von:* KM-079, KM-080 · *Status:* bewiesen
+
+*NERVA:* Das formale Gegenbeispiel X-5.
+
+**KM-082 · IMP · Das TAM erfüllt Kanalunabhängigkeit nicht**
+
+> Das TAM erfüllt `Locality` und verletzt dennoch `ChannelIndependence`.
+
+*Lean:* `Research.Tam.locality_not_sufficient` · *Geltung:* Nur das TAM; bei den Meilensteinparametern. · *Annahmen:* A6 Lokalität · *Ziele:* G3 Assoziation, G5 kontinuierliches Lernen · *Hängt ab von:* KM-065, KM-081 · *Status:* bewiesen
+
+*NERVA:* Die Antwort auf die offene Frage: Lokalität schließt *indirekte* Wechselwirkungen über die postsynaptische Aktivität nicht aus (F-8, F-11).
+
+**KM-083 · LAW · Der Spurabfall der Bibliothek ist der des Modells**
+
+> `NERVA.decayFactor` liegt in `(0,1]`, ist monoton in der verstrichenen Zeit und halbiert sich nach der Zeitkonstante `tau·ln2`.
+
+*Lean:* `NERVALink.decayFactor_half` · *Geltung:* Die Bibliotheksregel `NERVA.decayFactor`; setzt `tau > 0` voraus. · *Annahmen:* A7 positive Zeitkonstante · *Ziele:* — · *Hängt ab von:* KM-060 · *Status:* bewiesen
+
+*NERVA:* Die Brücke: der Parameter `rho` des TAM ist in NERVA realisierbar.
+
+**KM-084 · LAW · Die weiche Landung erhält die Schranken der Bibliothek**
+
+> `NERVA.softUpdate` hält die Gewichte in den von `NERVA.WeightBounds` gesetzten Grenzen und erzeugt ohne Lerndruck keine Revitalisierung.
+
+*Lean:* `NERVALink.soft_landing_preserves_bounds` · *Geltung:* Die Bibliotheksregel `NERVA.softUpdate`. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* KM-070 · *Status:* bewiesen
+
+*NERVA:* Die Brücke für die Schrankenerhaltung unter der Produktivregel.
+
+**KM-085 · IMP · Die Produktivregel erreicht die Schranke nie**
+
+> Auch `NERVA.softUpdate` erreicht die obere Schranke nicht.
+
+*Lean:* `NERVALink.soft_landing_never_reaches_bound` · *Geltung:* Die Bibliotheksregel `NERVA.softUpdate`. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* KM-084 · *Status:* bewiesen
+
+*NERVA:* Der Spielraum für strukturelle Plastizität ist auch in der Bibliothek vorhanden.
+
+**KM-145 · ASM · A1 — Zulässige Parameter des TAM**
+
+> `0 < eta`, `0 < rho < 1`, `0 ≤ theta < peak`, `0 < d`, `0 < wMax`.
+
+*Geltung:* Nur das TAM; der Rahmen selbst ist parameterfrei. · *Annahmen:* A1 zulässige Parameter · *Ziele:* — · *Hängt ab von:* KM-060 · *Status:* bewiesen
+
+*NERVA:* Technische Zulässigkeitsbedingung; `rho < 1` ist *nicht* beliebig.
+
+**KM-146 · ASM · A2 — Die Spur überlebt die Depressionsschwelle**
+
+> `rho · peak ≥ theta`.
+
+*Geltung:* Nur das TAM; die entscheidende Randbedingung des Meilensteins. · *Annahmen:* A2 Spur überlebt Depressionsschwelle · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* KM-066, KM-067 · *Status:* bewiesen
+
+*NERVA:* In der Rust-Konfiguration **nicht** explizit garantiert — ein Übergabepunkt an die Praxis.
+
+**KM-147 · ASM · A9 — Positive Depressionsschwelle**
+
+> `0 < theta`.
+
+*Geltung:* Nur das TAM; `Params.Valid` erlaubt bisher nur `0 ≤ theta`. · *Annahmen:* A9 positive Depressionsschwelle · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* KM-078 · *Status:* bewiesen
+
+*NERVA:* `theta = 0` wäre ein Entartungsfall: ohne Depression kann der Kanal nicht vergessen.
+
+**KM-148 · ASM · A7 — Positive Dämpfungszeitkonstante**
+
+> `tau > 0` bei der Dämpfung.
+
+*Geltung:* Die Bibliotheksregel `NERVA.decayFactor`. · *Annahmen:* A7 positive Zeitkonstante · *Ziele:* — · *Hängt ab von:* KM-083 · *Status:* bewiesen
+
+*NERVA:* Technische Zulässigkeitsbedingung; in der Bibliothek geprüft.
+
+### 5.5 Forschungserkenntnisse
+
+*Was ist möglich, was ist unmöglich, was ist notwendig?*
+
+**Lean-Module:** — (diese Ebene ist dokumentarisch; die zugehörigen Aussagen stehen in den Ebenen 1–4)
+
+**Quellen:** `research/findings/`
+
+**KM-100 · LAW · Der Rahmen selbst erzwingt die Rahmenbedingungen**
+
+> Die Einhaltung der lokalen Lernbedingungen ist im Forschungsbereich nicht zu *prüfen*, sondern strukturell nicht darstellbar: `advance` hat keinen Platz für eine externe Bewertung.
+
+*Lean:* `Research.System` · *Geltung:* Der Rahmen; unabhängig von jeder konkreten Regel. · *Annahmen:* — · *Ziele:* — · *Hängt ab von:* KM-001, KM-002 · *Erkenntnis:* `F-1` · *Status:* bewiesen
+
+*NERVA:* R1-R4, R6, R8 sind keine Checkliste, sondern eine Eigenschaft der Form.
+
+**KM-101 · NEC · Erhaltung ist bedingt, nicht universell**
+
+> Die Erhaltung einer zuerst gelernten Assoziation beim Erwerb einer zweiten ist keine Eigenschaft des Prinzips 'lokal lernen', sondern an `rho·peak ≥ theta` geknüpft.
+
+*Lean:* `Research.Tam.run_ab_wA_lt` · *Geltung:* Nur das TAM. · *Annahmen:* A1 zulässige Parameter, A2 Spur überlebt Depressionsschwelle · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* KM-066, KM-067 · *Erkenntnis:* `F-2` · *Status:* bewiesen
+
+*NERVA:* Die Bedingung muss in der Rust-Konfiguration *sichergestellt* sein (A2).
+
+**KM-102 · LAW · Der Meilenstein ist kein Artefakt der Klemm-Modellierung**
+
+> Der Meilenstein gilt auch mit der weichen Landung, also der Regel, die die produktive Bibliothek tatsächlich verwendet.
+
+*Lean:* `Research.Tam.soft_milestone` · *Geltung:* Nur das TAM mit weicher Landung. · *Annahmen:* A1 zulässige Parameter, A2 Spur überlebt Depressionsschwelle · *Ziele:* G0 Stabilität, G3 Assoziation, G5 kontinuierliches Lernen · *Hängt ab von:* KM-070 · *Erkenntnis:* `F-3` · *Status:* bewiesen
+
+*NERVA:* Die zentrale Voraussetzung für die Übertragbarkeit auf NERVA.
+
+**KM-103 · LAW · Spielraum an der Grenze**
+
+> Unter der weichen Landung wird die obere Gewichtsschranke nie erreicht: es bleibt Raum für strukturelle Plastizität.
+
+*Lean:* `Research.Tam.softUpdate_lt_max` · *Geltung:* Die weiche Landung. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* KM-072 · *Erkenntnis:* `F-4` · *Status:* bewiesen
+
+*NERVA:* Der mathematische Spielraum, in dem R7 (strukturelle Anpassung) wirken könnte.
+
+**KM-104 · IMP · 'Zwei große Kanäle' ist keine Assoziation**
+
+> Die naive Formulierung von Selektivität ist durch ein System erfüllbar, das nur *eine* Erfahrung trägt; die verschärfte Form schließt das aus.
+
+*Lean:* `Research.uniform_update_no_selectivity` · *Geltung:* Jedes `Research.System` mit gleichförmiger Kanalaktualisierung. · *Annahmen:* — · *Ziele:* G3 Assoziation, G5 kontinuierliches Lernen · *Hängt ab von:* KM-052 · *Erkenntnis:* `F-5` · *Status:* bewiesen
+
+*NERVA:* Verhindert, dass die Erfolgsmeldung einer Größenmessung mit einer Fähigkeit verwechselt wird.
+
+**KM-105 · LAW · Die Rückführungsbrücke**
+
+> G0 ist global formuliert, impliziert aber eine lokale Aussage: die Schranke kann an jedem einzelnen Schritt geprüft werden.
+
+*Lean:* `Research.G0_local_update_bound` · *Geltung:* Jedes `Research.System` mit `G0 s B`. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* KM-006, KM-042 · *Erkenntnis:* `F-6` · *Status:* bewiesen
+
+*NERVA:* Erlaubt, eine lokale Rust-Regel gegen eine globale Zusage zu prüfen.
+
+**KM-106 · NEC · G4 legt eine Randbedingung an die Umwelt fest**
+
+> Vorhersage setzt beschäftigte Reizmessungen voraus: `|reading| ≤ B + err`.
+
+*Lean:* `Research.G4_reading_bound` · *Geltung:* Jedes `Research.System` mit `G0 s B` und `G4 s err gap`. · *Annahmen:* A4 endliche Meßbarkeit · *Ziele:* G4 Vorhersage · *Hängt ab von:* KM-034 · *Erkenntnis:* `F-7` · *Status:* bewiesen
+
+*NERVA:* Vor der Implementierung von G4 ist zu klären, wie die Umwelt begrenzt ist.
+
+**KM-107 · LAW · Was Lokalität an Konsequenzen hat**
+
+> Aus `Locality` folgt: keine *direkte* Kanalkreuzrede und vollständige Bestimmung der Aktualisierung durch die drei lokalen Größen.
+
+*Lean:* `Research.Locality_no_cross_talk` · *Geltung:* Jedes `Research.System` mit `Locality`. · *Annahmen:* A6 Lokalität · *Ziele:* — · *Hängt ab von:* KM-044, KM-045 · *Erkenntnis:* `F-8` · *Status:* bewiesen
+
+*NERVA:* Macht 'der Mechanismus ist lokal' zu einer im Experiment prüfbaren Eigenschaft.
+
+**KM-108 · LAW · Der zweite Erwerb profitiert von der Kopplung, der erste leidet darunter**
+
+> In der BCM-artigen Regel des TAM hängt der Lerndruck eines Kanals vom Gewicht des *anderen* Kanals ab: der zweite Erwerb fällt leichter, der erste wird geschwächt.
+
+*Lean:* `Research.Tam.run_ab_wB_ge` · *Geltung:* Nur das TAM. · *Annahmen:* A1 zulässige Parameter, A2 Spur überlebt Depressionsschwelle · *Ziele:* G2 Gedächtnis, G3 Assoziation, G5 kontinuierliches Lernen · *Hängt ab von:* KM-074, KM-079 · *Erkenntnis:* `F-9` · *Status:* bewiesen
+
+*NERVA:* Erklärt die Asymmetrie des Meilensteins und verweist auf die Kopplung (KM-082).
+
+**KM-109 · IMP · Erhaltung über einen Schritt ist keine dauerhafte Speicherung**
+
+> Im TAM gibt es unter `theta > 0` keine dauerhafte Erhaltung: der Inhalt des ersten Kanals fällt nach endlich vielen Schritten exakt auf null.
+
+*Lean:* `Research.Tam.tam_no_durable_retention_A` · *Geltung:* Nur das TAM; unter `Params.Valid` und `theta > 0`. · *Annahmen:* A1 zulässige Parameter, A9 positive Depressionsschwelle · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* KM-076, KM-077, KM-078 · *Erkenntnis:* `F-10` · *Status:* bewiesen
+
+*NERVA:* Trennt die Modellzusage von der Zeit — und benennt die offene Frage nach dauerhafter Speicherung (M-8).
+
+**KM-110 · LAW · Lokalität impliziert keine Unabhängigkeit der Lernkanäle**
+
+> Es gibt ein System, das `Locality` erfüllt und dennoch gekoppelte Lernkanäle hat: die Kopplung verläuft über die postsynaptische Aktivität und ist damit nicht *direkte* Kreuzrede.
+
+*Lean:* `Research.Tam.locality_not_sufficient` · *Geltung:* Nur das TAM; allgemein: für `Locality` im Allgemeinen. · *Annahmen:* A6 Lokalität · *Ziele:* G3 Assoziation, G5 kontinuierliches Lernen · *Hängt ab von:* KM-065, KM-081, KM-082 · *Erkenntnis:* `F-11` · *Status:* bewiesen
+
+*NERVA:* Erfordert die zusätzliche Forderung `ChannelIndependence` und den Mechanismus M-9.
+
+### 5.6 Neue Mechanismen
+
+*Was müssen wir entwickeln, damit das System seine Ziele erreicht?*
+
+**Lean-Module:** — (diese Ebene ist dokumentarisch; die zugehörigen Aussagen stehen in den Ebenen 1–4)
+
+**Quellen:** `research/mechanisms/`
+
+**KM-120 · MEC · Kanalabhängige Lernregel**
+
+> Eine Lernregel, die sich je Kanal unterscheidet, erlaubt selektive Assoziation; eine gleichförmige Regel nicht.
+
+*Lean:* `Research.Tam.tamRule` · *Geltung:* Umgesetzt im TAM. · *Annahmen:* A6 Lokalität · *Ziele:* G3 Assoziation, G5 kontinuierliches Lernen · *Hängt ab von:* KM-052 · *Mechanismus:* `M-1` · *Status:* bewiesen
+
+*NERVA:* Bereits im Modell umgesetzt; in NERVA durch Neuronentypen realisiert.
+
+**KM-121 · MEC · Spurenerhaltung über Lernereignisse hinweg**
+
+> Die präsynaptische Spur muss die Depressionsschwelle erreichen, damit der zuerst gelernte Kanal nicht deprimiert wird.
+
+*Lean:* `Research.Tam.run_ab_wA_ge` · *Geltung:* Umgesetzt im TAM. · *Annahmen:* A1 zulässige Parameter, A2 Spur überlebt Depressionsschwelle · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* KM-066, KM-067 · *Mechanismus:* `M-2` · *Status:* bewiesen
+
+*NERVA:* In Rust zu *sichern* — die Bedingung ist keine Konsequenz des Prinzips.
+
+**KM-122 · MEC · Weiche Landung statt Klemmung**
+
+> Eine stetige, monotone Landung erhält die Schranken ohne Quantisierung und trägt denselben Meilenstein.
+
+*Lean:* `NERVA.softUpdate` · *Geltung:* Umgesetzt in der Produktivbibliothek. · *Annahmen:* — · *Ziele:* G0 Stabilität, G2 Gedächtnis · *Hängt ab von:* KM-070, KM-084 · *Mechanismus:* `M-3` · *Status:* bewiesen
+
+*NERVA:* Bereits in NERVA umgesetzt und im Modell nachgewiesen.
+
+**KM-123 · MEC · Vorwärtsmodell-Kanal**
+
+> Ein Kanal, der den letzten beobachteten Reiz auf den nächsten abbildet, könnte G4 tragen.
+
+*Geltung:* Noch nicht konstruiert. · *Annahmen:* — · *Ziele:* G4 Vorhersage · *Hängt ab von:* KM-034 · *Mechanismus:* `M-4` · *Status:* offen
+
+*NERVA:* Der Kandidat für Vorhersage (ROADMAP M2.1).
+
+**KM-124 · MEC · Merkmalsraum-Repräsentation**
+
+> Repräsentation über einen Merkmalsvektor statt über einen skalaren Kanal könnte G6 erfüllen.
+
+*Geltung:* Noch nicht konstruiert; die skalare Darstellung des TAM ist strukturell dagegen. · *Annahmen:* — · *Ziele:* G6 Generalisierung · *Hängt ab von:* KM-040 · *Mechanismus:* `M-5` · *Status:* offen
+
+*NERVA:* Der Kandidat für Generalisierung (ROADMAP M2.2).
+
+**KM-125 · MEC · Linearer Abruf**
+
+> Ein linearer Abruf könnte G7 erfüllen.
+
+*Geltung:* Noch nicht konstruiert. · *Annahmen:* — · *Ziele:* G7 Rekombination · *Hängt ab von:* KM-041 · *Mechanismus:* `M-6` · *Status:* offen
+
+*NERVA:* Der Kandidat für Rekombination (ROADMAP M2.3).
+
+**KM-126 · MEC · Strukturelle Kanalentstehung und -entfernung**
+
+> Kanäle könnten bei wiederholter Aktivierung entstehen und bei anhaltender Inaktivität verschwinden.
+
+*Geltung:* Der Rahmen erlaubt es strukturell; kein untersuchtes Modell macht davon Gebrauch. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* KM-072, KM-103 · *Mechanismus:* `M-7` · *Status:* offen
+
+*NERVA:* Der Kandidat für R7 (strukturelle Anpassungsfähigkeit) (ROADMAP M3.2).
+
+**KM-127 · MEC · Dauerhafte Erhaltung**
+
+> Die Depressionsdruck-Akkumulation muss umgangen oder kompensiert werden: durch nichtlinearen Depressionsdruck, reziproke Stabilisierung, getrennte Erwerbs- und Erhaltungsschwellen oder strukturelle Sicherung.
+
+*Geltung:* Noch nicht konstruiert. · *Annahmen:* A1 zulässige Parameter, A9 positive Depressionsschwelle · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* KM-078, KM-109 · *Mechanismus:* `M-8` · *Status:* offen
+
+*NERVA:* Die offene Frage hinter G2 in der Zeitdimension (ROADMAP M1.5).
+
+**KM-128 · MEC · Kanalgetrennte postsynaptische Ziele**
+
+> Kanalunabhängigkeit setzt voraus, dass die Kopplung über die postsynaptische Aktivität unterbrochen wird — etwa durch eigene postsynaptische Ziele je Kanal.
+
+*Geltung:* Noch nicht konstruiert. · *Annahmen:* A6 Lokalität · *Ziele:* G3 Assoziation, G5 kontinuierliches Lernen · *Hängt ab von:* KM-082, KM-110 · *Mechanismus:* `M-9` · *Status:* offen
+
+*NERVA:* Der Kandidat hinter der offenen Frage nach Kanalunabhängigkeit (ROADMAP M1.4).
+
+**KM-130 · HYP · Hypothese: Konsolidierung ermöglicht dauerhafte Speicherung**
+
+> Eine zeitlich verteilte, nichtlinear abklingende Konsolidierung könnte die Depressionsdruck-Akkumulation umgehen.
+
+*Geltung:* Unbewiesen; ergibt sich aus der Struktur von KM-077. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* KM-078, KM-127 · *Status:* offen
+
+*NERVA:* Der naheliegendste Weg zu G2 in der Zeitdimension.
+
+**KM-131 · HYP · Hypothese: die Kanalzuordnung kann emergieren**
+
+> Die Zuordnung von Reiz zu Gedächtniskanal könnte aus lokalen Regeln entstehen, statt vorgegeben zu sein — sofern Kanalunabhängigkeit gesichert ist.
+
+*Geltung:* Unbewiesen; die zentrale offene Frage des Forschungsbereichs. · *Annahmen:* — · *Ziele:* G3 Assoziation, G5 kontinuierliches Lernen · *Hängt ab von:* KM-022, KM-128 · *Status:* offen
+
+*NERVA:* Der Unterschied zwischen einem Lehrbuchmodell und NERVA (Leiterstufe 04).
+
+**KM-132 · HYP · Hypothese: Vorhersage ohne überlernte Sequenz**
+
+> G4 ist möglicherweise nur erreichbar, wenn die Umgebung als Sequenz vorhersehbar ist; die Bedingungen dafür sind noch nicht bestimmt.
+
+*Geltung:* Unbewiesen; Ergebnis von KM-034 und KM-123. · *Annahmen:* A4 endliche Meßbarkeit · *Ziele:* G4 Vorhersage · *Hängt ab von:* KM-034, KM-123 · *Status:* offen
+
+*NERVA:* Die wichtigere Frage als die Existenz einer Vorhersage (ROADMAP M2.1).
+
+**KM-133 · HYP · Hypothese: Generalisierung braucht eine absolute Mindestdistanz**
+
+> G6 ist von Nichtwissen nur unterscheidbar, wenn der geforderte Abstand nicht beliebig klein sein darf.
+
+*Geltung:* Unbewiesen; folgt aus der Analyse von `LR-0007`. · *Annahmen:* — · *Ziele:* G6 Generalisierung · *Hängt ab von:* KM-040, KM-124 · *Status:* offen
+
+*NERVA:* Die entscheidende offene Frage für G6 (ROADMAP M2.2).
+
+<!-- END: generierter Teil -->
+---
+
+## 6 Was folgt aus was
+
+Die fünf Ketten below sind der eigentliche Erkenntnisgehalt der Karte: sie
+zeigen, wie aus einer Definition eine Aussage, aus einer Aussage ein Grenzfall
+und aus dem Grenzfall ein neuer Mechanismus wird. Sie sind *handgeschrieben*,
+nicht generiert — die Abhängigkeitsrichtung ist inhaltlich, nicht formal.
+
+### Kette 1 — Vom Rahmen zum Meilenstein (Existenz)
+
+*„Es gibt ein System, das die Meilensteinbedingung erfüllt."*
+
+```text
+KM-001  Systembegriff (advance : State → Obs → State)
+  └─ KM-002  advance ist die einzige Zustandsänderung
+      └─ KM-018  Lokalität in Meilensteinform
+          ├─ KM-060  Das Zwei-Assoziations-Modell (TAM)
+          │   └─ KM-065  Das TAM erfüllt Lokalität
+          └─ KM-023  Die Meilenstein-Prädikate
+
+KM-019  Skalenrelative Nichtentartung ──┐
+KM-020  Gemeinsamer Erwerb und Abruf ───┼─ KM-068  Der erste Meilenstein ist erfüllbar
+KM-021  Trennschärfe des Abrufs ────────┘        │
+KM-066  Unter rho·peak < theta scheitert ─┐      ├─ KM-069  mit konkretem Parameterset
+KM-067  Unter rho·peak ≥ theta gelingt ──┘      ├─ KM-070  Die weiche Landung trägt denselben Meilenstein
+                                                  ├─ KM-074  Beide Assoziationen aus einer Lernhistorie
+                                                  └─ KM-075  Gemeinsamer Meilenstein mit skalenrelativer Schwelle
+```
+
+**Was das bedeutet:** Der erste Meilenstein ist nicht angenommen, sondern
+*erfüllbar* — es existiert ein konkretes Zustandsmodell und ein konkretes
+Parameterset. Damit ist die erste Antwort auf die Frage „geht das überhaupt?"
+gegeben. Allerdings: nur für das TAM, dessen Kanäle vorgegeben sind
+(siehe Kette 3 und §7).
+
+### Kette 2 — Die Unmöglichkeitsseite (Grenze)
+
+*„Dauerhafte Speicherung ist unter den TAM-Regeln unmöglich."*
+
+```text
+KM-060  Das TAM
+  └─ KM-061  Die BCM-artige Lernregel
+      └─ KM-062  Der postsynaptische Antrieb ist positiv
+          └─ KM-076  Der Depressionsdruck kippt unterhalb der Schwelle
+              └─ KM-077  Das Gewicht fällt linear gegen null
+                  └─ KM-078  Das TAM speichert A nicht dauerhaft   [IMP]
+                      └─ KM-109  F-10: Erhaltung über einen Schritt ist keine dauerhafte Speicherung
+                          └─ KM-127  M-8: dauerhafte Erhaltung            [offen]
+                              └─ KM-130  HYP: Konsolidierung ermöglicht dauerhafte Speicherung [offen]
+```
+
+**Was das bedeutet:** G2 ist unter den Regeln des TAM *nicht* dauerhaft
+erreichbar. Das ist kein gescheiterter Beweisversuch, sondern ein
+Unmöglichkeitsnachweis: die Regeln selbst erzeugen den Verlust. Die Kette
+endet in einem offenen Mechanismus (M-8) und einer offenen Hypothese (KM-130)
+— dort, nicht früher, ist die nächste Untersuchung.
+
+> Querverweis: **KM-146 (A2)** — `rho · peak ≥ theta` — ist die Annahme, unter
+> der die Erhaltung über *einen* Schritt gelingt. Sie ist in der Rust-Konfiguration
+> **nicht** garantiert. Der Meilenstein hängt damit an einer Randbedingung,
+> die praktisch noch nicht abgesichert ist.
+
+### Kette 3 — Die Kopplung (Zweifel an der Modellierung)
+
+*„Lokalität garantiert keine Unabhängigkeit der Lernkanäle."*
+
+```text
+KM-065  Das TAM erfüllt Lokalität
+  └─ KM-079  Der Antrieb wächst streng mit dem fremden Kanal
+      └─ KM-080  Die Aktualisierung von Kanal A folgt Kanal B
+          └─ KM-081  Die Kanäle des TAM sind gekoppelt        [IMP]
+              └─ KM-082  Das TAM erfüllt Kanalunabhängigkeit nicht   [IMP]
+                  └─ KM-110  F-11: Lokalität impliziert keine Unabhängigkeit
+                      └─ KM-128  M-9: kanalgetrennte postsynaptische Ziele  [offen]
+                          └─ KM-131  HYP: die Kanalzuordnung kann emergieren [offen]
+```
+
+**Was das bedeutet:** Die wichtigste negative Erkenntnis des Forschungsbereichs.
+Zwei Kanäle mit *derselben* lokalen Regel sind eben deshalb gekoppelt, weil der
+postsynaptische Antrieb des einen Kanals den des anderen mitbestimmt. Lokalität
+schließt damit eine globale Steuerung aus, aber sie schließt *Kreuzrede
+zwischen Kanälen* nicht aus — und die ist für G3 (Assoziation) genau das
+Problem. Die Kette endet deshalb in dem Mechanismus, der die fehlende Trennung
+einführen soll (M-9), und in der Hypothese, dass die Zuordnung dann von selbst
+entstehen kann (KM-131).
+
+### Kette 4 — Die Rückführungsbrücke (Methodik)
+
+*„Wie kommt eine lokale Behauptung zu einer globalen Aussage?"*
+
+```text
+KM-004  Reachable st
+  └─ KM-006  Erreichbarkeit ist lokal abgeschlossen
+      ├─ KM-010  G0 (Stabilität) → KM-024  G0 gilt lokal
+      │                          → KM-042  Stabilität impliziert eine lokale Gewichtsschranke
+      │                          → KM-043  Stabilität impliziert eine lokale Ausgabeschranke
+      └─ KM-105  F-6: Die Rückführungsbrücke
+```
+
+**Was das bedeutet:** Der methodische Kern von SPEC §6. Weil die Erreichbarkeit
+gegenüber einem lokalen Schritt abgeschlossen ist, genügt es, Eigenschaften an
+*lokalen* Schritten zu zeigen, um sie über *alle* Reizfolgen auszuweisen. Damit
+ist der Weg von der formalen Verifikation einzelner Regeln zu globalen Aussagen
+über das System geebnet — und die Grenzen der Verifikation liegen an den
+Annahmen, nicht an der Technik.
+
+### Kette 5 — Die Lücken (Was fehlt)
+
+```text
+G4  Vorhersage
+    KM-014 → KM-039  G4 setzt G1 voraus
+             KM-034  G4 legt eine Randbedingung an die Umwelt fest
+               └─ KM-123  M-4: Vorwärtsmodell-Kanal                     [offen]
+                   └─ KM-132  HYP: Vorhersage ohne überlernte Sequenz    [offen]
+
+G6  Generalisierung
+    KM-016 → KM-040  G6 setzt G1 voraus
+             └─ KM-124  M-5: Merkmalsraum-Repräsentation              [offen]
+                 └─ KM-133  HYP: Generalisierung braucht eine absolute Mindestdistanz [offen]
+
+G7  Rekombination
+    KM-017 → KM-041  G7 setzt G1 voraus
+             └─ KM-125  M-6: linearer Abruf                          [offen]
+
+Strukturelle Plastizität
+    KM-070  Die weiche Landung trägt denselben Meilenstein
+      └─ KM-072  Die weiche Landung erreicht die obere Schranke nie      [IMP]
+          └─ KM-103  F-4: Spielraum an der Grenze
+              └─ KM-126  M-7: strukturelle Kanalentstehung/-entfernung  [offen]
+```
+
+**Was das bedeutet:** Für G4, G6 und G7 existiert jeweils die formale
+Definition (Ebene 2) und jeweils die *notwendige* Bedingung (Ebene 3). Es
+fehlt durchgehend die *hinreichende* Bedingung und damit der Mechanismus. Bei
+G4 kommt eine zweite, unbequeme Randbedingung hinzu: G4 legt eine
+Anforderung an die *Umwelt* fest, nicht an das System.
+
+### Kette 6 — Die Gegenbeispiele (Nichtentartung)
+
+```text
+KM-011  G1 (Repräsentation)
+  └─ KM-047  Eine konstante Antwort repräsentiert nichts        [IMP]
+KM-012  G2 (Gedächtnis)
+  ├─ KM-048  Ein eingefrorenes Gedächtnis ist kein Gedächtnis   [IMP]
+  └─ KM-050  Das brüchige System erfüllt G2 nicht               [IMP]
+KM-010  G0 (Stabilität)
+  └─ KM-051  Das wachsende System erfüllt G0 nicht              [IMP]
+KM-047 + KM-048
+  └─ KM-049  Das unbewegliche System erfüllt weder G1 noch G2     [IMP]
+KM-013  G3 (Assoziation)
+  └─ KM-052  Gleichförmige Aktualisierung kann nicht assoziieren [IMP]
+      └─ KM-104  F-5: „Zwei große Kanäle" ist keine Assoziation
+          └─ KM-120  M-1: kanalabhängige Lernregel
+```
+
+**Was das bedeutet:** Die Sollzustände sind gegen die naheliegenden
+Entartungen abgesichert. Ein System, das nichts tut, erfüllt weder G1 noch G2;
+ein System, das unbegrenzt wächst, erfüllt G0 nicht. G3 verlangt *Selektivität*,
+nicht bloß zwei große Kanäle.
+
+### Kette 7 — Die weiche Landung (Robustheit)
+
+```text
+KM-068  Der erste Meilenstein ist erfüllbar
+  └─ KM-070  Die weiche Landung trägt denselben Meilenstein
+      ├─ KM-071  Die weiche Landung erhält die Schranken
+      ├─ KM-072  Die weiche Landung erreicht die obere Schranke nie   [IMP]
+      ├─ KM-073  Ohne Lerndruck bleibt ein Kanal unverändert
+      ├─ KM-084  Die weiche Landung erhält die Schranken der Bibliothek
+      │   └─ KM-085  Die Produktivregel erreicht die Schranke nie     [IMP]
+      └─ KM-122  M-3: weiche Landung statt Klemmung
+```
+
+**Was das bedeutet:** Der Meilenstein ist kein Artefakt der Klemm-Modellierung
+(KM-102 / F-3). Er wird von der Produktivregel getragen — mit der Einschränkung,
+dass die Produktivregel die obere Schranke nie erreicht (KM-085). Das ist eine
+Aussage über das *Verhalten*, nicht über die Modelltreue, und begründet die
+Anforderung, beide Wege (Modell und Bibliothek) zu prüfen, bevor eine
+numerische Aussage auf den produktiven Code übertragen wird.
+
+### Querverbindungen
+
+| Von | Nach | Art |
+|---|---|---|
+| KM-046 | KM-035 … KM-041 | Die Abhängigkeiten zwischen den Zielen sind azyklisch — die Ziele bilden ein *Diagramm*, keinen Zyklus. |
+| KM-022 (Kanalunabhängigkeit) | KM-082, KM-144 | Die Definition des Zieles, dessen Verletzung KM-082 belegt; A5 ist *nicht* dasselbe wie Kanalunabhängigkeit. |
+| KM-083 | KM-148 | Der Spurabfall der Bibliothek ist der des Modells — der Abgleich zwischen Modell und Produktivcode. |
+| KM-024 | KM-010 | „G0 gilt lokal" macht die Stabilitätsaussage von der globalen zur lokalen Prüfung. |
+
+---
+
+## 7 Was dem System fehlt
+
+Die Karte zeigt, was *nicht* bewiesen ist. Diese Liste ist die ehrliche
+Bilanz des Forschungsbereichs.
+
+### 7.1 Offene Ziele
+
+| Ziel | Definition | Notwendige Bedingung | Hinreichende Bedingung | Mechanismus |
+|---|---|---|---|---|
+| **G0** Stabilität | KM-010 | KM-030, KM-031, KM-032, KM-034 | KM-068 | KM-070, KM-122 |
+| **G1** Repräsentation | KM-011 | KM-030; Voraussetzung von KM-036 … KM-041 | — | — |
+| **G2** Gedächtnis | KM-012 | KM-031, KM-033, KM-035, KM-038 | KM-067 (bedingt) | KM-121 |
+| **G3** Assoziation | KM-013 | KM-037, KM-038 | KM-074 | KM-120, KM-128 |
+| **G4** Vorhersage | KM-014 | KM-034, KM-039 | — | KM-123 |
+| **G5** Kontinuierliches Lernen | KM-015 | KM-032, KM-035, KM-036 | KM-068 | KM-121, KM-128 |
+| **G6** Generalisierung | KM-016 | KM-040 | — | KM-124 |
+| **G7** Rekombination | KM-017 | KM-041 | — | KM-125 |
+
+Vier der acht Ziele (G1, G4, G6, G7) haben noch **keine** hinreichende
+Bedingung.
+
+### 7.2 Die zentrale strukturelle Lücke
+
+Das TAM hat die Gedächtniskanäle **vorgegeben**: die Antwortfunktion
+unterscheidet die Reize bereits nach ihrem Inhalt (A5 / KM-144). Damit ist
+G3 im Modell nicht eigentlich *erworben*, sondern *eingebaut*. Die Leiterstufe
+dieser Lücke ist:
+
+```text
+ 01  Zwei vorgegebene Gedächtniskanäle          ← erreicht (Kette 1)
+ 02  Vollständiger sequenzieller A/B-Nachweis   ← erreicht (KM-074, KM-075)
+ 03  Unabhängige Reize mit überlappenden Eingängen
+ 04  Emergente Gedächtniszuordnung               ← offen (KM-131)
+ 05  Strukturelle Plastizität und Interferenz   ← offen (KM-126)
+ 06  Übertragung auf das Rust-Netzwerk
+```
+
+Die Stufen 03–05 sind genau die Mechanismen M-9 (KM-128), M-7 (KM-126) und
+die Hypothesen KM-131, KM-130.
+
+### 7.3 Annahmen ohne Absicherung in der Praxis
+
+| Annahme | Katalogeintrag | Zustand in Rust |
+|---|---|---|
+| A2 `rho · peak ≥ theta` | KM-146 | **offen** — nicht explizit garantiert |
+| A5 getrennte Kanäle | KM-144 | **offen** |
+| A9 `theta > 0` | KM-147 | **offen** — `Params.Valid` erlaubt nur `0 ≤ theta` |
+| A6 Lokalität | KM-143 | geprüft für isolierte Regeln, **offen** für die Kombination (KM-110) |
+
+### 7.4 Offene Hypothesen
+
+| Hypothese | Katalogeintrag | Hängt ab von |
+|---|---|---|
+| Konsolidierung ermöglicht dauerhafte Speicherung | KM-130 | KM-078, KM-127 |
+| Die Kanalzuordnung kann emergieren | KM-131 | KM-022, KM-128 |
+| Vorhersage ohne überlernte Sequenz | KM-132 | KM-034, KM-123 |
+| Generalisierung braucht eine absolute Mindestdistanz | KM-133 | KM-040, KM-124 |
+
+### 7.5 Offene Experimente
+
+Die mathematischen Aussagen sind bewiesen, die *experimentelle* Bestätigung
+steht aus: E-1 bis E-5 (Kern des Meilensteins), E-6 bis E-8 (Gegenexperimente
+zu den negativen Ergebnissen aus Kette 2 und Kette 3). Siehe
+`research/experiments/README.md`.
+
+### 7.6 Was *nicht* fehlt
+
+Der Rahmen selbst ist vollständig: KM-001 bis KM-007 definieren System, Schritt,
+Reizmessung, Erreichbarkeit und lokale Regel und beweisen die Abgeschlossenheit
+der Erreichbarkeit. Die Rahmenbedingungen R1–R4, R6 und R8 sind damit
+**strukturell** nicht darstellbar (KM-001, KM-141), nicht bloß nicht geprüft.
+Das ist die eine Aussage dieses Abschnitts, die bereits jetzt gilt.
+
+---
+
+## 8 Wie man hier weiterliest
+
+Die Karte ist ein Index, kein Ersatz für die Dokumente. Die günstigste
+Reihenfolge:
+
+| Schritt | Dokument | Was man dort lernt |
+|---|---|---|
+| 1 | `research/SPEC.md` | Die Forschungsgrundsätze: Rahmenbedingungen, Methodik, Trennung von Lean und Rust. |
+| 2 | `research/GOALS.md` | Was soll erreicht werden — die acht Sollzustände mit ihren Erfolgskriterien. |
+| 3 | `research/findings/README.md` | Was bereits bekannt ist: F-1 bis F-11 im Klartext. |
+| 4 | **diese Karte** | Wie die Erkenntnisse zusammenhängen: Ebenen, Kategorien, Ketten, Lücken. |
+| 5 | `research/STATUS.md` | Was bewiesen ist, was widerlegt, was offen ist, wo der Engpass liegt. |
+| 6 | `research/ROADMAP.md` | Was als Nächstes untersucht wird. |
+
+Und wenn eine einzelne Aussage im Detail interessiert:
+
+| Frage | Ort |
+|---|---|
+| Wie ist ein Sollzustand genau definiert? | `research/lean/Research/Goals.lean` |
+| Welche Bedingung ist notwendig, und warum? | `research/lean/Research/Necessary.lean`, `Dependencies.lean` |
+| Wie sieht das Modell aus? | `research/lean/Research/Model/` |
+| Wie hängt das Modell an der Bibliotheksverifikation? | `research/lean/Research/NERVALink.lean` |
+| Wo steht die vollständige Aussage? | `research/knowledge/catalog.yaml` (maschinenlesbar) |
+
+### Pflege der Karte
+
+Die Karte wird nicht von Hand gepflegt: `research/knowledge/catalog.yaml` ist
+die Quelle der Wahrheit, `check_catalog.py` prüft sie gegen die Lean-Quellen
+(Satzzahlen, Auflösbarkeit aller zitierten Lean-Namen) und gegen diese Datei
+(gleiche Menge an Kennungen). Neue Aussagen entstehen daher immer zuerst im
+Katalog und erscheinen danach hier.
+
+---
+
+*Stand: siehe `research/STATUS.md`. Nächste Meilensteine: siehe
+`research/ROADMAP.md`.*

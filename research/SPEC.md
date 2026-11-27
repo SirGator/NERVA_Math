@@ -104,12 +104,20 @@ Drei Regeln gelten ohne Ausnahme:
   [`investigations/`](investigations/) mit den in §6 geforderten Angaben.
 * Die Zugehörigkeit zu einem Sollzustand G0–G7 wird bei jeder Untersuchung
   angegeben.
+* Jede mathematische Aussage ist in der **Wissenskarte**
+  ([`KNOWLEDGE_MAP.md`](KNOWLEDGE_MAP.md), Quelle der Wahrheit:
+  [`knowledge/catalog.yaml`](knowledge/catalog.yaml)) verzeichnet — mit ihrer
+  Art, ihrem Geltungsbereich, ihren Annahmen, ihren Abhängigkeiten und ihrer
+  Bedeutung für NERVA. Aussagen, die nur Träger einer anderen Aussage sind,
+  sind als Hilfssätze gekennzeichnet und nicht als eigene Erkenntnisse geführt.
 * Die Einhaltung dieser Nachweispflichten ist **automatisiert** überprüfbar:
   `NERVA_lean/check.sh` prüft die Übersetzung aller Module, die Abwesenheit
   von `sorry`/`admit`, die Abwesenheit zusätzlicher Axiome, die
-  **Auflösbarkeit jedes zitierten Lean-Namens** und die Gültigkeit jedes
-  internen Dokumentverweises. Ein Verweis, der auf keinen Lean-Satz zeigt,
-  ist ein toter Verweis und lässt die Prüfung scheitern.
+  **Auflösbarkeit jedes zitierten Lean-Namens**, die Gültigkeit jedes
+  internen Dokumentverweises und die Übereinstimmung der Wissenskarte mit dem
+  Katalog und mit den Lean-Quellen (Satzzahlen je Modul). Ein Verweis, der auf
+  keinen Lean-Satz zeigt, ist ein toter Verweis und lässt die Prüfung
+  scheitern.
 
 ## 6. Untersuchungsbericht
 
@@ -143,7 +151,11 @@ ist in [`validation/`](validation/) dokumentiert.
 ## 8. Forschungseffizienz
 
 Vor jeder neuen Definition oder jedem neuen Beweis sind vorhandene
-Ergebnisse und Mathlib-Theoreme zu prüfen. Zu vermeiden sind:
+Ergebnisse und Mathlib-Theoreme zu prüfen. Der erste Ort für diese Prüfung ist
+die Wissenskarte ([`KNOWLEDGE_MAP.md`](KNOWLEDGE_MAP.md)): sie listet alle
+bereits bekannten Aussagen mit ihrem Geltungsbereich, ihren Abhängigkeiten und
+ihrem Status, sodass sich ein neuer Beweis gegen das vorhandene Wissen
+einordnen lässt. Zu vermeiden sind:
 
 * redundante Beweise ohne zusätzlichen Erkenntnisgewinn,
 * Wiederholung abgeschlossener Untersuchungen,

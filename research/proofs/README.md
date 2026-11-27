@@ -6,6 +6,38 @@ wo, welche Annahmen trägt er, und welche Untersuchung hat ihn erzeugt?
 Die Quelle der Wahrheit sind die Lean-Module; dieses Verzeichnis verweist auf
 sie und ordnet sie ein.
 
+## Beweisregister und Wissenskarte — zwei verschiedene Register
+
+Dieses Verzeichnis ist ein **Beweisregister**: Es zählt, welcher Satz wo steht.
+Die [`../KNOWLEDGE_MAP.md`](../KNOWLEDGE_MAP.md) ist ein **Erkenntnisregister**:
+Es zählt, welche Aussage *über neuronale Systeme* aus den Beweisen folgt.
+
+Die beiden Zahlen dürfen nicht verwechselt werden:
+
+```text
+ 183  Sätze in diesem Register (Forschungsbereich)
+      ├──  51  zitiert in der Wissenskarte
+      └── 132  Hilfssätze (LEM), die eine Aussage tragen
+ 104  katalogisierte Aussagen   →  11 Erkenntnisse (F-1 … F-11), 9 Mechanismen (M-1 … M-9)
+```
+
+Für **eine** wissenschaftliche Erkenntnis können Dutzende Hilfssätze nötig sein.
+Deshalb ist die Zahl der Sätze kein Maßstab für den Erkenntnisgewinn, und
+deshalb führt die Wissenskarte die Hilfssätze nicht einzeln auf: sie zählt sie
+je Modul.
+
+Die Zuordnung in beide Richtungen ist maschinell geprüft
+(`validation/check_catalog.py`): jeder zitierte Lean-Name der Karte ist in Lean
+auflösbar, und die Satzzahlen je Modul werden aus den Lean-Quellen
+nachgerechnet.
+
+| Fragen | Antwort |
+|---|---|
+| Welcher Satz steht wo? | dieses Verzeichnis |
+| Welche Aussage trägt er? | [`../KNOWLEDGE_MAP.md`](../KNOWLEDGE_MAP.md) |
+| Ist er bewiesen? | `../STATUS.md` |
+| Wohin führt er? | die Abhängigkeitsketten in der Karte, §6 |
+
 ## Modulübersicht
 
 | Modul | Zeilen | Inhalt | Untersuchung |

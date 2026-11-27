@@ -42,4 +42,7 @@ python3 research/validation/check_names.py
 echo "== Prüfe die internen Verweise der Forschungsdokumentation =="
 python3 research/validation/check_links.py
 
+echo "== Prüfe die mathematische Wissenskarte =="
+python3 research/validation/check_catalog.py
+
 echo "OK"

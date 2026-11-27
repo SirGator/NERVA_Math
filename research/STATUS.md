@@ -8,6 +8,12 @@ die Rust-Bibliothek `main/NERVA/` (Git-Stand `455a1e4`).
 > ohne `admit`, ohne zusätzliche Axiome. „Offen" bedeutet: als offenes
 > Beweisziel gekennzeichnet, nicht als widerlegt.
 
+> **Zur Wissenskarte.** Dieses Dokument zählt Beweise. Die Frage *was davon
+> eine Erkenntnis ist* beantwortet [`KNOWLEDGE_MAP.md`](KNOWLEDGE_MAP.md):
+> dort sind die 183 Sätze des Forschungsbereichs auf 104 katalogisierte
+> Aussagen, 11 Forschungserkenntnisse und 9 Mechanismen verdichtet — die
+> 132 Hilfssätze sind darin gezählt, nicht einzeln geführt.
+
 ## 1. Bewiesene Eigenschaften
 
 ### 1.1 Rahmen (`Research.Framework`, `LR-0001`)
@@ -289,6 +295,9 @@ Nachweise (`ROADMAP.md` M3) und eine dokumentierte Abweichungsanalyse.
   zusätzlichen Axiome; ein vollständig bewiesener erster Meilenstein — sowohl
   mit Klemm-Schritt als auch mit der weichen Landung der Produktivbibliothek —
   und in der verschärften Fassung *einer* Lernhistorie mit gemeinsamem Abruf.
+  In der Wissenskarte sind das 104 katalogisierte Aussagen in neun Kategorien:
+  21 DEF, 9 ASM, 28 LAW, 14 NEC, 5 SUF, 14 IMP, 9 MEC, 4 HYP — verteilt auf
+  sechs Ebenen (9 / 18 / 23 / 30 / 11 / 13).
 * **Widerlegt:** acht Hypothesen durch formale Gegenbeispiele.
 * **Offen:** zwölf Beweisziele, davon vier mit verantwortlicher Untersuchung.
 * **Engpässe:** ein Kanalmodell, vorgegebene Kanalzuordnung, gekoppelte
@@ -316,6 +325,7 @@ cd NERVA_lean && ./check.sh
 | 5 | keine zusätzlich deklarierten Axiome | erfüllt |
 | 6 | alle zitierten Lean-Namen auflösbar | erfüllt |
 | 7 | alle internen Dokumentverweise gültig | erfüllt |
+| 8 | die Wissenskarte stimmt mit dem Katalog und den Lean-Quellen überein | erfüllt |
 
 > **Zählweise.** „Sätze" sind `theorem`/`lemma`-Deklarationen ohne vorangestelltes
 > Attribut, „Definitionen" sind `def`/`abbrev`/`structure`/`inductive`. Die
@@ -325,3 +335,8 @@ Die Prüfungen 6 und 7 laufen über `research/validation/check_names.py` und
 `research/validation/check_links.py`. Sie sichern die in SPEC §9 geforderte
 eindeutige Verknüpfung von Beweisen und Erkenntnissen: ein Zitat, das auf
 keinen Lean-Satz zeigt, wäre ein toter Verweis.
+
+Prüfung 8 läuft über `research/validation/check_catalog.py`. Sie rechnet die
+Satzzahlen je Modul aus den Lean-Quellen nach und vergleicht sie mit dem
+Katalog — die Karte kann deshalb nicht veralten, ohne dass die Prüfung
+fehlschlägt.
