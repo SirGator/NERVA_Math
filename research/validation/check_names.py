@@ -67,17 +67,11 @@ UNKNOWN = re.compile(r"Unknown identifier `([^`]+)`")
 
 def module_names() -> set[str]:
     """Die Namen der tatsaechlich vorhandenen Lean-Module."""
-    names: set[str] = set()
-    for path in sorted((ROOT / "NERVA").glob("*.lean")):
-        names.add(f"NERVA.{path.stem}")
-    for path in sorted((RESEARCH / "lean").rglob("*.lean")):
-        rel = path.relative_to(RESEARCH / "lean").with_suffix("")
-        parts = list(rel.parts)
-        if parts and parts[-1] == "Research":
-            parts.pop()
-        if parts:
-            names.add(".".join(parts))
-    return names
+    return {
+        ".".join(path.relative_to(source).with_suffix("").parts)
+        for source in (ROOT / "src", RESEARCH / "lean")
+        for path in source.rglob("*.lean")
+    }
 
 
 def doc_files() -> list[Path]:

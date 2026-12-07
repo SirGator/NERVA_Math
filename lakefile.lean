@@ -7,6 +7,7 @@ package «NERVA_lean» where
 
 @[default_target]
 lean_lib «NERVA» where
+  srcDir := "src"
   globs := #[Glob.andSubmodules `NERVA]
 
 /-- Der Forschungsbereich (`research/`) ist ein **eigenständiges** Lean-Modul mit
@@ -15,3 +16,20 @@ und kann unabhängig weiterentwickelt werden. -/
 lean_lib «Research» where
   srcDir := "research/lean"
   globs := #[Glob.andSubmodules `Research]
+
+/-- Die Wissenssammlung nutzt denselben Mathlib-Build wie die NERVA-Verifikation. -/
+lean_lib «Knowledge» where
+  srcDir := "knowledge/lean"
+
+/-- Alle gelieferten Entwürfe für die weitere formale Aufarbeitung. -/
+lean_lib «KnowledgeDrafts» where
+  srcDir := "knowledge/lean"
+
+/-- Überträgt Sätze aus der Wissenssammlung auf konkrete NERVA-Regeln. -/
+lean_lib «NERVAKnowledge» where
+  srcDir := "src"
+
+/-- Kompilierbare Beweistests, ausführbar mit `lake test`. -/
+@[test_driver]
+lean_lib «NERVAKnowledgeTests» where
+  srcDir := "tests/lean"

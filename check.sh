@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Prüft die formale Verifikation der NERVA-Regeln *und* den Forschungsbereich.
+# Prüft die NERVA-Regeln, den Forschungsbereich und die Wissensbibliothek.
 #
 # Voraussetzung: elan mit der Toolchain aus `lean-toolchain`
 # (leanprover/lean4:v4.36.0) sowie ein einmalig ausgeführtes `lake update`.
@@ -15,23 +15,21 @@ if ! command -v lake >/dev/null 2>&1; then
   exit 1
 fi
 
-echo "== Übersetze und prüfe alle formalen Module =="
-lake build
+echo "== Übersetze NERVA, Research und Knowledge =="
+lake --log-level=error build NERVA Research Knowledge:elabArts NERVAKnowledge:elabArts
 
-echo "== Prüfe die Bibliotheksverifikation (NERVA) =="
-lake build NERVA >/dev/null
+echo "== Prüfe die NERVA-Beweistests =="
+lake --log-level=error test
 
-echo "== Prüfe den Forschungsbereich (Research) =="
-lake build Research >/dev/null
-
+proof_paths=(src research/lean knowledge/lean tests/lean)
 echo "== Prüfe, dass kein 'sorry' oder 'admit' enthalten ist =="
-if grep -rn --include='*.lean' -E '\bsorry\b|\badmit\b' NERVA NERVA.lean research/lean; then
+if grep -rn --include='*.lean' -E '\bsorry\b|\badmit\b' "${proof_paths[@]}"; then
   echo "Unvollständige Beweise gefunden." >&2
   exit 1
 fi
 
 echo "== Prüfe, dass keine Axiome deklariert wurden =="
-if grep -rn --include='*.lean' -E '^[[:space:]]*axiom[[:space:]]' NERVA NERVA.lean research/lean; then
+if grep -rn --include='*.lean' -E '^[[:space:]]*axiom[[:space:]]' "${proof_paths[@]}"; then
   echo "Es wurden Axiome deklariert. Das ist nicht erlaubt." >&2
   exit 1
 fi

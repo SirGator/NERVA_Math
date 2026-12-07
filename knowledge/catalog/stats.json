@@ -1,0 +1,32 @@
+{
+  "modules": 435,
+  "declarations": 2850,
+  "status_counts": {
+    "definition_or_model": 1001,
+    "proof_draft": 1500,
+    "open_proposition": 349
+  },
+  "domain_counts": {
+    "Foundations": 164,
+    "Mathematics": 454,
+    "ComputerScience": 222,
+    "ArtificialIntelligence": 294,
+    "Neurobiology": 717,
+    "Intelligence": 197,
+    "Consciousness": 183,
+    "Emergence": 156,
+    "CrossDomain": 280,
+    "Counterexamples": 115,
+    "OpenProblems": 68
+  },
+  "source_count": 73,
+  "lean_build": "not_run",
+  "new_modules": 46,
+  "new_declarations": 186,
+  "new_status_counts": {
+    "definition_or_model": 52,
+    "proof_draft": 130,
+    "open_proposition": 4
+  },
+  "lean_lines": 11344
+}

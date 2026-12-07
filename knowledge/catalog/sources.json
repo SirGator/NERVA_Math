@@ -1,0 +1,367 @@
+{
+  "MATHLIB": {
+    "title": "Mathlib mathematical library",
+    "url": "https://github.com/leanprover-community/mathlib4",
+    "status": "reference_pointer_not_rechecked"
+  },
+  "NERVA-FRAME": {
+    "title": "NERVA_Math, research status and framework",
+    "url": "https://github.com/SirGator/NERVA_Math/blob/f4a3f8591b55427b593220eb971b9d57a2f8edfc/research/STATUS.md",
+    "status": "reference_pointer_not_rechecked"
+  },
+  "NERVA-COUPLING": {
+    "title": "NERVA_Math, LR-0012, coupling and locality (STATUS sections 1.9, 2)",
+    "url": "https://github.com/SirGator/NERVA_Math/blob/f4a3f8591b55427b593220eb971b9d57a2f8edfc/research/STATUS.md",
+    "status": "reference_pointer_not_rechecked"
+  },
+  "NERVA-HORIZON": {
+    "title": "NERVA_Math, LR-0011, retention horizon (STATUS section 1.8)",
+    "url": "https://github.com/SirGator/NERVA_Math/blob/f4a3f8591b55427b593220eb971b9d57a2f8edfc/research/STATUS.md",
+    "status": "reference_pointer_not_rechecked"
+  },
+  "NERVA-CORE": {
+    "title": "NERVA library, corrected pair rate rule commit",
+    "url": "https://github.com/SirGator/NERVA/commit/455a1e4b11e359886ea0a04ce84308e5975ade9d",
+    "status": "reference_pointer_not_rechecked"
+  },
+  "NERVA-DEFERRED": {
+    "title": "NERVA_Modell, deferred growth experiment 2026-11-25",
+    "url": "https://github.com/SirGator/NERVA_Modell/blob/e6386c6f0b592c6699088dfdfe4cf31af176a416/research/CONTINGENCY_DEFERRED_GROWTH_RESULTS_20261125.md",
+    "status": "reference_pointer_not_rechecked"
+  },
+  "NERVA-RATEFIX": {
+    "title": "NERVA_Modell, rate correction experiment 2026-11-25",
+    "url": "https://github.com/SirGator/NERVA_Modell/blob/e6386c6f0b592c6699088dfdfe4cf31af176a416/research/CONTINGENCY_LIVE_RATE_RATEFIX_RESULTS_20261125.md",
+    "status": "reference_pointer_not_rechecked"
+  },
+  "SHANNON": {
+    "title": "Shannon (1948), A Mathematical Theory of Communication",
+    "url": "https://doi.org/10.1002/j.1538-7305.1948.tb01338.x",
+    "status": "reference_pointer_not_rechecked"
+  },
+  "FADING": {
+    "title": "Boyd and Chua (1985), Fading memory and the problem of approximating nonlinear operators with Volterra series",
+    "url": "https://doi.org/10.1109/TCS.1985.1085649",
+    "status": "reference_pointer_not_rechecked"
+  },
+  "HOPFIELD": {
+    "title": "Hopfield (1982), Neural networks and physical systems with emergent collective computational abilities",
+    "url": "https://doi.org/10.1073/pnas.79.8.2554",
+    "status": "reference_pointer_not_rechecked"
+  },
+  "BENNA": {
+    "title": "Benna and Fusi (2016), Computational principles of synaptic memory consolidation",
+    "url": "https://doi.org/10.1038/nn.4401",
+    "status": "reference_pointer_not_rechecked"
+  },
+  "CLS": {
+    "title": "McClelland, McNaughton and O’Reilly (1995), Why there are complementary learning systems",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/7624455/",
+    "status": "reference_pointer_not_rechecked"
+  },
+  "ZENKE": {
+    "title": "Zenke and Gerstner (2017), The temporal paradox of Hebbian learning",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28431369/",
+    "status": "reference_pointer_not_rechecked"
+  },
+  "INHIBITION": {
+    "title": "Vogels et al. (2011), Inhibitory plasticity balances excitation and inhibition in sensory pathways and memory networks",
+    "url": "https://doi.org/10.1126/science.1216483",
+    "status": "reference_pointer_not_rechecked"
+  },
+  "STDP": {
+    "title": "Bi and Poo (1998), Synaptic modifications in cultured hippocampal neurons",
+    "url": "https://doi.org/10.1523/JNEUROSCI.18-24-10464.1998",
+    "status": "reference_pointer_not_rechecked"
+  },
+  "ELIGIBILITY": {
+    "title": "Gerstner et al. (2018), Eligibility traces and plasticity on behavioral time scales",
+    "url": "https://doi.org/10.3389/fncir.2018.00053",
+    "status": "reference_pointer_not_rechecked"
+  },
+  "DENDRITES": {
+    "title": "Dendritic compartmentalization of learning-related plasticity (2022)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35701166/",
+    "status": "reference_pointer_not_rechecked"
+  },
+  "ENGRAM": {
+    "title": "Josselyn and Tonegawa (2020), Memory engrams: Recalling the past and imagining the future",
+    "url": "https://doi.org/10.1126/science.aaw4325",
+    "status": "reference_pointer_not_rechecked"
+  },
+  "TAGGING": {
+    "title": "Frey and Morris (1997), Synaptic tagging and long-term potentiation",
+    "url": "https://doi.org/10.1038/385533a0",
+    "status": "reference_pointer_not_rechecked"
+  },
+  "CONNECTOME": {
+    "title": "Winding et al. (2023), The connectome of an insect brain",
+    "url": "https://doi.org/10.1126/science.add9330",
+    "status": "reference_pointer_not_rechecked"
+  },
+  "EFFECTOME": {
+    "title": "The fly connectome reveals a path to the effectome (2024)",
+    "url": "https://doi.org/10.1038/s41586-024-07982-0",
+    "status": "reference_pointer_not_rechecked"
+  },
+  "INFOMORPHIC": {
+    "title": "Local information-theoretic goal functions / infomorphic networks (2025)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40042906/",
+    "status": "reference_pointer_not_rechecked"
+  },
+  "PLASTICITY": {
+    "title": "Dohare et al. (2024), Loss of plasticity in deep continual learning",
+    "url": "https://doi.org/10.1038/s41586-024-07711-7",
+    "status": "reference_pointer_not_rechecked"
+  },
+  "CHOLLET": {
+    "title": "Chollet (2019), On the Measure of Intelligence",
+    "url": "https://arxiv.org/abs/1911.01547",
+    "status": "reference_pointer_not_rechecked"
+  },
+  "LEGG": {
+    "title": "Legg and Hutter (2007), Universal Intelligence",
+    "url": "https://doi.org/10.1007/s11023-007-9079-x",
+    "status": "reference_pointer_not_rechecked"
+  },
+  "IIT": {
+    "title": "Albantakis et al. (2023), Integrated information theory (IIT) 4.0",
+    "url": "https://doi.org/10.1371/journal.pcbi.1011465",
+    "status": "reference_pointer_not_rechecked"
+  },
+  "GNWT": {
+    "title": "Mashour et al. (2020), Conscious processing and the global neuronal workspace hypothesis",
+    "url": "https://doi.org/10.1016/j.neuron.2020.01.026",
+    "status": "reference_pointer_not_rechecked"
+  },
+  "RPT": {
+    "title": "Lamme (2006), Towards a true neural stance on consciousness",
+    "url": "https://doi.org/10.1016/j.tics.2006.09.001",
+    "status": "reference_pointer_not_rechecked"
+  },
+  "HOT": {
+    "title": "Brown, Lau and LeDoux (2019), Understanding the higher-order approach to consciousness",
+    "url": "https://doi.org/10.1016/j.tics.2019.06.009",
+    "status": "reference_pointer_not_rechecked"
+  },
+  "PCI": {
+    "title": "Casali et al. (2013), A theoretically based index of consciousness independent of sensory processing and behavior",
+    "url": "https://doi.org/10.1126/scitranslmed.3006294",
+    "status": "reference_pointer_not_rechecked"
+  },
+  "COGITATE": {
+    "title": "Cogitate Consortium (2025), Adversarial testing of global neuronal workspace and integrated information theories of consciousness",
+    "url": "https://doi.org/10.1038/s41586-025-08888-1",
+    "status": "reference_pointer_not_rechecked"
+  },
+  "AI-CONSCIOUSNESS": {
+    "title": "Butlin et al. (2023), Consciousness in Artificial Intelligence: Insights from the Science of Consciousness",
+    "url": "https://arxiv.org/abs/2308.08708",
+    "status": "reference_pointer_not_rechecked"
+  },
+  "SHORTTERM": {
+    "title": "Tsodyks and Markram (1997), The neural code between neocortical pyramidal neurons depends on neurotransmitter release probability",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/9012851/",
+    "status": "bibliographic_reference_checked_not_model_verified"
+  },
+  "DEGENERACY": {
+    "title": "Marder and Goaillard (2006), Variability, compensation and homeostasis in neuron and network function",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/16791145/",
+    "status": "bibliographic_reference_checked_not_model_verified"
+  },
+  "REPLAY": {
+    "title": "Ruminating on replay during the awake state (2024)",
+    "url": "https://www.nature.com/articles/s41583-024-00885-z",
+    "status": "bibliographic_reference_checked_not_model_verified"
+  },
+  "PREDICTIVE": {
+    "title": "Rao and Ballard (1999), Predictive coding in the visual cortex",
+    "url": "https://www.nature.com/articles/nn0199_79",
+    "status": "bibliographic_reference_checked_not_model_verified"
+  },
+  "BOTTLENECK": {
+    "title": "Tishby, Pereira and Bialek (1999), The information bottleneck method",
+    "url": "https://mlanthology.org/misc/1999/tishby1999misc-information/",
+    "status": "bibliographic_reference_checked_not_model_verified"
+  },
+  "AVALANCHES": {
+    "title": "Beggs and Plenz (2003), Neuronal avalanches in neocortical circuits",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/14657176/",
+    "status": "bibliographic_reference_checked_not_model_verified"
+  },
+  "CAUSALMACRO": {
+    "title": "Hoel et al. (2013), Quantifying causal emergence shows that macro can beat micro",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/24248356/",
+    "status": "bibliographic_reference_checked_not_model_verified"
+  },
+  "TRIPLET": {
+    "title": "Pfister and Gerstner (2006), Triplets of spikes in a model of spike timing-dependent plasticity",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/16988038/",
+    "status": "bibliographic_result_checked_not_full_text"
+  },
+  "MEMTRACE": {
+    "title": "Ganguli, Huh and Sompolinsky (2008), Memory traces in dynamical systems",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/19020074/",
+    "status": "bibliographic_result_checked_not_full_text"
+  },
+  "FEEDMEM": {
+    "title": "Goldman (2009), Memory without feedback in a neural network",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/19249281/",
+    "status": "bibliographic_result_checked_not_full_text"
+  },
+  "CAUSALSTATE": {
+    "title": "Shalizi and Crutchfield (2002), Information bottlenecks, causal states, and statistical relevance bases",
+    "url": "https://arxiv.org/abs/nlin/0006025",
+    "status": "bibliographic_result_checked_not_full_text"
+  },
+  "PREDINFO": {
+    "title": "Past-future information bottleneck in dynamical systems (2009)",
+    "url": "https://doi.org/10.1103/PhysRevE.79.041925",
+    "status": "bibliographic_result_checked_not_full_text"
+  },
+  "BALANCEDMEM": {
+    "title": "Balanced cortical microcircuitry for maintaining information in working memory (2013)",
+    "url": "https://www.nature.com/articles/nn.3492",
+    "status": "bibliographic_result_checked_not_full_text"
+  },
+  "CASCADE": {
+    "title": "Fusi, Drew & Abbott (2005), Cascade models of synaptically stored memories",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/15721245/",
+    "status": "bibliographic_result_checked_not_full_text"
+  },
+  "BOUNDED-SYNAPSES": {
+    "title": "Fusi & Abbott (2007), Limits on the memory storage capacity of bounded synapses",
+    "url": "https://www.nature.com/articles/nn1859",
+    "status": "bibliographic_result_checked_not_full_text"
+  },
+  "POLYCHRONY": {
+    "title": "Izhikevich (2006), Polychronization: computation with spikes",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/16378515/",
+    "status": "bibliographic_result_checked_not_full_text"
+  },
+  "TIME-CELLS": {
+    "title": "MacDonald et al. (2011), Hippocampal time cells bridge the gap in memory for discontiguous events",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/21867888/",
+    "status": "bibliographic_result_checked_not_full_text"
+  },
+  "CRITICAL-PERIOD": {
+    "title": "Hensch (2005), Critical period plasticity in local cortical circuits",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/16261181/",
+    "status": "bibliographic_result_checked_not_full_text"
+  },
+  "SLEEP-HOMEOSTASIS": {
+    "title": "Tononi & Cirelli (2014), Sleep and the price of plasticity",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/24411729/",
+    "status": "bibliographic_result_checked_not_full_text"
+  },
+  "PATH-INTEGRATION": {
+    "title": "Burak & Fiete (2009), Accurate path integration in continuous attractor network models of grid cells",
+    "url": "https://doi.org/10.1371/journal.pcbi.1000291",
+    "status": "bibliographic_result_checked_not_full_text"
+  },
+  "SUCCESSOR": {
+    "title": "Dayan (1993), Improving Generalization for Temporal Difference Learning: The Successor Representation",
+    "url": "https://ieeexplore.ieee.org/document/6795455/",
+    "status": "bibliographic_result_checked_not_full_text"
+  },
+  "SYNAPTIC-SAMPLING": {
+    "title": "Kappel et al. (2015), Network Plasticity as Bayesian Inference",
+    "url": "https://doi.org/10.1371/journal.pcbi.1004485",
+    "status": "bibliographic_result_checked_not_full_text"
+  },
+  "COMPENSATION": {
+    "title": "Marder & Goaillard (2006), Variability, compensation and homeostasis in neuron and network function",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/16791145/",
+    "status": "bibliographic_result_checked_not_full_text"
+  },
+  "SMALL-WORLD": {
+    "title": "Watts & Strogatz (1998), Collective dynamics of small-world networks",
+    "url": "https://doi.org/10.1038/30918",
+    "status": "bibliographic_result_checked_not_full_text"
+  },
+  "OJA": {
+    "title": "Oja (1982), Simplified neuron model as a principal component analyzer",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/7153672/",
+    "status": "bibliographic_reference_checked_not_full_formalization"
+  },
+  "MIXED-SELECTIVITY": {
+    "title": "Rigotti et al. (2013), The importance of mixed selectivity in complex cognitive tasks",
+    "url": "https://www.nature.com/articles/nature12160",
+    "status": "bibliographic_reference_checked_not_full_formalization"
+  },
+  "SYNAPTIC-WM": {
+    "title": "Mongillo, Barak & Tsodyks (2008), Synaptic theory of working memory",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/18339943/",
+    "status": "bibliographic_reference_checked_not_full_formalization"
+  },
+  "OSCILLATIONS": {
+    "title": "Buzsáki & Draguhn (2004), Neuronal oscillations in cortical networks",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/15218136/",
+    "status": "bibliographic_reference_checked_not_full_formalization"
+  },
+  "ANGLUIN": {
+    "title": "Angluin (1987), Learning regular sets from queries and counterexamples",
+    "url": "https://doi.org/10.1016/0890-5401(87)90052-6",
+    "status": "bibliographic_reference_checked_not_full_formalization"
+  },
+  "LINE-ATTRACTOR": {
+    "title": "Seung (1996), How the brain keeps the eyes still",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC24094/",
+    "status": "bibliographic_reference_checked_not_full_formalization"
+  },
+  "SPARSE-CODING": {
+    "title": "Olshausen & Field (1996), Emergence of simple-cell receptive field properties by learning a sparse code for natural images",
+    "url": "https://www.nature.com/articles/381607a0",
+    "status": "bibliographic_reference_checked_not_full_formalization"
+  },
+  "VOLTAGE-STDP": {
+    "title": "Clopath et al. (2010), Connectivity reflects coding: a model of voltage-based STDP with homeostasis",
+    "url": "https://www.nature.com/articles/nn.2479",
+    "status": "bibliographic_reference_checked_not_full_formalization"
+  },
+  "RELEASE-CODE": {
+    "title": "Tsodyks & Markram (1997), The neural code between neocortical pyramidal neurons depends on neurotransmitter release probability",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/9012851/",
+    "status": "bibliographic_reference_checked_v0.9_not_full_formalization"
+  },
+  "DISTAL-MODULATION": {
+    "title": "Izhikevich (2007), Solving the distal reward problem through linkage of STDP and dopamine signaling",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/17220510/",
+    "status": "bibliographic_reference_checked_v0.9_not_full_formalization"
+  },
+  "SPIKING-ICA": {
+    "title": "Savin, Joshi & Triesch (2010), Independent component analysis in spiking neurons",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/20421937/",
+    "status": "bibliographic_reference_checked_v0.9_not_full_formalization"
+  },
+  "EDGE-CIRCUITS": {
+    "title": "Legenstein & Maass (2007), Edge of chaos and prediction of computational performance for neural circuit models",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/17517489/",
+    "status": "bibliographic_reference_checked_v0.9_not_full_formalization"
+  },
+  "BOTTLENECK-ORIGINAL": {
+    "title": "Tishby, Pereira & Bialek (1999; preprint 2000), The information bottleneck method",
+    "url": "https://arxiv.org/abs/physics/0004057",
+    "status": "bibliographic_reference_checked_v0.9_not_full_formalization"
+  },
+  "LIQUID-STATE": {
+    "title": "Maass, Natschläger & Markram (2002), Real-time computing without stable states",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/12433288/",
+    "status": "bibliographic_reference_checked_not_full_formalization"
+  },
+  "NORMALIZATION": {
+    "title": "Carandini & Heeger (2012), Normalization as a canonical neural computation",
+    "url": "https://doi.org/10.1038/nrn3136",
+    "status": "bibliographic_reference_checked_not_full_formalization"
+  },
+  "DISINHIBITION": {
+    "title": "Letzkus et al. (2015), Disinhibition, a circuit mechanism for associative learning and memory",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/26494276/",
+    "status": "bibliographic_reference_checked_not_full_formalization"
+  },
+  "ADAPTIVE-CODE": {
+    "title": "Fairhall et al. (2001), Efficiency and ambiguity in an adaptive neural code",
+    "url": "https://www.nature.com/articles/35090500",
+    "status": "bibliographic_reference_checked_not_full_formalization"
+  }
+}

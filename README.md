@@ -26,31 +26,69 @@ unter `.lake/` und verändert keine Messdaten.
 Zum Nachvollziehen einzelner Sätze:
 
 ```bash
-lake env lean
-# in der REPL:
+lake env lean --stdin <<'LEAN'
+import NERVA.Learning.STDP
 #check NERVA.expectedUpdate_eq
 #print axioms NERVA.expectedUpdate_eq
+LEAN
 ```
+
+## Bibliotheksstruktur
+
+| Quellpfad | Import | Inhalt |
+| --- | --- | --- |
+| [`src/NERVA/`](src/NERVA/) | `NERVA` | Formale Regeln und Invarianten |
+| [`src/NERVAKnowledge/`](src/NERVAKnowledge/) | `NERVAKnowledge` | Beweise, die die Wissensbibliothek mit NERVA-Regeln verbinden |
+| [`knowledge/lean/`](knowledge/lean/) | `Knowledge` | Kompilierbare Fachmodule, ergänzt durch den [Katalog](knowledge/INDEX.md) |
+| [`research/lean/`](research/lean/) | `Research` | Forschungsmodelle, Ziele und Gegenbeispiele |
+| [`tests/lean/`](tests/lean/) | `lake test` | Beweistests |
+
+`import NERVA` lädt die gesamte Regelbibliothek. Für engere Importe gibt es
+`NERVA.Core`, `NERVA.Dynamics`, `NERVA.Learning` und `NERVA.Runtime`.
+Auch einzelne Module sind direkt importierbar, zum Beispiel
+`import NERVA.Learning.STDP`. Ältere Modulpfade wie `NERVA.STDP`
+werden weiter unterstützt.
+
+## Wissensbibliothek und Beweistests
+
+Die Sammlung unter [NERVA Knowledge](knowledge/README.md)
+verwendet die Mathlib-Abhängigkeit dieses Projekts. `import Knowledge` lädt die
+Module, die mit Lean und Mathlib 4.36.0 erfolgreich kompiliert wurden.
+`import NERVAKnowledge` stellt die Verbindung zur formalen NERVA-Gewichtsregel her.
+
+```bash
+lake build Knowledge:elabArts NERVAKnowledge:elabArts
+lake test
+```
+
+Die [Beispieltests](tests/lean/NERVAKnowledgeTests.lean) prüfen Gewichtsgrenzen
+für beliebige endliche Lernfolgen, den Effekt eines Nullschritts, die Erhaltung
+eines Nullgewichts unter der Wettbewerbsprojektion und positive Ereignisverzögerungen.
+Ein Gegenbeispiel prüft, wann dieselbe lokale Beobachtung für unterschiedliche
+Zielreaktionen nicht ausreicht.
+Weitere Eigenschaften lassen sich als `example` oder `theorem` ergänzen.
+Der Test prüft das Lean-Modell der Regeln. Rust-Arithmetik und Runtime benötigen
+eigene Tests oder einen formalen Refinement-Nachweis.
 
 ## Module
 
 | Modul | Rust-Gegenstück | Inhalt |
 | --- | --- | --- |
-| `NERVA.Basic` | `src/primitives/*`, `src/config/*` | Zeit, Polarität, Gewichtsmagnitude, Grenzwerte, Konfigurationsaxiome |
-| `NERVA.Decay` | `src/math/decay.rs` | `exp(-Δt/τ)`, LIF-Schritt, räumliche Dämpfung |
-| `NERVA.Dynamics` | `src/core/dynamics.rs` | Gleichgewicht, Membranfortschreibung, Schwelle, Refraktärzeit |
-| `NERVA.STDP` | `src/learning/pair_stdp.rs` | STDP-Kern, stetige Fenstermaske, maskierte Ratenkorrektur |
-| `NERVA.WeightUpdate` | `src/primitives/weight.rs`, `src/learning/bounds.rs`, `src/learning/weight_update.rs` | Beschneidung, Publikation mit Rest |
-| `NERVA.Utility` | `src/learning/utility.rs`, `src/development/pruning.rs` | Nutzbarkeitsgedächtnis, analytische Kreuzungszeit |
-| `NERVA.Homeostasis` | `src/learning/homeostasis.rs` | Zelluläre und strukturelle Wartung |
-| `NERVA.Competition` | `src/learning/competition.rs` | Eingehendes Budget, Wettbewerbsprojektion |
-| `NERVA.Events` | `src/runtime/scheduler.rs`, `src/runtime/simulation.rs` | Ereignisordnung, Kausalität, gleichzeitige Beiträge |
-| `NERVA.Improvements` | — | vier formalisierte Verbesserungsvorschläge |
+| `NERVA.Core.Basic` | `src/primitives/*`, `src/config/*` | Zeit, Polarität, Gewichtsmagnitude, Grenzwerte, Konfigurationsaxiome |
+| `NERVA.Dynamics.Decay` | `src/math/decay.rs` | `exp(-Δt/τ)`, LIF-Schritt, räumliche Dämpfung |
+| `NERVA.Dynamics.Membrane` | `src/core/dynamics.rs` | Gleichgewicht, Membranfortschreibung, Schwelle, Refraktärzeit |
+| `NERVA.Learning.STDP` | `src/learning/pair_stdp.rs` | STDP-Kern, stetige Fenstermaske, maskierte Ratenkorrektur |
+| `NERVA.Learning.WeightUpdate` | `src/primitives/weight.rs`, `src/learning/bounds.rs`, `src/learning/weight_update.rs` | Beschneidung, Publikation mit Rest |
+| `NERVA.Learning.Utility` | `src/learning/utility.rs`, `src/development/pruning.rs` | Nutzbarkeitsgedächtnis, analytische Kreuzungszeit |
+| `NERVA.Learning.Homeostasis` | `src/learning/homeostasis.rs` | Zelluläre und strukturelle Wartung |
+| `NERVA.Learning.Competition` | `src/learning/competition.rs` | Eingehendes Budget, Wettbewerbsprojektion |
+| `NERVA.Runtime.Events` | `src/runtime/scheduler.rs`, `src/runtime/simulation.rs` | Ereignisordnung, Kausalität, gleichzeitige Beiträge |
+| `NERVA.Learning.Improvements` | — | vier formalisierte Verbesserungsvorschläge |
 
 **Namenskonvention.** Die erste Spalte nennt die *Module* (die Dateien unter
-`NERVA/`). Die Deklarationen selbst liegen alle im *einen* Namespace `NERVA`.
-Ein Zitat wie `NERVA.STDP.expectedUpdate_eq` bedeutet daher: die Deklaration
-`expectedUpdate_eq` aus dem Modul `NERVA/STDP.lean`; der auflösbare
+`src/NERVA/`). Die Deklarationen selbst liegen alle im *einen* Namespace `NERVA`.
+Ein Zitat wie `NERVA.Learning.STDP.expectedUpdate_eq` bedeutet daher: die Deklaration
+`expectedUpdate_eq` aus dem Modul `src/NERVA/Learning/STDP.lean`; der auflösbare
 Lean-Name lautet `NERVA.expectedUpdate_eq`.
 
 ## Kurzfassung der Befunde
@@ -92,7 +130,7 @@ besitzt ein Netzwerk, das ausschließlich aus lokalen Regeln lernt?
 
 Die beiden Bereiche sind getrennt:
 
-| | Bibliotheksverifikation (`NERVA/`) | Forschungsbereich (`research/`) |
+| | Bibliotheksverifikation (`src/NERVA/`) | Forschungsbereich (`research/`) |
 |---|---|---|
 | Fragestellung | Ist die implementierte Regel richtig? | Welche Fähigkeiten sind möglich und notwendig? |
 | Gegenstand | feste Regeln (STDP, Homöostase, Wettbewerb) | Sollzustände G0–G7, mechanismusunabhängig |

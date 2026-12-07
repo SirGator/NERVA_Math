@@ -37,9 +37,9 @@ Diese Einschränkung ist Teil der Spezifikation (`SPEC.md` §12) und wird hier
 nicht verschwiegen.
 -/
 import Mathlib
-import NERVA.Basic
-import NERVA.Decay
-import NERVA.WeightUpdate
+import NERVA.Core.Basic
+import NERVA.Dynamics.Decay
+import NERVA.Learning.WeightUpdate
 import Research.Goals
 import Research.Model.TwoAssociation
 import Research.Model.SoftLanding

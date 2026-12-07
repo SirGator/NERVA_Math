@@ -29,8 +29,8 @@ Die übertragbaren Aussagen sind:
 * `soft_stability` — die Gewichte bleiben im Intervall `[0, wMax]`; das trägt G0.
 -/
 import Mathlib
-import NERVA.Basic
-import NERVA.WeightUpdate
+import NERVA.Core.Basic
+import NERVA.Learning.WeightUpdate
 import Research.Goals
 import Research.Model.TwoAssociation
 

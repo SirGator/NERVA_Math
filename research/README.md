@@ -81,7 +81,7 @@ veralten, ohne dass die Prüfung fehlschlägt.
 
 ## Beziehung zur Bibliotheksverifikation
 
-Die vorhandene Verifikation in [`../NERVA/`](../NERVA/) bleibt unverändert und
+Die vorhandene Verifikation in [`../src/NERVA/`](../src/NERVA/) bleibt unverändert und
 unabhängig. Sie prüft die *implementierten Regeln* der Rust-Bibliothek. Der
 Forschungsbereich prüft *funktionale Fähigkeiten* — und er ist ausdrücklich
 nicht an eine konkrete Implementierung gebunden.
@@ -146,12 +146,12 @@ Zitate in diesem Bereich verwenden daher die tatsächlichen Lean-Namen:
 
 Die Namen der produktiven Bibliothek liegen entsprechend im Namespace `NERVA`.
 Die Bibliotheksdokumente (`docs/LEAN.md`, `docs/bericht/`, `docs/fixes/`)
-zitieren sie *modulqualifiziert*, also `NERVA.STDP.expectedUpdate_eq`. Das ist
+zitieren sie *modulqualifiziert*, also `NERVA.Learning.STDP.expectedUpdate_eq`. Das ist
 kein Lean-Name, sondern eine Lesekonvention: `expectedUpdate_eq` ist die
-Deklaration aus dem Modul `NERVA/STDP.lean`; der tatsächliche Lean-Name lautet
-`NERVA.expectedUpdate_eq`. Dieselbe Regel gilt für `NERVA.WeightUpdate.softUpdate`
-(→ `NERVA.softUpdate`), `NERVA.Homeostasis.smoothGate` (→
-`NERVA.smoothGate`) und `NERVA.Competition.effectiveBudget` (→
+Deklaration aus dem Modul `src/NERVA/Learning/STDP.lean`; der tatsächliche Lean-Name lautet
+`NERVA.expectedUpdate_eq`. Dieselbe Regel gilt für `NERVA.Learning.WeightUpdate.softUpdate`
+(→ `NERVA.softUpdate`), `NERVA.Learning.Homeostasis.smoothGate` (→
+`NERVA.smoothGate`) und `NERVA.Learning.Competition.effectiveBudget` (→
 `NERVA.effectiveBudget`).
 
 ### Konvention für Codezitate

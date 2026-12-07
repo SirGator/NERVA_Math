@@ -38,7 +38,8 @@ lake update
 ./check.sh
 ```
 
-`check.sh` übersetzt alle Module, prüft das Vorkommen von `sorry` und `admit` und
+`check.sh` übersetzt die Regelbibliothek, die Wissensbibliothek und die Forschungsmodelle.
+Es führt die Beweistests aus, prüft das Vorkommen von `sorry` und `admit` und
 bricht beim ersten Fehler ab. Der Aufruf erzeugt Builddateien im Verzeichnis
 `.lake/` und verändert keine Messdaten. Die Prüfung ist unabhängig von
 [`./check.sh`](../../main/check.sh) des Rust-Projekts und läuft nicht mit diesem zusammen.
@@ -47,10 +48,11 @@ Zum Nachvollziehen einzelner Sätze:
 
 ```bash
 cd NERVA_lean
-lake env lean            # öffnet eine REPL mit allen Modulen
-# in der REPL:
+lake env lean --stdin <<'LEAN'
+import NERVA.Learning.STDP
 #check NERVA.expectedUpdate_eq
 #print axioms NERVA.expectedUpdate_eq
+LEAN
 ```
 
 `#print axioms` zeigt für jeden Satz nur `propext`, `Classical.choice` und
@@ -81,53 +83,57 @@ Weitere Festlegungen:
 
 ## Aufbau der Module
 
+Der produktive Bibliothekscode liegt unter [`src/NERVA/`](../src/NERVA/).
+Die Sammlermodule `NERVA.Core`, `NERVA.Dynamics`, `NERVA.Learning` und
+`NERVA.Runtime` erlauben gezielte Importe. `import NERVA` bündelt alle vier.
+
 ```mermaid
 flowchart TD
-    B[NERVA.Basic] --> D[NERVA.Decay]
-    D --> DY[NERVA.Dynamics]
-    D --> S[NERVA.STDP]
-    B --> W[NERVA.WeightUpdate]
-    D --> U[NERVA.Utility]
-    D --> H[NERVA.Homeostasis]
-    B --> C[NERVA.Competition]
-    B --> E[NERVA.Events]
-    S --> I[NERVA.Improvements]
+    B[NERVA.Core.Basic] --> D[NERVA.Dynamics.Decay]
+    D --> DY[NERVA.Dynamics.Membrane]
+    D --> S[NERVA.Learning.STDP]
+    B --> W[NERVA.Learning.WeightUpdate]
+    D --> U[NERVA.Learning.Utility]
+    D --> H[NERVA.Learning.Homeostasis]
+    B --> C[NERVA.Learning.Competition]
+    B --> E[NERVA.Runtime.Events]
+    S --> I[NERVA.Learning.Improvements]
     W --> I
 ```
 
 | Modul | Rust-Gegenstück | Inhalt |
 | --- | --- | --- |
-| `NERVA.Basic` | `src/primitives/*`, `src/config/*` | Zeit, Polarität, Gewichtsmagnitude, Grenzwerte, Konfigurationsaxiome |
-| `NERVA.Decay` | `src/math/decay.rs` | `exp(-Δt/τ)`, LIF-Schritt, räumliche Dämpfung |
-| `NERVA.Dynamics` | `src/core/dynamics.rs` | Gleichgewicht, Membranfortschreibung, Schwelle, Refraktärzeit |
-| `NERVA.STDP` | `src/learning/pair_stdp.rs` | STDP-Kern, stetige Fenstermaske, maskierte Ratenkorrektur und ihre Erwartungswertanalyse |
-| `NERVA.WeightUpdate` | `src/primitives/weight.rs`, `src/learning/bounds.rs`, `src/learning/weight_update.rs` | Beschneidung, Publikation mit Rest |
-| `NERVA.Utility` | `src/learning/utility.rs`, `src/development/pruning.rs` | Nutzbarkeitsgedächtnis, analytische Kreuzungszeit |
-| `NERVA.Homeostasis` | `src/learning/homeostasis.rs` | Zelluläre und strukturelle Wartung |
-| `NERVA.Competition` | `src/learning/competition.rs` | Eingehendes Budget, Wettbewerbsprojektion |
-| `NERVA.Events` | `src/runtime/scheduler.rs`, `src/runtime/simulation.rs` | Ereignisordnung, Kausalität, gleichzeitige Beiträge |
-| `NERVA.Improvements` | — | die Eigenschaften der umgesetzten Verbesserungen |
+| `NERVA.Core.Basic` | `src/primitives/*`, `src/config/*` | Zeit, Polarität, Gewichtsmagnitude, Grenzwerte, Konfigurationsaxiome |
+| `NERVA.Dynamics.Decay` | `src/math/decay.rs` | `exp(-Δt/τ)`, LIF-Schritt, räumliche Dämpfung |
+| `NERVA.Dynamics.Membrane` | `src/core/dynamics.rs` | Gleichgewicht, Membranfortschreibung, Schwelle, Refraktärzeit |
+| `NERVA.Learning.STDP` | `src/learning/pair_stdp.rs` | STDP-Kern, stetige Fenstermaske, maskierte Ratenkorrektur und ihre Erwartungswertanalyse |
+| `NERVA.Learning.WeightUpdate` | `src/primitives/weight.rs`, `src/learning/bounds.rs`, `src/learning/weight_update.rs` | Beschneidung, Publikation mit Rest |
+| `NERVA.Learning.Utility` | `src/learning/utility.rs`, `src/development/pruning.rs` | Nutzbarkeitsgedächtnis, analytische Kreuzungszeit |
+| `NERVA.Learning.Homeostasis` | `src/learning/homeostasis.rs` | Zelluläre und strukturelle Wartung |
+| `NERVA.Learning.Competition` | `src/learning/competition.rs` | Eingehendes Budget, Wettbewerbsprojektion |
+| `NERVA.Runtime.Events` | `src/runtime/scheduler.rs`, `src/runtime/simulation.rs` | Ereignisordnung, Kausalität, gleichzeitige Beiträge |
+| `NERVA.Learning.Improvements` | — | die Eigenschaften der umgesetzten Verbesserungen |
 
 **Namenskonvention.** Die erste Spalte nennt die *Module* (die Dateien unter
-`NERVA/`). Alle Deklarationen liegen im *einen* Namespace `NERVA`. Ein Zitat
-wie `NERVA.STDP.expectedUpdate_eq` bedeutet daher: die Deklaration
-`expectedUpdate_eq` aus dem Modul `NERVA/STDP.lean`; der auflösbare
+`src/NERVA/`). Alle Deklarationen liegen im *einen* Namespace `NERVA`. Ein Zitat
+wie `NERVA.Learning.STDP.expectedUpdate_eq` bedeutet daher: die Deklaration
+`expectedUpdate_eq` aus dem Modul `src/NERVA/Learning/STDP.lean`; der auflösbare
 Lean-Name lautet `NERVA.expectedUpdate_eq`. Die Modul-Präfixe in diesem
 Dokument sind Lesekonvention, keine Namespaces.
 
 Die Module bilden die **am 25.11.2026 umgesetzten** Regeln ab: die weiche Landung
-(`NERVA.WeightUpdate.softUpdate`), die stetige Fenstermaske
-(`NERVA.STDP.windowMaskReal`), die maskierte Ratenkorrektur
-(`NERVA.STDP.maskedRateCorrection`), das geglättete Homöstase-Gate
-(`NERVA.Homeostasis.smoothGate`) und das wirksame Wettbewerbsbudget
-(`NERVA.Competition.effectiveBudget`).
+(`NERVA.Learning.WeightUpdate.softUpdate`), die stetige Fenstermaske
+(`NERVA.Learning.STDP.windowMaskReal`), die maskierte Ratenkorrektur
+(`NERVA.Learning.STDP.maskedRateCorrection`), das geglättete Homöstase-Gate
+(`NERVA.Learning.Homeostasis.smoothGate`) und das wirksame Wettbewerbsbudget
+(`NERVA.Learning.Competition.effectiveBudget`).
 
 ## Theoremkatalog
 
 Die Angabe `Datei:Satz` verweist auf die Fundstelle im Quellcode. Alle Sätze sind
 vollständig bewiesen.
 
-### Grundlagen (`NERVA.Basic`)
+### Grundlagen (`NERVA.Core.Basic`)
 
 | Satz | Aussage | Rust-Bezug |
 | --- | --- | --- |
@@ -137,7 +143,7 @@ vollständig bewiesen.
 | `WeightBounds.clamp_mem` | Die Beschneidung landet im Intervall | `learning/bounds.rs` |
 | `WeightBounds.clamp_mono`, `clamp_idem` | Beschneidung ist monoton und idempotent | `learning/bounds.rs` |
 
-### Abklingen und LIF (`NERVA.Decay`, `NERVA.Dynamics`)
+### Abklingen und LIF (`NERVA.Dynamics.Decay`, `NERVA.Dynamics.Membrane`)
 
 | Satz | Aussage | Rust-Bezug |
 | --- | --- | --- |
@@ -154,7 +160,7 @@ vollständig bewiesen.
 | `applySpike_refractory`, `applySpike_no_refire` | nach einem Spike ist die Zelle gesperrt | `core/dynamics.rs` |
 | `applySpike_below_threshold` | nach Reset liegt das Potential unter der Schwelle | `core/dynamics.rs` |
 
-### Lernen (`NERVA.STDP`, `NERVA.WeightUpdate`, `NERVA.Utility`)
+### Lernen (`NERVA.Learning.STDP`, `NERVA.Learning.WeightUpdate`, `NERVA.Learning.Utility`)
 
 | Satz | Aussage | Rust-Bezug |
 | --- | --- | --- |
@@ -185,7 +191,7 @@ vollständig bewiesen.
 | `utilityAtReal_crossing` | **die analytische Kreuzungszeit ist exakt** | `development/pruning.rs::below_threshold_crossing` |
 | `crossingTime_pos`, `crossingTime_nonpos_of_le` | Lage der Kreuzungszeit relativ zur Evidenz | `development/pruning.rs` |
 
-### Homöostase, Wettbewerb, Ereignisse (`NERVA.Homeostasis`, `NERVA.Competition`, `NERVA.Events`)
+### Homöostase, Wettbewerb, Ereignisse (`NERVA.Learning.Homeostasis`, `NERVA.Learning.Competition`, `NERVA.Runtime.Events`)
 
 | Satz | Aussage | Rust-Bezug |
 | --- | --- | --- |
@@ -217,7 +223,7 @@ befunden beschreiben deshalb jeweils den **Zustand vor** der Korrektur.
 
 NERVA zog in `RateCorrection::expectation` den Wert
 `m = (λ/q)(1 - e^{-qW})` mit `q = λ + 1/τ` vom STDP-Kernel ab. Dieser Wert ist
-laut `NERVA.STDP.rateCorrection_eq_expected_kernel` der **ungewichtete**
+laut `NERVA.Learning.STDP.rateCorrection_eq_expected_kernel` der **ungewichtete**
 Erwartungswert des Kerns über das Fenster:
 
 ```
@@ -226,15 +232,15 @@ m = ∫₀^W λ·e^{-λt}·e^{-t/τ} dt
 
 Der *bedingte* Erwartungswert — bedingt auf „Partner im Fenster gefunden" — ist
 dagegen `m/P` mit der Partnerwahrscheinlichkeit `P = 1 - e^{-λW}`
-(`NERVA.STDP.poissonPartnerProbability`). Weil Ereignisse ohne Partner im Fenster
+(`NERVA.Learning.STDP.poissonPartnerProbability`). Weil Ereignisse ohne Partner im Fenster
 gar kein Update auslösen, ergibt sich für die erwartete Gewichtsänderung:
 
 ```
 E[Δw] = A·m·(1 - P) = A·m·e^{-λW} > 0
 ```
 
-Beweis: `NERVA.STDP.expectedUpdate_eq` und
-`NERVA.STDP.expectedUpdate_pos_of_pos`.
+Beweis: `NERVA.Learning.STDP.expectedUpdate_eq` und
+`NERVA.Learning.STDP.expectedUpdate_pos_of_pos`.
 
 **Folge:** Die gelernten Verbindungen wuchsen im Mittel auch dann, wenn die
 prä- und postsynaptischen Ereignisse unabhängig voneinander sind. Der Drift
@@ -242,20 +248,20 @@ verschwindet erst für ein unbegrenzt breites Fenster. Wer die Regel
 unverändert einsetzt, muss mit einem permanent positiven Bias rechnen.
 
 **Behoben:** Die Regel korrigiert inzwischen mit dem Erwartungswert genau des
-Kernels, den sie anwendet (`NERVA.STDP.maskedRateCorrection`,
-`NERVA.STDP.expectedUpdateMasked_eq_zero`).
+Kernels, den sie anwendet (`NERVA.Learning.STDP.maskedRateCorrection`,
+`NERVA.Learning.STDP.expectedUpdateMasked_eq_zero`).
 
 ### Befund 2: Die harte Beschneidung quantisiert den Lerndruck
 
 `WeightBounds::apply_delta` schnitt jeden Schritt jenseits der Grenze auf
 denselben Wert ab. Damit waren zwei verschiedene Lerndrücke nicht mehr
-unterscheidbar (`NERVA.WeightUpdate.applyDelta_quantizes`).
+unterscheidbar (`NERVA.Learning.WeightUpdate.applyDelta_quantizes`).
 
 **Folge:** Die Lernregel erfuhr nicht mehr, *wie stark* der Druck war. Ein
 gesättigtes Gewicht und ein weit überschießender Lernimpuls waren für die
 Regel gleichwertig; das Lernen „stößt" an der Grenze an, statt abzunehmen.
 
-**Behoben:** Die Landung ist weich (`NERVA.WeightUpdate.softUpdate`); die harte
+**Behoben:** Die Landung ist weich (`NERVA.Learning.WeightUpdate.softUpdate`); die harte
 Klemmung bleibt nur als Vergleichsmaßstab.
 
 ### Befund 3: Die Homöostase springt am Feuerratenziel
@@ -263,28 +269,28 @@ Klemmung bleibt nur als Vergleichsmaßstab.
 Lag der Eingang unter dem Ziel, griff in `LocalHomeostasis::maintain` die
 Überschussstrafe auf den intrinsischen Strom. Am Feuerratenziel war diese Strafe
 exakt `0`; für jede noch so kleine Überschreitung sprang sie auf `k·(i* - ī)`
-(`NERVA.Homeostasis.excessFiringPenalty_jump`).
+(`NERVA.Learning.Homeostasis.excessFiringPenalty_jump`).
 
 **Folge:** Die Wartungsrate war am Ziel unstetig. Eine Zelle, deren
 Feuerratenschätzung knapp über dem Ziel liegt, erhielt einen spürbar stärkeren
 Abschlag als eine Zelle, die exakt am Ziel liegt. Der lokale Zustand konnte
 dadurch springen.
 
-**Behoben:** Der Übergang ist geglättet (`NERVA.Homeostasis.smoothGate`). Der
+**Behoben:** Der Übergang ist geglättet (`NERVA.Learning.Homeostasis.smoothGate`). Der
 Schalter am *Eingangsziel* bleibt bewusst hart; er ist als solcher benannt.
 
 ### Befund 4: Der Wettbewerb belebt tote Synapsen wieder
 
 Überstieg das Budget die Kapazität der positiven Gewichte, verteilte
 `competition::project` den Überschuss **auch auf Gewichte `0`**. Der
-Rückfallanteil war strikt positiv (`NERVA.Competition.fallbackShare_pos`).
+Rückfallanteil war strikt positiv (`NERVA.Learning.Competition.fallbackShare_pos`).
 
 **Folge:** Eine Synapse, die durch Pruning oder Depression auf `0` gesetzt wurde,
 konnte durch den Wettbewerb wiedergewonnen werden. Das widersprach der
 Absicht der Regel, tote Verbindungen tot zu lassen.
 
 **Behoben:** Das wirksame Budget ist auf die Kapazität der positiven Gewichte
-begrenzt (`NERVA.Competition.effectiveBudget`); tote Synapsen bleiben tot.
+begrenzt (`NERVA.Learning.Competition.effectiveBudget`); tote Synapsen bleiben tot.
 
 ### Befund 5: Die Ratenkorrektur integriert einen anderen Kernel als die Regel anwendet
 
@@ -312,13 +318,13 @@ Zwei weitere Eigenschaften kamen hinzu:
   um Größenordnungen zu viel — aus einem Hintergrund, der entfernt werden
   sollte, wird eine künstliche Depression.
 * Die Regel wendet einen Kernel an, der **kleiner** ist als der bloße Kernel
-  (`NERVA.STDP.maskedKernelReal_le_kernel`). Die Korrektur auf Basis des bloßen
+  (`NERVA.Learning.STDP.maskedKernelReal_le_kernel`). Die Korrektur auf Basis des bloßen
   Kerns ist deshalb zu groß.
 
-Beweis: `NERVA.STDP.maskedKernelReal_le_kernel`,
-`NERVA.STDP.maskedRateCorrection_le_unmasked` (die Korrektur der Regel ist
+Beweis: `NERVA.Learning.STDP.maskedKernelReal_le_kernel`,
+`NERVA.Learning.STDP.maskedRateCorrection_le_unmasked` (die Korrektur der Regel ist
 höchstens so groß wie die frühere) und
-`NERVA.STDP.maskedRateCorrection_le_conditional` (die bedingte Korrektur ist noch
+`NERVA.Learning.STDP.maskedRateCorrection_le_conditional` (die bedingte Korrektur ist noch
 größer).
 
 **Folge:** Die optionale Ratenkorrektur (`configure_pair_rate_correction`) erzeugte
@@ -327,10 +333,10 @@ die normale STDP-Regel ist davon nicht betroffen, weil die Korrektur
 standardmäßig aus ist.
 
 **Behoben:** Die Korrektur integriert inzwischen den **maskierten** Kernel
-(`NERVA.STDP.maskedRateCorrection`, Rust: `masked_kernel_expectation`) und wird
+(`NERVA.Learning.STDP.maskedRateCorrection`, Rust: `masked_kernel_expectation`) und wird
 nicht mehr durch die Partnerwahrscheinlichkeit geteilt. Die erwartete
 Aktualisierung über den Hintergrund unabhängigen Feuern ist damit null
-(`NERVA.STDP.expectedUpdateMasked_eq_zero`).
+(`NERVA.Learning.STDP.expectedUpdateMasked_eq_zero`).
 
 ## Verbesserungen
 
@@ -438,7 +444,7 @@ Die Abgrenzung ist inhaltlich, nicht nur organisatorisch:
   sondern nicht ausdrückbar.
 * Der Forschungsbereich greift die Bibliothek auf: `Research.Model.SoftLanding`
   überträgt den ersten Meilenstein auf die weiche Landung aus
-  `NERVA.WeightUpdate`, `Research.NERVALink` stellt den formalen Anschluss an
+  `NERVA.Learning.WeightUpdate`, `Research.NERVALink` stellt den formalen Anschluss an
   `NERVA.decayFactor` her.
 
 Einstiegspunkt: [`../research/README.md`](../research/README.md).
