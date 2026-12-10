@@ -34,12 +34,12 @@
 
 meta:
   version: 1
-  theorem_total: 511          # 123 (Bibliothek) + 388 (Forschungsbereich)
-  research_theorems: 388
+  theorem_total: 516          # 123 (Bibliothek) + 393 (Forschungsbereich)
+  research_theorems: 393
   library_theorems: 123
   findings: 11
   note: >-
-    Von den 388 Sätzen des Forschungsbereichs sind 235 in der Wissenskarte
+    Von den 393 Sätzen des Forschungsbereichs sind 240 in der Wissenskarte
     katalogisiert. Die übrigen 153 werden als Hilfssätze (LEM) gezählt.
     Die Karte enthält 11 dokumentierte Forschungserkenntnisse (F-1 bis F-11)
     und 11 Mechanismen.
@@ -233,6 +233,10 @@ lemma_accounting:
     cited: 5
     helper: 0
   - module: "Research.Model.RecruitedRankedSlotCycle"
+    theorems: 5
+    cited: 5
+    helper: 0
+  - module: "Research.Model.PaddleBall"
     theorems: 5
     cited: 5
     helper: 0
@@ -4334,4 +4338,69 @@ entries:
     goals: [G5, G7]
     depends_on: [KM-329, KM-334]
     nerva: "Begrenzt die Wirkung selbst stark bestätigter Umleitungen."
+    status: proved
+
+  - id: KM-336
+    level: 4
+    category: LAW
+    title: "Die Schlägerbewegung respektiert die Feldgrenzen"
+    claim: "Die begrenzte Schlägermitte liegt nach jeder horizontalen Aktion im zulässigen Intervall."
+    lean: "Research.PaddleBall.paddle_step_bounds"
+    scope: "Ganzzahlige Schlägermitte und geordnete Feldgrenzen."
+    assumptions: []
+    goals: [G4, G5]
+    depends_on: []
+    nerva: "Spezifiziert den Motorport der Welt unabhängig vom neuronalen Ausgang."
+    status: proved
+
+  - id: KM-337
+    level: 4
+    category: LAW
+    title: "Ein gespiegelter Übertritt bleibt im Spielfeld"
+    claim: "Die Spiegelung eines Schritts, der höchstens eine Feldbreite über einen Rand reicht, landet im zulässigen Intervall."
+    lean: "Research.PaddleBall.reflection_bounds"
+    scope: "Ganzzahlige Position eines Balls nach einem Subschritt."
+    assumptions: []
+    goals: [G4, G5]
+    depends_on: []
+    nerva: "Spezifiziert die Gegenwirkung des sichtbaren Feldrands."
+    status: proved
+
+  - id: KM-338
+    level: 4
+    category: LAW
+    title: "Eine Rechtsaktion gewinnt Treffer genau im rechts hinzugekommenen Intervall"
+    claim: "Ein Ball wird erst nach Bewegung nach rechts abgefangen, wenn er im neuen Abdeckungsintervall und rechts der alten Kante liegt."
+    lean: "Research.PaddleBall.right_step_gains_iff"
+    scope: "Ein Kontakt derselben Ballbahn und eine effektive horizontale Aktion."
+    assumptions: []
+    goals: [G4, G5]
+    depends_on: [KM-336]
+    nerva: "Formuliert den kausalen Vergleich einer ausgeführten Rechtsaktion mit Stillhalten."
+    status: proved
+
+  - id: KM-339
+    level: 4
+    category: LAW
+    title: "Eine Linksaktion gewinnt Treffer genau im links hinzugekommenen Intervall"
+    claim: "Ein Ball wird erst nach Bewegung nach links abgefangen, wenn er im neuen Abdeckungsintervall und links der alten Kante liegt."
+    lean: "Research.PaddleBall.left_step_gains_iff"
+    scope: "Ein Kontakt derselben Ballbahn und eine effektive horizontale Aktion."
+    assumptions: []
+    goals: [G4, G5]
+    depends_on: [KM-336]
+    nerva: "Formuliert den gespiegelten kausalen Vergleich einer ausgeführten Linksaktion."
+    status: proved
+
+  - id: KM-340
+    level: 4
+    category: SUF
+    title: "Die langsamste Angabe erreicht die Schlägerebene innerhalb des Zeitbudgets"
+    claim: "Von der höchsten zulässigen Startposition mit der kleinsten abwärts gerichteten Geschwindigkeit sind höchstens 128 Subschritte bis zur Schlägerebene nötig."
+    lean: "Research.PaddleBall.first_contact_in_serve"
+    scope: "Konstante Vertikalbewegung während der ersten Abwärtsbahn der Versuchswelt."
+    assumptions: []
+    goals: [G4, G5]
+    depends_on: [KM-337]
+    nerva: "Begründet den Vergleich einer ersten Gelegenheit pro Angabe trotz abweichender Schlägeraktionen."
     status: proved

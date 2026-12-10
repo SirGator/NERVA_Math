@@ -2357,6 +2357,46 @@ Jeder Eintrag nennt:
 
 *NERVA:* Begrenzt die Wirkung selbst stark bestätigter Umleitungen.
 
+**KM-336 · LAW · Die Schlägerbewegung respektiert die Feldgrenzen**
+
+> Die begrenzte Schlägermitte liegt nach jeder horizontalen Aktion im zulässigen Intervall.
+
+*Lean:* `Research.PaddleBall.paddle_step_bounds` · *Geltung:* Ganzzahlige Schlägermitte und geordnete Feldgrenzen. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Spezifiziert den Motorport der Welt unabhängig vom neuronalen Ausgang.
+
+**KM-337 · LAW · Ein gespiegelter Übertritt bleibt im Spielfeld**
+
+> Die Spiegelung eines Schritts, der höchstens eine Feldbreite über einen Rand reicht, landet im zulässigen Intervall.
+
+*Lean:* `Research.PaddleBall.reflection_bounds` · *Geltung:* Ganzzahlige Position eines Balls nach einem Subschritt. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Spezifiziert die Gegenwirkung des sichtbaren Feldrands.
+
+**KM-338 · LAW · Eine Rechtsaktion gewinnt Treffer genau im rechts hinzugekommenen Intervall**
+
+> Ein Ball wird erst nach Bewegung nach rechts abgefangen, wenn er im neuen Abdeckungsintervall und rechts der alten Kante liegt.
+
+*Lean:* `Research.PaddleBall.right_step_gains_iff` · *Geltung:* Ein Kontakt derselben Ballbahn und eine effektive horizontale Aktion. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G5 kontinuierliches Lernen · *Hängt ab von:* KM-336 · *Status:* bewiesen
+
+*NERVA:* Formuliert den kausalen Vergleich einer ausgeführten Rechtsaktion mit Stillhalten.
+
+**KM-339 · LAW · Eine Linksaktion gewinnt Treffer genau im links hinzugekommenen Intervall**
+
+> Ein Ball wird erst nach Bewegung nach links abgefangen, wenn er im neuen Abdeckungsintervall und links der alten Kante liegt.
+
+*Lean:* `Research.PaddleBall.left_step_gains_iff` · *Geltung:* Ein Kontakt derselben Ballbahn und eine effektive horizontale Aktion. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G5 kontinuierliches Lernen · *Hängt ab von:* KM-336 · *Status:* bewiesen
+
+*NERVA:* Formuliert den gespiegelten kausalen Vergleich einer ausgeführten Linksaktion.
+
+**KM-340 · SUF · Die langsamste Angabe erreicht die Schlägerebene innerhalb des Zeitbudgets**
+
+> Von der höchsten zulässigen Startposition mit der kleinsten abwärts gerichteten Geschwindigkeit sind höchstens 128 Subschritte bis zur Schlägerebene nötig.
+
+*Lean:* `Research.PaddleBall.first_contact_in_serve` · *Geltung:* Konstante Vertikalbewegung während der ersten Abwärtsbahn der Versuchswelt. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G5 kontinuierliches Lernen · *Hängt ab von:* KM-337 · *Status:* bewiesen
+
+*NERVA:* Begründet den Vergleich einer ersten Gelegenheit pro Angabe trotz abweichender Schlägeraktionen.
+
 ### 5.5 Forschungserkenntnisse
 
 *Was ist möglich, was ist unmöglich, was ist notwendig?*

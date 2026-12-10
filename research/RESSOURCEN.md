@@ -33,6 +33,7 @@ beschreiben die Arbeitsaufteilung.
 | 10.12.2026, Beginn LR-0050 | 3 923 425 | 28 704 s | NERVA `aaf3241`, NERVA_Math `4993bd5`, NERVA_Modell `6d83a26` |
 | 10.12.2026, Beginn LR-0051 | 4 014 756 | 29 468 s | NERVA `ed15896`, NERVA_Math `860c645`, NERVA_Modell `77617c5` |
 | 10.12.2026, Beginn LR-0052 | 4 075 812 | 30 126 s | NERVA `491522a`, NERVA_Math `25672a9`, NERVA_Modell `4ca771d` |
+| 10.12.2026, Beginn LR-0053 | 4 221 805 | 31 059 s | NERVA `c36898f`, NERVA_Math `6967649`, NERVA_Modell `c68cae9` |
 
 | Repository | Git-Bereich am Stichtag | Commits |
 | --- | --- | ---: |
@@ -783,3 +784,32 @@ RSS bezeichnet den Spitzenwert eines Prozesses.
 Die Datensätze, Ressourcenprotokolle und Prüfsummen
 liegen lokal unter
 `NERVA_Modell/research/results/recruited_native_ranked_slot_cycle_ed68640256a6a83d/`.
+
+### Geschlossene Schläger-Ball-Welt
+
+[LR-0053](investigations/LR-0053.md) vergleicht 388,
+516 und 1.284 physische Zellen. Die Entwicklung
+umfasst 36, die Validierung 72 Läufe mit jeweils
+einer vollständigen deterministischen Wiederholung.
+Jeder Lauf enthält 40 Angaben mit je 48 Bildern
+und acht Physik-Subschritten pro Bild. Die
+Laufzeit der Rust-Runner umfasst die Paarbildung,
+Ausführung und Speicherung der Rohdatensätze.
+RSS ist der Spitzenwert eines Prozesses.
+
+| Phase | Wallclock-Zeit | CPU-Zeit | Max. Prozess-RSS |
+| --- | ---: | ---: | ---: |
+| 16 Pilotläufe einschließlich Erstbuild | 33,19 s | 104,41 s | 1.365,23 MiB |
+| Cargo-Release-Build der abschließenden Raster | 24,00 s | 97,90 s | 1.379,35 MiB |
+| Nativer Runner, Entwicklung inkl. Wiederholung | 84,28 s | 83,40 s | 276,11 MiB |
+| Nativer Runner, Validierung inkl. Wiederholung | 196,13 s | 169,35 s | 551,34 MiB |
+| Gezieltes Lean-Modul mit vorhandenem Build-Cache | 8,77 s | 13,59 s | 6.437,69 MiB |
+| Vollständige Lean-Prüfung mit vorhandenem Build-Cache | 24,25 s | 42,54 s | 6.470,20 MiB |
+
+Pro Trainings- und Prüfphase einer Angabefolge
+erfasst der Harness Bildfingerabdrücke,
+Pulsanzahlen und -latenzen sowie reale und
+gegenfaktische Kontakte. Rohdaten, Prüfskript,
+Quellen, Prüfsummen und Ressourcenprotokolle
+liegen lokal unter
+`NERVA_Modell/research/results/closed_loop_paddle_ball_3c4f97a97f53057e/`.

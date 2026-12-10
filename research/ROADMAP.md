@@ -154,35 +154,26 @@ werden abgewartet. Längere Präfixe, offene
 Reizreihenfolgen und Zyklen mit mehreren
 Engpässen bleiben Forschungsziele.
 
-### Nächster Umweltversuch · LR-0053
+### Geschlossene Umwelt · LR-0053
 
-Die vorhandene sensomotorische Bewegungswelt
-liefert ein Vorbild für Bild- und Motorports.
-Der nächste Versuch verwendet diese Schnittstellen
-in einer eigenen Schläger-Ball-Welt mit seitlich
-beweglichem Schläger, Wandreflexion und Kollision.
-NERVA erhält die laufenden Bilder. Die nativen
-Motorereignisse bewegen den Schläger und
-verändern spätere Bilder. Der Evaluator
-misst abgefangene Bälle, verpasste Bälle,
-Aktionslatenz und Ressourcenverbrauch.
-Trefferzahlen bleiben auf der Auswertungsebene.
+[LR-0053](investigations/LR-0053.md) koppelt laufende
+Pixelbilder, native Motorpulse und Ballphysik.
+Die Kontrolle am Kollisionsschritt belegt, dass
+die Aktionen die Flugbahn beeinflussen. Bei
+aktiver Plastizität bewegen sich die Schläger
+in allen drei Netzgrößen seltener. Der Vorteil gegenüber der eingefrorenen
+Kontrolle bei 516 Zellen erreicht die Trefferzahl
+von Stillhalten und Zufallsaktionen.
 
-Der erste Vergleich verwendet dieselben
-Startnetze und Ballstarts bei aktiver und
-eingefrorener Plastizität. Festes Stillhalten
-und zufällige Aktionen liefern getrennte
-Umweltbaselines. Zur Validierung werden
-Startwinkel und Geschwindigkeiten aus
-separaten Seeds gezogen. Zuerst wird geprüft,
-ob Motorereignisse die Flugbahn kausal
-beeinflussen und deterministisch wiederholbar
-sind. Danach wird geprüft, ob das laufende
-Lernen die Trefferquote auf zurückgehaltenen
-Verläufen verbessert. Eine räumlich komplexere
-Welt mit bewegten Zielen und Hindernissen
-folgt, sobald der Rückkopplungstest belastbar
-ist.
+Der nächste Vergleich trennt die Beiträge von
+STDP, Homöostase und Strukturentwicklung zur
+geringeren Motoraktivität. Ein anschließender
+Versuch kann die Vorhersage des sichtbaren
+Ballverlaufs und der Folgen eigener Aktionen
+aus ihrer zeitlichen Verknüpfung prüfen. Die
+Kollisionsergebnisse bleiben als unabhängige
+Auswertung erhalten. Die nächste räumliche
+Stufe ergänzt bewegte Ziele und Hindernisse.
 
 ---
 
