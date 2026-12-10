@@ -58,5 +58,6 @@ import Research.Model.RecruitedRecombination
 import Research.Model.RecruitedUniqueCover
 import Research.Model.RecruitedContextualCover
 import Research.Model.RecruitedContinualCover
+import Research.Model.RecruitedSaturatedCover
 import Research.Model.SoftLanding
 import Research.NERVALink

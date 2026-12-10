@@ -50,6 +50,7 @@ enthalten die formalen Aussagen und Beweise.
 | [`LR-0039`](LR-0039.md) | Rekombination überlappender Reize | G7 | `Research.Model.RecruitedUniqueCover` | Charakterisierung der eindeutigen irredundanten Abdeckung, G7-Zeuge und native Prüfung bis 256 Zellen. |
 | [`LR-0040`](LR-0040.md) | Kontextabhängige Rekombination | G7 | `Research.Model.RecruitedContextualCover` | Kontextbindung und Zeitfenster bewiesen, kausaler Abruf bis 352 Zellen. |
 | [`LR-0041`](LR-0041.md) | Rekombination bei laufender Plastizität | G5, G7 | `Research.Model.RecruitedContinualCover` | Fensterabschluss und Erhalt formalisiert, Erwerb und gleichzeitiger Abruf bis 352 Zellen. |
+| [`LR-0042`](LR-0042.md) | Selektives Umlernen bei vollem Pool | G5, G7 | `Research.Model.RecruitedSaturatedCover` | Reversibler Kontaktwechsel bei vollständiger Belegung und unveränderter Rekombination bis 368 Zellen. |
 
 ## Vorlage
 

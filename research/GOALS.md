@@ -410,6 +410,8 @@ Sinnesreize im selben gelernten Zustand zwischen verschiedenen
 Zerlegungen derselben Nutzquellen unterscheiden können.
 [LR-0041](investigations/LR-0041.md) verknüpft diesen Abruf
 mit dem Erwerb einer neuen Stütze im selben laufenden System.
+[LR-0042](investigations/LR-0042.md) zeigt den Erhalt dieses Abrufs
+beim bestätigten Austausch einer Quelle in einem vollständig belegten Pool.
 
 ## Meilenstein-Prädikate (SPEC §8)
 

@@ -119,6 +119,8 @@ die eindeutige Rekombination gelernter Reize mit gemeinsamer Quelle.
 als Auswahlkriterium für mehrere Zerlegungen derselben Nutzquellen.
 [LR-0041](investigations/LR-0041.md) prüft den Erwerb eines zusätzlichen
 Teilreizes bei weiter aktivem Rekombinationsabruf.
+[LR-0042](investigations/LR-0042.md) prüft den reversiblen
+Austausch einer Quelle bei vollständiger Belegung.
 
 ---
 
@@ -256,6 +258,8 @@ Annahmen über die Umwelt.
   bleibt während des Abrufs eingefroren.
   [LR-0041](investigations/LR-0041.md) erhält die freie Kapazität bei
   breiteren Reizen und prüft lokalen Strukturaufbau bei laufendem Abruf.
+  [LR-0042](investigations/LR-0042.md) bestätigt den Erhalt anderer
+  Rekombinationen während der Umschreibung eines belegten Platzes.
 
 ### M2.4 Kopplung G4 ∧ G6
 

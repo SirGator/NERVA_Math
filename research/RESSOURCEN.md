@@ -22,6 +22,7 @@ beschreiben die Arbeitsaufteilung.
 | 10.12.2026, Beginn LR-0039 | 2 853 686 | 19 749 s | NERVA `731585b`, NERVA_Math `987aeb7`, NERVA_Modell `8417c98` |
 | 10.12.2026, Beginn LR-0040 | 2 945 880 | 20 620 s | NERVA `c2f785c`, NERVA_Math `fce5818`, NERVA_Modell `5454923` |
 | 10.12.2026, Beginn LR-0041 | 3 093 665 | 21 575 s | NERVA `23fcbd9`, NERVA_Math `c121a77`, NERVA_Modell `26a6423` |
+| 10.12.2026, Beginn LR-0042 | 3 195 912 | 22 397 s | NERVA `d43c86c`, NERVA_Math `c11c7a0`, NERVA_Modell `c7c9bf5` |
 
 | Repository | Git-Bereich am Stichtag | Commits |
 | --- | --- | ---: |
@@ -455,3 +456,24 @@ Der abschließende Entwicklungsaufruf dauerte inklusive Build und
 Katalogisierung 40,26 s. Die Validierung verwendete dieselbe
 Binärdatei und dauerte 10,22 s. Die Prüfdaten liegen lokal unter
 `NERVA_Modell/research/results/recruited_native_continual_recombination_28dc5f3cf1ab64ce/`.
+
+### Selektives Umlernen bei voller Belegung
+
+[LR-0042](investigations/LR-0042.md) prüft Netze mit 23, 92 und
+368 physischen Zellen. Der Build `6c04654f9edd5125` führt
+je 18 Entwicklungs- und Validierungsläufe mit deterministischen
+Wiederholungen aus. Pro Netz sind bis zu 64 Verarbeitungsplätze
+und 64 Motorplätze gleichzeitig belegt.
+
+| Phase | Wallclock-Zeit | CPU-Zeit | Max. Prozess-RSS |
+| --- | ---: | ---: | ---: |
+| Cargo-Release-Build | 25,91 s | 74,72 s | 1.223,53 MiB |
+| Nativer Runner, Entwicklung | 11,66 s | 11,40 s | 30,22 MiB |
+| Nativer Runner, Validierung | 11,96 s | 11,62 s | 30,21 MiB |
+| Nativer Runner, Regression LR-0041 | 10,04 s | 9,78 s | 39,32 MiB |
+| Nativer Runner, Regression LR-0040 | 10,82 s | 10,58 s | 26,62 MiB |
+
+Der Entwicklungsaufruf dauerte inklusive Build und
+Katalogisierung 37,78 s. Die Validierung verwendete dieselbe
+Binärdatei und dauerte 12,16 s. Die Prüfdaten liegen lokal unter
+`NERVA_Modell/research/results/recruited_native_saturated_recombination_6c04654f9edd5125/`.

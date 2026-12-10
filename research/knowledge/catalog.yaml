@@ -34,12 +34,12 @@
 
 meta:
   version: 1
-  theorem_total: 452          # 123 (Bibliothek) + 329 (Forschungsbereich)
-  research_theorems: 329
+  theorem_total: 458          # 123 (Bibliothek) + 335 (Forschungsbereich)
+  research_theorems: 335
   library_theorems: 123
   findings: 11
   note: >-
-    Von den 329 Sätzen des Forschungsbereichs sind 176 in der Wissenskarte
+    Von den 335 Sätzen des Forschungsbereichs sind 182 in der Wissenskarte
     katalogisiert. Die übrigen 153 werden als Hilfssätze (LEM) gezählt.
     Die Karte enthält 11 dokumentierte Forschungserkenntnisse (F-1 bis F-11)
     und 11 Mechanismen.
@@ -191,6 +191,10 @@ lemma_accounting:
   - module: "Research.Model.RecruitedContinualCover"
     theorems: 5
     cited: 5
+    helper: 0
+  - module: "Research.Model.RecruitedSaturatedCover"
+    theorems: 6
+    cited: 6
     helper: 0
   - module: "Research.NERVALink"
     theorems: 8
@@ -3523,4 +3527,82 @@ entries:
     goals: [G5, G7]
     depends_on: [KM-269, KM-272, KM-274, KM-275]
     nerva: "Belegt eine kontrollierte Verbindung von kontinuierlichem Lernen und Rekombination."
+    status: proved
+
+  - id: KM-277
+    level: 4
+    category: LAW
+    title: "Ein Austausch erhält die Größe der Stütze"
+    claim: "Wenn bei zwei Stützen auf jeder Seite genau eine Quelle fehlt, besitzen beide dieselbe Anzahl an Quellen."
+    lean: "Research.RecruitedSaturatedCover.one_exchange_preserves_degree"
+    scope: "Endliche Quellmengen für einen belegten Platz."
+    assumptions: []
+    goals: [G5, G7]
+    depends_on: [KM-274]
+    nerva: "Begründet den Erhalt der Kontaktzahl bei Umschreibung eines belegten Platzes."
+    status: proved
+
+  - id: KM-278
+    level: 4
+    category: LAW
+    title: "Wiederholte übereinstimmende Fenster zählen weiter"
+    claim: "Ein Lauf gleichartiger Beobachtungen erhöht den lokalen Zähler genau um die Zahl dieser Fenster."
+    lean: "Research.RecruitedSaturatedCover.matching_windows_accumulate"
+    scope: "Ein abwesender Kontakt und eine feste alternative Quelle."
+    assumptions: []
+    goals: [G5]
+    depends_on: [KM-254]
+    nerva: "Bestimmt die Zahl koinzidenter Wiederholungen vor dem Austausch."
+    status: proved
+
+  - id: KM-279
+    level: 4
+    category: LAW
+    title: "Erneute alte Erfahrung löscht den Ausreißer"
+    claim: "Die Rückkehr des alten Reizes löscht die vorherige Evidenz. Zwei weitere übereinstimmende Fenster ergeben anschließend genau Evidenz zwei."
+    lean: "Research.RecruitedSaturatedCover.incumbent_resets_outlier"
+    scope: "Lokaler Zähler für einen Austausch und ein dazwischenliegendes unabhängiges Fenster."
+    assumptions: []
+    goals: [G5]
+    depends_on: [KM-278]
+    nerva: "Verhindert, dass eine durch den alten Reiz unterbrochene Folge vorzeitig einen Kontakt verdrängt."
+    status: proved
+
+  - id: KM-280
+    level: 4
+    category: SUF
+    title: "Wechsel und Rückwechsel bestimmen denselben Platz"
+    claim: "Der Wechsel und sein Rückwechsel wählen jeweils die eindeutige kontextgebundene Stütze und erhalten die drei anderen Plätze."
+    lean: "Research.RecruitedSaturatedCover.reversible_exchange_has_unique_slot"
+    scope: "Vier belegte Stützen, fünf Nutzquellen und zwei Präfixe."
+    assumptions: []
+    goals: [G5, G7]
+    depends_on: [KM-266, KM-277]
+    nerva: "Belegt die selektive Änderung und Wiederherstellung derselben lokalen Assoziation."
+    status: proved
+
+  - id: KM-281
+    level: 4
+    category: LAW
+    title: "Mehrdeutige Umschreibung bleibt aus"
+    claim: "Passen zwei belegte Stützen zum gleichen einstelligen Austausch, gibt der Selektor keinen Austausch zurück."
+    lean: "Research.RecruitedSaturatedCover.ambiguous_exchange_abstains"
+    scope: "Kontrollreiz in einem vollen reduzierten Pool."
+    assumptions: []
+    goals: [G5, G7]
+    depends_on: [KM-277, KM-280]
+    nerva: "Vermeidet die Verdrängung eines von zwei gleichberechtigten Gedächtnisplätzen."
+    status: proved
+
+  - id: KM-282
+    level: 4
+    category: SUF
+    title: "Andere Rekombinationen bleiben nach dem Austausch erhalten"
+    claim: "A behält seine beiden Antworten. B gibt beide passenden Teile für die neue Kombination aus und weist die ersetzte gemeinsame Eingabe ab."
+    lean: "Research.RecruitedSaturatedCover.replacement_preserves_other_joint_recall"
+    scope: "Ein bestätigter Austausch bei vier belegten Stützen."
+    assumptions: []
+    goals: [G5, G7]
+    depends_on: [KM-269, KM-275, KM-280]
+    nerva: "Prüft Abruf und Interferenzbegrenzung nach bestätigtem Umlernen."
     status: proved

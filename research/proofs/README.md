@@ -79,6 +79,7 @@ nachgerechnet.
 | `Research.Model.RecruitedUniqueCover` | Erzwungene Stützen, exakte Charakterisierung der eindeutigen Abdeckung und überlappender G7-Zeuge | `LR-0039` |
 | `Research.Model.RecruitedContextualCover` | Kontextbindung, Koinzidenz und kontextabhängige Abdeckung überlappender Eingaben | `LR-0040` |
 | `Research.Model.RecruitedContinualCover` | Speicherung nach Fensterschluss, Erhalt alter Stützen und kontextabhängige Auswahl bei Weiterlernen | `LR-0041` |
+| `Research.Model.RecruitedSaturatedCover` | Erhalt der Kontaktzahl, Bestätigung und reversible Rekombination bei vollem Pool | `LR-0042` |
 
 ## Satzregister
 

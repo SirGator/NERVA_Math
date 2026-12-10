@@ -26,7 +26,7 @@ Diese Karte trennt deshalb streng:
 
 | Frage | Beantwortet durch |
 |---|---|
-| **Was wissen wir?** | §5 — alle 232 katalogisierten Aussagen mit Geltungsbereich |
+| **Was wissen wir?** | §5 — alle 238 katalogisierten Aussagen mit Geltungsbereich |
 | **Woher wissen wir es?** | §5 (*Lean:*-Feld) — jeder Eintrag nennt den bewiesenen Satz |
 | **Unter welchen Bedingungen gilt es?** | §5 (*Geltung:*- und *Annahmen:*-Feld) |
 | **Was folgt daraus?** | §6 — die Abhängigkeitsketten von Definition zu Mechanismus |
@@ -57,11 +57,11 @@ eine eigene Frage und stützt sich auf die darunterliegende.
 | 1 | **Mathematische Grundlagen** | Was ist ein System, ein Zustand, ein Übergang, eine lokale Regel? | `Research.Framework` | 9 |
 | 2 | **Funktionale Sollzustände** | Was bedeutet Gedächtnis, Lernen, Vorhersage, Generalisierung? | `Research.Goals` | 18 |
 | 3 | **Allgemeine Systemgesetze** | Welche Eigenschaften folgen unabhängig von einer konkreten Implementierung? | `Research.Necessary`, `Research.Dependencies`, `Research.Counterexamples` | 23 |
-| 4 | **Mathematische Systemmodelle** | Wie verhalten sich konkrete Kombinationen von Regeln? | `Research.Model.*` | 156 |
+| 4 | **Mathematische Systemmodelle** | Wie verhalten sich konkrete Kombinationen von Regeln? | `Research.Model.*` | 162 |
 | 5 | **Forschungserkenntnisse** | Was ist möglich, was ist unmöglich, was ist notwendig? | — (dokumentarisch) | 11 |
 | 6 | **Neue Mechanismen** | Was müssen wir entwickeln, damit das System seine Ziele erreicht? | — (dokumentarisch) | 15 |
 
-**Summe: 232 Einträge.**
+**Summe: 238 Einträge.**
 
 Die Ebenen 5 und 6 haben bewusst kein eigenes Lean-Modul: sie sind Verdichtungen
 der Ebenen 1–4 zu benannten, referenzierbaren Aussagen. Ebene 5 verdichtet zu
@@ -83,12 +83,12 @@ und umgekehrt das, was eine neue Implementation erfüllen *muss*.
 Die Zahlen des Forschungsbereichs dürfen nicht miteinander verwechselt werden:
 
 ```text
- 452  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
+ 458  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
       ├── 123  in der Bibliotheksverifikation (NERVA/)
-      └── 329  im Forschungsbereich (research/lean/)
-              ├── 176  in der Wissenskarte zitierte Lean-Sätze
+      └── 335  im Forschungsbereich (research/lean/)
+              ├── 182  in der Wissenskarte zitierte Lean-Sätze
               └── 153  Hilfssätze (LEM)
- 232  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
+ 238  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
   11  Forschungserkenntnisse (F-1 … F-11)
   11  Mechanismen (M-1 … M-11)
 ```
@@ -138,7 +138,8 @@ Lean-Quellen und gleicht sie mit dem Katalog ab.
 | `Research.Model.RecruitedUniqueCover` | 7 | 7 | 0 |
 | `Research.Model.RecruitedContextualCover` | 6 | 6 | 0 |
 | `Research.Model.RecruitedContinualCover` | 5 | 5 | 0 |
-| **Summe** | **329** | **176** | **153** |
+| `Research.Model.RecruitedSaturatedCover` | 6 | 6 | 0 |
+| **Summe** | **335** | **182** | **153** |
 
 ---
 
@@ -179,7 +180,7 @@ Damit die Karte keine neuen trivialen Aussagen aufnimmt, gilt je Kategorie:
 
 ## 5 Die Einträge Ebene für Ebene
 
-Die folgenden Abschnitte listen alle 232 Einträge. Die Reihenfolge innerhalb einer
+Die folgenden Abschnitte listen alle 238 Einträge. Die Reihenfolge innerhalb einer
 Ebene ist thematisch, nicht alphabetisch; die Ebene selbst ist die
 Gliederung, weil sie den Erkenntnisstand von unten nach oben abbildet.
 
@@ -1874,6 +1875,54 @@ Jeder Eintrag nennt:
 *Lean:* `Research.RecruitedContinualCover.live_context_acquisition_and_preservation` · *Geltung:* Zwei Kontexte, drei ursprüngliche Stützen und ein freier Platz. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G7 Rekombination · *Hängt ab von:* KM-269, KM-272, KM-274, KM-275 · *Status:* bewiesen
 
 *NERVA:* Belegt eine kontrollierte Verbindung von kontinuierlichem Lernen und Rekombination.
+
+**KM-277 · LAW · Ein Austausch erhält die Größe der Stütze**
+
+> Wenn bei zwei Stützen auf jeder Seite genau eine Quelle fehlt, besitzen beide dieselbe Anzahl an Quellen.
+
+*Lean:* `Research.RecruitedSaturatedCover.one_exchange_preserves_degree` · *Geltung:* Endliche Quellmengen für einen belegten Platz. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G7 Rekombination · *Hängt ab von:* KM-274 · *Status:* bewiesen
+
+*NERVA:* Begründet den Erhalt der Kontaktzahl bei Umschreibung eines belegten Platzes.
+
+**KM-278 · LAW · Wiederholte übereinstimmende Fenster zählen weiter**
+
+> Ein Lauf gleichartiger Beobachtungen erhöht den lokalen Zähler genau um die Zahl dieser Fenster.
+
+*Lean:* `Research.RecruitedSaturatedCover.matching_windows_accumulate` · *Geltung:* Ein abwesender Kontakt und eine feste alternative Quelle. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen · *Hängt ab von:* KM-254 · *Status:* bewiesen
+
+*NERVA:* Bestimmt die Zahl koinzidenter Wiederholungen vor dem Austausch.
+
+**KM-279 · LAW · Erneute alte Erfahrung löscht den Ausreißer**
+
+> Die Rückkehr des alten Reizes löscht die vorherige Evidenz. Zwei weitere übereinstimmende Fenster ergeben anschließend genau Evidenz zwei.
+
+*Lean:* `Research.RecruitedSaturatedCover.incumbent_resets_outlier` · *Geltung:* Lokaler Zähler für einen Austausch und ein dazwischenliegendes unabhängiges Fenster. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen · *Hängt ab von:* KM-278 · *Status:* bewiesen
+
+*NERVA:* Verhindert, dass eine durch den alten Reiz unterbrochene Folge vorzeitig einen Kontakt verdrängt.
+
+**KM-280 · SUF · Wechsel und Rückwechsel bestimmen denselben Platz**
+
+> Der Wechsel und sein Rückwechsel wählen jeweils die eindeutige kontextgebundene Stütze und erhalten die drei anderen Plätze.
+
+*Lean:* `Research.RecruitedSaturatedCover.reversible_exchange_has_unique_slot` · *Geltung:* Vier belegte Stützen, fünf Nutzquellen und zwei Präfixe. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G7 Rekombination · *Hängt ab von:* KM-266, KM-277 · *Status:* bewiesen
+
+*NERVA:* Belegt die selektive Änderung und Wiederherstellung derselben lokalen Assoziation.
+
+**KM-281 · LAW · Mehrdeutige Umschreibung bleibt aus**
+
+> Passen zwei belegte Stützen zum gleichen einstelligen Austausch, gibt der Selektor keinen Austausch zurück.
+
+*Lean:* `Research.RecruitedSaturatedCover.ambiguous_exchange_abstains` · *Geltung:* Kontrollreiz in einem vollen reduzierten Pool. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G7 Rekombination · *Hängt ab von:* KM-277, KM-280 · *Status:* bewiesen
+
+*NERVA:* Vermeidet die Verdrängung eines von zwei gleichberechtigten Gedächtnisplätzen.
+
+**KM-282 · SUF · Andere Rekombinationen bleiben nach dem Austausch erhalten**
+
+> A behält seine beiden Antworten. B gibt beide passenden Teile für die neue Kombination aus und weist die ersetzte gemeinsame Eingabe ab.
+
+*Lean:* `Research.RecruitedSaturatedCover.replacement_preserves_other_joint_recall` · *Geltung:* Ein bestätigter Austausch bei vier belegten Stützen. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G7 Rekombination · *Hängt ab von:* KM-269, KM-275, KM-280 · *Status:* bewiesen
+
+*NERVA:* Prüft Abruf und Interferenzbegrenzung nach bestätigtem Umlernen.
 
 ### 5.5 Forschungserkenntnisse
 
