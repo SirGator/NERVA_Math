@@ -281,6 +281,8 @@ zulässig.
 vier unterschiedliche Folgen im selben gelernten Modell mit
 `G4 s 1 4` und exakter Vorhersage nach zwei Kontextreizen.
 Ein ungezeigter Zeitversatz liefert zusätzlich `G6 s 4`.
+Bei denselben vier Kontextfolgen bestätigt [LR-0037](investigations/LR-0037.md)
+die native Vorhersage mit lokal gebildeten Afferenzen.
 
 ## G5 — Kontinuierliches Lernen
 

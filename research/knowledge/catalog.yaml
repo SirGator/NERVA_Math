@@ -34,15 +34,15 @@
 
 meta:
   version: 1
-  theorem_total: 423          # 123 (Bibliothek) + 300 (Forschungsbereich)
-  research_theorems: 300
+  theorem_total: 428          # 123 (Bibliothek) + 305 (Forschungsbereich)
+  research_theorems: 305
   library_theorems: 123
   findings: 11
   note: >-
-    Von den 300 Sätzen des Forschungsbereichs sind 147 in der Wissenskarte
+    Von den 305 Sätzen des Forschungsbereichs sind 152 in der Wissenskarte
     katalogisiert. Die übrigen 153 werden als Hilfssätze (LEM) gezählt.
     Die Karte enthält 11 dokumentierte Forschungserkenntnisse (F-1 bis F-11)
-    und 9 offene Mechanismen.
+    und 10 Mechanismen.
 
 # Rechnerische Herkunft der Zahlen in `lemma_accounting`:
 #   je Modul alle `theorem`/`lemma`-Deklarationen zählen und diejenigen
@@ -171,6 +171,10 @@ lemma_accounting:
   - module: "Research.Model.RecruitedContextPrediction"
     theorems: 7
     cited: 7
+    helper: 0
+  - module: "Research.Model.RecruitedForecastGrowth"
+    theorems: 5
+    cited: 5
     helper: 0
   - module: "Research.NERVALink"
     theorems: 8
@@ -3098,4 +3102,83 @@ entries:
     goals: [G1, G4, G6]
     depends_on: [KM-244]
     nerva: "Belegt die formale Kopplung von Vorhersage und Generalisierung."
+    status: proved
+
+  - id: KM-246
+    level: 4
+    category: LAW
+    title: "Quellzeitindex entspricht der strikten Bestätigung"
+    claim: "Das geschlossene Intervall im Quellzeitindex erfasst genau die Impulse, deren verzögerte Ankunft im strikten Bestätigungsfenster liegt."
+    lean: "Research.RecruitedForecastGrowth.source_range_iff_confirmation"
+    scope: "Ganzzahlige Zeit, Verzögerung kleiner als Beobachtungszeit und Fenster von mindestens zwei Zeitschritten."
+    assumptions: []
+    goals: [G4, G6]
+    depends_on: [KM-223, KM-224]
+    nerva: "Erlaubt lokal bestätigte Bildung auch vor der Existenz des betreffenden Kontakts."
+    status: proved
+
+  - id: KM-247
+    level: 4
+    category: SUF
+    title: "Einfügen erhält die Kontaktquote"
+    claim: "Eine neue Quelle wird bei freier Quote als einzelner Kontakt eingetragen. Die Quote bleibt erfüllt."
+    lean: "Research.RecruitedForecastGrowth.single_admission_preserves_quota"
+    scope: "Endliche Menge vorhandener Quellen an einem Ziel für dieselbe Verzögerung."
+    assumptions: []
+    goals: [G4, G6]
+    depends_on: []
+    nerva: "Legt die lokale Prüfvorschrift beim Einfügen fest."
+    status: proved
+
+  - id: KM-248
+    level: 4
+    category: LAW
+    title: "Wiederholte Einfügung erhält die Quote"
+    claim: "Eine Folge von Quellauswahlen wahrt die Quote, wenn die Ausgangsmenge die Quote wahrt."
+    lean: "Research.RecruitedForecastGrowth.repeated_admission_preserves_quota"
+    scope: "Endliche Liste von Quellereignissen und feste Quote."
+    assumptions: []
+    goals: [G4, G6]
+    depends_on: [KM-247]
+    nerva: "Begrenzt die Anzahl der gespeicherten Kandidaten während weiteren Lernens."
+    status: proved
+
+  - id: KM-249
+    level: 4
+    category: SUF
+    title: "Kontaktbudget wächst linear in der Zielzahl"
+    claim: "Die Anzahl der Kandidaten ist höchstens Zielzahl mal Anzahl der Verzögerungen mal Quote je Ziel und Verzögerung."
+    lean: "Research.RecruitedForecastGrowth.candidate_contact_budget"
+    scope: "Endliche Ziel- und Verzögerungsmengen sowie dieselbe lokale Obergrenze."
+    assumptions: []
+    goals: [G4, G6]
+    depends_on: [KM-248]
+    nerva: "Gibt eine strukturelle Obergrenze für die dünn besetzte Vorhersageschicht."
+    status: proved
+
+  - id: KM-250
+    level: 4
+    category: LAW
+    title: "Unbestätigte Nullgewichte bleiben null"
+    claim: "Aus Gewicht null ergibt jede Anzahl aufeinanderfolgender unbestätigter Ankünfte wieder Gewicht null."
+    lean: "Research.RecruitedForecastGrowth.only_unconfirmed_keeps_zero"
+    scope: "Reelle weiche Gewichtsänderung mit unterer Schranke null."
+    assumptions: []
+    goals: [G4, G6]
+    depends_on: [KM-226]
+    nerva: "Erklärt, warum vorab angelegte Kandidaten ohne Bestätigung keine positive Vorhersage tragen."
+    status: proved
+
+  - id: KM-251
+    level: 6
+    category: MEC
+    title: "Lokal bestätigte Bildung verzögerter Afferenzen"
+    claim: "Eine lokale Beobachtung erlaubt die Bildung zeitlich passender Afferenzen bei freier Kontaktquote."
+    lean: "Research.RecruitedForecastGrowth.source_range_iff_confirmation"
+    scope: "Ein Beobachtungspfad je Ziel, begrenzter Quellzeitindex und feste Leitungsverzögerungen."
+    assumptions: []
+    goals: [G4, G6]
+    depends_on: [KM-246, KM-249]
+    mechanism: "M-10"
+    nerva: "Bildet die Kandidaten im nativen Netz aus lokalen Ereignissen. Die Gewichte lernen aus späteren realen Ankünften."
     status: proved

@@ -36,6 +36,7 @@ notwendige Bedingung benannt ist, die er erfüllen soll.
 | M-7 | **strukturelle Kanalentstehung/-entfernung** | R7, alle | der Rahmen erlaubt es, ist aber nicht untersucht | offen (`ROADMAP.md` M3.2) |
 | M-8 | **dauerhafte Erhaltung** | G2, G5 | die Depressionsdruck-Akkumulation ist im TAM unvermeidbar (`Research.Tam.tam_no_durable_retention_A`) | **offen** — Kandidat aus `LR-0011` (`ROADMAP.md` M1.5) |
 | M-9 | **kanalgetrennte postsynaptische Ziele** | G3, G5 | `Locality` impliziert keine Kanalunabhängigkeit (`Research.Tam.locality_not_sufficient`) | **offen** — Kandidat aus `LR-0012` (`ROADMAP.md` M1.4) |
+| M-10 | **Lokal bestätigte Afferenzbildung** | G4, G6, R7 | Die verzögerte Kandidatenankunft muss im lokalen Bestätigungsfenster vor der Beobachtung liegen. Eine feste lokale Quote begrenzt die Struktur. | **umgesetzt und für vier Kontextfolgen geprüft**. [LR-0037](../investigations/LR-0037.md) |
 
 ## Anforderungen an einen Mechanismus-Vorschlag
 

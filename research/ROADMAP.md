@@ -108,6 +108,9 @@ eine Grenze bei konkurrierenden überlappenden Stützen.
 [LR-0036](investigations/LR-0036.md) prüft kontextabhängige Vorhersage
 in vier Folgen und beweist ihre Kopplung mit zeitlicher
 Generalisierung im reduzierten Modell.
+[LR-0037](investigations/LR-0037.md) ersetzt die dichte Anlage der
+Vorhersagekandidaten durch lokal bestätigte Afferenzbildung
+und prüft getrennte Vorhersagegruppen auf der CPU bis 300.000 Zellen.
 
 ---
 
@@ -273,6 +276,11 @@ Annahmen über die Umwelt.
   Aktivierung, Kanalentfernung bei anhaltender Inaktivität.
 * **Ergebnis:** Erweiterung von `Research.Framework` um eine
   `Structure`-Schnittstelle und eine Spezifikation der strukturellen Regeln.
+* **Zwischenergebnis:** [LR-0037](investigations/LR-0037.md) beweist
+  das Kontaktbudget der zeitlich bestätigten Formation. Native
+  Läufe prüfen Afferenzbildung für die Kontextfolgen und die
+  Skalierung der Vorhersagestufe. Der Ersatz veralteter Kontakte
+  bei neuem Lernen und der vollständige Strukturabgleich bleiben offen.
 * **Achtung:** Der Rahmen darf nur so erweitert werden, dass die bereits
   bewiesenen Sätze erhalten bleiben.
 

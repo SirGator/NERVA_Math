@@ -74,6 +74,7 @@ nachgerechnet.
 | `Research.Model.RecruitedGeneralization` | Native Hamming-Marge, Abdeckung im Pool und konstruktiver G6-Teilreizzeuge | `LR-0034` |
 | `Research.Model.RecruitedRecombination` | Disjunkte Abdeckung, Einzelsieger-Schranke, überlappendes Gegenbeispiel und konstruktiver G7-Zeuge | `LR-0035` |
 | `Research.Model.RecruitedContextPrediction` | Eingangsgrenze, Verzögerungsausrichtung, vier kontextabhängige G4-Zeugen und G4 ∧ G6 | `LR-0036` |
+| `Research.Model.RecruitedForecastGrowth` | Exakter Quellzeitbereich, beschränkte Afferenzbildung und lineares Kontaktbudget | `LR-0037` |
 
 ## Satzregister
 

@@ -17,6 +17,7 @@ beschreiben die Arbeitsaufteilung.
 | 10.12.2026, Beginn LR-0034 | 1 871 494 | 14 748 s | NERVA `246e640`, NERVA_Math `9469e00`, NERVA_Modell `d336075` |
 | 10.12.2026, Beginn LR-0035 | 2 378 138 | 15 826 s | NERVA `8523fc2`, NERVA_Math `80f3c8d`, NERVA_Modell `b8ff4a3` |
 | 10.12.2026, Beginn LR-0036 | 2 527 232 | 16 832 s | NERVA `3358e43`, NERVA_Math `65d6b58`, NERVA_Modell `d384508` |
+| 10.12.2026, Beginn LR-0037 | 2 639 047 | 17 713 s | NERVA `3358e43`, NERVA_Math `490d39d`, NERVA_Modell `142890a` |
 
 | Repository | Git-Bereich am Stichtag | Commits |
 | --- | --- | ---: |
@@ -297,3 +298,40 @@ Der Entwicklungsaufruf dauerte inklusive Build und Katalogisierung
 und dauerte 16,99 s. Das lokale Archiv enthält die Messdateien,
 die Rohdaten sowie die Quellen des abschließenden Builds unter
 `NERVA_Modell/research/results/recruited_native_context_prediction_7faa5f4a0d672b80/`.
+
+### Lokal bestätigte Formation bis 300.000 Zellen
+
+Build `8b709c4e0723350c` umfasst 18 Entwicklungs- und
+18 Validierungsläufe im vollständigen Sensor-Motor-Modell bis
+1.280 Zellen. Der erste Entwicklungsaufruf endete beim
+13. Lauf durch einen Zeitstempelkonflikt. Die zwölf zuvor
+abgeschlossenen Rohdatensätze sind mit dem Fehlerprotokoll
+archiviert. [Versuchsbericht LR-0037](investigations/LR-0037.md)
+
+| Phase | Wallclock-Zeit | CPU-Zeit | Max. Prozess-RSS |
+| --- | ---: | ---: | ---: |
+| Cargo-Build des abschließenden Rasters | 18,18 s | 66,20 s | 1.121,54 MiB |
+| Nativer Runner, Entwicklung | 11,57 s | 10,67 s | 19,88 MiB |
+| Nativer Runner, Validierung | 11,78 s | 10,88 s | 19,88 MiB |
+| Nativer Runner, 12 gepaarte dichte Vergleichsläufe | 14,54 s | 12,93 s | 22,12 MiB |
+| Nativer Runner, 18 frühere Kontextvorhersageläufe | 15,88 s | 14,77 s | 22,88 MiB |
+| Nativer Runner, 20 frühere Läufe zur Vorhersageanpassung | 1,28 s | 1,03 s | 19,88 MiB |
+
+Der separate CPU-Lasttest stimuliert Motorzellen in getrennten
+16-Zellen-Gruppen direkt. Die folgende Prozessmessung stammt aus
+`/usr/bin/time -v` und umfasst den Netzzustand, Training und
+Abfrage. Interne Phasenzeiten sind in den CSV-Dateien separat
+protokolliert und weichen von der externen Prozesszeit ab.
+
+| Zellen | Seed | Wallclock-Zeit | CPU-Zeit | Max. Prozess-RSS | Korrekte Vorhersagen |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 100.000 | 42 | 14,63 s | 15,56 s | 166,93 MiB | 25.000 / 25.000 |
+| 300.000 | 42 | 65,87 s | 65,57 s | 495,32 MiB | 75.000 / 75.000 |
+| 300.000 | 1.337 | 72,81 s | 72,10 s | 496,15 MiB | 75.000 / 75.000 |
+
+Beide 300.000-Zellen-Läufe verarbeiteten je 10.462.500
+Trainingsereignisse und 750.000 Probeereignisse. Je Lauf
+entstanden 225.000 verzögerte Afferenzen. Die
+Speicherspitzen, Binärhashes und exakten Ereigniszähler
+liegen im lokalen Archiv
+`NERVA_Modell/research/results/recruited_native_context_growth_8b709c4e0723350c/`.

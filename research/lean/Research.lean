@@ -51,6 +51,7 @@ import Research.Model.RecruitedLateLearning
 import Research.Model.RecruitedForecast
 import Research.Model.RecruitedForecastAdaptation
 import Research.Model.RecruitedContextPrediction
+import Research.Model.RecruitedForecastGrowth
 import Research.Model.RecruitedGeneralization
 import Research.Model.RecruitedRecombination
 import Research.Model.SoftLanding

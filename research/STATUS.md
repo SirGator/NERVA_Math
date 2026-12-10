@@ -1,7 +1,7 @@
 # STATUS — Der aktuelle Forschungsstand
 
 Dieser Bericht dokumentiert die Grundlagenforschung bis `LR-0012` und die
-referenzgestützte Entwicklungsphase bis `LR-0036`. Der ursprüngliche
+referenzgestützte Entwicklungsphase bis `LR-0037`. Der ursprüngliche
 Rust-Abgleich bezieht sich auf `main/NERVA/` (Git-Stand `455a1e4`).
 Die neueren Versuchsberichte nennen die jeweils geprüften Versionen.
 
@@ -11,8 +11,8 @@ Die neueren Versuchsberichte nennen die jeweils geprüften Versionen.
 
 > **Zur Wissenskarte.** Dieses Dokument zählt Beweise. Die Frage *was davon
 > eine Erkenntnis ist* beantwortet [`KNOWLEDGE_MAP.md`](KNOWLEDGE_MAP.md):
-> dort sind die 300 Sätze des Forschungsbereichs auf 201 katalogisierte
-> Aussagen, 11 Forschungserkenntnisse und 9 Mechanismen verdichtet — die
+> dort sind die 305 Sätze des Forschungsbereichs auf 207 katalogisierte
+> Aussagen, 11 Forschungserkenntnisse und 10 Mechanismen verdichtet — die
 > 153 Hilfssätze sind darin gezählt, nicht einzeln geführt.
 
 ## Referenzgestützte Entwicklungsphase
@@ -41,6 +41,7 @@ Die neueren Versuchsberichte nennen die jeweils geprüften Versionen.
 - [LR-0034](investigations/LR-0034.md) liefert einen konstruktiven G6-Zeugen für einen ungezeigten Teilreiz. Im 256-Zellen-Netz erhält die Poolabdeckung alle 756 zeitlich variierten Abfragen im Fenster und weist pro Seed 3.906 Abfragen mit untrainierten Paaren ab.
 - [LR-0035](investigations/LR-0035.md) liefert einen G7-Zeugen für disjunkte Reize. Bei 256 Zellen rufen beide beteiligten Pools pro Seed alle 992 ungezeigten Kombinationen mit exakt zwei Motorantworten ab und weisen alle 992 unvollständigen Kombinationen ab.
 - [LR-0036](investigations/LR-0036.md) beweist G4 und G6 am selben reduzierten System. Im nativen Netz bis 320 Zellen treffen beide lokalen Verzögerungspfade pro Seed alle zwölf Vorhersageabfragen 75 bis 150 µs vor dem Termin des Folgereizes.
+- [LR-0037](investigations/LR-0037.md) bildet die Verzögerungspfade aus lokalen Beobachtungen. Das vollständige Sensor-Motor-Modell lernt bis 1.280 Zellen vier Kontextfolgen mit zwölf neuen Kandidaten. Der direkte CPU-Vorhersagetest erreicht bei 300.000 Zellen je Seed 75.000 korrekte Antworten.
 - Der [räumliche CPU-Lasttest](RESSOURCEN.md#räumliche-cpu-netze-bis-300000-zellen) verarbeitet mit 300.000 Zellen und aktiver Strukturentwicklung in beiden optimierten Läufen 11.676.484 Ereignisse. Der Wechselversuch für gelernte Vorhersagen läuft in einer kleineren Topologie.
 
 ## 1. Bewiesene Eigenschaften

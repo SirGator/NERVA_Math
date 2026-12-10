@@ -66,7 +66,7 @@ eine eigene Frage und stützt sich auf die darunterliegende.
 Die Ebenen 5 und 6 haben bewusst kein eigenes Lean-Modul: sie sind Verdichtungen
 der Ebenen 1–4 zu benannten, referenzierbaren Aussagen. Ebene 5 verdichtet zu
 *Erkenntnissen* (`F-1` … `F-11`, siehe `research/findings/`), Ebene 6 zu
-*Mechanismen* (`M-1` … `M-9`, siehe `research/mechanisms/`).
+*Mechanismen* (`M-1` … `M-10`, siehe `research/mechanisms/`).
 
 ### Warum die Ebene 3 wichtig ist
 
@@ -83,14 +83,14 @@ und umgekehrt das, was eine neue Implementation erfüllen *muss*.
 Die Zahlen des Forschungsbereichs dürfen nicht miteinander verwechselt werden:
 
 ```text
- 423  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
+ 428  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
       ├── 123  in der Bibliotheksverifikation (NERVA/)
-      └── 300  im Forschungsbereich (research/lean/)
-              ├── 147  in der Wissenskarte zitierte Lean-Sätze
+      └── 305  im Forschungsbereich (research/lean/)
+              ├── 152  in der Wissenskarte zitierte Lean-Sätze
               └── 153  Hilfssätze (LEM)
- 201  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
+ 207  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
   11  Forschungserkenntnisse (F-1 … F-11)
-   9  Mechanismen (M-1 … M-9)
+  10  Mechanismen (M-1 … M-10)
 ```
 
 Die 153 Hilfssätze tragen katalogisierte Aussagen. Die Prüfung
@@ -133,7 +133,8 @@ Lean-Quellen und gleicht sie mit dem Katalog ab.
 | `Research.Model.RecruitedRecombination` | 5 | 5 | 0 |
 | `Research.NERVALink` | 8 | 3 | 5 |
 | `Research.Model.RecruitedContextPrediction` | 7 | 7 | 0 |
-| **Summe** | **300** | **147** | **153** |
+| `Research.Model.RecruitedForecastGrowth` | 5 | 5 | 0 |
+| **Summe** | **305** | **152** | **153** |
 
 ---
 
@@ -1638,6 +1639,46 @@ Jeder Eintrag nennt:
 
 *NERVA:* Belegt die formale Kopplung von Vorhersage und Generalisierung.
 
+**KM-246 · LAW · Quellzeitindex entspricht der strikten Bestätigung**
+
+> Das geschlossene Intervall im Quellzeitindex erfasst genau die Impulse, deren verzögerte Ankunft im strikten Bestätigungsfenster liegt.
+
+*Lean:* `Research.RecruitedForecastGrowth.source_range_iff_confirmation` · *Geltung:* Ganzzahlige Zeit, Verzögerung kleiner als Beobachtungszeit und Fenster von mindestens zwei Zeitschritten. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G6 Generalisierung · *Hängt ab von:* KM-223, KM-224 · *Status:* bewiesen
+
+*NERVA:* Erlaubt lokal bestätigte Bildung auch vor der Existenz des betreffenden Kontakts.
+
+**KM-247 · SUF · Einfügen erhält die Kontaktquote**
+
+> Eine neue Quelle wird bei freier Quote als einzelner Kontakt eingetragen. Die Quote bleibt erfüllt.
+
+*Lean:* `Research.RecruitedForecastGrowth.single_admission_preserves_quota` · *Geltung:* Endliche Menge vorhandener Quellen an einem Ziel für dieselbe Verzögerung. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G6 Generalisierung · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Legt die lokale Prüfvorschrift beim Einfügen fest.
+
+**KM-248 · LAW · Wiederholte Einfügung erhält die Quote**
+
+> Eine Folge von Quellauswahlen wahrt die Quote, wenn die Ausgangsmenge die Quote wahrt.
+
+*Lean:* `Research.RecruitedForecastGrowth.repeated_admission_preserves_quota` · *Geltung:* Endliche Liste von Quellereignissen und feste Quote. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G6 Generalisierung · *Hängt ab von:* KM-247 · *Status:* bewiesen
+
+*NERVA:* Begrenzt die Anzahl der gespeicherten Kandidaten während weiteren Lernens.
+
+**KM-249 · SUF · Kontaktbudget wächst linear in der Zielzahl**
+
+> Die Anzahl der Kandidaten ist höchstens Zielzahl mal Anzahl der Verzögerungen mal Quote je Ziel und Verzögerung.
+
+*Lean:* `Research.RecruitedForecastGrowth.candidate_contact_budget` · *Geltung:* Endliche Ziel- und Verzögerungsmengen sowie dieselbe lokale Obergrenze. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G6 Generalisierung · *Hängt ab von:* KM-248 · *Status:* bewiesen
+
+*NERVA:* Gibt eine strukturelle Obergrenze für die dünn besetzte Vorhersageschicht.
+
+**KM-250 · LAW · Unbestätigte Nullgewichte bleiben null**
+
+> Aus Gewicht null ergibt jede Anzahl aufeinanderfolgender unbestätigter Ankünfte wieder Gewicht null.
+
+*Lean:* `Research.RecruitedForecastGrowth.only_unconfirmed_keeps_zero` · *Geltung:* Reelle weiche Gewichtsänderung mit unterer Schranke null. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G6 Generalisierung · *Hängt ab von:* KM-226 · *Status:* bewiesen
+
+*NERVA:* Erklärt, warum vorab angelegte Kandidaten ohne Bestätigung keine positive Vorhersage tragen.
+
 ### 5.5 Forschungserkenntnisse
 
 *Was ist möglich, was ist unmöglich, was ist notwendig?*
@@ -1845,6 +1886,14 @@ Jeder Eintrag nennt:
 *Geltung:* Unbewiesen; folgt aus der Analyse von `LR-0007`. · *Annahmen:* — · *Ziele:* G6 Generalisierung · *Hängt ab von:* KM-040, KM-124 · *Status:* offen
 
 *NERVA:* Die entscheidende offene Frage für G6 (ROADMAP M2.2).
+
+**KM-251 · MEC · Lokal bestätigte Bildung verzögerter Afferenzen**
+
+> Eine lokale Beobachtung erlaubt die Bildung zeitlich passender Afferenzen bei freier Kontaktquote.
+
+*Lean:* `Research.RecruitedForecastGrowth.source_range_iff_confirmation` · *Geltung:* Ein Beobachtungspfad je Ziel, begrenzter Quellzeitindex und feste Leitungsverzögerungen. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G6 Generalisierung · *Hängt ab von:* KM-246, KM-249 · *Mechanismus:* `M-10` · *Status:* bewiesen
+
+*NERVA:* Bildet die Kandidaten im nativen Netz aus lokalen Ereignissen. Die Gewichte lernen aus späteren realen Ankünften.
 
 <!-- END: generierter Teil -->
 ---
