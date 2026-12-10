@@ -34,12 +34,12 @@
 
 meta:
   version: 1
-  theorem_total: 486          # 123 (Bibliothek) + 363 (Forschungsbereich)
-  research_theorems: 363
+  theorem_total: 491          # 123 (Bibliothek) + 368 (Forschungsbereich)
+  research_theorems: 368
   library_theorems: 123
   findings: 11
   note: >-
-    Von den 363 Sätzen des Forschungsbereichs sind 210 in der Wissenskarte
+    Von den 368 Sätzen des Forschungsbereichs sind 215 in der Wissenskarte
     katalogisiert. Die übrigen 153 werden als Hilfssätze (LEM) gezählt.
     Die Karte enthält 11 dokumentierte Forschungserkenntnisse (F-1 bis F-11)
     und 11 Mechanismen.
@@ -213,6 +213,10 @@ lemma_accounting:
     cited: 5
     helper: 0
   - module: "Research.Model.RecruitedRelayCycle"
+    theorems: 5
+    cited: 5
+    helper: 0
+  - module: "Research.Model.RecruitedRelayFeedback"
     theorems: 5
     cited: 5
     helper: 0
@@ -3989,4 +3993,69 @@ entries:
     goals: [G5, G7]
     depends_on: [KM-301]
     nerva: "Erfasst im Zählmodell die Unabhängigkeit der Buchung nach Kandidatendomänen."
+    status: proved
+
+  - id: KM-311
+    level: 4
+    category: LAW
+    title: "Zwei unterschwellige Eingänge lösen gemeinsam den lokalen Marker aus"
+    claim: "Liegt die Summe zweier Beiträge über der Schwelle oder genau darauf, während jeder einzeln unterschwellig bleibt, benötigt der Marker beide Ankünfte."
+    lean: "Research.RecruitedRelayFeedback.marker_iff_coincidence"
+    scope: "Summation zweier Beiträge am selben Zeitpunkt bei positiver Schwelle."
+    assumptions: []
+    goals: [G4, G5]
+    depends_on: [KM-298]
+    nerva: "Prüft die getrennte Notwendigkeit des Nachbarspikes und des lokalen Takts."
+    status: proved
+
+  - id: KM-312
+    level: 4
+    category: SUF
+    title: "Die nachgeschaltete Marker-Afferenz kann den Kandidaten bestätigen"
+    claim: "Liegt die Summe aus Markerversatz und Beobachtungslaufzeit strikt zwischen null und Fensterbreite, fällt die Beobachtung in das gültige Bestätigungsfenster."
+    lean: "Research.RecruitedRelayFeedback.marker_arrival_confirmed"
+    scope: "Ganzzahlige Zeitstempel im lokalen Kandidatenfenster."
+    assumptions: []
+    goals: [G4, G5]
+    depends_on: [KM-298, KM-311]
+    nerva: "Bindet den nativen Markerzeitpunkt an die anschließende Laufzeit der Beobachtungsafferenz."
+    status: proved
+
+  - id: KM-313
+    level: 4
+    category: NEC
+    title: "Eine zu späte Beobachtung liefert in diesem Fenster keine Evidenz"
+    claim: "Ab dem Fensterrand fällt die nachgeschaltete Beobachtung außerhalb des offenen Bestätigungsintervalls."
+    lean: "Research.RecruitedRelayFeedback.delayed_observation_beyond_window"
+    scope: "Ganzzahlige Zeitstempel mit striktem Fensterschluss."
+    assumptions: []
+    goals: [G4, G5]
+    depends_on: [KM-298, KM-312]
+    nerva: "Bestimmt die zeitliche Grenze der lokalen Rückkopplungswirkung."
+    status: proved
+
+  - id: KM-314
+    level: 4
+    category: LAW
+    title: "Die gleiche Eingabe kann nach dem Lernen einen anderen Nachbarvorschlag auslösen"
+    claim: "Wenn bei gleicher Eingabe zwei Senderzustände verschiedene Relais ausgeben, unterscheiden sich die von ihnen bestätigten Zielvorschläge auch beim Empfänger."
+    lean: "Research.RecruitedRelayFeedback.sender_change_changes_proposal"
+    scope: "Bindungsprojektion einer vollständig bestätigten und kapazitätsgültigen Permutation."
+    assumptions: []
+    goals: [G4, G5, G7]
+    depends_on: [KM-308, KM-311]
+    nerva: "Trennt die feste externe Präfixfolge vom beobachteten gelernten Zustand des Nachbarn."
+    status: proved
+
+  - id: KM-315
+    level: 4
+    category: SUF
+    title: "Die Richtung der Unterbrechung trennt beide Lernphasen"
+    claim: "Bei beiden intakten Richtungen rotiert jede Domäne. Eine Unterbrechung des Hinwegs lässt beide Zuordnungen bestehen, eine Unterbrechung des Rückwegs lässt nur die zweite Domäne rotieren."
+    lean: "Research.RecruitedRelayFeedback.paired_ablation_separates_directions"
+    scope: "Zwei nacheinander bestätigte Permutationen bei gemeinsamem Anfangszustand und fester Präfixfolge."
+    assumptions: []
+    goals: [G5, G7]
+    depends_on: [KM-308, KM-314]
+    nerva: "Erfasst die Vorhersage für beide gerichteten Unterbrechungen des nativen Versuchs."
     status: proved

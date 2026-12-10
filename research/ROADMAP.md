@@ -132,9 +132,13 @@ Tausch voller Relaisplätze, sobald jede beteiligte Bindung
 durch eigene Fenster bestätigt ist.
 [LR-0047](investigations/LR-0047.md) prüft dies für drei
 Relais mit demselben Nutzreiz sowie mit gestaffelten
-Bestätigungen im CPU-Ring. Überlappende Lernzyklen mit
-gemeinsam belegten Zielen und längere Präfixe sind
-weitere Forschungsfälle.
+Bestätigungen im CPU-Ring.
+[LR-0048](investigations/LR-0048.md) speist die gelernten
+Relaisantworten in die lokale Bestätigung der
+Nachbardomäne zurück und trennt beide Wirkungsrichtungen
+durch Unterbrechung. Ungetaktete Wechsel, überlappende
+Lernzyklen mit gemeinsam belegten Zielen und längere
+Präfixe sind weitere Forschungsfälle.
 
 ---
 

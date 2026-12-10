@@ -28,6 +28,7 @@ beschreiben die Arbeitsaufteilung.
 | 10.12.2026, Beginn LR-0045 | 3 435 773 | 24 706 s | NERVA `75080da`, NERVA_Math `5e49dae`, NERVA_Modell `574acc4` |
 | 10.12.2026, Beginn LR-0046 | 3 520 357 | 25 500 s | NERVA `0be42df`, NERVA_Math `d53fc3e`, NERVA_Modell `13e3805` |
 | 10.12.2026, Beginn LR-0047 | 3 674 831 | 26 386 s | NERVA `be18272`, NERVA_Math `d63f584`, NERVA_Modell `1e4b7e3` |
+| 10.12.2026, Beginn LR-0048 | 3 774 364 | 27 266 s | NERVA `c6e27e2`, NERVA_Math `9780580`, NERVA_Modell `5c0a041` |
 
 | Repository | Git-Bereich am Stichtag | Commits |
 | --- | --- | ---: |
@@ -632,3 +633,31 @@ Die Messungen der CPU-Laufzeit vergleichen einzelne
 Ausführungen auf demselben Rechner. Die Prüfdaten für
 Harness und Ring liegen lokal im gemeinsamen Archiv
 `NERVA_Modell/research/results/recruited_native_relay_cycle_c4a700b2707955d4/`.
+
+### Rückgekoppeltes Lernen in Domänenpaaren
+
+[LR-0048](investigations/LR-0048.md) prüft 52, 208
+und 416 Zellen. Das abschließende Entwicklungsraster
+und die Validierung umfassen je 24 Läufe und eine
+deterministische Wiederholung pro Lauf. Im ersten
+Vorlauf wurden 18 Läufe wiederholt. Das abschließende
+Raster enthält zusätzlich die gezielte Unterbrechung
+des lokalen Takteingangs.
+
+| Phase | Wallclock-Zeit | CPU-Zeit | Max. Prozess-RSS |
+| --- | ---: | ---: | ---: |
+| Cargo-Release-Build, Vorlauf | 26,98 s | 114,13 s | 1.301,23 MiB |
+| Nativer Runner, Vorlauf | 18,43 s | 18,07 s | 27,55 MiB |
+| Cargo-Release-Build des abschließenden Rasters | 27,91 s | 111,16 s | 1.279,71 MiB |
+| Nativer Runner, Entwicklung | 26,01 s | 25,57 s | 34,23 MiB |
+| Nativer Runner, Validierung | 23,61 s | 23,20 s | 33,80 MiB |
+| Nativer Runner, Regression LR-0047 | 21,38 s | 21,16 s | 34,32 MiB |
+| Bibliothekstests mit allen Features | 4,42 s | 6,25 s | 474,57 MiB |
+| Modell-Harness-Tests | 12,98 s | 23,86 s | 1.035,78 MiB |
+| Lean-Prüfung mit vorhandenem Build-Cache | 25,32 s | 44,71 s | 6.458,34 MiB |
+
+Der abschließende Entwicklungsaufruf dauerte inklusive
+Build und Katalogisierung 54,16 s. Die Validierung mit
+derselben Binärdatei dauerte insgesamt 23,86 s. Die
+Prüfdaten liegen lokal unter
+`NERVA_Modell/research/results/recruited_native_relay_feedback_418cddc3796da607/`.

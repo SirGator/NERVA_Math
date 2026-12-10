@@ -1,7 +1,7 @@
 # STATUS — Der aktuelle Forschungsstand
 
 Dieser Bericht dokumentiert die Grundlagenforschung bis `LR-0012` und die
-referenzgestützte Entwicklungsphase bis `LR-0047`. Der ursprüngliche
+referenzgestützte Entwicklungsphase bis `LR-0048`. Der ursprüngliche
 Rust-Abgleich bezieht sich auf `main/NERVA/` (Git-Stand `455a1e4`).
 Die neueren Versuchsberichte nennen die jeweils geprüften Versionen.
 
@@ -11,7 +11,7 @@ Die neueren Versuchsberichte nennen die jeweils geprüften Versionen.
 
 > **Zur Wissenskarte.** Dieses Dokument zählt Beweise. Die Frage *was davon
 > eine Erkenntnis ist* beantwortet [`KNOWLEDGE_MAP.md`](KNOWLEDGE_MAP.md):
-> dort stehen 266 Katalogeinträge, darunter 210 der 363 Sätze des
+> dort stehen 271 Katalogeinträge, darunter 215 der 368 Sätze des
 > Forschungsbereichs. Die Karte dokumentiert 11 Forschungserkenntnisse und
 > 11 Mechanismen und zählt 153 Hilfssätze.
 
@@ -52,6 +52,7 @@ Die neueren Versuchsberichte nennen die jeweils geprüften Versionen.
 - [LR-0045](investigations/LR-0045.md) verhindert die doppelte Relaisbindung beim laufenden Abruf. Bei 352 Zellen gelingen pro Validierungsseed alle 96 gemeinsamen Abrufe sowie 16 Umleitungen und 16 Rückwechsel.
 - [LR-0046](investigations/LR-0046.md) tauscht zwei voll belegte Relaisplätze bei gleicher Laufzeit. Bei 352 Zellen gelingen pro Validierungsseed 16 Hin- und 16 Rücktausche, 64 gemeinsame Abrufe sowie der Erhalt aller 64 Teilreizpfade.
 - [LR-0047](investigations/LR-0047.md) prüft den vollständigen Zyklus dreier belegter Relais. Bei 352 Zellen gelingen pro Validierungsseed 16 Hin- und Rückrotationen mit 96 korrekten Abrufen und 48 erhaltenen Pfaden. Ein separater CPU-Ring mit 312.000 Zellen bestätigt pro Seed 24.000 Hin- und 24.000 Rückrotationen und 216.000 korrekte Nachbarempfänge.
+- [LR-0048](investigations/LR-0048.md) zeigt rückgekoppeltes Umlernen bei gleichbleibender Präfixfolge auf dem Rückweg. Bei 416 Zellen gelingen pro Validierungsseed acht Rotationen je Richtung, 48 aktive Abrufe und der Erhalt aller 48 nachgelagerten Pfade. Drei gerichtete Unterbrechungen prüfen die Kausalität.
 - Der [räumliche CPU-Lasttest](RESSOURCEN.md#räumliche-cpu-netze-bis-300000-zellen) verarbeitet mit 300.000 Zellen und aktiver Strukturentwicklung in beiden optimierten Läufen 11.676.484 Ereignisse. Der Wechselversuch für gelernte Vorhersagen läuft in einer kleineren Topologie.
 
 ## 1. Bewiesene Eigenschaften

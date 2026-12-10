@@ -26,7 +26,7 @@ Diese Karte trennt deshalb streng:
 
 | Frage | Beantwortet durch |
 |---|---|
-| **Was wissen wir?** | §5 — alle 266 katalogisierten Aussagen mit Geltungsbereich |
+| **Was wissen wir?** | §5 — alle 271 katalogisierten Aussagen mit Geltungsbereich |
 | **Woher wissen wir es?** | §5 (*Lean:*-Feld) — jeder Eintrag nennt den bewiesenen Satz |
 | **Unter welchen Bedingungen gilt es?** | §5 (*Geltung:*- und *Annahmen:*-Feld) |
 | **Was folgt daraus?** | §6 — die Abhängigkeitsketten von Definition zu Mechanismus |
@@ -57,11 +57,11 @@ eine eigene Frage und stützt sich auf die darunterliegende.
 | 1 | **Mathematische Grundlagen** | Was ist ein System, ein Zustand, ein Übergang, eine lokale Regel? | `Research.Framework` | 9 |
 | 2 | **Funktionale Sollzustände** | Was bedeutet Gedächtnis, Lernen, Vorhersage, Generalisierung? | `Research.Goals` | 18 |
 | 3 | **Allgemeine Systemgesetze** | Welche Eigenschaften folgen unabhängig von einer konkreten Implementierung? | `Research.Necessary`, `Research.Dependencies`, `Research.Counterexamples` | 23 |
-| 4 | **Mathematische Systemmodelle** | Wie verhalten sich konkrete Kombinationen von Regeln? | `Research.Model.*` | 190 |
+| 4 | **Mathematische Systemmodelle** | Wie verhalten sich konkrete Kombinationen von Regeln? | `Research.Model.*` | 195 |
 | 5 | **Forschungserkenntnisse** | Was ist möglich, was ist unmöglich, was ist notwendig? | — (dokumentarisch) | 11 |
 | 6 | **Neue Mechanismen** | Was müssen wir entwickeln, damit das System seine Ziele erreicht? | — (dokumentarisch) | 15 |
 
-**Summe: 266 Einträge.**
+**Summe: 271 Einträge.**
 
 Die Ebenen 5 und 6 haben bewusst kein eigenes Lean-Modul: sie sind Verdichtungen
 der Ebenen 1–4 zu benannten, referenzierbaren Aussagen. Ebene 5 verdichtet zu
@@ -83,12 +83,12 @@ und umgekehrt das, was eine neue Implementation erfüllen *muss*.
 Die Zahlen des Forschungsbereichs dürfen nicht miteinander verwechselt werden:
 
 ```text
- 486  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
+ 491  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
       ├── 123  in der Bibliotheksverifikation (NERVA/)
-      └── 363  im Forschungsbereich (research/lean/)
-              ├── 210  in der Wissenskarte zitierte Lean-Sätze
+      └── 368  im Forschungsbereich (research/lean/)
+              ├── 215  in der Wissenskarte zitierte Lean-Sätze
               └── 153  Hilfssätze (LEM)
- 266  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
+ 271  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
   11  Forschungserkenntnisse (F-1 … F-11)
   11  Mechanismen (M-1 … M-11)
 ```
@@ -144,7 +144,8 @@ Lean-Quellen und gleicht sie mit dem Katalog ab.
 | `Research.Model.RecruitedExclusiveRelay` | 6 | 6 | 0 |
 | `Research.Model.RecruitedRelayExchange` | 5 | 5 | 0 |
 | `Research.Model.RecruitedRelayCycle` | 5 | 5 | 0 |
-| **Summe** | **363** | **210** | **153** |
+| `Research.Model.RecruitedRelayFeedback` | 5 | 5 | 0 |
+| **Summe** | **368** | **215** | **153** |
 
 ---
 
@@ -185,7 +186,7 @@ Damit die Karte keine neuen trivialen Aussagen aufnimmt, gilt je Kategorie:
 
 ## 5 Die Einträge Ebene für Ebene
 
-Die folgenden Abschnitte listen alle 266 Einträge. Die Reihenfolge innerhalb einer
+Die folgenden Abschnitte listen alle 271 Einträge. Die Reihenfolge innerhalb einer
 Ebene ist thematisch, nicht alphabetisch; die Ebene selbst ist die
 Gliederung, weil sie den Erkenntnisstand von unten nach oben abbildet.
 
@@ -2152,6 +2153,46 @@ Jeder Eintrag nennt:
 *Lean:* `Research.RecruitedRelayCycle.independent_domain_updates_commute` · *Geltung:* Disjunkte Zielzuordnung und gegebene Änderungen der Belegungszahlen. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G7 Rekombination · *Hängt ab von:* KM-301 · *Status:* bewiesen
 
 *NERVA:* Erfasst im Zählmodell die Unabhängigkeit der Buchung nach Kandidatendomänen.
+
+**KM-311 · LAW · Zwei unterschwellige Eingänge lösen gemeinsam den lokalen Marker aus**
+
+> Liegt die Summe zweier Beiträge über der Schwelle oder genau darauf, während jeder einzeln unterschwellig bleibt, benötigt der Marker beide Ankünfte.
+
+*Lean:* `Research.RecruitedRelayFeedback.marker_iff_coincidence` · *Geltung:* Summation zweier Beiträge am selben Zeitpunkt bei positiver Schwelle. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G5 kontinuierliches Lernen · *Hängt ab von:* KM-298 · *Status:* bewiesen
+
+*NERVA:* Prüft die getrennte Notwendigkeit des Nachbarspikes und des lokalen Takts.
+
+**KM-312 · SUF · Die nachgeschaltete Marker-Afferenz kann den Kandidaten bestätigen**
+
+> Liegt die Summe aus Markerversatz und Beobachtungslaufzeit strikt zwischen null und Fensterbreite, fällt die Beobachtung in das gültige Bestätigungsfenster.
+
+*Lean:* `Research.RecruitedRelayFeedback.marker_arrival_confirmed` · *Geltung:* Ganzzahlige Zeitstempel im lokalen Kandidatenfenster. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G5 kontinuierliches Lernen · *Hängt ab von:* KM-298, KM-311 · *Status:* bewiesen
+
+*NERVA:* Bindet den nativen Markerzeitpunkt an die anschließende Laufzeit der Beobachtungsafferenz.
+
+**KM-313 · NEC · Eine zu späte Beobachtung liefert in diesem Fenster keine Evidenz**
+
+> Ab dem Fensterrand fällt die nachgeschaltete Beobachtung außerhalb des offenen Bestätigungsintervalls.
+
+*Lean:* `Research.RecruitedRelayFeedback.delayed_observation_beyond_window` · *Geltung:* Ganzzahlige Zeitstempel mit striktem Fensterschluss. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G5 kontinuierliches Lernen · *Hängt ab von:* KM-298, KM-312 · *Status:* bewiesen
+
+*NERVA:* Bestimmt die zeitliche Grenze der lokalen Rückkopplungswirkung.
+
+**KM-314 · LAW · Die gleiche Eingabe kann nach dem Lernen einen anderen Nachbarvorschlag auslösen**
+
+> Wenn bei gleicher Eingabe zwei Senderzustände verschiedene Relais ausgeben, unterscheiden sich die von ihnen bestätigten Zielvorschläge auch beim Empfänger.
+
+*Lean:* `Research.RecruitedRelayFeedback.sender_change_changes_proposal` · *Geltung:* Bindungsprojektion einer vollständig bestätigten und kapazitätsgültigen Permutation. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G5 kontinuierliches Lernen, G7 Rekombination · *Hängt ab von:* KM-308, KM-311 · *Status:* bewiesen
+
+*NERVA:* Trennt die feste externe Präfixfolge vom beobachteten gelernten Zustand des Nachbarn.
+
+**KM-315 · SUF · Die Richtung der Unterbrechung trennt beide Lernphasen**
+
+> Bei beiden intakten Richtungen rotiert jede Domäne. Eine Unterbrechung des Hinwegs lässt beide Zuordnungen bestehen, eine Unterbrechung des Rückwegs lässt nur die zweite Domäne rotieren.
+
+*Lean:* `Research.RecruitedRelayFeedback.paired_ablation_separates_directions` · *Geltung:* Zwei nacheinander bestätigte Permutationen bei gemeinsamem Anfangszustand und fester Präfixfolge. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G7 Rekombination · *Hängt ab von:* KM-308, KM-314 · *Status:* bewiesen
+
+*NERVA:* Erfasst die Vorhersage für beide gerichteten Unterbrechungen des nativen Versuchs.
 
 ### 5.5 Forschungserkenntnisse
 
