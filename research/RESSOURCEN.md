@@ -16,6 +16,7 @@ beschreiben die Arbeitsaufteilung.
 | 10.12.2026, Beginn LR-0033 | 1 690 852 | 12 890 s | NERVA `fc9a6b1`, NERVA_Math `ec14917`, NERVA_Modell `6c2ac65` |
 | 10.12.2026, Beginn LR-0034 | 1 871 494 | 14 748 s | NERVA `246e640`, NERVA_Math `9469e00`, NERVA_Modell `d336075` |
 | 10.12.2026, Beginn LR-0035 | 2 378 138 | 15 826 s | NERVA `8523fc2`, NERVA_Math `80f3c8d`, NERVA_Modell `b8ff4a3` |
+| 10.12.2026, Beginn LR-0036 | 2 527 232 | 16 832 s | NERVA `3358e43`, NERVA_Math `65d6b58`, NERVA_Modell `d384508` |
 
 | Repository | Git-Bereich am Stichtag | Commits |
 | --- | --- | ---: |
@@ -269,3 +270,30 @@ und Katalogisierung 29,39 s. Der Validierungsaufruf verwendete
 dieselbe Binärdatei und dauerte insgesamt 9,16 s. Das lokale
 Archiv enthält die pro Aufruf gemessenen Ressourcen und Rohdaten
 unter `NERVA_Modell/research/results/recruited_native_recombination_ddd846d19d1299be/`.
+
+### Kontextabhängige Vorhersage
+
+Der Vorlauf mit Build `4f0448dfe85ce02a` wertete das
+Entwicklungsraster mit einer engeren Fehlalarmmessung aus.
+Der abschließende Build `7faa5f4a0d672b80` berücksichtigt
+Fehlalarme im gesamten aufgezeichneten Abfragezeitraum und
+prüft je 18 Entwicklungs- und Validierungsläufe mit
+deterministischen Wiederholungen. Die Netze umfassen 80 bis
+320 Zellen auf einem AMD Ryzen 9 7900X unter Linux x86-64.
+[Versuchsbericht LR-0036](investigations/LR-0036.md)
+
+| Phase | Wallclock-Zeit | CPU-Zeit | Max. Prozess-RSS |
+| --- | ---: | ---: | ---: |
+| Cargo-Build des Vorlaufs | 17,91 s | 64,97 s | 1.115,68 MiB |
+| Nativer Runner, Vorlauf | 15,98 s | 14,81 s | 22,10 MiB |
+| Cargo-Build des abschließenden Rasters | 17,92 s | 65,64 s | 1.110,64 MiB |
+| Nativer Runner, Entwicklung | 16,03 s | 14,91 s | 22,69 MiB |
+| Nativer Runner, Validierung | 16,83 s | 15,64 s | 22,20 MiB |
+| Nativer Runner, 20 Vergleichsläufe Vorhersageanpassung | 1,29 s | 1,02 s | 19,88 MiB |
+| Nativer Runner, 24 Vergleichsläufe Rekombination | 9,06 s | 8,25 s | 24,75 MiB |
+
+Der Entwicklungsaufruf dauerte inklusive Build und Katalogisierung
+34,09 s. Der Validierungsaufruf verwendete dieselbe Binärdatei
+und dauerte 16,99 s. Das lokale Archiv enthält die Messdateien,
+die Rohdaten sowie die Quellen des abschließenden Builds unter
+`NERVA_Modell/research/results/recruited_native_context_prediction_7faa5f4a0d672b80/`.

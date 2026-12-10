@@ -34,12 +34,12 @@
 
 meta:
   version: 1
-  theorem_total: 416          # 123 (Bibliothek) + 293 (Forschungsbereich)
-  research_theorems: 293
+  theorem_total: 423          # 123 (Bibliothek) + 300 (Forschungsbereich)
+  research_theorems: 300
   library_theorems: 123
   findings: 11
   note: >-
-    Von den 293 Sätzen des Forschungsbereichs sind 140 in der Wissenskarte
+    Von den 300 Sätzen des Forschungsbereichs sind 147 in der Wissenskarte
     katalogisiert. Die übrigen 153 werden als Hilfssätze (LEM) gezählt.
     Die Karte enthält 11 dokumentierte Forschungserkenntnisse (F-1 bis F-11)
     und 9 offene Mechanismen.
@@ -167,6 +167,10 @@ lemma_accounting:
   - module: "Research.Model.RecruitedRecombination"
     theorems: 5
     cited: 5
+    helper: 0
+  - module: "Research.Model.RecruitedContextPrediction"
+    theorems: 7
+    cited: 7
     helper: 0
   - module: "Research.NERVALink"
     theorems: 8
@@ -3003,4 +3007,95 @@ entries:
     goals: [G1, G7]
     depends_on: [KM-234]
     nerva: "Belegt die Existenz exakter Superposition bei lokaler Belegung."
+    status: proved
+
+  - id: KM-239
+    level: 4
+    category: IMP
+    title: "Fehlergrenze bei identischer Vorhersage"
+    claim: "Zwei Ziele mit demselben skalaren Vorhersagewert haben bei Fehlertoleranz err einen Abstand von höchstens 2 · err."
+    lean: "Research.RecruitedContextPrediction.shared_readout_error_bound"
+    scope: "Reelle Zielwerte und deterministischer skalarer Ausgang."
+    assumptions: []
+    goals: [G4]
+    depends_on: []
+    nerva: "Der aktuelle Reiz allein kann verschiedene kontextabhängige Folgen unter dieser Fehlerschranke nicht vorhersagen."
+    status: proved
+
+  - id: KM-240
+    level: 4
+    category: SUF
+    title: "Zwei beschränkte Afferenzen können gemeinsam auslösen"
+    claim: "Die Gewichtsobergrenze liegt unter der Schwelle. Jede der beiden Afferenzen bleibt einzeln darunter und ihre Summe erreicht die Schwelle."
+    lean: "Research.RecruitedContextPrediction.both_afferents_needed"
+    scope: "Zwei Impulse ohne zusätzliche gespeicherte Membranspannung."
+    assumptions: []
+    goals: [G4]
+    depends_on: []
+    nerva: "Beschreibt die Schwellenbedingung der beiden zeitlich abgestimmten Pfade."
+    status: proved
+
+  - id: KM-241
+    level: 4
+    category: LAW
+    title: "Verzögerte Pfade synchronisieren zwei Reize"
+    claim: "Ein längerer Pfad mit zusätzlicher Verzögerung um ein Reizintervall trifft mit dem kurzen Pfad des nächsten Reizes zusammen."
+    lean: "Research.RecruitedContextPrediction.two_delay_paths_align"
+    scope: "Gleiche Motorlatenz und fester Abstand zwischen Reizen."
+    assumptions: []
+    goals: [G4]
+    depends_on: [KM-220]
+    nerva: "Bestimmt, wann ältere und aktuelle Aktivität gemeinsam vor der nächsten Eingabe ankommen."
+    status: proved
+
+  - id: KM-242
+    level: 4
+    category: SUF
+    title: "Lokal gelernte Kontextfolgen haben exakte Vorhersagen"
+    claim: "Nach vier beobachteten Folgen geben zwei an jeder Zielzelle erworbene Stützen je Kontext exakt den erwarteten Folgereiz aus."
+    lean: "Research.RecruitedContextPrediction.four_contextual_predictions_exact"
+    scope: "Zwei Kontextreize, zwei aktuelle Reize und vier getrennte Folgereize im diskreten Modell."
+    assumptions: []
+    goals: [G4]
+    depends_on: [KM-240, KM-241]
+    nerva: "Erzeugt verschiedene Vorhersagen für denselben aktuellen Reiz in unterschiedlichen Kontexten."
+    status: proved
+
+  - id: KM-243
+    level: 4
+    category: NEC
+    title: "Ein allein gezeigter Kontextreiz gibt keine Vorhersage aus"
+    claim: "Wird nur einer der beiden Reize gezeigt, bleibt die Vorhersage im reduzierten Modell null."
+    lean: "Research.RecruitedContextPrediction.context_ablations_silent"
+    scope: "Isolierte ältere und jüngere Eingabe nach denselben vier Lernfolgen."
+    assumptions: []
+    goals: [G4]
+    depends_on: [KM-242]
+    nerva: "Gibt ein Gegenkriterium zur Erklärung durch einen einzelnen Hinweisreiz."
+    status: proved
+
+  - id: KM-244
+    level: 4
+    category: SUF
+    title: "G4-Zeugen für vier lokal gelernte Folgen"
+    claim: "Jede beobachtete Folge erfüllt G4 mit Toleranz eins und Trennmarge vier. Nach den beiden Kontextreizen ist der Fehler null."
+    lean: "Research.RecruitedContextPrediction.g4_after_local_context_learning"
+    scope: "Erreichbarer Lernzustand und feste Messskala für acht diskrete Reize."
+    assumptions: []
+    goals: [G1, G4]
+    depends_on: [KM-242]
+    nerva: "Beweist das formale Vorhersageziel für mehrere Folgen mit gemeinsamem aktuellen Reiz."
+    status: proved
+
+  - id: KM-245
+    level: 4
+    category: SUF
+    title: "Vorhersage und Zeittransfer im selben System"
+    claim: "Dasselbe gelernte System erfüllt G4 mit Fehlertoleranz eins und G6 mit Trennmarge vier bei einer ungezeigten zeitlichen Verschiebung."
+    lean: "Research.RecruitedContextPrediction.joint_context_prediction_generalization"
+    scope: "Diskretes Zeitfenster und zwei lokal gespeicherte Quellstützen am Ziel."
+    assumptions: []
+    goals: [G1, G4, G6]
+    depends_on: [KM-244]
+    nerva: "Belegt die formale Kopplung von Vorhersage und Generalisierung."
     status: proved

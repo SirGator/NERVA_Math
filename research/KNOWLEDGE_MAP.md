@@ -83,12 +83,12 @@ und umgekehrt das, was eine neue Implementation erfüllen *muss*.
 Die Zahlen des Forschungsbereichs dürfen nicht miteinander verwechselt werden:
 
 ```text
- 416  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
+ 423  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
       ├── 123  in der Bibliotheksverifikation (NERVA/)
-      └── 293  im Forschungsbereich (research/lean/)
-              ├── 140  in der Wissenskarte zitierte Lean-Sätze
+      └── 300  im Forschungsbereich (research/lean/)
+              ├── 147  in der Wissenskarte zitierte Lean-Sätze
               └── 153  Hilfssätze (LEM)
- 194  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
+ 201  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
   11  Forschungserkenntnisse (F-1 … F-11)
    9  Mechanismen (M-1 … M-9)
 ```
@@ -132,7 +132,8 @@ Lean-Quellen und gleicht sie mit dem Katalog ab.
 | `Research.Model.RecruitedGeneralization` | 6 | 6 | 0 |
 | `Research.Model.RecruitedRecombination` | 5 | 5 | 0 |
 | `Research.NERVALink` | 8 | 3 | 5 |
-| **Summe** | **293** | **140** | **153** |
+| `Research.Model.RecruitedContextPrediction` | 7 | 7 | 0 |
+| **Summe** | **300** | **147** | **153** |
 
 ---
 
@@ -1580,6 +1581,62 @@ Jeder Eintrag nennt:
 *Lean:* `Research.RecruitedRecombination.g7_disjoint_volleys` · *Geltung:* Vier Quellen und zwei lokal belegte Plätze. Der kombinierte Reiz wurde vorher nie gezeigt. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G7 Rekombination · *Hängt ab von:* KM-234 · *Status:* bewiesen
 
 *NERVA:* Belegt die Existenz exakter Superposition bei lokaler Belegung.
+
+**KM-239 · IMP · Fehlergrenze bei identischer Vorhersage**
+
+> Zwei Ziele mit demselben skalaren Vorhersagewert haben bei Fehlertoleranz err einen Abstand von höchstens 2 · err.
+
+*Lean:* `Research.RecruitedContextPrediction.shared_readout_error_bound` · *Geltung:* Reelle Zielwerte und deterministischer skalarer Ausgang. · *Annahmen:* — · *Ziele:* G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Der aktuelle Reiz allein kann verschiedene kontextabhängige Folgen unter dieser Fehlerschranke nicht vorhersagen.
+
+**KM-240 · SUF · Zwei beschränkte Afferenzen können gemeinsam auslösen**
+
+> Die Gewichtsobergrenze liegt unter der Schwelle. Jede der beiden Afferenzen bleibt einzeln darunter und ihre Summe erreicht die Schwelle.
+
+*Lean:* `Research.RecruitedContextPrediction.both_afferents_needed` · *Geltung:* Zwei Impulse ohne zusätzliche gespeicherte Membranspannung. · *Annahmen:* — · *Ziele:* G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Beschreibt die Schwellenbedingung der beiden zeitlich abgestimmten Pfade.
+
+**KM-241 · LAW · Verzögerte Pfade synchronisieren zwei Reize**
+
+> Ein längerer Pfad mit zusätzlicher Verzögerung um ein Reizintervall trifft mit dem kurzen Pfad des nächsten Reizes zusammen.
+
+*Lean:* `Research.RecruitedContextPrediction.two_delay_paths_align` · *Geltung:* Gleiche Motorlatenz und fester Abstand zwischen Reizen. · *Annahmen:* — · *Ziele:* G4 Vorhersage · *Hängt ab von:* KM-220 · *Status:* bewiesen
+
+*NERVA:* Bestimmt, wann ältere und aktuelle Aktivität gemeinsam vor der nächsten Eingabe ankommen.
+
+**KM-242 · SUF · Lokal gelernte Kontextfolgen haben exakte Vorhersagen**
+
+> Nach vier beobachteten Folgen geben zwei an jeder Zielzelle erworbene Stützen je Kontext exakt den erwarteten Folgereiz aus.
+
+*Lean:* `Research.RecruitedContextPrediction.four_contextual_predictions_exact` · *Geltung:* Zwei Kontextreize, zwei aktuelle Reize und vier getrennte Folgereize im diskreten Modell. · *Annahmen:* — · *Ziele:* G4 Vorhersage · *Hängt ab von:* KM-240, KM-241 · *Status:* bewiesen
+
+*NERVA:* Erzeugt verschiedene Vorhersagen für denselben aktuellen Reiz in unterschiedlichen Kontexten.
+
+**KM-243 · NEC · Ein allein gezeigter Kontextreiz gibt keine Vorhersage aus**
+
+> Wird nur einer der beiden Reize gezeigt, bleibt die Vorhersage im reduzierten Modell null.
+
+*Lean:* `Research.RecruitedContextPrediction.context_ablations_silent` · *Geltung:* Isolierte ältere und jüngere Eingabe nach denselben vier Lernfolgen. · *Annahmen:* — · *Ziele:* G4 Vorhersage · *Hängt ab von:* KM-242 · *Status:* bewiesen
+
+*NERVA:* Gibt ein Gegenkriterium zur Erklärung durch einen einzelnen Hinweisreiz.
+
+**KM-244 · SUF · G4-Zeugen für vier lokal gelernte Folgen**
+
+> Jede beobachtete Folge erfüllt G4 mit Toleranz eins und Trennmarge vier. Nach den beiden Kontextreizen ist der Fehler null.
+
+*Lean:* `Research.RecruitedContextPrediction.g4_after_local_context_learning` · *Geltung:* Erreichbarer Lernzustand und feste Messskala für acht diskrete Reize. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G4 Vorhersage · *Hängt ab von:* KM-242 · *Status:* bewiesen
+
+*NERVA:* Beweist das formale Vorhersageziel für mehrere Folgen mit gemeinsamem aktuellen Reiz.
+
+**KM-245 · SUF · Vorhersage und Zeittransfer im selben System**
+
+> Dasselbe gelernte System erfüllt G4 mit Fehlertoleranz eins und G6 mit Trennmarge vier bei einer ungezeigten zeitlichen Verschiebung.
+
+*Lean:* `Research.RecruitedContextPrediction.joint_context_prediction_generalization` · *Geltung:* Diskretes Zeitfenster und zwei lokal gespeicherte Quellstützen am Ziel. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G4 Vorhersage, G6 Generalisierung · *Hängt ab von:* KM-244 · *Status:* bewiesen
+
+*NERVA:* Belegt die formale Kopplung von Vorhersage und Generalisierung.
 
 ### 5.5 Forschungserkenntnisse
 

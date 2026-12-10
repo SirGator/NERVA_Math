@@ -27,7 +27,7 @@ die Lücken); dieser Roadmap nennt nur die Aufgaben.
 | **M0** | Rahmen, Sollzustände, notwendige Bedingungen, erster Meilenstein | **abgeschlossen** |
 | **M1** | Schwellen, Konvergenz, Struktur der Annahmen | in Arbeit (M1.1–M1.3 abgeschlossen) |
 | **M1.5** | Kanalentkopplung, Erhaltungshorizont, Sequenznachweis | **abgeschlossen** |
-| **M2** | Erreichbarkeit G4, G6, G7 | in Arbeit, G6 und G7 konstruiert |
+| **M2** | Erreichbarkeit G4, G6, G7 | Existenzfälle und Kopplung G4 ∧ G6 konstruiert |
 | **M3** | Mechanismeninteraktionen, strukturelle Dynamik, Lean↔Rust-Abgleich | offen |
 | **M4** | Übertragung auf NERVA mit experimenteller Validierung | offen |
 
@@ -105,6 +105,9 @@ Sensorpaare durch Abdeckung im Zellpool.
 [LR-0035](investigations/LR-0035.md) konstruiert einen G7-Zeugen,
 prüft simultanen nativen Abruf disjunkter Reize und dokumentiert
 eine Grenze bei konkurrierenden überlappenden Stützen.
+[LR-0036](investigations/LR-0036.md) prüft kontextabhängige Vorhersage
+in vier Folgen und beweist ihre Kopplung mit zeitlicher
+Generalisierung im reduzierten Modell.
 
 ---
 
@@ -194,14 +197,13 @@ eine Grenze bei konkurrierenden überlappenden Stützen.
 
 * **Bezug:** G4
 * **Abhängigkeiten:** M1.1
-* **Aufgabe:** Ein System konstruieren, in dem `readout (run pre)` den nächsten
-  Reiz der Umgebung vorhersagt. Ansatz: eine *Vorwärtsmodell*-Kanal, der den
-  letzten beobachteten Reiz auf den nächsten abbildet, kombiniert mit der
-  Kopplung `G0 ∧ G4 ⇒ |reading| ≤ B + err`.
-* **Ergebnis:** Konstruktion oder Unmöglichkeitssatz.
-* **Risiko:** G4 verlangt Vorhersage *innerhalb einer festen Umgebung*. Ob das
-  ohne „überlernte Sequenz" (was R5/R7 berühren könnte) erreichbar ist, ist
-  offen und *wichtiger* als die Existenz selbst.
+* **Ergebnis:** [LR-0036](investigations/LR-0036.md) liefert konstruktive
+  G4-Zeugen für vier unterschiedliche Folgen. Zwei lokal gelernte
+  zeitlich abgestimmte Afferenzen genügen, um die unterschiedliche
+  Folge desselben aktuellen Reizes nach zwei Kontextreizen
+  vorherzusagen. Die nativen Kontrollen isolieren beide Pfade.
+* **Offen:** Variable Reizabstände, längere Kontexte und neue
+  Kontextbeziehungen bei fortgesetztem Lernen.
 
 ### M2.2 Erreichbarkeit G6 (Generalisierung)
 
@@ -237,7 +239,11 @@ Annahmen über die Umwelt.
 
 * **Bezug:** G4, G6
 * **Abhängigkeiten:** M2.1, M2.2
-* **Aufgabe:** Vorhersage *und* Generalisierung gleichzeitig.
+* **Ergebnis:** [LR-0036](investigations/LR-0036.md) beweist
+  `G4 s 1 4 ∧ G6 s 4` am selben gelernten Modell. Der G6-Zeuge
+  verwendet eine zeitlich verschobene Eingabe im gleichen
+  Kontextzustand. Die nativen Läufe bestätigen die Vorhersage
+  bei zwei zurückgehaltenen relativen Spike-Abständen.
 
 ---
 

@@ -24,7 +24,7 @@ Robustheit.
 | G1 | Repräsentation | unterscheidbare Repräsentationen | `G1 s gap` | spezifiziert |
 | G2 | Gedächtnis | persistente Zustandsänderung | `G2 s d` | spezifiziert |
 | G3 | Assoziation | selektive Verknüpfung | `G3 s gap` | spezifiziert |
-| G4 | Vorhersage | Antizipation | `G4 s err gap` | spezifiziert |
+| G4 | Vorhersage | Antizipation | `G4 s err gap` | für vier kontextabhängige Folgen konstruiert |
 | G5 | Kontinuierliches Lernen | Erwerb ohne Verlust | `G5 s gap` | spezifiziert |
 | G6 | Generalisierung | Übertragung | `G6 s gap` | spezifiziert |
 | G7 | Rekombination | Superposition | `G7 s err gap` | konstruiert für disjunkte Reize |
@@ -276,6 +276,11 @@ voraus — eine Randbedingung an die Umgebung, nicht an das System.
 
 **Robustheit.** Der Fehler ist eine Schranke, keine Gleichheit; Rauschen ist
 zulässig.
+
+**Erreichbarkeit.** [LR-0036](investigations/LR-0036.md) belegt
+vier unterschiedliche Folgen im selben gelernten Modell mit
+`G4 s 1 4` und exakter Vorhersage nach zwei Kontextreizen.
+Ein ungezeigter Zeitversatz liefert zusätzlich `G6 s 4`.
 
 ## G5 — Kontinuierliches Lernen
 
@@ -542,9 +547,9 @@ lokalen Regeln prüfen, ohne den globalen Zustandsraum zu enumerieren.
 |---|---|---|
 | O-1 | G1 in der stärkeren Form „unterscheidbar in *jedem* erreichbaren Zustand" | `LR-0007` |
 | O-2 | Quantitative Mindestwerte für `gap`, `d`, `err` — derzeit frei wählbar, ohne Bindung an eine physikalische Skala | `LR-0007` |
-| O-3 | Kopplung zwischen G4 und G6 (Vorhersage *und* Generalisierung) — bislang nur einzeln behandelt | offen, `ROADMAP.md` |
+| O-3 | G4 ∧ G6 bei flexiblen Zeitabständen und neuen Reizfamilien | [LR-0036](investigations/LR-0036.md) |
 | O-4 | Ob `Selectivity` ohne die `sep`-Klauseln (nur Kreuzrede-Ausschluss) bereits ausreicht | `LR-0006` |
-| O-5 | Formale Erreichbarkeit von G4 und Kopplung mit G6, kontextabhängige Verallgemeinerung und Rekombination überlappender Stützen | `ROADMAP.md`, Meilenstein M2 |
+| O-5 | Kontextabhängige Verallgemeinerung jenseits der geprüften vier Folgen und Rekombination überlappender Stützen | `ROADMAP.md`, Meilenstein M2 |
 | O-6 | Erreichbarkeit von `ChannelIndependence` — existiert überhaupt eine lokale Regel, die die Lernkanäle entkoppelt? | `LR-0012` (O-3), `ROADMAP.md` M3 |
 | O-7 | Die Zuordnung Reiz → Gedächtniskanal ist in allen bisherigen Modellen *vorgegeben*; wie sie entsteht, ist formal unberührt | `ROADMAP.md` M2 |
 | O-8 | Gilt das unausweichliche Vergessen (`LR-0011`) auch bei gemischten Reizfolgen? | `LR-0011` (O-1) |
