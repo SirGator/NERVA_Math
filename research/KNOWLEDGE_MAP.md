@@ -1283,6 +1283,38 @@ Jeder Eintrag nennt:
 
 *NERVA:* Leitet die erhöhte Gradgrenze im gepaarten Rust-Vergleich aus den überlappenden Reizen ab.
 
+**KM-204 · SUF · Vorrang bei mehr sichtbaren Stützquellen**
+
+> Ein bereits akzeptierter Kandidat hat Vorrang, wenn sein aktueller Reiz von mehr verschiedenen positiven Quellen gestützt wird.
+
+*Lean:* `Research.RecruitedPriority.stronger_evidence_preferred` · *Geltung:* Vergleich zweier akzeptierter Kandidaten nach Quellenzahl, Alter und festem Rang. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G3 Assoziation · *Hängt ab von:* KM-202 · *Status:* bewiesen
+
+*NERVA:* Ermöglicht den getrennten Vollreizabruf trotz einer älteren überlappenden Repräsentation.
+
+**KM-205 · SUF · Frühere Stütze bei gleich vielen Quellen**
+
+> Bei gleich vielen sichtbaren Stützquellen entscheidet der frühere Beginn der positiven Stütze unabhängig vom festen Rang.
+
+*Lean:* `Research.RecruitedPriority.earlier_support_preferred` · *Geltung:* Zwei bereits akzeptierte Kandidaten mit gleicher Quellenzahl und verschiedenem Beginn der positiven Stütze. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G3 Assoziation, G5 kontinuierliches Lernen · *Hängt ab von:* KM-204 · *Status:* bewiesen
+
+*NERVA:* Erhält den Vorrang eines früher gelernten Teilreizpfads bei gleich starker aktueller Evidenz.
+
+**KM-206 · SUF · Vorrang eines etablierten Pfads im Pool**
+
+> Ein akzeptierter früherer Pfad hat Vorrang im ganzen Pool, wenn seine Evidenzzahl mindestens so groß ist wie die jedes anderen Kandidaten.
+
+*Lean:* `Research.RecruitedPriority.established_path_wins` · *Geltung:* Ein Kandidat mit früherem Beginn der positiven Stütze als alle anderen akzeptierten Kandidaten. · *Annahmen:* — · *Ziele:* G3 Assoziation, G5 kontinuierliches Lernen · *Hängt ab von:* KM-204, KM-205 · *Status:* bewiesen
+
+*NERVA:* Formuliert die Konkurrenzbedingung für den Erhalt eines alten Pfades bei weiteren Lernerfahrungen.
+
+**KM-207 · IMP · Mehrdeutigkeit eines identischen Teilreizes**
+
+> Ein identischer Hinweis kann unter deterministischer Einzelantwort höchstens einer von zwei unterschiedlichen Ausgabeklassen zugeordnet sein.
+
+*Lean:* `Research.RecruitedPriority.shared_cue_cannot_select_two_classes` · *Geltung:* Ein festgehaltener Netzzustand, ein gemeinsamer Hinweis und verschiedene erwartete Ausgaben. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G3 Assoziation · *Hängt ab von:* KM-188 · *Status:* bewiesen
+
+*NERVA:* Begrenzt die mögliche Selektivität bei gemeinsam genutzten Eingängen und begründet getrennte Vollreizabfragen.
+
 ### 5.5 Forschungserkenntnisse
 
 *Was ist möglich, was ist unmöglich, was ist notwendig?*

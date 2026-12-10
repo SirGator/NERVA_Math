@@ -65,6 +65,7 @@ nachgerechnet.
 | `Research.Model.RecruitedInterleaving` | Gruppenformation unter Gradgrenze, Reservierungen und Probezeit über den Wiederbesuchsabstand | `LR-0024` |
 | `Research.Model.RecruitedDevelopmentClock` | Zeitverschiebung, Altersgrenze und geschlossener Fensterrand bei Spike-gesteuerter Formation | `LR-0025` |
 | `Research.Model.RecruitedAfferentBudget` | Notwendige Afferenzen für die Ablehnung von vier überlappenden Nachbarn ohne Unterstützung des Pools | `LR-0026` |
+| `Research.Model.RecruitedPriority` | Auswahl nach Evidenzzahl und früherer Stütze. Mehrdeutigkeit identischer Teilreize. | `LR-0027` |
 
 ## Satzregister
 

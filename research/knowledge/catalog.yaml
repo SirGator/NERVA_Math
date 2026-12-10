@@ -34,12 +34,12 @@
 
 meta:
   version: 1
-  theorem_total: 381          # 123 (Bibliothek) + 258 (Forschungsbereich)
-  research_theorems: 258
+  theorem_total: 385          # 123 (Bibliothek) + 262 (Forschungsbereich)
+  research_theorems: 262
   library_theorems: 123
   findings: 11
   note: >-
-    Von den 258 Sätzen des Forschungsbereichs sind 105 in der Wissenskarte
+    Von den 262 Sätzen des Forschungsbereichs sind 109 in der Wissenskarte
     katalogisiert. Die übrigen 153 werden als Hilfssätze (LEM) gezählt.
     Die Karte enthält 11 dokumentierte Forschungserkenntnisse (F-1 bis F-11)
     und 9 offene Mechanismen.
@@ -135,6 +135,10 @@ lemma_accounting:
   - module: "Research.Model.RecruitedAfferentBudget"
     theorems: 2
     cited: 2
+    helper: 0
+  - module: "Research.Model.RecruitedPriority"
+    theorems: 4
+    cited: 4
     helper: 0
   - module: "Research.NERVALink"
     theorems: 8
@@ -2516,4 +2520,56 @@ entries:
     goals: [G0, G3, G5]
     depends_on: [KM-202]
     nerva: "Leitet die erhöhte Gradgrenze im gepaarten Rust-Vergleich aus den überlappenden Reizen ab."
+    status: proved
+
+  - id: KM-204
+    level: 4
+    category: SUF
+    title: "Vorrang bei mehr sichtbaren Stützquellen"
+    claim: "Ein bereits akzeptierter Kandidat hat Vorrang, wenn sein aktueller Reiz von mehr verschiedenen positiven Quellen gestützt wird."
+    lean: "Research.RecruitedPriority.stronger_evidence_preferred"
+    scope: "Vergleich zweier akzeptierter Kandidaten nach Quellenzahl, Alter und festem Rang."
+    assumptions: []
+    goals: [G1, G3]
+    depends_on: [KM-202]
+    nerva: "Ermöglicht den getrennten Vollreizabruf trotz einer älteren überlappenden Repräsentation."
+    status: proved
+
+  - id: KM-205
+    level: 4
+    category: SUF
+    title: "Frühere Stütze bei gleich vielen Quellen"
+    claim: "Bei gleich vielen sichtbaren Stützquellen entscheidet der frühere Beginn der positiven Stütze unabhängig vom festen Rang."
+    lean: "Research.RecruitedPriority.earlier_support_preferred"
+    scope: "Zwei bereits akzeptierte Kandidaten mit gleicher Quellenzahl und verschiedenem Beginn der positiven Stütze."
+    assumptions: []
+    goals: [G1, G3, G5]
+    depends_on: [KM-204]
+    nerva: "Erhält den Vorrang eines früher gelernten Teilreizpfads bei gleich starker aktueller Evidenz."
+    status: proved
+
+  - id: KM-206
+    level: 4
+    category: SUF
+    title: "Vorrang eines etablierten Pfads im Pool"
+    claim: "Ein akzeptierter früherer Pfad hat Vorrang im ganzen Pool, wenn seine Evidenzzahl mindestens so groß ist wie die jedes anderen Kandidaten."
+    lean: "Research.RecruitedPriority.established_path_wins"
+    scope: "Ein Kandidat mit früherem Beginn der positiven Stütze als alle anderen akzeptierten Kandidaten."
+    assumptions: []
+    goals: [G3, G5]
+    depends_on: [KM-204, KM-205]
+    nerva: "Formuliert die Konkurrenzbedingung für den Erhalt eines alten Pfades bei weiteren Lernerfahrungen."
+    status: proved
+
+  - id: KM-207
+    level: 4
+    category: IMP
+    title: "Mehrdeutigkeit eines identischen Teilreizes"
+    claim: "Ein identischer Hinweis kann unter deterministischer Einzelantwort höchstens einer von zwei unterschiedlichen Ausgabeklassen zugeordnet sein."
+    lean: "Research.RecruitedPriority.shared_cue_cannot_select_two_classes"
+    scope: "Ein festgehaltener Netzzustand, ein gemeinsamer Hinweis und verschiedene erwartete Ausgaben."
+    assumptions: []
+    goals: [G1, G3]
+    depends_on: [KM-188]
+    nerva: "Begrenzt die mögliche Selektivität bei gemeinsam genutzten Eingängen und begründet getrennte Vollreizabfragen."
     status: proved

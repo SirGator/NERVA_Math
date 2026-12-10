@@ -10,7 +10,7 @@ referenzgestützte Entwicklungsphase. Der Rust-Abgleich bezieht sich auf
 
 > **Zur Wissenskarte.** Dieses Dokument zählt Beweise. Die Frage *was davon
 > eine Erkenntnis ist* beantwortet [`KNOWLEDGE_MAP.md`](KNOWLEDGE_MAP.md):
-> dort sind die 258 Sätze des Forschungsbereichs auf 159 katalogisierte
+> dort sind die 262 Sätze des Forschungsbereichs auf 163 katalogisierte
 > Aussagen, 11 Forschungserkenntnisse und 9 Mechanismen verdichtet — die
 > 153 Hilfssätze sind darin gezählt, nicht einzeln geführt.
 
@@ -30,6 +30,7 @@ referenzgestützte Entwicklungsphase. Der Rust-Abgleich bezieht sich auf
 - [LR-0024](investigations/LR-0024.md) beweist strukturelle Bedingungen für gemeinsame Formation. Im nativen Versuch mit 256 Zellen bleiben 32 Paare und 31 Mischreize bei phasenweise verschachtelter Exposition nach 120 Sekunden abrufbar.
 - [LR-0025](investigations/LR-0025.md) prüft Spike-gesteuerte Formation ohne reizbezogene Prüftermine. Im 256-Zellen-Netz bleiben bei getrennten Lernphasen alle 63 Muster abrufbar. Beim Wiederbesuch alter Paare zusammen mit neuen Mischreizen bleiben 32 Paare und bei längerer Probezeit 16 von 31 Mischreizen abrufbar.
 - [LR-0026](investigations/LR-0026.md) beweist die lokale Graduntergrenze sechs für den eigenständigen Ausschluss von vier überlappenden Nachbarreizen. Damit erreicht das native 256-Zellen-Netz auch bei gemeinsamen Wiederbesuchen nach 120 Sekunden 32 Paare und 31 Mischreize.
+- [LR-0027](investigations/LR-0027.md) prüft den Vorrang nach beobachteter Quellenzahl und Beginn der positiven Stütze. Alle 30 Läufe mit der Regel behalten den vollständigen Abruf nach 120 Sekunden. In der Kontrollgruppe überlagert der feste Rang in vier Läufen einen alten Teilreizpfad.
 
 ## 1. Bewiesene Eigenschaften
 
