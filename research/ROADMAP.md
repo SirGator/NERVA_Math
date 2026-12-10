@@ -121,6 +121,8 @@ als Auswahlkriterium für mehrere Zerlegungen derselben Nutzquellen.
 Teilreizes bei weiter aktivem Rekombinationsabruf.
 [LR-0042](investigations/LR-0042.md) prüft den reversiblen
 Austausch einer Quelle bei vollständiger Belegung.
+[LR-0043](investigations/LR-0043.md) repliziert diese lokalen
+Schaltkreise bis 306.000 CPU-Zellen und prüft die Sammelstornierung.
 
 ---
 

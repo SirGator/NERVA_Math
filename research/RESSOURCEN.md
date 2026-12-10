@@ -23,6 +23,7 @@ beschreiben die Arbeitsaufteilung.
 | 10.12.2026, Beginn LR-0040 | 2 945 880 | 20 620 s | NERVA `c2f785c`, NERVA_Math `fce5818`, NERVA_Modell `5454923` |
 | 10.12.2026, Beginn LR-0041 | 3 093 665 | 21 575 s | NERVA `23fcbd9`, NERVA_Math `c121a77`, NERVA_Modell `26a6423` |
 | 10.12.2026, Beginn LR-0042 | 3 195 912 | 22 397 s | NERVA `d43c86c`, NERVA_Math `c11c7a0`, NERVA_Modell `c7c9bf5` |
+| 10.12.2026, Beginn LR-0043 | 3 281 378 | 23 105 s | NERVA `94edd79`, NERVA_Math `ff7d177`, NERVA_Modell `c0aecb5` |
 
 | Repository | Git-Bereich am Stichtag | Commits |
 | --- | --- | ---: |
@@ -477,3 +478,31 @@ Der Entwicklungsaufruf dauerte inklusive Build und
 Katalogisierung 37,78 s. Die Validierung verwendete dieselbe
 Binärdatei und dauerte 12,16 s. Die Prüfdaten liegen lokal unter
 `NERVA_Modell/research/results/recruited_native_saturated_recombination_6c04654f9edd5125/`.
+
+### Gleichzeitig lernende lokale Pools bis 306.000 Zellen
+
+[LR-0043](investigations/LR-0043.md) vergleicht den
+Release-Build der Bibliothek `94edd79` mit der
+Sammelstornierung in `8eeb445`. Beide Builds verwenden
+dasselbe Profil, dieselben Lernregeln und denselben
+Versuchsplan. Ein Lastlauf enthält Erwerb, den
+Ausreißertest, Kontaktwechsel und Rückwechsel.
+Die Tabelle misst den nativen Prozess ohne Cargo-Build.
+
+| Zellen | Seed | Lauf | Wallclock-Zeit | CPU-Zeit | Max. Prozess-RSS |
+| ---: | ---: | --- | ---: | ---: | ---: |
+| 102.000 | 42 | Einzelstornierungen | 19,94 s | 19,93 s | 242,86 MiB |
+| 102.000 | 42 | Sammelstornierung | 20,99 s | 20,98 s | 242,88 MiB |
+| 306.000 | 42 | Einzelstornierungen | 87,23 s | 87,22 s | 723,16 MiB |
+| 306.000 | 42 | Sammelstornierung | 84,14 s | 84,13 s | 723,11 MiB |
+| 306.000 | 1.337 | Sammelstornierung | 84,65 s | 84,64 s | 723,10 MiB |
+
+Beim gepaarten Lauf mit 306.000 Zellen sinkt die
+Einrichtungszeit von 0,87 auf 0,42 s. Wechsel und
+Rückwechsel dauern zusammen 38,09 vor und 35,48 s
+nach der Änderung. Kontaktzahlen und gültige
+Abfragen stimmen in beiden Builds für alle
+Messphasen überein. Die Dateien unter
+`NERVA_Modell/research/results/coincident_replacement_scale_lr0043/`
+enthalten zusätzlich die Hardwareangaben, exakten
+CPU-Messungen und Binärhashes.

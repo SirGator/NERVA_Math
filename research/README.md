@@ -196,6 +196,7 @@ der Bericht. Alle in den Berichten genannten Namen lassen sich mit
 | `Research.Model.RecruitedContextualCover` | Kontextabhängige Wahl zweier Rekombinationen derselben Eingabe | abgeschlossen |
 | `Research.Model.RecruitedContinualCover` | Rekombination und Erwerb im selben laufenden System | abgeschlossen |
 | `Research.Model.RecruitedSaturatedCover` | Selektives Umlernen bei voller Belegung | abgeschlossen |
+| `Research.Model.RecruitedPoolScaling` | Gemeinsame Stornierung und Replikation unabhängiger Pools | abgeschlossen |
 | `Research.NERVALink` | die Anknüpfung an die vorhandene Bibliotheksverifikation | abgeschlossen |
 
 Kein Modul enthält `sorry` oder `admit`; es gibt keine zusätzlichen Axiome.

@@ -26,7 +26,7 @@ Diese Karte trennt deshalb streng:
 
 | Frage | Beantwortet durch |
 |---|---|
-| **Was wissen wir?** | §5 — alle 238 katalogisierten Aussagen mit Geltungsbereich |
+| **Was wissen wir?** | §5 — alle 244 katalogisierten Aussagen mit Geltungsbereich |
 | **Woher wissen wir es?** | §5 (*Lean:*-Feld) — jeder Eintrag nennt den bewiesenen Satz |
 | **Unter welchen Bedingungen gilt es?** | §5 (*Geltung:*- und *Annahmen:*-Feld) |
 | **Was folgt daraus?** | §6 — die Abhängigkeitsketten von Definition zu Mechanismus |
@@ -57,11 +57,11 @@ eine eigene Frage und stützt sich auf die darunterliegende.
 | 1 | **Mathematische Grundlagen** | Was ist ein System, ein Zustand, ein Übergang, eine lokale Regel? | `Research.Framework` | 9 |
 | 2 | **Funktionale Sollzustände** | Was bedeutet Gedächtnis, Lernen, Vorhersage, Generalisierung? | `Research.Goals` | 18 |
 | 3 | **Allgemeine Systemgesetze** | Welche Eigenschaften folgen unabhängig von einer konkreten Implementierung? | `Research.Necessary`, `Research.Dependencies`, `Research.Counterexamples` | 23 |
-| 4 | **Mathematische Systemmodelle** | Wie verhalten sich konkrete Kombinationen von Regeln? | `Research.Model.*` | 162 |
+| 4 | **Mathematische Systemmodelle** | Wie verhalten sich konkrete Kombinationen von Regeln? | `Research.Model.*` | 168 |
 | 5 | **Forschungserkenntnisse** | Was ist möglich, was ist unmöglich, was ist notwendig? | — (dokumentarisch) | 11 |
 | 6 | **Neue Mechanismen** | Was müssen wir entwickeln, damit das System seine Ziele erreicht? | — (dokumentarisch) | 15 |
 
-**Summe: 238 Einträge.**
+**Summe: 244 Einträge.**
 
 Die Ebenen 5 und 6 haben bewusst kein eigenes Lean-Modul: sie sind Verdichtungen
 der Ebenen 1–4 zu benannten, referenzierbaren Aussagen. Ebene 5 verdichtet zu
@@ -83,12 +83,12 @@ und umgekehrt das, was eine neue Implementation erfüllen *muss*.
 Die Zahlen des Forschungsbereichs dürfen nicht miteinander verwechselt werden:
 
 ```text
- 458  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
+ 464  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
       ├── 123  in der Bibliotheksverifikation (NERVA/)
-      └── 335  im Forschungsbereich (research/lean/)
-              ├── 182  in der Wissenskarte zitierte Lean-Sätze
+      └── 341  im Forschungsbereich (research/lean/)
+              ├── 188  in der Wissenskarte zitierte Lean-Sätze
               └── 153  Hilfssätze (LEM)
- 238  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
+ 244  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
   11  Forschungserkenntnisse (F-1 … F-11)
   11  Mechanismen (M-1 … M-11)
 ```
@@ -139,7 +139,8 @@ Lean-Quellen und gleicht sie mit dem Katalog ab.
 | `Research.Model.RecruitedContextualCover` | 6 | 6 | 0 |
 | `Research.Model.RecruitedContinualCover` | 5 | 5 | 0 |
 | `Research.Model.RecruitedSaturatedCover` | 6 | 6 | 0 |
-| **Summe** | **335** | **182** | **153** |
+| `Research.Model.RecruitedPoolScaling` | 6 | 6 | 0 |
+| **Summe** | **341** | **188** | **153** |
 
 ---
 
@@ -180,7 +181,7 @@ Damit die Karte keine neuen trivialen Aussagen aufnimmt, gilt je Kategorie:
 
 ## 5 Die Einträge Ebene für Ebene
 
-Die folgenden Abschnitte listen alle 238 Einträge. Die Reihenfolge innerhalb einer
+Die folgenden Abschnitte listen alle 244 Einträge. Die Reihenfolge innerhalb einer
 Ebene ist thematisch, nicht alphabetisch; die Ebene selbst ist die
 Gliederung, weil sie den Erkenntnisstand von unten nach oben abbildet.
 
@@ -1923,6 +1924,54 @@ Jeder Eintrag nennt:
 *Lean:* `Research.RecruitedSaturatedCover.replacement_preserves_other_joint_recall` · *Geltung:* Ein bestätigter Austausch bei vier belegten Stützen. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G7 Rekombination · *Hängt ab von:* KM-269, KM-275, KM-280 · *Status:* bewiesen
 
 *NERVA:* Prüft Abruf und Interferenzbegrenzung nach bestätigtem Umlernen.
+
+**KM-283 · LAW · Sammelstornierung entspricht einzelnen Stornierungen**
+
+> Einzelne Stornierungen und ein gemeinsamer Filter behalten dieselbe Ereignisfolge.
+
+*Lean:* `Research.RecruitedPoolScaling.batch_equals_individual` · *Geltung:* Geordnete Folge aus Ankünften mit Kontakt-ID und anderen Ereignissen. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G7 Rekombination · *Hängt ab von:* KM-277 · *Status:* bewiesen
+
+*NERVA:* Begründet die gemeinsame Stornierung nach mehreren Kontaktwechseln in derselben Transaktion.
+
+**KM-284 · LAW · Externe Ereignisse bleiben bei Kontaktwechsel erhalten**
+
+> Ein Ereignis ohne zugeordnete Kontakt-ID wird durch eine Kontaktstornierung nicht entfernt.
+
+*Lean:* `Research.RecruitedPoolScaling.external_event_is_retained` · *Geltung:* Abstrakte Ereignisfolge mit optionaler Kontakt-ID. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen · *Hängt ab von:* KM-283 · *Status:* bewiesen
+
+*NERVA:* Erhält externe Reize und lokale Taktsignale bei der Strukturtransaktion.
+
+**KM-285 · LAW · Ankünfte auf erhaltenen Kontakten bleiben im Fahrplan**
+
+> Ein geplantes Ereignis auf einem unberührten Kontakt bleibt nach der Stornierung in der Ereignisfolge.
+
+*Lean:* `Research.RecruitedPoolScaling.untouched_arrival_is_retained` · *Geltung:* Abstrakte Ereignisfolge und bekannte Menge abgelöster Kontakt-IDs. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G7 Rekombination · *Hängt ab von:* KM-283 · *Status:* bewiesen
+
+*NERVA:* Erhält bereits unterwegs befindliche Spikes auf unberührten Pfaden.
+
+**KM-286 · LAW · Stornierung erhält die Reihenfolge der verbleibenden Ereignisse**
+
+> Die nach der Stornierung erhaltenen Ereignisse bilden eine Teilfolge in derselben Reihenfolge.
+
+*Lean:* `Research.RecruitedPoolScaling.cancellation_preserves_queue_order` · *Geltung:* Geordnete Ereignisfolge vor Verarbeitung der nächsten Zeitpunkte. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen · *Hängt ab von:* KM-283 · *Status:* bewiesen
+
+*NERVA:* Bewahrt die Einfügereihenfolge bei gemeinsamen Zeitstempeln.
+
+**KM-287 · LAW · Unabhängige Pools sehen ihre eigene Reizfolge**
+
+> Jeder Pool erreicht denselben Zustand wie unter der auf ihn projizierten Reizfolge.
+
+*Lean:* `Research.RecruitedPoolScaling.run_projects_to_each_domain` · *Geltung:* Produktzustand mit strukturell unabhängigen lokalen Komponenten. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G7 Rekombination · *Hängt ab von:* KM-282 · *Status:* bewiesen
+
+*NERVA:* Begründet einen replizierten Lasttest für viele lokale Schaltkreise ohne Querpfade.
+
+**KM-288 · LAW · Gleiche lokale Reihenfolgen bestimmen denselben Endzustand**
+
+> Zwei globale Folgen mit identischer Projektion pro Pool ergeben denselben Produktzustand.
+
+*Lean:* `Research.RecruitedPoolScaling.equal_local_streams_give_equal_state` · *Geltung:* Unabhängige Poolzustände mit identischen lokalen Ereignisfolgen und demselben Anfangszustand. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G7 Rekombination · *Hängt ab von:* KM-287 · *Status:* bewiesen
+
+*NERVA:* Schränkt die Geltung der Parallelisierung auf unabhängig verarbeitete Ereignisse ein.
 
 ### 5.5 Forschungserkenntnisse
 

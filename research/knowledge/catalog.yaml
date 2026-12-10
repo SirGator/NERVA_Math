@@ -34,12 +34,12 @@
 
 meta:
   version: 1
-  theorem_total: 458          # 123 (Bibliothek) + 335 (Forschungsbereich)
-  research_theorems: 335
+  theorem_total: 464          # 123 (Bibliothek) + 341 (Forschungsbereich)
+  research_theorems: 341
   library_theorems: 123
   findings: 11
   note: >-
-    Von den 335 Sätzen des Forschungsbereichs sind 182 in der Wissenskarte
+    Von den 341 Sätzen des Forschungsbereichs sind 188 in der Wissenskarte
     katalogisiert. Die übrigen 153 werden als Hilfssätze (LEM) gezählt.
     Die Karte enthält 11 dokumentierte Forschungserkenntnisse (F-1 bis F-11)
     und 11 Mechanismen.
@@ -193,6 +193,10 @@ lemma_accounting:
     cited: 5
     helper: 0
   - module: "Research.Model.RecruitedSaturatedCover"
+    theorems: 6
+    cited: 6
+    helper: 0
+  - module: "Research.Model.RecruitedPoolScaling"
     theorems: 6
     cited: 6
     helper: 0
@@ -3605,4 +3609,82 @@ entries:
     goals: [G5, G7]
     depends_on: [KM-269, KM-275, KM-280]
     nerva: "Prüft Abruf und Interferenzbegrenzung nach bestätigtem Umlernen."
+    status: proved
+
+  - id: KM-283
+    level: 4
+    category: LAW
+    title: "Sammelstornierung entspricht einzelnen Stornierungen"
+    claim: "Einzelne Stornierungen und ein gemeinsamer Filter behalten dieselbe Ereignisfolge."
+    lean: "Research.RecruitedPoolScaling.batch_equals_individual"
+    scope: "Geordnete Folge aus Ankünften mit Kontakt-ID und anderen Ereignissen."
+    assumptions: []
+    goals: [G5, G7]
+    depends_on: [KM-277]
+    nerva: "Begründet die gemeinsame Stornierung nach mehreren Kontaktwechseln in derselben Transaktion."
+    status: proved
+
+  - id: KM-284
+    level: 4
+    category: LAW
+    title: "Externe Ereignisse bleiben bei Kontaktwechsel erhalten"
+    claim: "Ein Ereignis ohne zugeordnete Kontakt-ID wird durch eine Kontaktstornierung nicht entfernt."
+    lean: "Research.RecruitedPoolScaling.external_event_is_retained"
+    scope: "Abstrakte Ereignisfolge mit optionaler Kontakt-ID."
+    assumptions: []
+    goals: [G5]
+    depends_on: [KM-283]
+    nerva: "Erhält externe Reize und lokale Taktsignale bei der Strukturtransaktion."
+    status: proved
+
+  - id: KM-285
+    level: 4
+    category: LAW
+    title: "Ankünfte auf erhaltenen Kontakten bleiben im Fahrplan"
+    claim: "Ein geplantes Ereignis auf einem unberührten Kontakt bleibt nach der Stornierung in der Ereignisfolge."
+    lean: "Research.RecruitedPoolScaling.untouched_arrival_is_retained"
+    scope: "Abstrakte Ereignisfolge und bekannte Menge abgelöster Kontakt-IDs."
+    assumptions: []
+    goals: [G5, G7]
+    depends_on: [KM-283]
+    nerva: "Erhält bereits unterwegs befindliche Spikes auf unberührten Pfaden."
+    status: proved
+
+  - id: KM-286
+    level: 4
+    category: LAW
+    title: "Stornierung erhält die Reihenfolge der verbleibenden Ereignisse"
+    claim: "Die nach der Stornierung erhaltenen Ereignisse bilden eine Teilfolge in derselben Reihenfolge."
+    lean: "Research.RecruitedPoolScaling.cancellation_preserves_queue_order"
+    scope: "Geordnete Ereignisfolge vor Verarbeitung der nächsten Zeitpunkte."
+    assumptions: []
+    goals: [G5]
+    depends_on: [KM-283]
+    nerva: "Bewahrt die Einfügereihenfolge bei gemeinsamen Zeitstempeln."
+    status: proved
+
+  - id: KM-287
+    level: 4
+    category: LAW
+    title: "Unabhängige Pools sehen ihre eigene Reizfolge"
+    claim: "Jeder Pool erreicht denselben Zustand wie unter der auf ihn projizierten Reizfolge."
+    lean: "Research.RecruitedPoolScaling.run_projects_to_each_domain"
+    scope: "Produktzustand mit strukturell unabhängigen lokalen Komponenten."
+    assumptions: []
+    goals: [G5, G7]
+    depends_on: [KM-282]
+    nerva: "Begründet einen replizierten Lasttest für viele lokale Schaltkreise ohne Querpfade."
+    status: proved
+
+  - id: KM-288
+    level: 4
+    category: LAW
+    title: "Gleiche lokale Reihenfolgen bestimmen denselben Endzustand"
+    claim: "Zwei globale Folgen mit identischer Projektion pro Pool ergeben denselben Produktzustand."
+    lean: "Research.RecruitedPoolScaling.equal_local_streams_give_equal_state"
+    scope: "Unabhängige Poolzustände mit identischen lokalen Ereignisfolgen und demselben Anfangszustand."
+    assumptions: []
+    goals: [G5, G7]
+    depends_on: [KM-287]
+    nerva: "Schränkt die Geltung der Parallelisierung auf unabhängig verarbeitete Ereignisse ein."
     status: proved
