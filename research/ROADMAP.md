@@ -27,7 +27,7 @@ die Lücken); dieser Roadmap nennt nur die Aufgaben.
 | **M0** | Rahmen, Sollzustände, notwendige Bedingungen, erster Meilenstein | **abgeschlossen** |
 | **M1** | Schwellen, Konvergenz, Struktur der Annahmen | in Arbeit (M1.1–M1.3 abgeschlossen) |
 | **M1.5** | Kanalentkopplung, Erhaltungshorizont, Sequenznachweis | **abgeschlossen** |
-| **M2** | Erreichbarkeit G4, G6, G7 | offen |
+| **M2** | Erreichbarkeit G4, G6, G7 | in Arbeit, G6 und G7 konstruiert |
 | **M3** | Mechanismeninteraktionen, strukturelle Dynamik, Lean↔Rust-Abgleich | offen |
 | **M4** | Übertragung auf NERVA mit experimenteller Validierung | offen |
 
@@ -102,6 +102,9 @@ an einen Wechsel der Folge und den anschließenden Rückwechsel.
 [LR-0034](investigations/LR-0034.md) prüft zuvor unbekannte
 Zeit- und Teilreizvarianten und die Abweisung untrainierter
 Sensorpaare durch Abdeckung im Zellpool.
+[LR-0035](investigations/LR-0035.md) konstruiert einen G7-Zeugen,
+prüft simultanen nativen Abruf disjunkter Reize und dokumentiert
+eine Grenze bei konkurrierenden überlappenden Stützen.
 
 ---
 
@@ -224,9 +227,11 @@ Annahmen über die Umwelt.
 
 * **Bezug:** G7
 * **Abhängigkeiten:** M2.2
-* **Aufgabe:** Ein System, dessen Antwort auf `envA ++ envB ++ combo` die Summe
-  der Einzelantworten ist. Ansatz: Linearität des Abrufs.
-* **Ergebnis:** Konstruktion oder Unmöglichkeitssatz.
+* **Ergebnis:** [LR-0035](investigations/LR-0035.md) beweist `G7 s 0 1`
+  für ein reduziertes Modell lokaler Abdeckung. Native Rust-Läufe bestätigen
+  beide Motorantworten bei ungezeigten Vereinigungen disjunkter gelernter
+  Reize bis 256 Zellen. Ein überlappender Kandidat kann im Lean-Gegenbeispiel
+  eine mögliche vollständige Abdeckung blockieren.
 
 ### M2.4 Kopplung G4 ∧ G6
 

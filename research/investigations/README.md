@@ -43,6 +43,7 @@ enthalten die formalen Aussagen und Beweise.
 | [`LR-0032`](LR-0032.md) | Native Ein-Schritt-Vorhersage bei gelernten Reizfolgen | G3, G4 | `Research.Model.RecruitedForecast` | Zeitfenster bewiesen und selektive Frühausgabe für die geprüften Folgen gemessen. |
 | [`LR-0033`](LR-0033.md) | Lokale Anpassung an wechselnde Reizfolgen | G4, G5 | `Research.Model.RecruitedForecastAdaptation` | Umkehr und Rückwechsel durch lokale Bestätigung und Depression geprüft. |
 | [`LR-0034`](LR-0034.md) | Generalisierung und Abweisung untrainierter Sensorpaare | G3, G6 | `Research.Model.RecruitedGeneralization` | G6-Zeuge im diskreten Modell und native Abdeckungskontrollen bis 256 Zellen. |
+| [`LR-0035`](LR-0035.md) | Rekombination disjunkter gelernter Reize | G7 | `Research.Model.RecruitedRecombination` | G7-Zeuge, native Superposition bis 256 Zellen und Gegenbeispiel mit überlappenden Stützen. |
 
 ## Vorlage
 

@@ -83,21 +83,19 @@ und umgekehrt das, was eine neue Implementation erfüllen *muss*.
 Die Zahlen des Forschungsbereichs dürfen nicht miteinander verwechselt werden:
 
 ```text
- 306  bewiesene Sätze im Gesamtrepository
-      ├── 123  in der Bibliotheksverifikation (NERVA/)      → nicht Teil dieser Karte
-      └── 183  im Forschungsbereich (research/lean/)
-              ├──  51  in die Karte aufgenommen  (zitierte Lean-Sätze)
-              └── 132  Hilfssätze (LEM), die eine Aussage tragen
- 104  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
+ 416  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
+      ├── 123  in der Bibliotheksverifikation (NERVA/)
+      └── 293  im Forschungsbereich (research/lean/)
+              ├── 140  in der Wissenskarte zitierte Lean-Sätze
+              └── 153  Hilfssätze (LEM)
+ 194  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
   11  Forschungserkenntnisse (F-1 … F-11)
    9  Mechanismen (M-1 … M-9)
 ```
 
-Ein einzelner Satz kann Dutzende Hilfssätze benötigen. Deshalb sind die 132
-Hilfssätze **nicht** gleichrangig neben einer Unmöglichkeitsaussage: sie sind
-deren Träger. Sie werden deshalb je Modul gezählt statt einzeln aufgeführt
-(Rechenmethode: `theorem`/`lemma` ohne vorangestelltes Attribut = Satz; die
-Zählung wird von `check_catalog.py` gegen die Lean-Quellen nachgerechnet).
+Die 153 Hilfssätze tragen katalogisierte Aussagen. Die Prüfung
+`check_catalog.py` zählt Deklarationen mit `theorem` oder `lemma` in den
+Lean-Quellen und gleicht sie mit dem Katalog ab.
 
 ### Verteilung der Hilfssätze je Modul
 
@@ -110,11 +108,31 @@ Zählung wird von `check_catalog.py` gegen die Lean-Quellen nachgerechnet).
 | `Research.Counterexamples` | 8 | 4 | 4 |
 | `Research.Model.TwoAssociation` | 50 | 8 | 42 |
 | `Research.Model.SoftLanding` | 25 | 4 | 21 |
-| `Research.Model.Sequential` | 22 | 4 | 18 |
-| `Research.Model.Horizon` | 12 | 3 | 9 |
-| `Research.Model.Coupling` | 16 | 3 | 13 |
-| `Research.NERVALink` | 20 | 5 | 15 |
-| **Summe** | **183** | **51** | **132** |
+| `Research.Model.Sequential` | 15 | 3 | 12 |
+| `Research.Model.Horizon` | 22 | 3 | 19 |
+| `Research.Model.Coupling` | 24 | 4 | 20 |
+| `Research.Model.PoolProjection` | 6 | 3 | 3 |
+| `Research.Model.Combined` | 5 | 3 | 2 |
+| `Research.Model.RecruitedNetwork` | 12 | 6 | 6 |
+| `Research.Model.RecruitedEvaluation` | 13 | 9 | 4 |
+| `Research.Model.RecruitedProtection` | 5 | 5 | 0 |
+| `Research.Model.RecruitedTiming` | 3 | 3 | 0 |
+| `Research.Model.RecruitedRegulation` | 8 | 5 | 3 |
+| `Research.Model.RecruitedDevelopment` | 7 | 5 | 2 |
+| `Research.Model.RecruitedScaling` | 3 | 3 | 0 |
+| `Research.Model.RecruitedInterleaving` | 6 | 5 | 1 |
+| `Research.Model.RecruitedDevelopmentClock` | 5 | 5 | 0 |
+| `Research.Model.RecruitedAfferentBudget` | 2 | 2 | 0 |
+| `Research.Model.RecruitedPriority` | 4 | 4 | 0 |
+| `Research.Model.RecruitedDevelopmentBatch` | 5 | 5 | 0 |
+| `Research.Model.RecruitedConsolidation` | 5 | 5 | 0 |
+| `Research.Model.RecruitedLateLearning` | 2 | 2 | 0 |
+| `Research.Model.RecruitedForecast` | 3 | 3 | 0 |
+| `Research.Model.RecruitedForecastAdaptation` | 5 | 5 | 0 |
+| `Research.Model.RecruitedGeneralization` | 6 | 6 | 0 |
+| `Research.Model.RecruitedRecombination` | 5 | 5 | 0 |
+| `Research.NERVALink` | 8 | 3 | 5 |
+| **Summe** | **293** | **140** | **153** |
 
 ---
 
@@ -133,7 +151,7 @@ Frage, *was für eine Art von Aussage* das ist — nicht, in welcher Datei sie s
 | **IMP** | Unmöglichkeitsnachweis | Was kann *nicht* gelten? | Ist der Widerlegungsgegenstand präzise benannt? | `KM-078` TAM speichert A nicht dauerhaft |
 | **HYP** | Offene Hypothese | Was vermutet, aber unbewiesen ist? | Ist die Widerlegungsschwelle angebbar? | `KM-131` Kanalzuordnung kann emergieren |
 | **MEC** | Mechanismus | Welche konkrete lokale Regel erfüllt eine notwendige Bedingung? | Ist die notwendige Bedingung referenziert? | `KM-121` Spurenerhaltung |
-| **LEM** | Hilfssatz | Welcher Zwischenschritt trägt eine Aussage? | Wird er je einzeln geführt? **Nein** — je Modul gezählt. | 132 Stück |
+| **LEM** | Hilfssatz | Welcher Zwischenschritt trägt eine Aussage? | Wird er je einzeln geführt? **Nein** — je Modul gezählt. | 153 Stück |
 
 ### Die Nichtentartung der Kategorien
 
@@ -1522,6 +1540,46 @@ Jeder Eintrag nennt:
 *Lean:* `Research.RecruitedGeneralization.g6_unseen_partial_cue` · *Geltung:* Diskretes 4×8×4-Netz nach zwei disjunkten Paaren mit fester Zellpriorität und demselben erreichbaren Auswertungszustand. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G3 Assoziation, G6 Generalisierung · *Hängt ab von:* KM-161 · *Status:* bewiesen
 
 *NERVA:* Liefert einen konstruktiven Zeugen für die Existenz von Generalisierung bei lokal erlernten Gewichten.
+
+**KM-234 · SUF · Zwei disjunkte Stützen geben gemeinsam zwei Antworten**
+
+> Sind zwei nichtleere Stützen disjunkt und bilden die gesamte Beobachtung, aktiviert die Abdeckungsregel beide.
+
+*Lean:* `Research.RecruitedRecombination.two_disjoint_supports_activate_both` · *Geltung:* Zwei Kandidaten in einem Pool mit endlichen Quellenmengen. · *Annahmen:* — · *Ziele:* G7 Rekombination · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Formuliert die hinreichende Bedingung für die gleichzeitige Rekombination.
+
+**KM-235 · NEC · Eine unbelegte beobachtete Quelle unterdrückt die Kombination**
+
+> Eine vollständige erste Stütze und eine weitere Quelle ohne vollständige zweite Stütze liefern keine kombinierte Antwort.
+
+*Lean:* `Research.RecruitedRecombination.uncovered_source_rejects_combination` · *Geltung:* Zwei Kandidaten mit einer überzähligen beobachteten Quelle. · *Annahmen:* — · *Ziele:* G7 Rekombination · *Hängt ab von:* KM-234 · *Status:* bewiesen
+
+*NERVA:* Legt ein Kontrollkriterium für unvollständige Kombinationen fest.
+
+**KM-236 · IMP · Ein Einzelsieger-Ausgang verfehlt die Summe zweier Antworten**
+
+> Eine kombinierte Antwortzahl von höchstens eins weicht von der Summe zweier Einzelantworten um mindestens eins ab.
+
+*Lean:* `Research.RecruitedRecombination.single_winner_cannot_sum` · *Geltung:* Skalarer Ausgabewert als Zahl aktiver Motorzellen. · *Annahmen:* — · *Ziele:* G7 Rekombination · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Begründet die Kontrolle mit Mehrfachauswahl nur in der Verarbeitungsschicht.
+
+**KM-237 · LAW · Überlappende Stütze kann eine mögliche Abdeckung blockieren**
+
+> Eine priorisierte Stütze aus je einer Quelle zweier disjunkter Paare kann die zulässige Abdeckung der vier Quellen blockieren.
+
+*Lean:* `Research.RecruitedRecombination.greedy_overlap_counterexample` · *Geltung:* Vier Quellen und eine geordnete Liste von zwei beziehungsweise drei Kandidaten. · *Annahmen:* — · *Ziele:* G7 Rekombination · *Hängt ab von:* KM-234 · *Status:* bewiesen
+
+*NERVA:* Grenzt die Geltung der lokalen Prioritätenregel bei überlappenden Erfahrungen ab.
+
+**KM-238 · SUF · Formaler G7-Zeuge mit ungezeigtem kombinierten Reiz**
+
+> Ein reduzierter Pool erfüllt G7 mit Fehler null und Trennmarge eins für zwei separat erworbene disjunkte Reize.
+
+*Lean:* `Research.RecruitedRecombination.g7_disjoint_volleys` · *Geltung:* Vier Quellen und zwei lokal belegte Plätze. Der kombinierte Reiz wurde vorher nie gezeigt. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G7 Rekombination · *Hängt ab von:* KM-234 · *Status:* bewiesen
+
+*NERVA:* Belegt die Existenz exakter Superposition bei lokaler Belegung.
 
 ### 5.5 Forschungserkenntnisse
 

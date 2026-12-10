@@ -15,6 +15,7 @@ beschreiben die Arbeitsaufteilung.
 | 10.12.2026, Beginn LR-0032 | 1 593 968 | 12 105 s | NERVA `fc9a6b1`, NERVA_Math `ba0a351`, NERVA_Modell `7587ea7` |
 | 10.12.2026, Beginn LR-0033 | 1 690 852 | 12 890 s | NERVA `fc9a6b1`, NERVA_Math `ec14917`, NERVA_Modell `6c2ac65` |
 | 10.12.2026, Beginn LR-0034 | 1 871 494 | 14 748 s | NERVA `246e640`, NERVA_Math `9469e00`, NERVA_Modell `d336075` |
+| 10.12.2026, Beginn LR-0035 | 2 378 138 | 15 826 s | NERVA `8523fc2`, NERVA_Math `80f3c8d`, NERVA_Modell `b8ff4a3` |
 
 | Repository | Git-Bereich am Stichtag | Commits |
 | --- | --- | ---: |
@@ -243,3 +244,28 @@ Die beiden abschließenden Aufrufe dauerten insgesamt
 die Validierung. Die Validierung verwendete den Build des
 Entwicklungsaufrufs. Die Messdateien und Rohdaten liegen
 unter `NERVA_Modell/research/results/recruited_native_generalization_952c69d3ee3079b9/`.
+
+### Rekombination unabhängig gelernter Reize
+
+Der Vorlauf mit Build `f50ce95ac7def98c` prüft das vollständige
+Entwicklungsraster. Der abschließende Build `ddd846d19d1299be`
+prüft 24 Entwicklungs- und 24 Validierungsläufe mit jeweils
+deterministischer Wiederholung. Die Läufe verwenden Netze mit
+16, 64 und 256 Zellen auf einem AMD Ryzen 9 7900X unter Linux x86-64.
+[Versuchsbericht LR-0035](investigations/LR-0035.md)
+
+| Phase | Wallclock-Zeit | CPU-Zeit | Max. Prozess-RSS |
+| --- | ---: | ---: | ---: |
+| Cargo-Build des Vorlaufs | 20,08 s | 90,08 s | 1.106,55 MiB |
+| Nativer Runner, Vorlauf | 8,89 s | 8,12 s | 24,43 MiB |
+| Cargo-Build des abschließenden Rasters | 20,31 s | 90,42 s | 1.112,54 MiB |
+| Nativer Runner, Entwicklung | 8,91 s | 8,13 s | 24,89 MiB |
+| Nativer Runner, Validierung | 8,98 s | 8,25 s | 24,90 MiB |
+| Nativer Runner, 30 Vergleichsläufe Generalisierung | 23,48 s | 21,85 s | 58,41 MiB |
+| Nativer Runner, 20 Vergleichsläufe Vorhersageanpassung | 1,24 s | 1,01 s | 19,69 MiB |
+
+Der abschließende Entwicklungsaufruf dauerte inklusive Build
+und Katalogisierung 29,39 s. Der Validierungsaufruf verwendete
+dieselbe Binärdatei und dauerte insgesamt 9,16 s. Das lokale
+Archiv enthält die pro Aufruf gemessenen Ressourcen und Rohdaten
+unter `NERVA_Modell/research/results/recruited_native_recombination_ddd846d19d1299be/`.

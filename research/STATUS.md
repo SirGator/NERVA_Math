@@ -1,7 +1,7 @@
 # STATUS — Der aktuelle Forschungsstand
 
 Dieser Bericht dokumentiert die Grundlagenforschung bis `LR-0012` und die
-referenzgestützte Entwicklungsphase bis `LR-0034`. Der ursprüngliche
+referenzgestützte Entwicklungsphase bis `LR-0035`. Der ursprüngliche
 Rust-Abgleich bezieht sich auf `main/NERVA/` (Git-Stand `455a1e4`).
 Die neueren Versuchsberichte nennen die jeweils geprüften Versionen.
 
@@ -11,7 +11,7 @@ Die neueren Versuchsberichte nennen die jeweils geprüften Versionen.
 
 > **Zur Wissenskarte.** Dieses Dokument zählt Beweise. Die Frage *was davon
 > eine Erkenntnis ist* beantwortet [`KNOWLEDGE_MAP.md`](KNOWLEDGE_MAP.md):
-> dort sind die 288 Sätze des Forschungsbereichs auf 189 katalogisierte
+> dort sind die 293 Sätze des Forschungsbereichs auf 194 katalogisierte
 > Aussagen, 11 Forschungserkenntnisse und 9 Mechanismen verdichtet — die
 > 153 Hilfssätze sind darin gezählt, nicht einzeln geführt.
 
@@ -39,6 +39,7 @@ Die neueren Versuchsberichte nennen die jeweils geprüften Versionen.
 - [LR-0032](investigations/LR-0032.md) misst bei den geprüften Folgen einen nativen Vorhersagespike 150 μs vor dem nächsten Reiz. Einfrieren und Blockieren der Übergangsafferenzen entfernen die Frühantwort bei erhaltenem Motorabruf.
 - [LR-0033](investigations/LR-0033.md) bestätigt im 40-Zellen-Netz alle sechs Vorhersagen vier Wiederholungen nach Umkehr und Rückwechsel. Bei deaktivierter Depression bleibt je Wechsel eine Vorhersage eindeutig. Alle sieben Reiz-Ausgangs-Zuordnungen bleiben in beiden Varianten erhalten.
 - [LR-0034](investigations/LR-0034.md) liefert einen konstruktiven G6-Zeugen für einen ungezeigten Teilreiz. Im 256-Zellen-Netz erhält die Poolabdeckung alle 756 zeitlich variierten Abfragen im Fenster und weist pro Seed 3.906 Abfragen mit untrainierten Paaren ab.
+- [LR-0035](investigations/LR-0035.md) liefert einen G7-Zeugen für disjunkte Reize. Bei 256 Zellen rufen beide beteiligten Pools pro Seed alle 992 ungezeigten Kombinationen mit exakt zwei Motorantworten ab und weisen alle 992 unvollständigen Kombinationen ab.
 - Der [räumliche CPU-Lasttest](RESSOURCEN.md#räumliche-cpu-netze-bis-300000-zellen) verarbeitet mit 300.000 Zellen und aktiver Strukturentwicklung in beiden optimierten Läufen 11.676.484 Ereignisse. Der Wechselversuch für gelernte Vorhersagen läuft in einer kleineren Topologie.
 
 ## 1. Bewiesene Eigenschaften
@@ -197,8 +198,8 @@ Widerlegt heißt: es existiert ein formalisiertes Gegenbeispiel.
 | P-2 | Quantitative Mindestwerte für `gap`/`d`/`err` an eine Referenzskala binden | G1–G7 | `LR-0007` |
 | P-3 | `Selectivity` ohne die `sep`-Klauseln — reicht der Kreuzrede-Ausschluss? | G3 | `LR-0006` |
 | P-4 | Konstruktion eines Systems, das G4 (Vorhersage) erfüllt | G4 | `ROADMAP.md` M2 |
-| P-5 | Konstruktion eines Systems, das G6 (Generalisierung) erfüllt | G6 | `ROADMAP.md` M2 |
-| P-6 | Konstruktion eines Systems, das G7 (Rekombination) erfüllt | G7 | `ROADMAP.md` M2 |
+| P-5 | G6 für mehrdeutige Teilreize mit unterscheidbarem Kontext | G6 | [LR-0034](investigations/LR-0034.md) |
+| P-6 | G7 für überlappende gelernte Stützen mit konkurrierenden Zerlegungen | G7 | [LR-0035](investigations/LR-0035.md) |
 | P-7 | Kopplung G4 ∧ G6 — Vorhersage *und* Generalisierung | G4, G6 | `ROADMAP.md` M2 |
 | P-8 | Konvergenz statt nur Stabilität: strebt das System unter wiederholter Reizung einen Fixpunkt an? | G0 | `ROADMAP.md` M1 |
 | P-9 | Strukturelle Anpassung (R7) formal abbilden: Kanalentstehung/-entfernung | alle | `ROADMAP.md` M3 |
@@ -260,7 +261,7 @@ erwirbt die Reizzuordnung aus lokalen Ankünften auf anfangs stummen Pfaden.
 | ID | Thema | Zustand |
 |---|---|---|
 | `LR-0007` | stärkere Form von G1, Schwellenbindung | offen |
-| [`LR-0032`](investigations/LR-0032.md), [`LR-0034`](investigations/LR-0034.md) | Erreichbarkeit G4/G6/G7 | Native Ein-Schritt-Vorhersage für geprüfte Folgen und konstruktiver G6-Zeuge im diskreten Modell. Kontextabhängige Vorhersage und G7 bleiben offen. |
+| [`LR-0032`](investigations/LR-0032.md), [`LR-0034`](investigations/LR-0034.md), [`LR-0035`](investigations/LR-0035.md) | Erreichbarkeit G4/G6/G7 | Native Ein-Schritt-Vorhersage für geprüfte Folgen, konstruktiver G6-Teilreizzeuge und konstruktiver G7-Zeuge für disjunkte Reize. Kontextabhängige Vorhersage und überlappende Rekombination bleiben offen. |
 | — | strukturelle Dynamik | nicht begonnen |
 | [LR-0016](investigations/LR-0016.md) | Emergenz der Kanalzuordnung (P-12, `LR-0012` O-3) | für disjunkte Reizpaare im Minimalmodell bewiesen |
 

@@ -188,6 +188,7 @@ der Bericht. Alle in den Berichten genannten Namen lassen sich mit
 | `Research.Model.Sequential` | vollständiger sequenzieller A/B-Nachweis und maßstabsrelative Nichtentartung | abgeschlossen |
 | `Research.Model.Horizon` | Erhaltungshorizont, zwangsläufiges Vergessen, keine dauerhafte Speicherung | abgeschlossen |
 | `Research.Model.Coupling` | Kanalkopplung über postsynaptische Aktivität; Lokalität impliziert keine Kanalunabhängigkeit | abgeschlossen |
+| `Research.Model.RecruitedRecombination` | G7-Zeuge für disjunkte Stützen und Gegenbeispiel mit überlappender Stütze | abgeschlossen |
 | `Research.NERVALink` | die Anknüpfung an die vorhandene Bibliotheksverifikation | abgeschlossen |
 
 Kein Modul enthält `sorry` oder `admit`; es gibt keine zusätzlichen Axiome.

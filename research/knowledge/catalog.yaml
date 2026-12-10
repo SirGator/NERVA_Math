@@ -34,12 +34,12 @@
 
 meta:
   version: 1
-  theorem_total: 411          # 123 (Bibliothek) + 288 (Forschungsbereich)
-  research_theorems: 288
+  theorem_total: 416          # 123 (Bibliothek) + 293 (Forschungsbereich)
+  research_theorems: 293
   library_theorems: 123
   findings: 11
   note: >-
-    Von den 288 Sätzen des Forschungsbereichs sind 135 in der Wissenskarte
+    Von den 293 Sätzen des Forschungsbereichs sind 140 in der Wissenskarte
     katalogisiert. Die übrigen 153 werden als Hilfssätze (LEM) gezählt.
     Die Karte enthält 11 dokumentierte Forschungserkenntnisse (F-1 bis F-11)
     und 9 offene Mechanismen.
@@ -163,6 +163,10 @@ lemma_accounting:
   - module: "Research.Model.RecruitedGeneralization"
     theorems: 6
     cited: 6
+    helper: 0
+  - module: "Research.Model.RecruitedRecombination"
+    theorems: 5
+    cited: 5
     helper: 0
   - module: "Research.NERVALink"
     theorems: 8
@@ -2934,4 +2938,69 @@ entries:
     goals: [G1, G3, G6]
     depends_on: [KM-161]
     nerva: "Liefert einen konstruktiven Zeugen für die Existenz von Generalisierung bei lokal erlernten Gewichten."
+    status: proved
+
+  - id: KM-234
+    level: 4
+    category: SUF
+    title: "Zwei disjunkte Stützen geben gemeinsam zwei Antworten"
+    claim: "Sind zwei nichtleere Stützen disjunkt und bilden die gesamte Beobachtung, aktiviert die Abdeckungsregel beide."
+    lean: "Research.RecruitedRecombination.two_disjoint_supports_activate_both"
+    scope: "Zwei Kandidaten in einem Pool mit endlichen Quellenmengen."
+    assumptions: []
+    goals: [G7]
+    depends_on: []
+    nerva: "Formuliert die hinreichende Bedingung für die gleichzeitige Rekombination."
+    status: proved
+
+  - id: KM-235
+    level: 4
+    category: NEC
+    title: "Eine unbelegte beobachtete Quelle unterdrückt die Kombination"
+    claim: "Eine vollständige erste Stütze und eine weitere Quelle ohne vollständige zweite Stütze liefern keine kombinierte Antwort."
+    lean: "Research.RecruitedRecombination.uncovered_source_rejects_combination"
+    scope: "Zwei Kandidaten mit einer überzähligen beobachteten Quelle."
+    assumptions: []
+    goals: [G7]
+    depends_on: [KM-234]
+    nerva: "Legt ein Kontrollkriterium für unvollständige Kombinationen fest."
+    status: proved
+
+  - id: KM-236
+    level: 4
+    category: IMP
+    title: "Ein Einzelsieger-Ausgang verfehlt die Summe zweier Antworten"
+    claim: "Eine kombinierte Antwortzahl von höchstens eins weicht von der Summe zweier Einzelantworten um mindestens eins ab."
+    lean: "Research.RecruitedRecombination.single_winner_cannot_sum"
+    scope: "Skalarer Ausgabewert als Zahl aktiver Motorzellen."
+    assumptions: []
+    goals: [G7]
+    depends_on: []
+    nerva: "Begründet die Kontrolle mit Mehrfachauswahl nur in der Verarbeitungsschicht."
+    status: proved
+
+  - id: KM-237
+    level: 4
+    category: LAW
+    title: "Überlappende Stütze kann eine mögliche Abdeckung blockieren"
+    claim: "Eine priorisierte Stütze aus je einer Quelle zweier disjunkter Paare kann die zulässige Abdeckung der vier Quellen blockieren."
+    lean: "Research.RecruitedRecombination.greedy_overlap_counterexample"
+    scope: "Vier Quellen und eine geordnete Liste von zwei beziehungsweise drei Kandidaten."
+    assumptions: []
+    goals: [G7]
+    depends_on: [KM-234]
+    nerva: "Grenzt die Geltung der lokalen Prioritätenregel bei überlappenden Erfahrungen ab."
+    status: proved
+
+  - id: KM-238
+    level: 4
+    category: SUF
+    title: "Formaler G7-Zeuge mit ungezeigtem kombinierten Reiz"
+    claim: "Ein reduzierter Pool erfüllt G7 mit Fehler null und Trennmarge eins für zwei separat erworbene disjunkte Reize."
+    lean: "Research.RecruitedRecombination.g7_disjoint_volleys"
+    scope: "Vier Quellen und zwei lokal belegte Plätze. Der kombinierte Reiz wurde vorher nie gezeigt."
+    assumptions: []
+    goals: [G1, G7]
+    depends_on: [KM-234]
+    nerva: "Belegt die Existenz exakter Superposition bei lokaler Belegung."
     status: proved
