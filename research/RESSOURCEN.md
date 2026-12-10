@@ -149,3 +149,69 @@ Die abschließenden Aufrufe dauerten insgesamt 21,01 Sekunden
 für die Entwicklung und 1,41 Sekunden für die Validierung.
 Die Messdateien liegen unter
 `NERVA_Modell/research/results/recruited_prediction_adaptation_b99227f955076a2e/`.
+
+### Räumliche CPU-Netze bis 300.000 Zellen
+
+Der Lasttest verwendet ein räumliches Raster mit acht anfänglichen
+Synapsen pro Zelle und Seed `42`. Die 400 ms mit asynchronen Reizen
+und der Ereignisnachlauf laufen mit Pair-STDP und kausaler
+Nutzenevidenz. Im Entwicklungsmodus kommen Bildung und Pruning
+hinzu. Die Ausbildung und der Abruf der Vorhersagen aus
+LR-0033 werden im kleineren Modell separat geprüft.
+
+Die optimierte Bibliothek sucht die Quellen zunächst in einer
+nach X sortierten Koordinatenspanne. Sie wendet anschließend
+dieselbe dreidimensionale Distanz und dieselbe Rangfolge an.
+Die Planvalidierung speichert bereits geprüfte Kanten in
+Mengen. Ein Vorher-Nachher-Vergleich bei 2.048 und 8.192
+Zellen ergab bytegleiche Endnetze, Strukturprotokolle und
+Ereignislisten.
+
+Alle großen Fälle sind instrumentierte CPU-Einzelmessungen
+auf dem AMD Ryzen 9 7900X unter WSL2. `/usr/bin/time -v`
+misst den gesamten Prozess einschließlich Netzaufbau,
+Auswertung und Ausgabe. Die interne Phasenzeit umfasst nur
+die Eingabeplanung und die Simulations- und Entwicklungsschritte.
+
+| Zellen | Modus | Prozess-CPU | Max. Prozess-RSS | Verarbeitete Ereignisse |
+| ---: | --- | ---: | ---: | ---: |
+| 25.000 | Entwicklung vorher | 4,74 s | 351,27 MiB | 1.075.281 |
+| 25.000 | Entwicklung optimiert | 3,44 s | 351,28 MiB | 1.075.281 |
+| 100.000 | Entwicklung vorher | 66,28 s | 1.312,82 MiB | 4.029.180 |
+| 100.000 | Entwicklung optimiert | 16,00 s | 1.313,39 MiB | 4.029.180 |
+| 300.000 | Feste Topologie | 56,91 s | 2.785,79 MiB | 14.056.675 |
+| 300.000 | Entwicklung vorher, Zeitlimit | 567,47 s | 3.775,60 MiB | — |
+| 300.000 | Entwicklung optimiert | 63,89 s | 3.830,17 MiB | 11.676.484 |
+| 300.000 | Optimierte Wiederholung | 63,93 s | 3.830,18 MiB | 11.676.484 |
+
+Der optimierte Prozess benötigte bei 300.000 Zellen 64,08 bzw.
+64,11 Sekunden laut `/usr/bin/time`. Beide Läufe begannen mit
+2.400.000 Synapsen, emittierten 1.412.009 Spikes und protokollierten
+7.977.267 Gewichtsänderungen. Je Lauf entstanden 37.500 Synapsen
+und 1.422.841 wurden entfernt. Die Netzgröße betrug am Ende
+1.014.659 Synapsen. Ereigniszähler, Strukturkontrollpunkte,
+Histogramme und Anzahl der Laufzeitaufrufe stimmten in beiden
+Läufen exakt überein. Die abschließende Prüfung fand keine
+ausstehenden Ereignisse.
+
+Bei 100.000 Zellen sank die intern gemessene Planungszeit von
+38,85 auf 0,58 Sekunden und die Commit-Phase von 16,76 auf
+1,31 Sekunden. Die logischen Messwerte vor und nach der
+Optimierung stimmten bei 25.000 und 100.000 Zellen überein.
+Der ursprüngliche Entwicklungslauf bei 300.000 Zellen erreichte
+das konfigurierte Limit von `timeout 600` und lieferte keinen
+Endzustand. Prozesszeit, interne Phasenzeit und CPU-Zeit werden
+in den Rohdaten getrennt geführt.
+
+Der [optimierte Stand `246e640`](https://github.com/SirGator/NERVA/commit/246e640a750874fc1436aae90f19ea8b418ec40f)
+verwendet denselben Lastfall wie der [Basisstand `30a1519`](https://github.com/SirGator/NERVA/commit/30a151940c1cd59dc8cc6cd5460b2d9492c49392)
+mit separat ergänzter Einzelfallauswahl. Das lokale Archiv enthält
+Profil-CSV, Prozessmessungen, Compiler- und Hostangaben,
+Binärprüfsummen, den Ausgangspatch und komprimierte exakte
+Vergleichstraces.
+`NERVA_Modell/research/results/spatial_development_300k_246e640/`
+
+```bash
+cargo build --locked --offline --release --features development --example self_organisation_profile
+/usr/bin/time -v target/release/examples/self_organisation_profile --case 300000 42 developing
+```

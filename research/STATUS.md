@@ -38,6 +38,7 @@ Die neueren Versuchsberichte nennen die jeweils geprüften Versionen.
 - [LR-0031](investigations/LR-0031.md) bestätigt im 256-Zellen-Netz den Erhalt aller 60 alten Zuordnungen über die 900-Sekunden-Pause und den anschließenden Erwerb dreier weiterer eindeutiger Ausgänge. Die durchgehend langsame Kontrollspur erreicht denselben Abruf. Bei spätem Einfrieren bleiben die alten Zuordnungen erhalten, und es entstehen null neue Pfade.
 - [LR-0032](investigations/LR-0032.md) misst bei den geprüften Folgen einen nativen Vorhersagespike 150 μs vor dem nächsten Reiz. Einfrieren und Blockieren der Übergangsafferenzen entfernen die Frühantwort bei erhaltenem Motorabruf.
 - [LR-0033](investigations/LR-0033.md) bestätigt im 40-Zellen-Netz alle sechs Vorhersagen vier Wiederholungen nach Umkehr und Rückwechsel. Bei deaktivierter Depression bleibt je Wechsel eine Vorhersage eindeutig. Alle sieben Reiz-Ausgangs-Zuordnungen bleiben in beiden Varianten erhalten.
+- Der [räumliche CPU-Lasttest](RESSOURCEN.md#räumliche-cpu-netze-bis-300000-zellen) verarbeitet mit 300.000 Zellen und aktiver Strukturentwicklung in beiden optimierten Läufen 11.676.484 Ereignisse. Der Wechselversuch für gelernte Vorhersagen läuft in einer kleineren Topologie.
 
 ## 1. Bewiesene Eigenschaften
 
