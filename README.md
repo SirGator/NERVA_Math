@@ -7,7 +7,7 @@ Lean-4-Projekt zur formalen Prüfung der Regeln aus [`../main/NERVA/`](../main/N
 > Erweitern. Dieses README enthält nur den technischen Überblick.
 
 * Lean 4 `v4.36.0` mit Mathlib `v4.36.0`
-* 123 Sätze, vollständig bewiesen — kein `sorry`, kein `admit`
+* 123 vollständig bewiesene Sätze in der NERVA-Regelbibliothek — kein `sorry`, kein `admit`
   (`#print axioms` zeigt nur `propext`, `Classical.choice`, `Quot.sound`)
 
 ## Bauen und Prüfen
@@ -41,6 +41,7 @@ LEAN
 | [`src/NERVAKnowledge/`](src/NERVAKnowledge/) | `NERVAKnowledge` | Beweise, die die Wissensbibliothek mit NERVA-Regeln verbinden |
 | [`knowledge/lean/`](knowledge/lean/) | `Knowledge` | Kompilierbare Fachmodule, ergänzt durch den [Katalog](knowledge/INDEX.md) |
 | [`research/lean/`](research/lean/) | `Research` | Forschungsmodelle, Ziele und Gegenbeispiele |
+| [`reference/lean/`](reference/lean/) | `Reference` | Von den NERVA-Regeln unabhängige mathematische Referenzmodelle |
 | [`tests/lean/`](tests/lean/) | `lake test` | Beweistests |
 
 `import NERVA` lädt die gesamte Regelbibliothek. Für engere Importe gibt es
@@ -69,6 +70,24 @@ Zielreaktionen nicht ausreicht.
 Weitere Eigenschaften lassen sich als `example` oder `theorem` ergänzen.
 Der Test prüft das Lean-Modell der Regeln. Rust-Arithmetik und Runtime benötigen
 eigene Tests oder einen formalen Refinement-Nachweis.
+
+## Mathematische Referenzmodelle
+
+`lake build Reference` prüft die [Free-Energy-Spezifikation](reference/specifications/free-energy.md).
+[LR-0013](reference/reports/LR-0013.md) beweist Schranken, das eindeutige Minimum
+und die Konvergenz einer Referenzdynamik für feste Beobachtungen.
+[LR-0014](reference/reports/LR-0014.md) vergleicht den externen Score mit der
+weichen NERVA-Gewichtsaktualisierung in `NERVAKnowledge`.
+[LR-0020](research/investigations/LR-0020.md) verwendet eine unabhängige
+Referenz für die Beobachtung zeitgestempelter Ankünfte in geschlossenen
+Intervallen und prüft das zugehörige Zeitfenster im nativen Netz.
+[LR-0023](research/investigations/LR-0023.md) vergleicht den nativen Abruf
+bis 256 Zellen mit einer unabhängigen Kapazitätsgrenze für endliche
+Einzelzellantworten.
+[LR-0024](research/investigations/LR-0024.md) prüft den Erwerb bei
+verschachtelter Darbietung mit gemeinsamer Formation und begrenzter Probezeit.
+[LR-0025](research/investigations/LR-0025.md) prüft dieselbe Formation
+an nativen Spike-Batches bei variabler Reizphase.
 
 ## Module
 

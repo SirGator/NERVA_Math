@@ -1,9 +1,9 @@
 # Untersuchungen
 
 Jede begonnene oder abgeschlossene Untersuchung des Forschungsbereichs erhält
-eine eindeutige ID `LR-####` und einen Bericht in diesem Ordner. Die
-Berichte sind der eigentliche Forschungstext; die Lean-Module sind die
-maschinelle Fassung.
+eine eindeutige ID `LR-####` und einen Bericht. Referenzuntersuchungen liegen
+unter [`reference/reports/`](../../reference/reports/). Die Lean-Module
+enthalten die formalen Aussagen und Beweise.
 
 ## Index
 
@@ -21,6 +21,19 @@ maschinelle Fassung.
 | `LR-0010` | Sequenzieller Erwerb und gemeinsamer Abruf | G1, G2, G3, G5 | `Research.Model.Sequential` | abgeschlossen |
 | `LR-0011` | Der Erhaltungshorizont: unausweichliches Vergessen | G2, G5 | `Research.Model.Horizon` | abgeschlossen |
 | `LR-0012` | Die Kopplung der Lernkanäle | G3, G5 | `Research.Model.Coupling` | abgeschlossen |
+| [`LR-0013`](../../reference/reports/LR-0013.md) | Endliche Free-Energy-Referenz | G4 als Vergleichsperspektive | `Reference` | abgeschlossen für feste Beobachtungen |
+| [`LR-0014`](../../reference/reports/LR-0014.md) | Free Energy und weiche Gewichtsaktualisierung | G0, G4 als Vergleichsperspektive | `NERVAKnowledge.NERVAComparison` | begonnen, Einzelregel geprüft |
+| [`LR-0015`](LR-0015.md) | STDP, Wettbewerb und Homöostase im selben Zeitstapel | G0, G2, G5 | `Research.Model.Combined` | begonnen, Einzelzelle mit Pool geprüft |
+| [`LR-0016`](LR-0016.md) | 4×8×4-Netz mit lokaler Rekrutierung | G0, G1, G3 | `Research.Model.RecruitedNetwork` | Spezialisierung im disjunkten Fall bewiesen |
+| [`LR-0017`](LR-0017.md) | Nativer Teilreizabruf und externe Vorhersagepartition | G1, G3, G4 | `Research.Model.RecruitedEvaluation` | für die definierte Testumwelt bewiesen |
+| [`LR-0018`](LR-0018.md) | Interferenz der Überlappung und Erhalt durch lokalen Abgleich | G2, G5 | `Research.Model.RecruitedProtection` | Erhalt und weiterer Erwerb im diskreten Modell bewiesen |
+| [`LR-0019`](LR-0019.md) | Native Rust-Versuche mit abgetrennten Auswertungsproben | G2, G3, G5 | `recruited_native_protected` | Abruf und Erhalt im synchronen 4×8×4-Modell mit Kontrollgruppen bestätigt |
+| [`LR-0020`](LR-0020.md) | Lokales Koinzidenzfenster für zeitversetzte Spikes | G2, G3, G5 | `Research.Model.RecruitedTiming` | Fenstergrenze formalisiert und nativer Erhalt mit Spike-Versatz geprüft |
+| [`LR-0021`](LR-0021.md) | Depression, Homöostase und numerischer Gewichtserhalt | G0, G2, G5 | `Research.Model.RecruitedRegulation` | Untergrenze bewiesen, Erhalt und Verlust bei unterschiedlichen Dosen gemessen |
+| [`LR-0022`](LR-0022.md) | Lokales Wachstum, Pruning und Nutzenevidenz für stumme Afferenzen | G0, G2, G3, G5 | `Research.Model.RecruitedDevelopment` | Mischreizverlust reproduziert und lokales Gegenstück im nativen Netz geprüft |
+| [`LR-0023`](LR-0023.md) | Kapazitätsgrenzen, Skalierung und Haltedauer lokaler Nutzenspuren | G0, G2, G3, G5 | `Research.Model.RecruitedScaling` | Formale Kapazität und native Skalierung bis 256 Zellen geprüft |
+| [`LR-0024`](LR-0024.md) | Gemeinsame Formation und Probezeit bei verschachtelten Reizen | G0, G2, G3, G5 | `Research.Model.RecruitedInterleaving` | Strukturelle Voraussetzungen bewiesen und verschachtelter Erwerb bis 256 Zellen gemessen |
+| [`LR-0025`](LR-0025.md) | Spike-gesteuerte Strukturentwicklung und gemeinsame Wiederbesuche | G1, G2, G3, G5 | `Research.Model.RecruitedDevelopmentClock` | Lokale Zeitbedingungen bewiesen. Gleichwertiger Abruf für beide Auslöser gemessen. Wechselwirkung mit Wiederbesuchen bleibt größenabhängig. |
 
 ## Vorlage
 

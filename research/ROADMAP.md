@@ -14,7 +14,7 @@ die Lücken); dieser Roadmap nennt nur die Aufgaben.
 
 > **Lesehinweis zu Modulnamen.** Modulnamen, die in dieser Roadmap als
 > *Ergebnis* einer noch offenen Aufgabe genannt werden (etwa
-> `Research.Model.Convergence`, `Research.Model.Combined`,
+> `Research.Model.Convergence`,
 > `Research.Interactions`, `Research/GoalsStrong.lean`), sind **geplante**
 > Module. Sie existieren noch nicht und lassen sich entsprechend noch nicht
 > mit `#check` auflösen. Die Liste der tatsächlich vorhandenen Module steht
@@ -39,15 +39,46 @@ die Lücken); dieser Roadmap nennt nur die Aufgaben.
 | `LR-0011` | Erhaltungshorizont, zwangsläufiges Vergessen | `Research.Model.Horizon` | `tam_no_durable_retention_A` |
 | `LR-0012` | Kanalkopplung über postsynaptische Aktivität | `Research.Model.Coupling` | `locality_not_sufficient` |
 
-Die Stufen **02** (vollständiger sequenzieller A/B-Nachweis) und **03**
-(Unabhängigkeit der Kanäle) der Leiter in
-[`STATUS.md`](STATUS.md) §4.7 sind damit geschlossen. Offen bleiben die Stufen
-**04** (emergente Gedächtniszuordnung), **05** (strukturelle Plastizität) und
-**06** (Übertragung auf das Rust-Netzwerk).
+Stufe **02** der Leiter in [`STATUS.md`](STATUS.md) §4.7 ist abgeschlossen.
+Für Stufe **03** liegt ein Gegenbeispiel zur Unabhängigkeit der Lernprozesse
+vor. Stufe **04** ist im Minimalmodell bewiesen. Stufen **05** und **06**
+haben Ergebnisse zum Erhalt und zur nativen Übertragung im Minimalversuch.
 
 Der Erkenntnisstand dieser Aufgaben ist in der
 [`KNOWLEDGE_MAP.md`](KNOWLEDGE_MAP.md) verdichtet: §6 zeigt die Ketten, §7
 zeigt die Lücken.
+
+---
+
+## Referenzgestützte Entwicklungsphase
+
+| Untersuchung | Prüfergebnis oder offene Forschungsaufgabe | Geplante Commit-Einheiten |
+|---|---|---:|
+| [`LR-0013`](../reference/reports/LR-0013.md) | Endliche Free-Energy-Referenz, Schranken, Konvergenz bei fester Beobachtung und Gegenbeispiel | 5 |
+| [`LR-0014`](../reference/reports/LR-0014.md) | Weiche Gewichtsänderung und isolierten LTP-Beitrag geprüft. Spike-Folgen, Homöostase und Wettbewerb offen | 5 |
+| [`LR-0015`](investigations/LR-0015.md) | Einzelzelle mit eingehendem Pool formalisiert. Gewichtsgrenzen, Budget, Wartungsreihenfolge und Interferenz belegt. Netzfolgen und `f32` offen | 6 |
+| [`LR-0016`](investigations/LR-0016.md) | 4×8×4-Modell mit lokaler Rekrutierung und Spezialisierung für disjunkte Reizpaare bewiesen | 6 |
+| [`LR-0017`](investigations/LR-0017.md) | Nativer selektiver Teilreizabruf und exakte Vorhersagepartition für die Testumwelt bewiesen | 5 |
+| [`LR-0018`](investigations/LR-0018.md) | Interferenz der Überlappungsregel bewiesen. Lokaler Abgleich schützt die bekannten Teilreizabrufe vor beliebigen Folgereizen und erwirbt im Beispiel einen dritten Ausgang | 5 |
+| [`LR-0019`](investigations/LR-0019.md) | Native Rust-Übertragung im synchronen Minimalmodell. Lokaler Abgleich und laterale Hemmung erhalten selektiven Abruf und bilden einen dritten Pfad. Gepaarte Negativkontrollen und getrennte Seeds | 6 |
+
+Die 38 Commit-Einheiten sind eine Schätzung für die Arbeitsaufteilung.
+Der Einzelschritt in LR-0014 liefert eine bedingte freie Energieabnahme auf
+der reellen Ebene. Das diskrete Netzwerk aus LR-0016 erzeugt seine
+Plastizität aus sensorischen und postsynaptischen Signalen. LR-0017 und
+LR-0018 prüfen Abruf, Vorhersagepartition und Erhalt im selben Modell.
+[LR-0020](investigations/LR-0020.md) erweitert den nativen Minimalversuch um
+zeitlich versetzte Spike-Ankünfte und ein lokales Koinzidenzfenster.
+[LR-0021](investigations/LR-0021.md) prüft den Erhalt mit Depression und
+Homöostase bei festen Laufzeiten. [LR-0022](investigations/LR-0022.md)
+prüft Wachstum und Pruning aus einem leeren Synapsengraphen.
+[LR-0023](investigations/LR-0023.md) erweitert den Vergleich auf größere
+Netze und längere Phasen ohne Reize.
+[LR-0024](investigations/LR-0024.md) untersucht die gemeinsame Bildung
+zeitnah aktiver Afferenzen und eine längere Probezeit bei verschachtelter
+Darbietung.
+[LR-0025](investigations/LR-0025.md) prüft Spike-gesteuerte Formation
+und misst die Folgen gemeinsamer Wiederbesuche alter und neuer Muster.
 
 ---
 
@@ -189,8 +220,9 @@ zeigt die Lücken.
   2. Kann die Dämpfung das Gedächtnis unter die Schwelle `d` drücken — und
      wann genau?
   3. Konkurrieren die Kanäle um ein Budget, und ist das mit G3/G5 verträglich?
-* **Ergebnis:** neues Modul `Research.Model.Combined` oder
-  `Research.Interactions`.
+* **Zwischenergebnis:** `Research.Model.Combined` und `Research.Model.PoolProjection`
+  beweisen Schranken und Interferenz für die reduzierte Einzelzelle mit Pool.
+  Der Abgleich über Netzläufe und weitere Rust-Pfade steht aus. [LR-0015](investigations/LR-0015.md)
 
 ### M3.2 Strukturelle Dynamik (R7)
 

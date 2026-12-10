@@ -22,6 +22,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]          # NERVA_lean/
 RESEARCH = ROOT / "research"
+REFERENCE = ROOT / "reference"
 
 # ---------------------------------------------------------------------------
 # Ausnahmen: Namen, die *nicht* aufloesbar sein muessen.
@@ -69,15 +70,15 @@ def module_names() -> set[str]:
     """Die Namen der tatsaechlich vorhandenen Lean-Module."""
     return {
         ".".join(path.relative_to(source).with_suffix("").parts)
-        for source in (ROOT / "src", RESEARCH / "lean")
+        for source in (ROOT / "src", RESEARCH / "lean", REFERENCE / "lean")
         for path in source.rglob("*.lean")
     }
 
 
 def doc_files() -> list[Path]:
     return [
-        p for p in sorted(RESEARCH.rglob("*.md"))
-        if "lean" not in p.relative_to(RESEARCH).parts
+        p for root in (RESEARCH, REFERENCE) for p in sorted(root.rglob("*.md"))
+        if "lean" not in p.relative_to(root).parts
     ]
 
 
@@ -133,7 +134,7 @@ def main() -> int:
         return 0
 
     check_names = sorted({c for cands in todo.values() for c in cands})
-    source = "import Research\nimport NERVA\n"
+    source = "import Research\nimport NERVA\nimport Reference\nimport NERVAKnowledge\n"
     for candidate in check_names:
         source += f"#check @{candidate}\n"
 

@@ -16,7 +16,7 @@ zurückbleibt.
 | Sind die in der Rust-Bibliothek zugesicherten Eigenschaften mathematisch haltbar? | Ja, soweit sie in [`../../main/NERVA/`](../../main/NERVA/README.md) dokumentiert sind; die geprüften Sätze sind in [Theoremkatalog](#theoremkatalog) gelistet. |
 | Verhalten sich die Regeln so, wie die Dokumentation behauptet? | Fünf Stellen wichen ab; sie sind in [Befunde](#befunde) mit Beweis und Konsequenz beschrieben. Vier davon sind am 25.11.2026 behoben, die fünfte (die Ratenkorrektur gegen die stetige Fenstermaske) ist am 25.11.2026 behoben worden. |
 | Lässt sich die Mathematik verbessern? | Ja; vier belegte Verbesserungsvorschläge stehen in [Verbesserungen](#verbesserungen). |
-| Wird das Lernen insgesamt konvergieren? | Diese Frage wird nicht formalisiert und ist im Projekt auch nicht beantwortbar, weil ein globales Lernziel ausgeschlossen ist. Formalisiert sind nur lokale Invarianten. |
+| Wird das Lernen insgesamt konvergieren? | Das ist eine offene Netzwerkfrage. Der [Referenzbereich](../reference/reports/LR-0013.md) beweist die Konvergenz eines externen Scores für eine ausdrücklich spezifizierte Referenzdynamik. |
 
 Nicht Bestandteil der Verifikation: die Bitgenauigkeit der `f32`-Rechnung, die
 Schichten der Architektur (`compute` gegen `core`), der CUDA-Pfad sowie
@@ -38,7 +38,8 @@ lake update
 ./check.sh
 ```
 
-`check.sh` übersetzt die Regelbibliothek, die Wissensbibliothek und die Forschungsmodelle.
+`check.sh` übersetzt die Regelbibliothek, die Wissensbibliothek, die Forschungsmodelle
+und die mathematischen Referenzen.
 Es führt die Beweistests aus, prüft das Vorkommen von `sorry` und `admit` und
 bricht beim ersten Fehler ab. Der Aufruf erzeugt Builddateien im Verzeichnis
 `.lake/` und verändert keine Messdaten. Die Prüfung ist unabhängig von

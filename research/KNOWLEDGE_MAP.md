@@ -599,9 +599,9 @@ Jeder Eintrag nennt:
 
 *Wie verhalten sich konkrete Kombinationen von Regeln?*
 
-**Lean-Module:** `Research.Model.TwoAssociation`, `Research.Model.SoftLanding`, `Research.Model.Sequential`, `Research.Model.Horizon`, `Research.Model.Coupling`
+**Lean-Module:** `Research.Model.TwoAssociation`, `Research.Model.SoftLanding`, `Research.Model.Sequential`, `Research.Model.Horizon`, `Research.Model.Coupling`, `Research.Model.PoolProjection`, `Research.Model.Combined`, `Research.Model.RecruitedNetwork`, `Research.Model.RecruitedEvaluation`, `Research.Model.RecruitedProtection`
 
-**Quellen:** `research/lean/Research/Model/TwoAssociation.lean`, `research/lean/Research/Model/SoftLanding.lean`, `research/lean/Research/Model/Sequential.lean`, `research/lean/Research/Model/Horizon.lean`, `research/lean/Research/Model/Coupling.lean`
+**Quellen:** `research/lean/Research/Model/TwoAssociation.lean`, `research/lean/Research/Model/SoftLanding.lean`, `research/lean/Research/Model/Sequential.lean`, `research/lean/Research/Model/Horizon.lean`, `research/lean/Research/Model/Coupling.lean`, `research/lean/Research/Model/PoolProjection.lean`, `research/lean/Research/Model/Combined.lean`, `research/lean/Research/Model/RecruitedNetwork.lean`, `research/lean/Research/Model/RecruitedEvaluation.lean`, `research/lean/Research/Model/RecruitedProtection.lean`
 
 **KM-060 · DEF · Das Zwei-Assoziations-Modell (TAM)**
 
@@ -842,6 +842,430 @@ Jeder Eintrag nennt:
 *Geltung:* Die Bibliotheksregel `NERVA.decayFactor`. · *Annahmen:* A7 positive Zeitkonstante · *Ziele:* — · *Hängt ab von:* KM-083 · *Status:* bewiesen
 
 *NERVA:* Technische Zulässigkeitsbedingung; in der Bibliothek geprüft.
+
+**KM-149 · LAW · Budgeterhaltung der gesättigten Konkurrenzprojektion**
+
+> Die projizierten Gewichte summieren sich zum effektiven Budget.
+
+*Lean:* `Research.PoolProjection.normalize_sum` · *Geltung:* Endlicher eingehender Pool, nichtnegatives Budget, Rechnung über ℝ. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Erfasst die Sättigung je positiver Synapse bei Gewicht 2.
+
+**KM-150 · LAW · Nullgewichte unter Konkurrenz**
+
+> Eine ursprünglich gewichtlose Synapse bleibt nach der Projektion gewichtslos.
+
+*Lean:* `Research.PoolProjection.normalize_zero` · *Geltung:* Endlicher eingehender Pool und nichtnegatives Budget. · *Annahmen:* — · *Ziele:* G0 Stabilität, G2 Gedächtnis · *Hängt ab von:* KM-149 · *Status:* bewiesen
+
+*NERVA:* Die Normalisierung weist einem Nullgewicht auch bei Budgetüberschuss keine Masse zu.
+
+**KM-151 · LAW · Eindeutiger Output der gesättigten Projektion**
+
+> Alle gemeinsamen Skalierungen, die das effektive Budget erreichen, ergeben dieselben Gewichte.
+
+*Lean:* `Research.PoolProjection.normalize_eq_of_sum` · *Geltung:* Endlicher eingehender Pool, Rechnung über ℝ. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* KM-149 · *Status:* bewiesen
+
+*NERVA:* Erlaubt Vergleich mit konkreten Skalierungen trotz möglicher Mehrdeutigkeit des Skalierungsfaktors.
+
+**KM-152 · LAW · Schranken über Folgen gemeinsamer Zeitstapel**
+
+> Gewicht, intrinsischer Strom und struktureller Antrieb bleiben in ihren jeweiligen Intervallen.
+
+*Lean:* `Research.Combined.sequence_inBounds` · *Geltung:* Ein Zielneuron mit Pool und reduzierter LIF-Dynamik, direkte Pair-STDP-Publikation über ℝ. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* KM-149 · *Status:* bewiesen
+
+*NERVA:* Sichert die drei Teilinvarianten bei kombinierter Plastizität und Wartung.
+
+**KM-153 · LAW · Wartung folgt der Spike-Entscheidung**
+
+> Eine Änderung der Wartungsdaten ändert die Spike-Entscheidung desselben Zeitstapels im Modell nicht.
+
+*Lean:* `Research.Combined.spike_independent_of_current_maintenance` · *Geltung:* Ein Zeitstapel der reduzierten Zell- und Pooldynamik. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Prüft eine kausale Folge der Rust-Ereignisreihenfolge.
+
+**KM-154 · LAW · Konkurrenz koppelt Lernen an die übrigen Poolgewichte**
+
+> Ein positiver Paarbeitrag an der ersten Synapse schwächt die zweite durch das gemeinsame Budget.
+
+*Lean:* `Research.Combined.single_pair_competition_interference` · *Geltung:* Zweierpool mit positiven Gewichten, erstes Gewicht unter 2 und Budget in (0, 2]. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* KM-149, KM-151 · *Status:* bewiesen
+
+*NERVA:* Die zweite Synapse verliert Gewicht auch ohne eigenen Paarbeitrag.
+
+**KM-155 · LAW · Gewichtsschranken im 4×8×4-Netz**
+
+> Alle Gewichte bleiben nach beliebigen endlichen Folgen sensorischer Reize im Intervall [0,2].
+
+*Lean:* `Research.RecruitedNetwork.run_inBounds` · *Geltung:* Diskretes Rekrutierungsnetz mit ganzzahligen Gewichten und leerer Initialisierung. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Sichert die Gewichtsinvariante des Kandidaten über alle Lernfolgen.
+
+**KM-156 · LAW · Gebildete Verbindungen bleiben gewichtet**
+
+> Ein Lernschritt vermindert kein Gewicht in einer der beiden Schichten.
+
+*Lean:* `Research.RecruitedNetwork.step_preserves_connections` · *Geltung:* Diskretes 4×8×4-Modell mit additiver lokaler Koinzidenzregel. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Liefert eine strukturelle Erhaltungsaussage für den Modellkandidaten.
+
+**KM-157 · LAW · Positive Träger bestimmen die native Ausgabe**
+
+> Zustände mit denselben positiven Verbindungen ergeben bei gleichem Reiz denselben Ausgang.
+
+*Lean:* `Research.RecruitedNetwork.readout_sameSupport` · *Geltung:* Diskretes Rekrutierungsnetz bei festen Zellprioritäten. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G2 Gedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Reduziert den Erhaltungsbeweis für den Modellkandidaten auf den Träger seiner Gewichte.
+
+**KM-158 · LAW · Äquivarianz der Zellzuordnung**
+
+> Gleichzeitige Umbenennung der Zellen und ihrer Prioritäten kommutiert mit jeder Lernfolge.
+
+*Lean:* `Research.RecruitedNetwork.run_reindex` · *Geltung:* Beliebige Reizfolgen und unabhängige Permutationen beider lernender Schichten. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G3 Assoziation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Zellindizes legen keine semantischen Gedächtnisrollen fest.
+
+**KM-159 · LAW · Stille Einzelreiz-Kontrolle vor Erwerb**
+
+> Ein Teilreiz allein löst vor dem Erwerb an keiner Ausgangszelle Aktivität aus.
+
+*Lean:* `Research.RecruitedNetwork.initial_singleton_silent` · *Geltung:* Leere Initialisierung, die vier möglichen Einzelreize und alle Zellprioritäten. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G3 Assoziation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Kontrolliert, dass der native Teilreizabruf erst durch Erfahrung verfügbar wird.
+
+**KM-160 · SUF · Getrennte Verarbeitungszellen für zwei disjunkte Reizpaare**
+
+> Bei allen Zellprioritäten aktivieren die Teilreize zweier gelernter Paare unterschiedliche Verarbeitungszellen.
+
+*Lean:* `Research.RecruitedNetwork.disjoint_pair_hidden_recall_all_seeds` · *Geltung:* Zwei disjunkte Zweikanalreize in festgelegter Erwerbsreihenfolge, anschließende Einzelreize. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G3 Assoziation · *Hängt ab von:* KM-158, KM-159 · *Status:* bewiesen
+
+*NERVA:* Ein positives Spezialisierungsbeispiel für das 4×8×4-Modell.
+
+**KM-161 · SUF · Nativer Teilreizabruf**
+
+> Jeder Teilreiz aktiviert nach dem Erwerb genau den zugehörigen nativen Ausgang.
+
+*Lean:* `Research.RecruitedNetwork.disjoint_pair_output_recall_all_seeds` · *Geltung:* Zwei disjunkte Zweikanalreize mit vier möglichen Einzelreizabfragen und allen Seeds. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G3 Assoziation · *Hängt ab von:* KM-158, KM-160 · *Status:* bewiesen
+
+*NERVA:* Der Abruf läuft im Netzwerk bis zur Ausgangszelle.
+
+**KM-162 · LAW · Abruf des ersten Paars vor dem zweiten Erwerb**
+
+> Teilreiz 0 aktiviert nach dem ersten Paar den Ausgang 3 bei Identitätspriorität.
+
+*Lean:* `Research.RecruitedNetwork.first_pair_recall_before_second` · *Geltung:* Identitätsseed, Erwerb von (0,1), Abfrage von Eingang 0. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* KM-159, KM-161 · *Status:* bewiesen
+
+*NERVA:* Der Ausgang erlaubt einen Vorher-Nachher-Vergleich für den zweiten Erwerb.
+
+**KM-163 · LAW · Erwerbsreihenfolge beeinflusst die Ausgangszuordnung**
+
+> Beim Tausch der beiden Lernereignisse wird Eingang 0 am zuvor zweiten Ausgang abrufbar.
+
+*Lean:* `Research.RecruitedNetwork.reversed_order_recall` · *Geltung:* Identitätsseed und vertauschte Reihenfolge der beiden disjunkten Paare. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G3 Assoziation · *Hängt ab von:* KM-161 · *Status:* bewiesen
+
+*NERVA:* Dieselbe Initialisierung kann je nach Erfahrung verschiedene Gedächtniszuordnungen erwerben.
+
+**KM-164 · SUF · Exakte Vorhersagepartition für die Testumwelt**
+
+> Zwei Teilreize haben genau dann dieselbe native Ausgabe, wenn ihre Referenzverteilungen des künftigen Gruppensymbols gleich sind.
+
+*Lean:* `Research.RecruitedNetwork.native_readout_exact_predictive_partition` · *Geltung:* Äußere paarweise Gruppensymbolreferenz und die vier Einzelreizabfragen. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G4 Vorhersage · *Hängt ab von:* KM-161 · *Status:* bewiesen
+
+*NERVA:* Verbindet den nativen Ausgang mit einem unabhängigen Maßstab für Informationserhalt.
+
+**KM-165 · SUF · Erhalt unter beliebigen Wiederholungsfolgen**
+
+> Weitere Präsentationen beliebiger Folgen der beiden gelernten Paare erhalten den nativen Ausgang für jede spätere Abfrage.
+
+*Lean:* `Research.RecruitedNetwork.repeated_pairs_preserve_readout` · *Geltung:* Disjunkte erworbene Paare, alle Zellprioritäten, beliebig viele Wiederholungen und jede binäre Vierkanalabfrage. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* KM-157, KM-158, KM-161 · *Status:* bewiesen
+
+*NERVA:* Der Abruf ist bei aktivem Lernen unter diesem Wiederholungsprotokoll invariant.
+
+**KM-166 · IMP · Überlappende Erfahrung kann den Abruf umlenken**
+
+> Ein neuer überlappender Reiz kann bei monotonen Gewichten eine andere native Ausgangszelle für einen früheren Teilreiz bewirken.
+
+*Lean:* `Research.RecruitedNetwork.overlap_alters_readout` · *Geltung:* Überlappungsregel, Identitätsseed, Erwerb von (0,1) und (2,3) und zusätzlicher Reiz (0,2). · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* KM-156, KM-161 · *Status:* bewiesen
+
+*NERVA:* Prüft eine funktionale Interferenz durch neue Verbindungen trotz struktureller Erhaltung.
+
+**KM-167 · LAW · Koinzidenzkontrolle mit getrennten Einzelreizen**
+
+> Beliebige Folgen getrennter Einzelreize lassen die leere Initialisierung unverändert.
+
+*Lean:* `Research.RecruitedNetwork.split_singletons_control` · *Geltung:* Diskretes 4×8×4-Modell mit leerer Initialisierung und allen Zellprioritäten. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G3 Assoziation · *Hängt ab von:* KM-159, KM-160 · *Status:* bewiesen
+
+*NERVA:* Kontrolliert die kausale Bedeutung der sensorischen Koinzidenz im Modell.
+
+**KM-168 · LAW · Lokaler Abgleich erhält gebildete eingehende Träger**
+
+> Bei vollständiger Deckung aktiver Afferenzen bleibt der positive Träger einer bereits belegten Verarbeitungszelle invariant.
+
+*Lean:* `Research.RecruitedNetwork.covered_occupied_input_support` · *Geltung:* Lokale Deckungsregel, beliebige binäre Eingabe, bereits gebildete Afferenz. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* KM-156, KM-166 · *Status:* bewiesen
+
+*NERVA:* Schützt die Zugehörigkeit eines gelernten Reizes und lässt weitere Verstärkung zu.
+
+**KM-169 · LAW · Schicht mit genau einem Gewinner erhält bestehende Ausgänge**
+
+> Die bereits gebildete Ausgangsafferenzmenge bleibt unverändert, wenn der Hemmpool höchstens eine aktive Afferenz liefert.
+
+*Lean:* `Research.RecruitedNetwork.occupied_output_support` · *Geltung:* 4×8×4-Netz für beide Eingangsregeln und beliebige binäre Eingabe. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* KM-156 · *Status:* bewiesen
+
+*NERVA:* Erhält die native Verbindung des erworbenen Pfads zur Ausgangsschicht.
+
+**KM-170 · SUF · Deckungsregel erhält alte Teilreizabrufe unter beliebigem Weiterlernen**
+
+> Nach den zwei disjunkten Lernpaaren führt jeder alte Einzelreiz auch nach weiteren beliebigen Eingaben zum selben nativen Ausgang.
+
+*Lean:* `Research.RecruitedNetwork.covered_recall_preserved` · *Geltung:* Lokale Deckungsregel, zwei definierte disjunkte Lernpaare, alle Zellprioritäten und jede endliche Folge binärer Vierkanalreize. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G3 Assoziation, G5 kontinuierliches Lernen · *Hängt ab von:* KM-158, KM-168, KM-169 · *Status:* bewiesen
+
+*NERVA:* Der Nachweis schließt den zuvor konstruierten Interferenzfall für diese Teilreize aus.
+
+**KM-171 · SUF · Mischreiz erwirbt einen dritten Ausgang**
+
+> Der volle Mischreiz erreicht nach seiner Präsentation einen neuen dritten nativen Ausgang.
+
+*Lean:* `Research.RecruitedNetwork.covered_mixed_pair_new_output` · *Geltung:* Zuerst (0,1) und (2,3), dann (0,2), für alle Zellprioritäten. · *Annahmen:* — · *Ziele:* G3 Assoziation, G5 kontinuierliches Lernen · *Hängt ab von:* KM-168, KM-170 · *Status:* bewiesen
+
+*NERVA:* Der Erhalt alter Abrufe lässt weiteren Erwerb bei freier Kapazität zu.
+
+**KM-172 · SUF · Erhalt der Vorhersagepartition bei weiterem Training**
+
+> Die Deckungsregel erhält die exakte Vorhersagepartition der vier ursprünglichen Einzelreize nach jeder weiteren Lernfolge.
+
+*Lean:* `Research.RecruitedNetwork.covered_predictive_partition_preserved` · *Geltung:* Ursprüngliche Testumwelt und Einzelreizabfragen, beliebige binäre Folgereize. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G4 Vorhersage, G5 kontinuierliches Lernen · *Hängt ab von:* KM-164, KM-170 · *Status:* bewiesen
+
+*NERVA:* Verbindet den Erhalt nativer Ausgaben mit dem vorab definierten Informationserhalt.
+
+**KM-173 · SUF · Der Mischreiz bildet einen neuen synaptischen Pfad**
+
+> Beide Eingangsafferenzen und die Ausgangsafferenz des neuen Pfads wechseln von null zu einem positiven Gewicht.
+
+*Lean:* `Research.RecruitedNetwork.covered_mixed_pair_forms_path` · *Geltung:* Zuerst (0,1) und (2,3), dann (0,2), für alle Zellprioritäten. · *Annahmen:* — · *Ziele:* G3 Assoziation, G5 kontinuierliches Lernen · *Hängt ab von:* KM-168, KM-171 · *Status:* bewiesen
+
+*NERVA:* Belegt den Erwerb des Pfads zusätzlich zu seinem sichtbaren Ausgang.
+
+**KM-174 · IMP · Grenze eines Decoders allein auf der physischen Ausgangs-ID**
+
+> Ein fester Decoder der nativen Ausgabe kann den beiden Reizpaaren nicht unter allen Permutationen der Zellprioritäten zwei verschiedene feste Referenzwerte zuordnen.
+
+*Lean:* `Research.RecruitedNetwork.no_seed_blind_class_decoder` · *Geltung:* Diskretes 4×8×4-Modell mit Abgleich nach zwei disjunkten Paaren. Der Decoder erhält ausschließlich den nativen Ausgangsvektor. · *Annahmen:* — · *Ziele:* G4 Vorhersage · *Hängt ab von:* KM-170, KM-172 · *Status:* bewiesen
+
+*NERVA:* Eine seedübergreifende Referenz kann die Vorhersagepartition über Gleichheit prüfen. Benannte Klassen oder Posteriorwerte benötigen zusätzliche, vorab spezifizierte Information.
+
+**KM-175 · SUF · Beobachtungsäquivalenz innerhalb eines Koinzidenzfensters**
+
+> Wenn alle Ankünfte im jeweiligen geschlossenen Fenster liegen, stimmt ihre beobachtete Quellenfolge mit der Zeitstempel-freien Quellenfolge überein.
+
+*Lean:* `Research.RecruitedNetwork.timed_observation_eq_sources` · *Geltung:* Endliche Vierkanalfolgen mit einem expliziten Startzeitpunkt pro Fenster. · *Annahmen:* — · *Ziele:* G4 Vorhersage · *Hängt ab von:* KM-172 · *Status:* bewiesen
+
+*NERVA:* Formuliert, wann ein Pool bei Zeitversatz dieselbe boolesche Eingabe erhält.
+
+**KM-176 · SUF · Lernzustand bleibt unter Zeitversatz im Beobachtungsfenster gleich**
+
+> Der diskrete Lernschritt liefert bei gleicher Quellenfolge und vollständig enthaltenen Ankünften denselben Zustand.
+
+*Lean:* `Research.RecruitedNetwork.timed_run_eq_sources` · *Geltung:* Alle Anfangszustände, Zellprioritäten und endlichen Folgen vollständig erfasster Fenster. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* KM-175 · *Status:* bewiesen
+
+*NERVA:* Begrenzt den formalen Übergang von zeitgestempelten Ereignissen zum diskreten Modell.
+
+**KM-177 · SUF · Erhalt der Teilreizabrufe unter zeitgestempeltem Weiterlernen**
+
+> Sobald die ersten Fenster die zwei disjunkten Lernpaare erfassen, bleibt der Einzelreizabruf unter jeder endlichen beobachteten Folge erhalten.
+
+*Lean:* `Research.RecruitedNetwork.covered_timed_recall_preserved` · *Geltung:* Diskretes 4×8×4-Modell mit Abgleich. Lernereignisse sind die Quellenmengen beobachteter Zeitfenster. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* KM-170, KM-175 · *Status:* bewiesen
+
+*NERVA:* Trennt die Garantie über beobachtete Folgeereignisse von der Entscheidung, welche Spike-Ankünfte ein reales Fenster erfasst.
+
+**KM-178 · LAW · Direkte Berechnung des Gewichtsrests bei Depression**
+
+> Der Abstand zur unteren Gewichtsgrenze nach einem reellen depressiven Schritt ist der vorherige Abstand multipliziert mit exp(delta/Abstand).
+
+*Lean:* `Research.RecruitedRegulation.soft_update_down_residue` · *Geltung:* Weiche LTP/LTD-Aktualisierung für ein Gewicht oberhalb der unteren Schranke und negatives Delta. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Begründet die äquivalente numerische Restberechnung nahe der unteren Schranke.
+
+**KM-179 · SUF · Summenbudget für synapsenlokale Depression**
+
+> Der kumulierte Gewichtsverlust ist höchstens die Summe der negativen Lernbeiträge als positive Beträge.
+
+*Lean:* `Research.RecruitedRegulation.fold_loss_bound` · *Geltung:* Einzelne Afferenz mit reeller weicher Aktualisierung bei beliebiger endlicher Folge vorzeichenbehafteter Lernbeiträge. · *Annahmen:* — · *Ziele:* G0 Stabilität, G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* KM-178 · *Status:* bewiesen
+
+*NERVA:* Liefert eine prüfbare Untergrenze für den Gewichtsrest.
+
+**KM-180 · SUF · Maximaler Verlust bei begrenzter Dosis pro Aktualisierung**
+
+> Bei begrenzter Depressionsdosis pro Schritt unterschreitet das Gewicht den Startwert minus Anzahl mal Höchstdosis nicht.
+
+*Lean:* `Research.RecruitedRegulation.fold_loss_bound_of_uniform_dose` · *Geltung:* Reelle endliche Lernfolge mit Untergrenze für jeden angeforderten Lerndruck. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* KM-179 · *Status:* bewiesen
+
+*NERVA:* Ergibt die konservative Vergleichsgrenze für den nativen Dosisversuch.
+
+**KM-181 · SUF · Reeller Gewichtsrest nach jeder endlichen Lernfolge**
+
+> Ein Startgewicht strikt oberhalb der unteren Schranke bleibt nach jeder endlichen Folge weicher reeller Updates strikt oberhalb dieser Schranke.
+
+*Lean:* `Research.RecruitedRegulation.fold_above_min` · *Geltung:* Isolierte reelle Gewichtsaktualisierung ohne Poolumverteilung und ohne strukturelle Entfernung. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* KM-178 · *Status:* bewiesen
+
+*NERVA:* Gibt einen exakten Vergleich für native Unterläufe und Rundungseffekte.
+
+**KM-182 · SUF · Selektiver Teilreizabruf nach einem reellen LTP/LTD-Block**
+
+> Der alte Teilreizabruf bleibt nach lokalen reellen Gewichtsaktualisierungen erhalten, wenn stumme Afferenzen keinen positiven Beitrag erhalten.
+
+*Lean:* `Research.RecruitedRegulation.covered_recall_after_local_weight_updates` · *Geltung:* Beide Schichten des 4×8×4-Modells nach Erwerb der disjunkten Paare und weiterer diskreter Lernfolge. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* KM-170, KM-181 · *Status:* bewiesen
+
+*NERVA:* Verbindet Gewichtsrest, Trägerinvarianz und nativen Abruf unter reeller Aktualisierung.
+
+**KM-183 · SUF · Poolentscheidung bei vollständiger struktureller Sichtbarkeit**
+
+> Wenn jede aktive Quelle bei jedem Ziel sichtbar ist, stimmt die lokale Poolentscheidung mit der Entscheidung bei vollständigen Ankünften überein.
+
+*Lean:* `Research.RecruitedNetwork.visible_activity_eq_of_complete` · *Geltung:* Diskreter Pool mit lokaler Sichtbarkeitsmaske, Abgleich und fester Rangfolge. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G3 Assoziation · *Hängt ab von:* KM-168 · *Status:* bewiesen
+
+*NERVA:* Gibt einen Übergang vom sparsamen Afferenzmodell zum vollständigen Ankunftsmodell.
+
+**KM-184 · SUF · Einzelreizabruf trotz Entfernung stummer Afferenzen**
+
+> Ein bereits verbundener Einzelreiz behält seinen Ausgang, wenn allein stumme Afferenzen entfernt werden und die Verarbeitung den bekannten Einzelzellzustand liefert.
+
+*Lean:* `Research.RecruitedNetwork.visible_readout_singleton_eq` · *Geltung:* Beide Schichten des diskreten 4×8×4-Modells bei erhaltener positiver Unterstützung. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* KM-170, KM-183 · *Status:* bewiesen
+
+*NERVA:* Erklärt stabile alte Teilabrufe trotz einer sparsamer werdenden Topologie.
+
+**KM-185 · IMP · Pruning kann einen Reizbestandteil verbergen**
+
+> Das Entfernen einer stummen Afferenz kann einen Mischreiz bei unveränderten positiven Gewichten in einen erkannten Einzelreiz verwandeln.
+
+*Lean:* `Research.RecruitedNetwork.pruning_can_mask_novel_input` · *Geltung:* Gegenbeispiel eines lokalen Abgleichs mit gebildeter Zeile (0,1) und aktivem Mischreiz (0,2). · *Annahmen:* — · *Ziele:* G3 Assoziation, G5 kontinuierliches Lernen · *Hängt ab von:* KM-168, KM-183 · *Status:* bewiesen
+
+*NERVA:* Begründet den Erhalt der Beobachtung an stummen Afferenzen, die einen Teiltreffer sperren.
+
+**KM-186 · SUF · Lokales Gradbudget für atomare Entwicklung**
+
+> Der Eingangsgrad bleibt unter der Grenze, wenn jede Wachstumsentscheidung höchstens das freie Budget nutzt und darauf nur Entfernungen folgen.
+
+*Lean:* `Research.RecruitedNetwork.incoming_degree_bound` · *Geltung:* Gradrechnung für einen einzelnen Knoten und einen validierten atomaren Topologieblock. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Formuliert die prüfbare Kapazitätsgrenze der vorgeschlagenen lokalen Formation.
+
+**KM-187 · SUF · Nutzenevidenz schützt eine Afferenz während einer Abklingphase**
+
+> Wenn der abgeklungene Mindestrest einer lokalen Probe am Ende eines Intervalls die Pruning-Schwelle erreicht, unterschreitet die Nutzbarkeit sie während des Intervalls nicht.
+
+*Lean:* `Research.RecruitedNetwork.veto_utility_above_threshold` · *Geltung:* Reelle Nutzengedächtnisgleichung bei einer lokalen Evidenzprobe und anschließend reinem Zerfall. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G3 Assoziation, G5 kontinuierliches Lernen · *Hängt ab von:* KM-185 · *Status:* bewiesen
+
+*NERVA:* Bindet die Haltedauer einer stummen Beobachtungsafferenz an die vorhandene lokale Nutzengedächtnisgleichung.
+
+**KM-188 · NEC · Ausgangskapazität für Paare und Mischreize**
+
+> Selektiv abrufbare Paare und Mischreize benötigen zusammen mindestens so viele einzelne Ausgänge wie unterscheidbare Klassen.
+
+*Lean:* `Research.RecruitedScaling.pair_and_mixture_output_budget` · *Geltung:* Endliche Klassensummen und native Einzelzellantworten, ohne Festlegung einer Zellzuordnung. · *Annahmen:* — · *Ziele:* G3 Assoziation, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Liefert eine unabhängige Kapazitätsgrenze für die Beobachtung im Skalierungsversuch.
+
+**KM-189 · NEC · Mindestzahl positiver Kanten für zwei Teilreize je Pfad**
+
+> Bei getrennten Verarbeitungszellen benötigen vollständige Pfade für zwei Teilreize mindestens drei positive Kanten je Klasse.
+
+*Lean:* `Reference.FiniteReadout.positive_edge_count_lower_bound` · *Geltung:* Endliche Mengen von Vorwärtsverbindungen, ein eigener Verarbeitungszustand und zwei verschiedene Sensorquellen je Klasse. · *Annahmen:* — · *Ziele:* G0 Stabilität, G3 Assoziation, G5 kontinuierliches Lernen · *Hängt ab von:* KM-188 · *Status:* bewiesen
+
+*NERVA:* Ermöglicht den Vergleich der gemessenen Kantenanzahl mit einem unabhängigen Mindestbedarf.
+
+**KM-190 · NEC · Endliche Haltedauer einer unaufgefrischten Nutzenspur**
+
+> Nach der aus dem maximalen Startnutzen 1 berechneten Kreuzungszeit liegt jede seitdem rein zerfallene Spur unter der Pruning-Schwelle.
+
+*Lean:* `Research.RecruitedScaling.utility_below_threshold_after_upper_crossing` · *Geltung:* Reelle Exponentialdynamik, Nutzenspur höchstens 1 und positive Schwelle unter 1. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* KM-187 · *Status:* bewiesen
+
+*NERVA:* Trennt die endliche zeitliche Haltedauer von der Zahl verfügbarer Ausgangsneuronen.
+
+**KM-191 · SUF · Beobachtete Nutzenspur bleibt bis zur Kreuzungszeit geschützt**
+
+> Bis zur aus dem beobachteten Startnutzen berechneten Kreuzungszeit erreicht die Nutzenspur mindestens die Pruning-Schwelle.
+
+*Lean:* `Research.RecruitedScaling.utility_above_threshold_before_crossing` · *Geltung:* Reeller Zerfall ohne neue Evidenz und Startnutzen oberhalb der positiven Schwelle. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* KM-187, KM-190 · *Status:* bewiesen
+
+*NERVA:* Bindet die experimentelle Wahl einer längeren lokalen Nutzenspur an einen überprüfbaren Zeithorizont.
+
+**KM-192 · SUF · Gemeinsame Formation mit lokalem Gradbudget**
+
+> Eine Formation schließt die Zeile unter allen aktiven Quellen oder lässt sie unverändert.
+
+*Lean:* `Research.RecruitedInterleaving.close_complete_or_unchanged` · *Geltung:* Endliche Quellmengen und atomare Aufnahme der fehlenden Afferenzen. · *Annahmen:* — · *Ziele:* G0 Stabilität, G3 Assoziation · *Hängt ab von:* KM-186 · *Status:* bewiesen
+
+*NERVA:* Verhindert unvollständige Ergänzungen bei unzureichendem Platz.
+
+**KM-193 · SUF · Exakte Formation einer kompatiblen Reservierung**
+
+> Eine reservierte Zeile enthält nach bezahlbarer Formation genau die beobachteten Quellen, sofern ihre vorhandenen Afferenzen eine Teilmenge dieser Quellen sind.
+
+*Lean:* `Research.RecruitedInterleaving.close_reserved` · *Geltung:* Endliche Quellmengen und eine Gradgrenze, die für alle aktiven Quellen ausreicht. · *Annahmen:* — · *Ziele:* G0 Stabilität, G3 Assoziation · *Hängt ab von:* KM-192 · *Status:* bewiesen
+
+*NERVA:* Beschreibt die neu gebildete Beobachtungsstruktur einer freien Zeile.
+
+**KM-194 · SUF · Inkompatibilität disjunkter Reservierungen**
+
+> Eine nichtleere Afferenzmenge eines disjunkten früheren Reizes ist keine Teilmenge der aktiven Quellen.
+
+*Lean:* `Research.RecruitedInterleaving.disjoint_reservation_unavailable` · *Geltung:* Disjunkte endliche Quellmengen und mindestens eine vorhandene Afferenz. · *Annahmen:* — · *Ziele:* G3 Assoziation, G5 kontinuierliches Lernen · *Hängt ab von:* KM-193 · *Status:* bewiesen
+
+*NERVA:* Die belegte Teilstruktur bleibt beim aktuellen Reiz von der freien Rekrutierung ausgeschlossen.
+
+**KM-195 · IMP · Fragmentierte Zeile bei Einzelkantenbildung**
+
+> Vier einzelne Afferenzen können das Budget von vier Eingängen ausschöpfen, während jede der vier beobachteten Zweiergruppen unvollständig bleibt.
+
+*Lean:* `Research.RecruitedInterleaving.single_edge_fragmentation` · *Geltung:* Vier disjunkte Zweiergruppen mit je einer gebildeten Afferenz. · *Annahmen:* — · *Ziele:* G3 Assoziation, G5 kontinuierliches Lernen · *Hängt ab von:* KM-186 · *Status:* bewiesen
+
+*NERVA:* Belegt einen strukturellen Engpass bei der Einzelkantenbildung unter verschachtelter Exposition.
+
+**KM-196 · SUF · Probezeit überbrückt den Wiederbesuchsabstand**
+
+> Beginnt die unterschwellige Zeitmessung frühestens bei der Formation, schützt eine Probezeit oberhalb des Wiederbesuchsabstands die Kante bis zur nächsten Darbietung.
+
+*Lean:* `Research.RecruitedInterleaving.probation_spans_revisit` · *Geltung:* Diskrete Zeit und Entfernung erst nach Erreichen der Pruning-Probezeit. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Macht die Voraussetzung für den Erhalt provisorischer Afferenzen bis zur ersten Verstärkung prüfbar.
+
+**KM-197 · LAW · Lokale Beobachtung direkt nach dem jüngsten Spike**
+
+> Beim jüngsten Spike ist eine frühere Quelle sichtbar genau dann, wenn ihr Abstand höchstens dem Minimum aus Fensterbreite und Altersgrenze entspricht.
+
+*Lean:* `Research.RecruitedDevelopmentClock.visible_at_newest` · *Geltung:* Exakte diskrete Zeitstempel zweier Quellen in derselben Schicht. · *Annahmen:* — · *Ziele:* G3 Assoziation, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Bestimmt die tauglichen Quellen beim Spike-gesteuerten Auslöser.
+
+**KM-198 · SUF · Gleiche Quellensichtbarkeit bis zum Ablauf der Altersgrenze**
+
+> Bei gleichbleibendem jüngstem Spike und eingehaltenem Maximalalter ist die spätere Sichtbarkeit dieselbe wie beim jüngsten Spike.
+
+*Lean:* `Research.RecruitedDevelopmentClock.visible_before_expiry` · *Geltung:* Ein fester Spike-Zeitstempel pro Quelle und eine beibehaltene rechte Fenstergrenze. · *Annahmen:* — · *Ziele:* G3 Assoziation, G5 kontinuierliches Lernen · *Hängt ab von:* KM-197 · *Status:* bewiesen
+
+*NERVA:* Beschreibt die Bedingung, unter der beide Auslöser dieselben Afferenzen betrachten.
+
+**KM-199 · LAW · Zeitverschiebung der spike-gesteuerten Beobachtung**
+
+> Eine gemeinsame Verschiebung aller beobachteten Zeitstempel erhält die lokale Sichtbarkeit.
+
+*Lean:* `Research.RecruitedDevelopmentClock.visible_shift` · *Geltung:* Exakte diskrete Zeitstempel ohne Überlauf. · *Annahmen:* — · *Ziele:* G3 Assoziation, G5 kontinuierliches Lernen · *Hängt ab von:* KM-197 · *Status:* bewiesen
+
+*NERVA:* Schließt eine Abhängigkeit der Quellenauswahl von der absoluten Reizphase aus.
+
+**KM-200 · SUF · Aufnahme am geschlossenen Fensterrand**
+
+> Beim unmittelbaren Spike-Auslöser bleibt ein früherer Spike am Koinzidenzrand sichtbar, wenn das maximale Alter mindestens der Fensterbreite entspricht.
+
+*Lean:* `Research.RecruitedDevelopmentClock.visible_at_closed_edge` · *Geltung:* Zwei Spikes mit exakt der Fensterbreite als Zeitabstand. · *Annahmen:* — · *Ziele:* G3 Assoziation · *Hängt ab von:* KM-197 · *Status:* bewiesen
+
+*NERVA:* Prüft die inklusive Grenze bei zeitversetzten Paaren.
+
+**KM-201 · NEC · Ausschluss außerhalb des Koinzidenzfensters**
+
+> Überschreitet der Abstand zum jüngsten Spike die Fensterbreite, bleibt die Quelle zu jedem Prüfzeitpunkt ausgeschlossen.
+
+*Lean:* `Research.RecruitedDevelopmentClock.outside_window_remains_excluded` · *Geltung:* Fester jüngster Spike in einer Quellschicht und geschlossene Zeitgrenze. · *Annahmen:* — · *Ziele:* G3 Assoziation · *Hängt ab von:* KM-197 · *Status:* bewiesen
+
+*NERVA:* Begründet den Vergleich mit zeitlich getrennten Sensorspikes.
 
 ### 5.5 Forschungserkenntnisse
 

@@ -34,17 +34,15 @@
 
 meta:
   version: 1
-  theorem_total: 306          # 123 (Bibliothek) + 183 (Forschungsbereich)
-  research_theorems: 183
+  theorem_total: 379          # 123 (Bibliothek) + 256 (Forschungsbereich)
+  research_theorems: 256
   library_theorems: 123
   findings: 11
   note: >-
-    Die Zahl der Beweise ist nicht die Zahl der Erkenntnisse. Von den 183
-    Sätzen des Forschungsbereichs sind nur 51 in die Wissenskarte
-    aufgenommen; die übrigen 132 sind Hilfssätze (LEM), die eine Aussage
-    tragen, aber selbst keine Aussage über neuronale Systeme sind.
-    Die 51 katalogisierten Aussagen verdichten sich zu 11 dokumentierten
-    Forschungserkenntnissen (F-1 bis F-11) und 9 offenen Mechanismen.
+    Von den 256 Sätzen des Forschungsbereichs sind 103 in der Wissenskarte
+    katalogisiert. Die übrigen 153 werden als Hilfssätze (LEM) gezählt.
+    Die Karte enthält 11 dokumentierte Forschungserkenntnisse (F-1 bis F-11)
+    und 9 offene Mechanismen.
 
 # Rechnerische Herkunft der Zahlen in `lemma_accounting`:
 #   je Modul alle `theorem`/`lemma`-Deklarationen zählen und diejenigen
@@ -90,6 +88,50 @@ lemma_accounting:
     theorems: 24
     cited: 4
     helper: 20
+  - module: "Research.Model.PoolProjection"
+    theorems: 6
+    cited: 3
+    helper: 3
+  - module: "Research.Model.Combined"
+    theorems: 5
+    cited: 3
+    helper: 2
+  - module: "Research.Model.RecruitedNetwork"
+    theorems: 12
+    cited: 6
+    helper: 6
+  - module: "Research.Model.RecruitedEvaluation"
+    theorems: 13
+    cited: 9
+    helper: 4
+  - module: "Research.Model.RecruitedProtection"
+    theorems: 5
+    cited: 5
+    helper: 0
+  - module: "Research.Model.RecruitedTiming"
+    theorems: 3
+    cited: 3
+    helper: 0
+  - module: "Research.Model.RecruitedRegulation"
+    theorems: 8
+    cited: 5
+    helper: 3
+  - module: "Research.Model.RecruitedDevelopment"
+    theorems: 7
+    cited: 5
+    helper: 2
+  - module: "Research.Model.RecruitedScaling"
+    theorems: 3
+    cited: 3
+    helper: 0
+  - module: "Research.Model.RecruitedInterleaving"
+    theorems: 6
+    cited: 5
+    helper: 1
+  - module: "Research.Model.RecruitedDevelopmentClock"
+    theorems: 5
+    cited: 5
+    helper: 0
   - module: "Research.NERVALink"
     theorems: 8
     cited: 3
@@ -123,12 +165,22 @@ levels:
       - "Research.Model.Sequential"
       - "Research.Model.Horizon"
       - "Research.Model.Coupling"
+      - "Research.Model.PoolProjection"
+      - "Research.Model.Combined"
+      - "Research.Model.RecruitedNetwork"
+      - "Research.Model.RecruitedEvaluation"
+      - "Research.Model.RecruitedProtection"
     sources:
       - "research/lean/Research/Model/TwoAssociation.lean"
       - "research/lean/Research/Model/SoftLanding.lean"
       - "research/lean/Research/Model/Sequential.lean"
       - "research/lean/Research/Model/Horizon.lean"
       - "research/lean/Research/Model/Coupling.lean"
+      - "research/lean/Research/Model/PoolProjection.lean"
+      - "research/lean/Research/Model/Combined.lean"
+      - "research/lean/Research/Model/RecruitedNetwork.lean"
+      - "research/lean/Research/Model/RecruitedEvaluation.lean"
+      - "research/lean/Research/Model/RecruitedProtection.lean"
   5:
     name: "Forschungserkenntnisse"
     question: "Was ist möglich, was ist unmöglich, was ist notwendig?"
@@ -1745,4 +1797,693 @@ entries:
     goals: []
     depends_on: [KM-083]
     nerva: "Technische Zulässigkeitsbedingung; in der Bibliothek geprüft."
+    status: proved
+
+  - id: KM-149
+    level: 4
+    category: LAW
+    title: "Budgeterhaltung der gesättigten Konkurrenzprojektion"
+    claim: "Die projizierten Gewichte summieren sich zum effektiven Budget."
+    lean: "Research.PoolProjection.normalize_sum"
+    scope: "Endlicher eingehender Pool, nichtnegatives Budget, Rechnung über ℝ."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Erfasst die Sättigung je positiver Synapse bei Gewicht 2."
+    status: proved
+
+  - id: KM-150
+    level: 4
+    category: LAW
+    title: "Nullgewichte unter Konkurrenz"
+    claim: "Eine ursprünglich gewichtlose Synapse bleibt nach der Projektion gewichtslos."
+    lean: "Research.PoolProjection.normalize_zero"
+    scope: "Endlicher eingehender Pool und nichtnegatives Budget."
+    assumptions: []
+    goals: [G0, G2]
+    depends_on: [KM-149]
+    nerva: "Die Normalisierung weist einem Nullgewicht auch bei Budgetüberschuss keine Masse zu."
+    status: proved
+
+  - id: KM-151
+    level: 4
+    category: LAW
+    title: "Eindeutiger Output der gesättigten Projektion"
+    claim: "Alle gemeinsamen Skalierungen, die das effektive Budget erreichen, ergeben dieselben Gewichte."
+    lean: "Research.PoolProjection.normalize_eq_of_sum"
+    scope: "Endlicher eingehender Pool, Rechnung über ℝ."
+    assumptions: []
+    goals: [G0]
+    depends_on: [KM-149]
+    nerva: "Erlaubt Vergleich mit konkreten Skalierungen trotz möglicher Mehrdeutigkeit des Skalierungsfaktors."
+    status: proved
+
+  - id: KM-152
+    level: 4
+    category: LAW
+    title: "Schranken über Folgen gemeinsamer Zeitstapel"
+    claim: "Gewicht, intrinsischer Strom und struktureller Antrieb bleiben in ihren jeweiligen Intervallen."
+    lean: "Research.Combined.sequence_inBounds"
+    scope: "Ein Zielneuron mit Pool und reduzierter LIF-Dynamik, direkte Pair-STDP-Publikation über ℝ."
+    assumptions: []
+    goals: [G0]
+    depends_on: [KM-149]
+    nerva: "Sichert die drei Teilinvarianten bei kombinierter Plastizität und Wartung."
+    status: proved
+
+  - id: KM-153
+    level: 4
+    category: LAW
+    title: "Wartung folgt der Spike-Entscheidung"
+    claim: "Eine Änderung der Wartungsdaten ändert die Spike-Entscheidung desselben Zeitstapels im Modell nicht."
+    lean: "Research.Combined.spike_independent_of_current_maintenance"
+    scope: "Ein Zeitstapel der reduzierten Zell- und Pooldynamik."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Prüft eine kausale Folge der Rust-Ereignisreihenfolge."
+    status: proved
+
+  - id: KM-154
+    level: 4
+    category: LAW
+    title: "Konkurrenz koppelt Lernen an die übrigen Poolgewichte"
+    claim: "Ein positiver Paarbeitrag an der ersten Synapse schwächt die zweite durch das gemeinsame Budget."
+    lean: "Research.Combined.single_pair_competition_interference"
+    scope: "Zweierpool mit positiven Gewichten, erstes Gewicht unter 2 und Budget in (0, 2]."
+    assumptions: []
+    goals: [G2, G5]
+    depends_on: [KM-149, KM-151]
+    nerva: "Die zweite Synapse verliert Gewicht auch ohne eigenen Paarbeitrag."
+    status: proved
+
+  - id: KM-155
+    level: 4
+    category: LAW
+    title: "Gewichtsschranken im 4×8×4-Netz"
+    claim: "Alle Gewichte bleiben nach beliebigen endlichen Folgen sensorischer Reize im Intervall [0,2]."
+    lean: "Research.RecruitedNetwork.run_inBounds"
+    scope: "Diskretes Rekrutierungsnetz mit ganzzahligen Gewichten und leerer Initialisierung."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Sichert die Gewichtsinvariante des Kandidaten über alle Lernfolgen."
+    status: proved
+
+  - id: KM-156
+    level: 4
+    category: LAW
+    title: "Gebildete Verbindungen bleiben gewichtet"
+    claim: "Ein Lernschritt vermindert kein Gewicht in einer der beiden Schichten."
+    lean: "Research.RecruitedNetwork.step_preserves_connections"
+    scope: "Diskretes 4×8×4-Modell mit additiver lokaler Koinzidenzregel."
+    assumptions: []
+    goals: [G2, G5]
+    depends_on: []
+    nerva: "Liefert eine strukturelle Erhaltungsaussage für den Modellkandidaten."
+    status: proved
+
+  - id: KM-157
+    level: 4
+    category: LAW
+    title: "Positive Träger bestimmen die native Ausgabe"
+    claim: "Zustände mit denselben positiven Verbindungen ergeben bei gleichem Reiz denselben Ausgang."
+    lean: "Research.RecruitedNetwork.readout_sameSupport"
+    scope: "Diskretes Rekrutierungsnetz bei festen Zellprioritäten."
+    assumptions: []
+    goals: [G1, G2]
+    depends_on: []
+    nerva: "Reduziert den Erhaltungsbeweis für den Modellkandidaten auf den Träger seiner Gewichte."
+    status: proved
+
+  - id: KM-158
+    level: 4
+    category: LAW
+    title: "Äquivarianz der Zellzuordnung"
+    claim: "Gleichzeitige Umbenennung der Zellen und ihrer Prioritäten kommutiert mit jeder Lernfolge."
+    lean: "Research.RecruitedNetwork.run_reindex"
+    scope: "Beliebige Reizfolgen und unabhängige Permutationen beider lernender Schichten."
+    assumptions: []
+    goals: [G1, G3]
+    depends_on: []
+    nerva: "Die Zellindizes legen keine semantischen Gedächtnisrollen fest."
+    status: proved
+
+  - id: KM-159
+    level: 4
+    category: LAW
+    title: "Stille Einzelreiz-Kontrolle vor Erwerb"
+    claim: "Ein Teilreiz allein löst vor dem Erwerb an keiner Ausgangszelle Aktivität aus."
+    lean: "Research.RecruitedNetwork.initial_singleton_silent"
+    scope: "Leere Initialisierung, die vier möglichen Einzelreize und alle Zellprioritäten."
+    assumptions: []
+    goals: [G1, G3]
+    depends_on: []
+    nerva: "Kontrolliert, dass der native Teilreizabruf erst durch Erfahrung verfügbar wird."
+    status: proved
+
+  - id: KM-160
+    level: 4
+    category: SUF
+    title: "Getrennte Verarbeitungszellen für zwei disjunkte Reizpaare"
+    claim: "Bei allen Zellprioritäten aktivieren die Teilreize zweier gelernter Paare unterschiedliche Verarbeitungszellen."
+    lean: "Research.RecruitedNetwork.disjoint_pair_hidden_recall_all_seeds"
+    scope: "Zwei disjunkte Zweikanalreize in festgelegter Erwerbsreihenfolge, anschließende Einzelreize."
+    assumptions: []
+    goals: [G1, G3]
+    depends_on: [KM-158, KM-159]
+    nerva: "Ein positives Spezialisierungsbeispiel für das 4×8×4-Modell."
+    status: proved
+
+  - id: KM-161
+    level: 4
+    category: SUF
+    title: "Nativer Teilreizabruf"
+    claim: "Jeder Teilreiz aktiviert nach dem Erwerb genau den zugehörigen nativen Ausgang."
+    lean: "Research.RecruitedNetwork.disjoint_pair_output_recall_all_seeds"
+    scope: "Zwei disjunkte Zweikanalreize mit vier möglichen Einzelreizabfragen und allen Seeds."
+    assumptions: []
+    goals: [G1, G3]
+    depends_on: [KM-158, KM-160]
+    nerva: "Der Abruf läuft im Netzwerk bis zur Ausgangszelle."
+    status: proved
+
+  - id: KM-162
+    level: 4
+    category: LAW
+    title: "Abruf des ersten Paars vor dem zweiten Erwerb"
+    claim: "Teilreiz 0 aktiviert nach dem ersten Paar den Ausgang 3 bei Identitätspriorität."
+    lean: "Research.RecruitedNetwork.first_pair_recall_before_second"
+    scope: "Identitätsseed, Erwerb von (0,1), Abfrage von Eingang 0."
+    assumptions: []
+    goals: [G2, G5]
+    depends_on: [KM-159, KM-161]
+    nerva: "Der Ausgang erlaubt einen Vorher-Nachher-Vergleich für den zweiten Erwerb."
+    status: proved
+
+  - id: KM-163
+    level: 4
+    category: LAW
+    title: "Erwerbsreihenfolge beeinflusst die Ausgangszuordnung"
+    claim: "Beim Tausch der beiden Lernereignisse wird Eingang 0 am zuvor zweiten Ausgang abrufbar."
+    lean: "Research.RecruitedNetwork.reversed_order_recall"
+    scope: "Identitätsseed und vertauschte Reihenfolge der beiden disjunkten Paare."
+    assumptions: []
+    goals: [G1, G3]
+    depends_on: [KM-161]
+    nerva: "Dieselbe Initialisierung kann je nach Erfahrung verschiedene Gedächtniszuordnungen erwerben."
+    status: proved
+
+  - id: KM-164
+    level: 4
+    category: SUF
+    title: "Exakte Vorhersagepartition für die Testumwelt"
+    claim: "Zwei Teilreize haben genau dann dieselbe native Ausgabe, wenn ihre Referenzverteilungen des künftigen Gruppensymbols gleich sind."
+    lean: "Research.RecruitedNetwork.native_readout_exact_predictive_partition"
+    scope: "Äußere paarweise Gruppensymbolreferenz und die vier Einzelreizabfragen."
+    assumptions: []
+    goals: [G1, G4]
+    depends_on: [KM-161]
+    nerva: "Verbindet den nativen Ausgang mit einem unabhängigen Maßstab für Informationserhalt."
+    status: proved
+
+  - id: KM-165
+    level: 4
+    category: SUF
+    title: "Erhalt unter beliebigen Wiederholungsfolgen"
+    claim: "Weitere Präsentationen beliebiger Folgen der beiden gelernten Paare erhalten den nativen Ausgang für jede spätere Abfrage."
+    lean: "Research.RecruitedNetwork.repeated_pairs_preserve_readout"
+    scope: "Disjunkte erworbene Paare, alle Zellprioritäten, beliebig viele Wiederholungen und jede binäre Vierkanalabfrage."
+    assumptions: []
+    goals: [G2, G5]
+    depends_on: [KM-157, KM-158, KM-161]
+    nerva: "Der Abruf ist bei aktivem Lernen unter diesem Wiederholungsprotokoll invariant."
+    status: proved
+
+  - id: KM-166
+    level: 4
+    category: IMP
+    title: "Überlappende Erfahrung kann den Abruf umlenken"
+    claim: "Ein neuer überlappender Reiz kann bei monotonen Gewichten eine andere native Ausgangszelle für einen früheren Teilreiz bewirken."
+    lean: "Research.RecruitedNetwork.overlap_alters_readout"
+    scope: "Überlappungsregel, Identitätsseed, Erwerb von (0,1) und (2,3) und zusätzlicher Reiz (0,2)."
+    assumptions: []
+    goals: [G2, G5]
+    depends_on: [KM-156, KM-161]
+    nerva: "Prüft eine funktionale Interferenz durch neue Verbindungen trotz struktureller Erhaltung."
+    status: proved
+
+  - id: KM-167
+    level: 4
+    category: LAW
+    title: "Koinzidenzkontrolle mit getrennten Einzelreizen"
+    claim: "Beliebige Folgen getrennter Einzelreize lassen die leere Initialisierung unverändert."
+    lean: "Research.RecruitedNetwork.split_singletons_control"
+    scope: "Diskretes 4×8×4-Modell mit leerer Initialisierung und allen Zellprioritäten."
+    assumptions: []
+    goals: [G1, G3]
+    depends_on: [KM-159, KM-160]
+    nerva: "Kontrolliert die kausale Bedeutung der sensorischen Koinzidenz im Modell."
+    status: proved
+
+  - id: KM-168
+    level: 4
+    category: LAW
+    title: "Lokaler Abgleich erhält gebildete eingehende Träger"
+    claim: "Bei vollständiger Deckung aktiver Afferenzen bleibt der positive Träger einer bereits belegten Verarbeitungszelle invariant."
+    lean: "Research.RecruitedNetwork.covered_occupied_input_support"
+    scope: "Lokale Deckungsregel, beliebige binäre Eingabe, bereits gebildete Afferenz."
+    assumptions: []
+    goals: [G2, G5]
+    depends_on: [KM-156, KM-166]
+    nerva: "Schützt die Zugehörigkeit eines gelernten Reizes und lässt weitere Verstärkung zu."
+    status: proved
+
+  - id: KM-169
+    level: 4
+    category: LAW
+    title: "Schicht mit genau einem Gewinner erhält bestehende Ausgänge"
+    claim: "Die bereits gebildete Ausgangsafferenzmenge bleibt unverändert, wenn der Hemmpool höchstens eine aktive Afferenz liefert."
+    lean: "Research.RecruitedNetwork.occupied_output_support"
+    scope: "4×8×4-Netz für beide Eingangsregeln und beliebige binäre Eingabe."
+    assumptions: []
+    goals: [G2, G5]
+    depends_on: [KM-156]
+    nerva: "Erhält die native Verbindung des erworbenen Pfads zur Ausgangsschicht."
+    status: proved
+
+  - id: KM-170
+    level: 4
+    category: SUF
+    title: "Deckungsregel erhält alte Teilreizabrufe unter beliebigem Weiterlernen"
+    claim: "Nach den zwei disjunkten Lernpaaren führt jeder alte Einzelreiz auch nach weiteren beliebigen Eingaben zum selben nativen Ausgang."
+    lean: "Research.RecruitedNetwork.covered_recall_preserved"
+    scope: "Lokale Deckungsregel, zwei definierte disjunkte Lernpaare, alle Zellprioritäten und jede endliche Folge binärer Vierkanalreize."
+    assumptions: []
+    goals: [G2, G3, G5]
+    depends_on: [KM-158, KM-168, KM-169]
+    nerva: "Der Nachweis schließt den zuvor konstruierten Interferenzfall für diese Teilreize aus."
+    status: proved
+
+  - id: KM-171
+    level: 4
+    category: SUF
+    title: "Mischreiz erwirbt einen dritten Ausgang"
+    claim: "Der volle Mischreiz erreicht nach seiner Präsentation einen neuen dritten nativen Ausgang."
+    lean: "Research.RecruitedNetwork.covered_mixed_pair_new_output"
+    scope: "Zuerst (0,1) und (2,3), dann (0,2), für alle Zellprioritäten."
+    assumptions: []
+    goals: [G3, G5]
+    depends_on: [KM-168, KM-170]
+    nerva: "Der Erhalt alter Abrufe lässt weiteren Erwerb bei freier Kapazität zu."
+    status: proved
+
+  - id: KM-172
+    level: 4
+    category: SUF
+    title: "Erhalt der Vorhersagepartition bei weiterem Training"
+    claim: "Die Deckungsregel erhält die exakte Vorhersagepartition der vier ursprünglichen Einzelreize nach jeder weiteren Lernfolge."
+    lean: "Research.RecruitedNetwork.covered_predictive_partition_preserved"
+    scope: "Ursprüngliche Testumwelt und Einzelreizabfragen, beliebige binäre Folgereize."
+    assumptions: []
+    goals: [G2, G4, G5]
+    depends_on: [KM-164, KM-170]
+    nerva: "Verbindet den Erhalt nativer Ausgaben mit dem vorab definierten Informationserhalt."
+    status: proved
+
+  - id: KM-173
+    level: 4
+    category: SUF
+    title: "Der Mischreiz bildet einen neuen synaptischen Pfad"
+    claim: "Beide Eingangsafferenzen und die Ausgangsafferenz des neuen Pfads wechseln von null zu einem positiven Gewicht."
+    lean: "Research.RecruitedNetwork.covered_mixed_pair_forms_path"
+    scope: "Zuerst (0,1) und (2,3), dann (0,2), für alle Zellprioritäten."
+    assumptions: []
+    goals: [G3, G5]
+    depends_on: [KM-168, KM-171]
+    nerva: "Belegt den Erwerb des Pfads zusätzlich zu seinem sichtbaren Ausgang."
+    status: proved
+
+  - id: KM-174
+    level: 4
+    category: IMP
+    title: "Grenze eines Decoders allein auf der physischen Ausgangs-ID"
+    claim: "Ein fester Decoder der nativen Ausgabe kann den beiden Reizpaaren nicht unter allen Permutationen der Zellprioritäten zwei verschiedene feste Referenzwerte zuordnen."
+    lean: "Research.RecruitedNetwork.no_seed_blind_class_decoder"
+    scope: "Diskretes 4×8×4-Modell mit Abgleich nach zwei disjunkten Paaren. Der Decoder erhält ausschließlich den nativen Ausgangsvektor."
+    assumptions: []
+    goals: [G4]
+    depends_on: [KM-170, KM-172]
+    nerva: "Eine seedübergreifende Referenz kann die Vorhersagepartition über Gleichheit prüfen. Benannte Klassen oder Posteriorwerte benötigen zusätzliche, vorab spezifizierte Information."
+    status: proved
+
+  - id: KM-175
+    level: 4
+    category: SUF
+    title: "Beobachtungsäquivalenz innerhalb eines Koinzidenzfensters"
+    claim: "Wenn alle Ankünfte im jeweiligen geschlossenen Fenster liegen, stimmt ihre beobachtete Quellenfolge mit der Zeitstempel-freien Quellenfolge überein."
+    lean: "Research.RecruitedNetwork.timed_observation_eq_sources"
+    scope: "Endliche Vierkanalfolgen mit einem expliziten Startzeitpunkt pro Fenster."
+    assumptions: []
+    goals: [G4]
+    depends_on: [KM-172]
+    nerva: "Formuliert, wann ein Pool bei Zeitversatz dieselbe boolesche Eingabe erhält."
+    status: proved
+
+  - id: KM-176
+    level: 4
+    category: SUF
+    title: "Lernzustand bleibt unter Zeitversatz im Beobachtungsfenster gleich"
+    claim: "Der diskrete Lernschritt liefert bei gleicher Quellenfolge und vollständig enthaltenen Ankünften denselben Zustand."
+    lean: "Research.RecruitedNetwork.timed_run_eq_sources"
+    scope: "Alle Anfangszustände, Zellprioritäten und endlichen Folgen vollständig erfasster Fenster."
+    assumptions: []
+    goals: [G2, G5]
+    depends_on: [KM-175]
+    nerva: "Begrenzt den formalen Übergang von zeitgestempelten Ereignissen zum diskreten Modell."
+    status: proved
+
+  - id: KM-177
+    level: 4
+    category: SUF
+    title: "Erhalt der Teilreizabrufe unter zeitgestempeltem Weiterlernen"
+    claim: "Sobald die ersten Fenster die zwei disjunkten Lernpaare erfassen, bleibt der Einzelreizabruf unter jeder endlichen beobachteten Folge erhalten."
+    lean: "Research.RecruitedNetwork.covered_timed_recall_preserved"
+    scope: "Diskretes 4×8×4-Modell mit Abgleich. Lernereignisse sind die Quellenmengen beobachteter Zeitfenster."
+    assumptions: []
+    goals: [G2, G5]
+    depends_on: [KM-170, KM-175]
+    nerva: "Trennt die Garantie über beobachtete Folgeereignisse von der Entscheidung, welche Spike-Ankünfte ein reales Fenster erfasst."
+    status: proved
+
+  - id: KM-178
+    level: 4
+    category: LAW
+    title: "Direkte Berechnung des Gewichtsrests bei Depression"
+    claim: "Der Abstand zur unteren Gewichtsgrenze nach einem reellen depressiven Schritt ist der vorherige Abstand multipliziert mit exp(delta/Abstand)."
+    lean: "Research.RecruitedRegulation.soft_update_down_residue"
+    scope: "Weiche LTP/LTD-Aktualisierung für ein Gewicht oberhalb der unteren Schranke und negatives Delta."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Begründet die äquivalente numerische Restberechnung nahe der unteren Schranke."
+    status: proved
+
+  - id: KM-179
+    level: 4
+    category: SUF
+    title: "Summenbudget für synapsenlokale Depression"
+    claim: "Der kumulierte Gewichtsverlust ist höchstens die Summe der negativen Lernbeiträge als positive Beträge."
+    lean: "Research.RecruitedRegulation.fold_loss_bound"
+    scope: "Einzelne Afferenz mit reeller weicher Aktualisierung bei beliebiger endlicher Folge vorzeichenbehafteter Lernbeiträge."
+    assumptions: []
+    goals: [G0, G2, G5]
+    depends_on: [KM-178]
+    nerva: "Liefert eine prüfbare Untergrenze für den Gewichtsrest."
+    status: proved
+
+  - id: KM-180
+    level: 4
+    category: SUF
+    title: "Maximaler Verlust bei begrenzter Dosis pro Aktualisierung"
+    claim: "Bei begrenzter Depressionsdosis pro Schritt unterschreitet das Gewicht den Startwert minus Anzahl mal Höchstdosis nicht."
+    lean: "Research.RecruitedRegulation.fold_loss_bound_of_uniform_dose"
+    scope: "Reelle endliche Lernfolge mit Untergrenze für jeden angeforderten Lerndruck."
+    assumptions: []
+    goals: [G2, G5]
+    depends_on: [KM-179]
+    nerva: "Ergibt die konservative Vergleichsgrenze für den nativen Dosisversuch."
+    status: proved
+
+  - id: KM-181
+    level: 4
+    category: SUF
+    title: "Reeller Gewichtsrest nach jeder endlichen Lernfolge"
+    claim: "Ein Startgewicht strikt oberhalb der unteren Schranke bleibt nach jeder endlichen Folge weicher reeller Updates strikt oberhalb dieser Schranke."
+    lean: "Research.RecruitedRegulation.fold_above_min"
+    scope: "Isolierte reelle Gewichtsaktualisierung ohne Poolumverteilung und ohne strukturelle Entfernung."
+    assumptions: []
+    goals: [G2, G5]
+    depends_on: [KM-178]
+    nerva: "Gibt einen exakten Vergleich für native Unterläufe und Rundungseffekte."
+    status: proved
+
+  - id: KM-182
+    level: 4
+    category: SUF
+    title: "Selektiver Teilreizabruf nach einem reellen LTP/LTD-Block"
+    claim: "Der alte Teilreizabruf bleibt nach lokalen reellen Gewichtsaktualisierungen erhalten, wenn stumme Afferenzen keinen positiven Beitrag erhalten."
+    lean: "Research.RecruitedRegulation.covered_recall_after_local_weight_updates"
+    scope: "Beide Schichten des 4×8×4-Modells nach Erwerb der disjunkten Paare und weiterer diskreter Lernfolge."
+    assumptions: []
+    goals: [G2, G5]
+    depends_on: [KM-170, KM-181]
+    nerva: "Verbindet Gewichtsrest, Trägerinvarianz und nativen Abruf unter reeller Aktualisierung."
+    status: proved
+
+  - id: KM-183
+    level: 4
+    category: SUF
+    title: "Poolentscheidung bei vollständiger struktureller Sichtbarkeit"
+    claim: "Wenn jede aktive Quelle bei jedem Ziel sichtbar ist, stimmt die lokale Poolentscheidung mit der Entscheidung bei vollständigen Ankünften überein."
+    lean: "Research.RecruitedNetwork.visible_activity_eq_of_complete"
+    scope: "Diskreter Pool mit lokaler Sichtbarkeitsmaske, Abgleich und fester Rangfolge."
+    assumptions: []
+    goals: [G1, G3]
+    depends_on: [KM-168]
+    nerva: "Gibt einen Übergang vom sparsamen Afferenzmodell zum vollständigen Ankunftsmodell."
+    status: proved
+
+  - id: KM-184
+    level: 4
+    category: SUF
+    title: "Einzelreizabruf trotz Entfernung stummer Afferenzen"
+    claim: "Ein bereits verbundener Einzelreiz behält seinen Ausgang, wenn allein stumme Afferenzen entfernt werden und die Verarbeitung den bekannten Einzelzellzustand liefert."
+    lean: "Research.RecruitedNetwork.visible_readout_singleton_eq"
+    scope: "Beide Schichten des diskreten 4×8×4-Modells bei erhaltener positiver Unterstützung."
+    assumptions: []
+    goals: [G2, G5]
+    depends_on: [KM-170, KM-183]
+    nerva: "Erklärt stabile alte Teilabrufe trotz einer sparsamer werdenden Topologie."
+    status: proved
+
+  - id: KM-185
+    level: 4
+    category: IMP
+    title: "Pruning kann einen Reizbestandteil verbergen"
+    claim: "Das Entfernen einer stummen Afferenz kann einen Mischreiz bei unveränderten positiven Gewichten in einen erkannten Einzelreiz verwandeln."
+    lean: "Research.RecruitedNetwork.pruning_can_mask_novel_input"
+    scope: "Gegenbeispiel eines lokalen Abgleichs mit gebildeter Zeile (0,1) und aktivem Mischreiz (0,2)."
+    assumptions: []
+    goals: [G3, G5]
+    depends_on: [KM-168, KM-183]
+    nerva: "Begründet den Erhalt der Beobachtung an stummen Afferenzen, die einen Teiltreffer sperren."
+    status: proved
+
+  - id: KM-186
+    level: 4
+    category: SUF
+    title: "Lokales Gradbudget für atomare Entwicklung"
+    claim: "Der Eingangsgrad bleibt unter der Grenze, wenn jede Wachstumsentscheidung höchstens das freie Budget nutzt und darauf nur Entfernungen folgen."
+    lean: "Research.RecruitedNetwork.incoming_degree_bound"
+    scope: "Gradrechnung für einen einzelnen Knoten und einen validierten atomaren Topologieblock."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Formuliert die prüfbare Kapazitätsgrenze der vorgeschlagenen lokalen Formation."
+    status: proved
+
+  - id: KM-187
+    level: 4
+    category: SUF
+    title: "Nutzenevidenz schützt eine Afferenz während einer Abklingphase"
+    claim: "Wenn der abgeklungene Mindestrest einer lokalen Probe am Ende eines Intervalls die Pruning-Schwelle erreicht, unterschreitet die Nutzbarkeit sie während des Intervalls nicht."
+    lean: "Research.RecruitedNetwork.veto_utility_above_threshold"
+    scope: "Reelle Nutzengedächtnisgleichung bei einer lokalen Evidenzprobe und anschließend reinem Zerfall."
+    assumptions: []
+    goals: [G2, G3, G5]
+    depends_on: [KM-185]
+    nerva: "Bindet die Haltedauer einer stummen Beobachtungsafferenz an die vorhandene lokale Nutzengedächtnisgleichung."
+    status: proved
+
+  - id: KM-188
+    level: 4
+    category: NEC
+    title: "Ausgangskapazität für Paare und Mischreize"
+    claim: "Selektiv abrufbare Paare und Mischreize benötigen zusammen mindestens so viele einzelne Ausgänge wie unterscheidbare Klassen."
+    lean: "Research.RecruitedScaling.pair_and_mixture_output_budget"
+    scope: "Endliche Klassensummen und native Einzelzellantworten, ohne Festlegung einer Zellzuordnung."
+    assumptions: []
+    goals: [G3, G5]
+    depends_on: []
+    nerva: "Liefert eine unabhängige Kapazitätsgrenze für die Beobachtung im Skalierungsversuch."
+    status: proved
+
+  - id: KM-189
+    level: 4
+    category: NEC
+    title: "Mindestzahl positiver Kanten für zwei Teilreize je Pfad"
+    claim: "Bei getrennten Verarbeitungszellen benötigen vollständige Pfade für zwei Teilreize mindestens drei positive Kanten je Klasse."
+    lean: "Reference.FiniteReadout.positive_edge_count_lower_bound"
+    scope: "Endliche Mengen von Vorwärtsverbindungen, ein eigener Verarbeitungszustand und zwei verschiedene Sensorquellen je Klasse."
+    assumptions: []
+    goals: [G0, G3, G5]
+    depends_on: [KM-188]
+    nerva: "Ermöglicht den Vergleich der gemessenen Kantenanzahl mit einem unabhängigen Mindestbedarf."
+    status: proved
+
+  - id: KM-190
+    level: 4
+    category: NEC
+    title: "Endliche Haltedauer einer unaufgefrischten Nutzenspur"
+    claim: "Nach der aus dem maximalen Startnutzen 1 berechneten Kreuzungszeit liegt jede seitdem rein zerfallene Spur unter der Pruning-Schwelle."
+    lean: "Research.RecruitedScaling.utility_below_threshold_after_upper_crossing"
+    scope: "Reelle Exponentialdynamik, Nutzenspur höchstens 1 und positive Schwelle unter 1."
+    assumptions: []
+    goals: [G2, G5]
+    depends_on: [KM-187]
+    nerva: "Trennt die endliche zeitliche Haltedauer von der Zahl verfügbarer Ausgangsneuronen."
+    status: proved
+
+  - id: KM-191
+    level: 4
+    category: SUF
+    title: "Beobachtete Nutzenspur bleibt bis zur Kreuzungszeit geschützt"
+    claim: "Bis zur aus dem beobachteten Startnutzen berechneten Kreuzungszeit erreicht die Nutzenspur mindestens die Pruning-Schwelle."
+    lean: "Research.RecruitedScaling.utility_above_threshold_before_crossing"
+    scope: "Reeller Zerfall ohne neue Evidenz und Startnutzen oberhalb der positiven Schwelle."
+    assumptions: []
+    goals: [G2, G5]
+    depends_on: [KM-187, KM-190]
+    nerva: "Bindet die experimentelle Wahl einer längeren lokalen Nutzenspur an einen überprüfbaren Zeithorizont."
+    status: proved
+
+  - id: KM-192
+    level: 4
+    category: SUF
+    title: "Gemeinsame Formation mit lokalem Gradbudget"
+    claim: "Eine Formation schließt die Zeile unter allen aktiven Quellen oder lässt sie unverändert."
+    lean: "Research.RecruitedInterleaving.close_complete_or_unchanged"
+    scope: "Endliche Quellmengen und atomare Aufnahme der fehlenden Afferenzen."
+    assumptions: []
+    goals: [G0, G3]
+    depends_on: [KM-186]
+    nerva: "Verhindert unvollständige Ergänzungen bei unzureichendem Platz."
+    status: proved
+
+  - id: KM-193
+    level: 4
+    category: SUF
+    title: "Exakte Formation einer kompatiblen Reservierung"
+    claim: "Eine reservierte Zeile enthält nach bezahlbarer Formation genau die beobachteten Quellen, sofern ihre vorhandenen Afferenzen eine Teilmenge dieser Quellen sind."
+    lean: "Research.RecruitedInterleaving.close_reserved"
+    scope: "Endliche Quellmengen und eine Gradgrenze, die für alle aktiven Quellen ausreicht."
+    assumptions: []
+    goals: [G0, G3]
+    depends_on: [KM-192]
+    nerva: "Beschreibt die neu gebildete Beobachtungsstruktur einer freien Zeile."
+    status: proved
+
+  - id: KM-194
+    level: 4
+    category: SUF
+    title: "Inkompatibilität disjunkter Reservierungen"
+    claim: "Eine nichtleere Afferenzmenge eines disjunkten früheren Reizes ist keine Teilmenge der aktiven Quellen."
+    lean: "Research.RecruitedInterleaving.disjoint_reservation_unavailable"
+    scope: "Disjunkte endliche Quellmengen und mindestens eine vorhandene Afferenz."
+    assumptions: []
+    goals: [G3, G5]
+    depends_on: [KM-193]
+    nerva: "Die belegte Teilstruktur bleibt beim aktuellen Reiz von der freien Rekrutierung ausgeschlossen."
+    status: proved
+
+  - id: KM-195
+    level: 4
+    category: IMP
+    title: "Fragmentierte Zeile bei Einzelkantenbildung"
+    claim: "Vier einzelne Afferenzen können das Budget von vier Eingängen ausschöpfen, während jede der vier beobachteten Zweiergruppen unvollständig bleibt."
+    lean: "Research.RecruitedInterleaving.single_edge_fragmentation"
+    scope: "Vier disjunkte Zweiergruppen mit je einer gebildeten Afferenz."
+    assumptions: []
+    goals: [G3, G5]
+    depends_on: [KM-186]
+    nerva: "Belegt einen strukturellen Engpass bei der Einzelkantenbildung unter verschachtelter Exposition."
+    status: proved
+
+  - id: KM-196
+    level: 4
+    category: SUF
+    title: "Probezeit überbrückt den Wiederbesuchsabstand"
+    claim: "Beginnt die unterschwellige Zeitmessung frühestens bei der Formation, schützt eine Probezeit oberhalb des Wiederbesuchsabstands die Kante bis zur nächsten Darbietung."
+    lean: "Research.RecruitedInterleaving.probation_spans_revisit"
+    scope: "Diskrete Zeit und Entfernung erst nach Erreichen der Pruning-Probezeit."
+    assumptions: []
+    goals: [G2, G5]
+    depends_on: []
+    nerva: "Macht die Voraussetzung für den Erhalt provisorischer Afferenzen bis zur ersten Verstärkung prüfbar."
+    status: proved
+
+  - id: KM-197
+    level: 4
+    category: LAW
+    title: "Lokale Beobachtung direkt nach dem jüngsten Spike"
+    claim: "Beim jüngsten Spike ist eine frühere Quelle sichtbar genau dann, wenn ihr Abstand höchstens dem Minimum aus Fensterbreite und Altersgrenze entspricht."
+    lean: "Research.RecruitedDevelopmentClock.visible_at_newest"
+    scope: "Exakte diskrete Zeitstempel zweier Quellen in derselben Schicht."
+    assumptions: []
+    goals: [G3, G5]
+    depends_on: []
+    nerva: "Bestimmt die tauglichen Quellen beim Spike-gesteuerten Auslöser."
+    status: proved
+
+  - id: KM-198
+    level: 4
+    category: SUF
+    title: "Gleiche Quellensichtbarkeit bis zum Ablauf der Altersgrenze"
+    claim: "Bei gleichbleibendem jüngstem Spike und eingehaltenem Maximalalter ist die spätere Sichtbarkeit dieselbe wie beim jüngsten Spike."
+    lean: "Research.RecruitedDevelopmentClock.visible_before_expiry"
+    scope: "Ein fester Spike-Zeitstempel pro Quelle und eine beibehaltene rechte Fenstergrenze."
+    assumptions: []
+    goals: [G3, G5]
+    depends_on: [KM-197]
+    nerva: "Beschreibt die Bedingung, unter der beide Auslöser dieselben Afferenzen betrachten."
+    status: proved
+
+  - id: KM-199
+    level: 4
+    category: LAW
+    title: "Zeitverschiebung der spike-gesteuerten Beobachtung"
+    claim: "Eine gemeinsame Verschiebung aller beobachteten Zeitstempel erhält die lokale Sichtbarkeit."
+    lean: "Research.RecruitedDevelopmentClock.visible_shift"
+    scope: "Exakte diskrete Zeitstempel ohne Überlauf."
+    assumptions: []
+    goals: [G3, G5]
+    depends_on: [KM-197]
+    nerva: "Schließt eine Abhängigkeit der Quellenauswahl von der absoluten Reizphase aus."
+    status: proved
+
+  - id: KM-200
+    level: 4
+    category: SUF
+    title: "Aufnahme am geschlossenen Fensterrand"
+    claim: "Beim unmittelbaren Spike-Auslöser bleibt ein früherer Spike am Koinzidenzrand sichtbar, wenn das maximale Alter mindestens der Fensterbreite entspricht."
+    lean: "Research.RecruitedDevelopmentClock.visible_at_closed_edge"
+    scope: "Zwei Spikes mit exakt der Fensterbreite als Zeitabstand."
+    assumptions: []
+    goals: [G3]
+    depends_on: [KM-197]
+    nerva: "Prüft die inklusive Grenze bei zeitversetzten Paaren."
+    status: proved
+
+  - id: KM-201
+    level: 4
+    category: NEC
+    title: "Ausschluss außerhalb des Koinzidenzfensters"
+    claim: "Überschreitet der Abstand zum jüngsten Spike die Fensterbreite, bleibt die Quelle zu jedem Prüfzeitpunkt ausgeschlossen."
+    lean: "Research.RecruitedDevelopmentClock.outside_window_remains_excluded"
+    scope: "Fester jüngster Spike in einer Quellschicht und geschlossene Zeitgrenze."
+    assumptions: []
+    goals: [G3]
+    depends_on: [KM-197]
+    nerva: "Begründet den Vergleich mit zeitlich getrennten Sensorspikes."
     status: proved

@@ -25,6 +25,11 @@ lean_lib «Knowledge» where
 lean_lib «KnowledgeDrafts» where
   srcDir := "knowledge/lean"
 
+/-- Mathematische Referenzmodelle ohne Abhängigkeit von NERVA-Regeln. -/
+lean_lib «Reference» where
+  srcDir := "reference/lean"
+  globs := #[Glob.andSubmodules `Reference]
+
 /-- Überträgt Sätze aus der Wissenssammlung auf konkrete NERVA-Regeln. -/
 lean_lib «NERVAKnowledge» where
   srcDir := "src"

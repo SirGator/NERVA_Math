@@ -19,14 +19,15 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]          # NERVA_lean/
 RESEARCH = ROOT / "research"
+REFERENCE = ROOT / "reference"
 
 LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
 
 
 def doc_files() -> list[Path]:
     files = [
-        p for p in sorted(RESEARCH.rglob("*.md"))
-        if "lean" not in p.relative_to(RESEARCH).parts
+        p for root in (RESEARCH, REFERENCE) for p in sorted(root.rglob("*.md"))
+        if "lean" not in p.relative_to(root).parts
     ]
     for extra in (ROOT / "README.md", ROOT / "docs" / "LEAN.md"):
         if extra.exists():

@@ -16,6 +16,11 @@ Lean-Modul. Dieses Wurzelmodul führt alle Forschungsteile zusammen, damit
 | `Research.Model.Sequential` | der verschärfte Meilenstein: sequenzieller Erwerb und gemeinsamer Abruf |
 | `Research.Model.Horizon` | der Erhaltungshorizont: unausweichliches Vergessen im TAM |
 | `Research.Model.Coupling` | die Kopplung der Lernkanäle: `Locality` ist nicht hinreichend |
+| `Research.Model.Combined` | Zeitstapel mit Pair-STDP, Poolprojektion und Homöostase |
+| `Research.Model.PoolProjection` | Existenz und Eindeutigkeit der gesättigten Konkurrenzprojektion |
+| `Research.Model.RecruitedNetwork` | Lokales Wachstum und Konkurrenz im 4×8×4-Netz |
+| `Research.Model.RecruitedEvaluation` | Native Abruf-, Erhaltungs- und Referenzprüfungen |
+| `Research.Model.RecruitedProtection` | Lokaler Abgleich und Erhalt des Abrufs unter weiteren Reizen |
 | `Research.Model.SoftLanding` | die Übertragung des Meilensteins auf die weiche Landung der Bibliothek |
 | `Research.NERVALink` | die Brücke zur vorhandenen NERVA-Verifikation |
 
@@ -30,5 +35,13 @@ import Research.Model.TwoAssociation
 import Research.Model.Sequential
 import Research.Model.Horizon
 import Research.Model.Coupling
+import Research.Model.Combined
+import Research.Model.RecruitedProtection
+import Research.Model.RecruitedTiming
+import Research.Model.RecruitedRegulation
+import Research.Model.RecruitedDevelopment
+import Research.Model.RecruitedScaling
+import Research.Model.RecruitedInterleaving
+import Research.Model.RecruitedDevelopmentClock
 import Research.Model.SoftLanding
 import Research.NERVALink

@@ -53,6 +53,17 @@ nachgerechnet.
 | `Research.Model.Sequential` | vollständiger sequenzieller A/B-Nachweis | `LR-0010` |
 | `Research.Model.Horizon` | Erhaltungshorizont, zwangsläufiges Vergessen | `LR-0011` |
 | `Research.Model.Coupling` | Kanalkopplung über den postsynaptischen Antrieb | `LR-0012` |
+| `Research.Model.PoolProjection` | Gesättigte Budgetprojektion eines Synapsenpools | `LR-0015` |
+| `Research.Model.Combined` | Teilinvarianten und Interferenz im gemeinsamen Zeitstapel | `LR-0015` |
+| `Research.Model.RecruitedNetwork` | Rekrutierung mit lokaler Koinzidenz und Hemmung im 4×8×4-Netz | `LR-0016` |
+| `Research.Model.RecruitedEvaluation` | Nativer Teilreizabruf, Vorhersagepartition und Erhalt | `LR-0017`, `LR-0018` |
+| `Research.Model.RecruitedProtection` | Nativer Erhalt unter beliebigen Folgereizen bei lokalem Abgleich | `LR-0018` |
+| `Research.Model.RecruitedTiming` | Zustandsäquivalenz bei Zeitversatz und Erhalt unter beobachteten Folgefenstern | `LR-0020` |
+| `Research.Model.RecruitedRegulation` | Verlustbudget, positiver Rest und Abruf unter reellen lokalen Gewichtsänderungen | `LR-0021` |
+| `Research.Model.RecruitedDevelopment` | Sichtbarkeit, Pruning-Gegenbeispiel, Gradgrenze und Zeitgrenze für Nutzenevidenz | `LR-0022` |
+| `Research.Model.RecruitedScaling` | Endliche Ausgangskapazität und berechenbare Kreuzungszeit der Nutzenspur | `LR-0023` |
+| `Research.Model.RecruitedInterleaving` | Gruppenformation unter Gradgrenze, Reservierungen und Probezeit über den Wiederbesuchsabstand | `LR-0024` |
+| `Research.Model.RecruitedDevelopmentClock` | Zeitverschiebung, Altersgrenze und geschlossener Fensterrand bei Spike-gesteuerter Formation | `LR-0025` |
 
 ## Satzregister
 

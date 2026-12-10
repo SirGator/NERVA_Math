@@ -1,8 +1,8 @@
 # STATUS — Der aktuelle Forschungsstand
 
-Stand: nach den Untersuchungen `LR-0010` bis `LR-0012`. Alle Angaben beziehen
-sich auf die Lean-Module unter [`lean/`](lean/) in diesem Repository sowie auf
-die Rust-Bibliothek `main/NERVA/` (Git-Stand `455a1e4`).
+Dieser Bericht dokumentiert die Ergebnisse bis `LR-0012` und die aktuelle
+referenzgestützte Entwicklungsphase. Der Rust-Abgleich bezieht sich auf
+`main/NERVA/` (Git-Stand `455a1e4`).
 
 > **Lesehinweis.** „Bewiesen" bedeutet: von Lean geprüft, ohne `sorry`,
 > ohne `admit`, ohne zusätzliche Axiome. „Offen" bedeutet: als offenes
@@ -10,9 +10,25 @@ die Rust-Bibliothek `main/NERVA/` (Git-Stand `455a1e4`).
 
 > **Zur Wissenskarte.** Dieses Dokument zählt Beweise. Die Frage *was davon
 > eine Erkenntnis ist* beantwortet [`KNOWLEDGE_MAP.md`](KNOWLEDGE_MAP.md):
-> dort sind die 183 Sätze des Forschungsbereichs auf 104 katalogisierte
+> dort sind die 256 Sätze des Forschungsbereichs auf 157 katalogisierte
 > Aussagen, 11 Forschungserkenntnisse und 9 Mechanismen verdichtet — die
-> 132 Hilfssätze sind darin gezählt, nicht einzeln geführt.
+> 153 Hilfssätze sind darin gezählt, nicht einzeln geführt.
+
+## Referenzgestützte Entwicklungsphase
+
+- [LR-0013](../reference/reports/LR-0013.md) modelliert und beweist die Free-Energy-Referenz für eine feste Beobachtung.
+- [LR-0014](../reference/reports/LR-0014.md) beweist bedingte Abnahme und einen Anstieg für die lokale weiche Gewichtsregel.
+- [LR-0015](investigations/LR-0015.md) beweist die Gewichts- und Wartungsintervalle im kombinierten Zeitstapel einer Zelle mit Pool. Ein Paarbeitrag kann durch das gemeinsame Budget eine andere Synapse schwächen.
+- [LR-0016](investigations/LR-0016.md) konstruiert eine endliche 4×8×4-Dynamik mit lokalen Gewichtsschritten und erfahrungsabhängiger Zellzuordnung.
+- [LR-0017](investigations/LR-0017.md) beweist den nativen Teilreizabruf und die exakte Vorhersagepartition in der definierten Testumwelt.
+- [LR-0018](investigations/LR-0018.md) zeigt Interferenz bei Überlappung. Der lokale Abgleich erhält die Teilreizabrufe der ersten beiden Paare unter beliebigen weiteren Reizen. Beim zusätzlichen Mischreiz bildet das Modell einen neuen Pfad zu einem dritten nativen Ausgang.
+- [LR-0019](investigations/LR-0019.md) bestätigt im nativen synchronen Rust-Minimalmodell Spezialisierung, selektiven Abruf und Erhalt mit lokalem Abgleich und lateraler Hemmung. Die STDP-Baseline ohne diese Mechanismen verfehlt das Abrufkriterium. Die Überlappungskontrolle reproduziert die Interferenz.
+- [LR-0020](investigations/LR-0020.md) bestätigt Abruf, Erhalt und weiteren Erwerb im Rust-Minimalmodell bei Spike-Versatz bis zur geprüften Fenstergrenze. Lean beweist die Äquivalenz des diskreten Lernverlaufs für vollständig erfasste Fenster.
+- [LR-0021](investigations/LR-0021.md) belegt Erhalt und weiteren Erwerb unter moderater Depression und aktiver Homöostase. Starke Depression lässt Teilabrufe verstummen. Der reelle Verlust ist durch den angeforderten Lerndruck beschränkt. Ein reproduzierter Rundungsfehler bei darstellbaren Restgewichten wurde in Rust korrigiert.
+- [LR-0022](investigations/LR-0022.md) bestätigt lokalen Pfaderwerb aus einem leeren Synapsengraphen und selektives Pruning. Eine stumme Afferenz erhält Nutzenevidenz, wenn sie einen falschen Teiltreffer verhindert. Der überlappende Abruf blieb damit bei allen sechs Seeds nach der Entwicklung erhalten.
+- [LR-0023](investigations/LR-0023.md) vergleicht Netzgrößen bis 256 Zellen und trennt Kapazität, Erhalt und Reihenfolge der Erfahrungen mit unabhängigen mathematischen Schranken und nativen Kontrollen.
+- [LR-0024](investigations/LR-0024.md) beweist strukturelle Bedingungen für gemeinsame Formation. Im nativen Versuch mit 256 Zellen bleiben 32 Paare und 31 Mischreize bei phasenweise verschachtelter Exposition nach 120 Sekunden abrufbar.
+- [LR-0025](investigations/LR-0025.md) prüft Spike-gesteuerte Formation ohne reizbezogene Prüftermine. Im 256-Zellen-Netz bleiben bei getrennten Lernphasen alle 63 Muster abrufbar. Beim Wiederbesuch alter Paare zusammen mit neuen Mischreizen bleiben 32 Paare und bei längerer Probezeit 16 von 31 Mischreizen abrufbar.
 
 ## 1. Bewiesene Eigenschaften
 
@@ -217,17 +233,16 @@ Ziel von NERVA beschreibt:
 | 01 | zwei vorgegebene Gedächtniskanäle | erreicht (`Research.Model.TwoAssociation`) |
 | 02 | vollständiger sequenzieller A/B-Nachweis | **erreicht** (`Research.Model.Sequential`) |
 | 03 | unabhängige Reize mit überlappenden Eingängen | teilweise — die Unabhängigkeit der *Lernprozesse* ist widerlegt (`Research.Model.Coupling`) |
-| 04 | **emergente** Gedächtniszuordnung | offen |
-| 05 | strukturelle Plastizität und Interferenz | offen |
-| 06 | Übertragung auf das Rust-Netzwerk | offen (Experimente E-1 … E-8) |
+| 04 | **emergente** Gedächtniszuordnung | im 4×8×4-Minimalmodell bewiesen ([LR-0016](investigations/LR-0016.md)) |
+| 05 | strukturelle Plastizität und Interferenz | Moderates LTD im Minimalnetz und aktives Pruning bis 256 Zellen bei geblocktem und phasenweise verschachteltem Training geprüft ([LR-0021](investigations/LR-0021.md), [LR-0024](investigations/LR-0024.md)). Erwerb bei durchgehend gemischter Exposition und längere Haltedauer bleiben offen. |
+| 06 | Übertragung auf das Rust-Netzwerk | synchroner Minimalversuch bestätigt ([LR-0019](investigations/LR-0019.md)); integrierte Langzeitversuche offen |
 
 Stufe 03 hat eine **negative** Antwort in der Kanalfrage erhalten: getrennte
 Kanäle sind nicht automatisch unabhängige Lernprozesse. Das ist eine
 Vorklärung, kein Rückschritt — die Anforderung lautet jetzt präzise
 (`Research.ChannelIndependence`), und der Weg zu ihrer Erfüllung ist
-*eingegrenzt* (Kandidat M-9). Stufe 04 — die *emergente* Zuordnung — ist damit
-die eigentliche offene Aufgabe: die Zuordnung zwischen Reiz und Gedächtnis darf
-nicht mehr vorgegeben sein.
+*eingegrenzt* (Kandidat M-9). Das spätere Minimalmodell der Stufe 04
+erwirbt die Reizzuordnung aus lokalen Ankünften auf anfangs stummen Pfaden.
 
 ## 5. Laufende Untersuchungen
 
@@ -236,7 +251,7 @@ nicht mehr vorgegeben sein.
 | `LR-0007` | stärkere Form von G1, Schwellenbindung | offen |
 | — | Erreichbarkeit G4/G6/G7 | nicht begonnen |
 | — | strukturelle Dynamik | nicht begonnen |
-| — | emergence der Kanalzuordnung (P-12, `LR-0012` O-3) | nicht begonnen |
+| [LR-0016](investigations/LR-0016.md) | Emergenz der Kanalzuordnung (P-12, `LR-0012` O-3) | für disjunkte Reizpaare im Minimalmodell bewiesen |
 
 ## 6. Relevante Erkenntnisse
 

@@ -10,9 +10,9 @@ bisher wurde jede Regel isoliert formalisiert (`Research.NERVALink`,
 | Mechanismus | Ort | Formale Entsprechung | isoliert untersucht |
 |---|---|---|---|
 | STDP-Kern | `pair_stdp.rs` | `NERVA.windowMaskReal` | ja (Bibliothek) |
-| glattes Homöostase-Gate | `homeostasis.rs` | `NERVA.softUpdate` | ja |
+| glattes Homöostase-Gate | `homeostasis.rs` | `NERVA.smoothGateRule` | ja |
 | weiche Landung / Gewichtsschranken | `learning/bounds.rs` | `NERVA.softUpdate`, `NERVA.WeightBounds` | ja |
-| Wettbewerb / effektives Budget | `competition.rs` | `Research.Model.SoftLanding` | ja |
+| Wettbewerb / effektives Budget | `competition.rs` | `Research.Model.PoolProjection` | ja |
 | Dämpfung | `decay.rs` | `NERVA.decayFactor` | ja |
 | BCM-artige Regel des TAM-Modells | nur Forschung | `Research.Tam.State.delta` | ja |
 | postsynaptischer Antrieb (Kopplung der Kanäle) | nur Forschung | `Research.Tam.State.delta`, `Research.Tam.State.drive` | **ja** (`LR-0012`) |
@@ -21,9 +21,9 @@ bisher wurde jede Regel isoliert formalisiert (`Research.NERVALink`,
 
 | ID | Frage | Bezug | Meilenstein |
 |---|---|---|---|
-| W-1 | Erhalten sich die Gewichtsschranken, wenn *alle* Regeln zusammen wirken? | G0 | M3.1 |
+| W-1 | Erhalten sich die Gewichtsschranken, wenn *alle* Regeln zusammen wirken? | G0 | LR-0015 für den eingehenden Pool bewiesen |
 | W-2 | Kann die Dämpfung einen gelernten Kanal unter die Schwelle `d` drücken? Wann genau? | G2 | M3.1 |
-| W-3 | Konkurrieren zwei Kanäle um ein gemeinsames Budget? Ist das mit G3/G5 verträglich? | G3, G5 | M3.1 |
+| W-3 | Konkurrieren zwei Kanäle um ein gemeinsames Budget? Ist das mit G3/G5 verträglich? | G3, G5 | LR-0015 zeigt Interferenz innerhalb eines Pools. Lernen und Abruf im Netz offen |
 | W-4 | Ist das Homöostase-Gate mit der weichen Landung redundant oder komplementär? | G0, G2 | M3.1 |
 | W-5 | Kann die Reihenfolge der Regeln in einem Schritt das Ergebnis verändern? (Nichtkommutativität) | alle | M3.1 |
 | W-6 | Führt die Kombination zu einem Fixpunkt oder zu einem Zyklus? | G0 | M1.2, M3.1 |
@@ -117,11 +117,9 @@ Zusammenspiels von Spurenabfall (`rho`) und Depressionsschwelle (`theta`).
 
 ## Bisheriger Stand
 
-Die einzige bereits formalisierte Wechselwirkung ist die **Wiederherstellung
-der Nicht-Beeinträchtigung fremder Kanäle** unter der weichen Landung
-(`softUpdate_at_zero_nonpos` in `Research.Model.SoftLanding`): ohne Lerndruck
-bleibt das Gewicht eines Kanals unverändert. Das ist die Grundlage der
-Kreuzrede-Ausschlüsse in `Selectivity`.
-
-Alles Weitere ist offen und in [`../ROADMAP.md`](../ROADMAP.md) unter M3.1
-verortet.
+Die weiche Landung ohne Lerndruck lässt ein Gewicht unverändert
+(`softUpdate_at_zero_nonpos` in `Research.Model.SoftLanding`). Im gemeinsamen
+Pool ändert der Wettbewerb diese Aussage. Ein positiver Paarbeitrag an einer
+Synapse kann die andere schwächen, obwohl sie selbst keinen Paarbeitrag erhält.
+Die kombinierte Dynamik erhält die synaptischen Grenzen und die Intervalle
+der lokalen Wartung über beliebig viele Zeitstapel. [LR-0015](../investigations/LR-0015.md)

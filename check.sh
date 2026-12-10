@@ -15,13 +15,13 @@ if ! command -v lake >/dev/null 2>&1; then
   exit 1
 fi
 
-echo "== Übersetze NERVA, Research und Knowledge =="
-lake --log-level=error build NERVA Research Knowledge:elabArts NERVAKnowledge:elabArts
+echo "== Übersetze NERVA, Research, Knowledge und Reference =="
+lake --log-level=error build NERVA Research Knowledge:elabArts Reference NERVAKnowledge:elabArts
 
 echo "== Prüfe die NERVA-Beweistests =="
 lake --log-level=error test
 
-proof_paths=(src research/lean knowledge/lean tests/lean)
+proof_paths=(src research/lean knowledge/lean reference/lean tests/lean)
 echo "== Prüfe, dass kein 'sorry' oder 'admit' enthalten ist =="
 if grep -rn --include='*.lean' -E '\bsorry\b|\badmit\b' "${proof_paths[@]}"; then
   echo "Unvollständige Beweise gefunden." >&2
