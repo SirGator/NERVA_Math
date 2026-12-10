@@ -57,6 +57,7 @@ enthalten die formalen Aussagen und Beweise.
 | [`LR-0046`](LR-0046.md) | Bestätigter Relaiswechsel bei voller Kontaktquote | G5, G7 | `Research.Model.RecruitedRelayExchange` | Hin- und Rücktausch nach getrennt bestätigten Beobachtungen bis 352 Zellen. |
 | [`LR-0047`](LR-0047.md) | Rotation dreier voller Relaisplätze | G5, G7 | `Research.Model.RecruitedRelayCycle` | Native Hin- und Rückrotation, Erhalt der Ausgänge und CPU-Ring mit messbaren Domänenübergängen. |
 | [`LR-0048`](LR-0048.md) | Lernen über gerichtete Rückkopplung | G5, G7 | `Research.Model.RecruitedRelayFeedback` | Native Hin- und Rückwirkung mit drei kausalen Kontrollen bis 416 Zellen. |
+| [`LR-0049`](LR-0049.md) | Relaisfeedback mit Präfixspur | G4, G5, G7 | `Research.Model.RecruitedPrefixFeedback` | Rohpräfixe treiben den Lernmarker mit Zeitversatz und kausalen Kontrollen. |
 
 ## Vorlage
 

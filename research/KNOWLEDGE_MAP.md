@@ -26,7 +26,7 @@ Diese Karte trennt deshalb streng:
 
 | Frage | Beantwortet durch |
 |---|---|
-| **Was wissen wir?** | §5 — alle 271 katalogisierten Aussagen mit Geltungsbereich |
+| **Was wissen wir?** | §5 — alle 276 katalogisierten Aussagen mit Geltungsbereich |
 | **Woher wissen wir es?** | §5 (*Lean:*-Feld) — jeder Eintrag nennt den bewiesenen Satz |
 | **Unter welchen Bedingungen gilt es?** | §5 (*Geltung:*- und *Annahmen:*-Feld) |
 | **Was folgt daraus?** | §6 — die Abhängigkeitsketten von Definition zu Mechanismus |
@@ -57,11 +57,11 @@ eine eigene Frage und stützt sich auf die darunterliegende.
 | 1 | **Mathematische Grundlagen** | Was ist ein System, ein Zustand, ein Übergang, eine lokale Regel? | `Research.Framework` | 9 |
 | 2 | **Funktionale Sollzustände** | Was bedeutet Gedächtnis, Lernen, Vorhersage, Generalisierung? | `Research.Goals` | 18 |
 | 3 | **Allgemeine Systemgesetze** | Welche Eigenschaften folgen unabhängig von einer konkreten Implementierung? | `Research.Necessary`, `Research.Dependencies`, `Research.Counterexamples` | 23 |
-| 4 | **Mathematische Systemmodelle** | Wie verhalten sich konkrete Kombinationen von Regeln? | `Research.Model.*` | 195 |
+| 4 | **Mathematische Systemmodelle** | Wie verhalten sich konkrete Kombinationen von Regeln? | `Research.Model.*` | 200 |
 | 5 | **Forschungserkenntnisse** | Was ist möglich, was ist unmöglich, was ist notwendig? | — (dokumentarisch) | 11 |
 | 6 | **Neue Mechanismen** | Was müssen wir entwickeln, damit das System seine Ziele erreicht? | — (dokumentarisch) | 15 |
 
-**Summe: 271 Einträge.**
+**Summe: 276 Einträge.**
 
 Die Ebenen 5 und 6 haben bewusst kein eigenes Lean-Modul: sie sind Verdichtungen
 der Ebenen 1–4 zu benannten, referenzierbaren Aussagen. Ebene 5 verdichtet zu
@@ -83,12 +83,12 @@ und umgekehrt das, was eine neue Implementation erfüllen *muss*.
 Die Zahlen des Forschungsbereichs dürfen nicht miteinander verwechselt werden:
 
 ```text
- 491  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
+ 496  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
       ├── 123  in der Bibliotheksverifikation (NERVA/)
-      └── 368  im Forschungsbereich (research/lean/)
-              ├── 215  in der Wissenskarte zitierte Lean-Sätze
+      └── 373  im Forschungsbereich (research/lean/)
+              ├── 220  in der Wissenskarte zitierte Lean-Sätze
               └── 153  Hilfssätze (LEM)
- 271  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
+ 276  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
   11  Forschungserkenntnisse (F-1 … F-11)
   11  Mechanismen (M-1 … M-11)
 ```
@@ -145,7 +145,8 @@ Lean-Quellen und gleicht sie mit dem Katalog ab.
 | `Research.Model.RecruitedRelayExchange` | 5 | 5 | 0 |
 | `Research.Model.RecruitedRelayCycle` | 5 | 5 | 0 |
 | `Research.Model.RecruitedRelayFeedback` | 5 | 5 | 0 |
-| **Summe** | **368** | **215** | **153** |
+| `Research.Model.RecruitedPrefixFeedback` | 5 | 5 | 0 |
+| **Summe** | **373** | **220** | **153** |
 
 ---
 
@@ -186,7 +187,7 @@ Damit die Karte keine neuen trivialen Aussagen aufnimmt, gilt je Kategorie:
 
 ## 5 Die Einträge Ebene für Ebene
 
-Die folgenden Abschnitte listen alle 271 Einträge. Die Reihenfolge innerhalb einer
+Die folgenden Abschnitte listen alle 276 Einträge. Die Reihenfolge innerhalb einer
 Ebene ist thematisch, nicht alphabetisch; die Ebene selbst ist die
 Gliederung, weil sie den Erkenntnisstand von unten nach oben abbildet.
 
@@ -2193,6 +2194,46 @@ Jeder Eintrag nennt:
 *Lean:* `Research.RecruitedRelayFeedback.paired_ablation_separates_directions` · *Geltung:* Zwei nacheinander bestätigte Permutationen bei gemeinsamem Anfangszustand und fester Präfixfolge. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G7 Rekombination · *Hängt ab von:* KM-308, KM-314 · *Status:* bewiesen
 
 *NERVA:* Erfasst die Vorhersage für beide gerichteten Unterbrechungen des nativen Versuchs.
+
+**KM-316 · LAW · Die Präfixspur und der Nachbarspike bleiben einzeln unterschwellig**
+
+> Die abfallende Präfixspur und der Nachbarbeitrag sind für jedes nichtnegative Spuralter jeweils kleiner als die Schwelle eins.
+
+*Lean:* `Research.RecruitedPrefixFeedback.individual_contributions_below_threshold` · *Geltung:* Exponentielle Spur mit Zeitkonstante 20 ms, Präfixgewicht 0,65 und Nachbargewicht 0,60. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G5 kontinuierliches Lernen · *Hängt ab von:* KM-311 · *Status:* bewiesen
+
+*NERVA:* Zeigt, dass ein getrenntes Signal an einem ruhenden Marker keine Aktivierung verursacht.
+
+**KM-317 · SUF · Die verbleibende Präfixspur genügt zusammen mit dem Nachbarspike**
+
+> Bis zu einem Spuralter von 6.945 µs erreicht die Summe aus Präfixspur und Nachbarbeitrag die Schwelle eins.
+
+*Lean:* `Research.RecruitedPrefixFeedback.trace_and_feedback_reach_threshold` · *Geltung:* Ein Präfiximpuls, ein Nachbarimpuls und der Zeitbereich des nativen Versuchs. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G5 kontinuierliches Lernen · *Hängt ab von:* KM-311, KM-316 · *Status:* bewiesen
+
+*NERVA:* Erfasst auch die Markeremission in der verspäteten Kontrolle.
+
+**KM-318 · LAW · Gleiche Leitungszeiten heben sich beim relativen Beobachtungszeitpunkt auf**
+
+> Bei gleicher Laufzeit der beiden Wege hängt die relative Beobachtungszeit vom Abstand der Rohpräfixe und von den lokalen Weiterleitungen ab.
+
+*Lean:* `Research.RecruitedPrefixFeedback.common_delay_cancels` · *Geltung:* Zwei gleich lange Präfixwege und ganzzahlige Zeitstempel. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G5 kontinuierliches Lernen · *Hängt ab von:* KM-312 · *Status:* bewiesen
+
+*NERVA:* Erlaubt dieselbe Präfixdifferenz für die vier im Versuch gelernten Laufzeiten.
+
+**KM-319 · SUF · Der geprüfte zeitliche Versatz bleibt innerhalb des Bestätigungsfensters**
+
+> Bei nominalem Beobachtungsversatz von 70 µs und Abweichung bis 25 µs bleibt die Beobachtung strikt nach Ankunft und vor Fensterschluss bei 150 µs.
+
+*Lean:* `Research.RecruitedPrefixFeedback.jitter_grid_confirmed` · *Geltung:* Ganzzahlige Zeitstempel und die geprüften Zeitabstände. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G5 kontinuierliches Lernen · *Hängt ab von:* KM-312, KM-318 · *Status:* bewiesen
+
+*NERVA:* Begründet, warum die drei verschiedenen Rohpräfixabstände Evidenz für dieselbe Bindung liefern.
+
+**KM-320 · IMP · Die verspätete Beobachtung trifft auch keinen anderen Rasterpunkt**
+
+> Der zusätzliche Brückenversatz von 200 µs hebt die Bestätigung der gelernten Laufzeit auf und erreicht beim geprüften Abstand keinen anderen Kandidaten.
+
+*Lean:* `Research.RecruitedPrefixFeedback.delayed_bridge_misses_delay_grid` · *Geltung:* Striktes 150-µs-Fenster, Versatz bis 25 µs und Mindestabstand der Laufzeiten von 1.300 µs. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G5 kontinuierliches Lernen · *Hängt ab von:* KM-313, KM-317, KM-319 · *Status:* bewiesen
+
+*NERVA:* Trennt die Markeremission von der eigentlichen Lernbestätigung.
 
 ### 5.5 Forschungserkenntnisse
 

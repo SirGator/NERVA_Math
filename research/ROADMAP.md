@@ -136,9 +136,12 @@ Bestätigungen im CPU-Ring.
 [LR-0048](investigations/LR-0048.md) speist die gelernten
 Relaisantworten in die lokale Bestätigung der
 Nachbardomäne zurück und trennt beide Wirkungsrichtungen
-durch Unterbrechung. Ungetaktete Wechsel, überlappende
-Lernzyklen mit gemeinsam belegten Zielen und längere
-Präfixe sind weitere Forschungsfälle.
+durch Unterbrechung.
+[LR-0049](investigations/LR-0049.md) ersetzt den
+separaten Takteingang durch die Spur des Rohpräfixes.
+Spontane Reihenfolgen mit mehreren gleichzeitig
+aktiven Nachbarn, überlappende Lernzyklen mit gemeinsam
+belegten Zielen und längere Präfixe bleiben offen.
 
 ---
 

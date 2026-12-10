@@ -202,6 +202,7 @@ der Bericht. Alle in den Berichten genannten Namen lassen sich mit
 | `Research.Model.RecruitedRelayExchange` | Kontaktbudget bei bestätigten Tauschzyklen | abgeschlossen |
 | `Research.Model.RecruitedRelayCycle` | Ganz-oder-gar-nicht-Bedingung für volle Relaiszyklen und unabhängige Domänenbuchung | abgeschlossen |
 | `Research.Model.RecruitedRelayFeedback` | Lokale Markerschwelle, Evidenzfenster und gerichtete Rückkopplung zwischen Relaisdomänen | abgeschlossen |
+| `Research.Model.RecruitedPrefixFeedback` | Leckspur des Rohpräfixes, Zeitversatz und striktes Lernfenster | abgeschlossen |
 | `Research.NERVALink` | die Anknüpfung an die vorhandene Bibliotheksverifikation | abgeschlossen |
 
 Kein Modul enthält `sorry` oder `admit`; es gibt keine zusätzlichen Axiome.

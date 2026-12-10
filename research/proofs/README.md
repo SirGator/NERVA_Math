@@ -86,6 +86,7 @@ nachgerechnet.
 | `Research.Model.RecruitedRelayExchange` | Kapazitätsgrenze, Belegung im Tauschzyklus und blockierte Kette | `LR-0046` |
 | `Research.Model.RecruitedRelayCycle` | Volle Umlaufbahn, fehlende Freigabe und unabhängige Domänen | `LR-0047` |
 | `Research.Model.RecruitedRelayFeedback` | Koinzidenz, Fensterrand und Wirkung der gerichteten Unterbrechungen | `LR-0048` |
+| `Research.Model.RecruitedPrefixFeedback` | Unterschwelligkeit, Zerfallsschranke und Gültigkeit des Laufzeitrasters | `LR-0049` |
 
 ## Satzregister
 

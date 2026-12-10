@@ -29,6 +29,7 @@ beschreiben die Arbeitsaufteilung.
 | 10.12.2026, Beginn LR-0046 | 3 520 357 | 25 500 s | NERVA `0be42df`, NERVA_Math `d53fc3e`, NERVA_Modell `13e3805` |
 | 10.12.2026, Beginn LR-0047 | 3 674 831 | 26 386 s | NERVA `be18272`, NERVA_Math `d63f584`, NERVA_Modell `1e4b7e3` |
 | 10.12.2026, Beginn LR-0048 | 3 774 364 | 27 266 s | NERVA `c6e27e2`, NERVA_Math `9780580`, NERVA_Modell `5c0a041` |
+| 10.12.2026, Beginn LR-0049 | 3 846 212 | 27 957 s | NERVA `3263e00`, NERVA_Math `8c7b04b`, NERVA_Modell `97c69f7` |
 
 | Repository | Git-Bereich am Stichtag | Commits |
 | --- | --- | ---: |
@@ -661,3 +662,39 @@ Build und Katalogisierung 54,16 s. Die Validierung mit
 derselben Binärdatei dauerte insgesamt 23,86 s. Die
 Prüfdaten liegen lokal unter
 `NERVA_Modell/research/results/recruited_native_relay_feedback_418cddc3796da607/`.
+
+### Präfixspur und Rückkopplung im gerichteten CPU-Ring
+
+[LR-0049](investigations/LR-0049.md) prüft 50, 200
+und 400 Zellen mit plastischen Verarbeitungs-
+und Motorpfaden. Entwicklungsraster und Validierung
+umfassen je 30 Läufe mit deterministischer
+Wiederholung. Der getrennte CPU-Ring verknüpft
+20.000 Domänen und misst die Weitergabe der
+gelernten Relaiszuordnung über den Ringschluss.
+Die Motorausgänge des Rings verwenden feste
+Afferenzen.
+
+| Phase | Wallclock-Zeit | CPU-Zeit | Max. Prozess-RSS |
+| --- | ---: | ---: | ---: |
+| Cargo-Release-Build, Vorlauf | 25,18 s | 98,85 s | 1.320,85 MiB |
+| Nativer Runner, Vorlauf | 29,55 s | 29,16 s | 36,09 MiB |
+| Cargo-Release-Build des abschließenden Rasters | 23,81 s | 94,43 s | 1.275,40 MiB |
+| Nativer Runner, Entwicklung | 28,78 s | 28,43 s | 35,80 MiB |
+| Nativer Runner, Validierung | 28,53 s | 28,10 s | 35,73 MiB |
+| Nativer Runner, Regression LR-0048 | 23,78 s | 23,46 s | 34,30 MiB |
+| Release-Build des Ring-Harness | 1,34 s | 4,41 s | 230,04 MiB |
+| CPU-Ring, Vorlauf, 3.840 Zellen | 0,50 s | 0,51 s | 10,09 MiB |
+| CPU-Ring, 300.000 Zellen, Seed 15031 | 132,01 s | 132,03 s | 516,55 MiB |
+| CPU-Ring, 300.000 Zellen, Seed 15053 | 159,39 s | 159,25 s | 517,41 MiB |
+| CPU-Ring, LR-0047 Regression, 3.328 Zellen | 0,46 s | 0,45 s | 8,44 MiB |
+| Bibliothekstests mit allen Features | 2,78 s | 3,92 s | 283,75 MiB |
+| Modell-Harness-Tests | 12,96 s | 23,48 s | 1.038,15 MiB |
+| Lean-Prüfung mit vorhandenem Build-Cache | 25,79 s | 44,97 s | 6.460,81 MiB |
+
+Der abschließende Entwicklungsaufruf dauerte inklusive
+Build und Katalogisierung 52,82 s. Die Validierung mit
+derselben Binärdatei dauerte insgesamt 28,74 s.
+Das gemeinsame Archiv für das Vollmodell und den
+Ring liegt lokal unter
+`NERVA_Modell/research/results/recruited_native_prefix_relay_feedback_6acc03bf35015b46/`.

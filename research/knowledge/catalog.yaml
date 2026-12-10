@@ -34,12 +34,12 @@
 
 meta:
   version: 1
-  theorem_total: 491          # 123 (Bibliothek) + 368 (Forschungsbereich)
-  research_theorems: 368
+  theorem_total: 496          # 123 (Bibliothek) + 373 (Forschungsbereich)
+  research_theorems: 373
   library_theorems: 123
   findings: 11
   note: >-
-    Von den 368 Sätzen des Forschungsbereichs sind 215 in der Wissenskarte
+    Von den 373 Sätzen des Forschungsbereichs sind 220 in der Wissenskarte
     katalogisiert. Die übrigen 153 werden als Hilfssätze (LEM) gezählt.
     Die Karte enthält 11 dokumentierte Forschungserkenntnisse (F-1 bis F-11)
     und 11 Mechanismen.
@@ -217,6 +217,10 @@ lemma_accounting:
     cited: 5
     helper: 0
   - module: "Research.Model.RecruitedRelayFeedback"
+    theorems: 5
+    cited: 5
+    helper: 0
+  - module: "Research.Model.RecruitedPrefixFeedback"
     theorems: 5
     cited: 5
     helper: 0
@@ -4058,4 +4062,69 @@ entries:
     goals: [G5, G7]
     depends_on: [KM-308, KM-314]
     nerva: "Erfasst die Vorhersage für beide gerichteten Unterbrechungen des nativen Versuchs."
+    status: proved
+
+  - id: KM-316
+    level: 4
+    category: LAW
+    title: "Die Präfixspur und der Nachbarspike bleiben einzeln unterschwellig"
+    claim: "Die abfallende Präfixspur und der Nachbarbeitrag sind für jedes nichtnegative Spuralter jeweils kleiner als die Schwelle eins."
+    lean: "Research.RecruitedPrefixFeedback.individual_contributions_below_threshold"
+    scope: "Exponentielle Spur mit Zeitkonstante 20 ms, Präfixgewicht 0,65 und Nachbargewicht 0,60."
+    assumptions: []
+    goals: [G4, G5]
+    depends_on: [KM-311]
+    nerva: "Zeigt, dass ein getrenntes Signal an einem ruhenden Marker keine Aktivierung verursacht."
+    status: proved
+
+  - id: KM-317
+    level: 4
+    category: SUF
+    title: "Die verbleibende Präfixspur genügt zusammen mit dem Nachbarspike"
+    claim: "Bis zu einem Spuralter von 6.945 µs erreicht die Summe aus Präfixspur und Nachbarbeitrag die Schwelle eins."
+    lean: "Research.RecruitedPrefixFeedback.trace_and_feedback_reach_threshold"
+    scope: "Ein Präfiximpuls, ein Nachbarimpuls und der Zeitbereich des nativen Versuchs."
+    assumptions: []
+    goals: [G4, G5]
+    depends_on: [KM-311, KM-316]
+    nerva: "Erfasst auch die Markeremission in der verspäteten Kontrolle."
+    status: proved
+
+  - id: KM-318
+    level: 4
+    category: LAW
+    title: "Gleiche Leitungszeiten heben sich beim relativen Beobachtungszeitpunkt auf"
+    claim: "Bei gleicher Laufzeit der beiden Wege hängt die relative Beobachtungszeit vom Abstand der Rohpräfixe und von den lokalen Weiterleitungen ab."
+    lean: "Research.RecruitedPrefixFeedback.common_delay_cancels"
+    scope: "Zwei gleich lange Präfixwege und ganzzahlige Zeitstempel."
+    assumptions: []
+    goals: [G4, G5]
+    depends_on: [KM-312]
+    nerva: "Erlaubt dieselbe Präfixdifferenz für die vier im Versuch gelernten Laufzeiten."
+    status: proved
+
+  - id: KM-319
+    level: 4
+    category: SUF
+    title: "Der geprüfte zeitliche Versatz bleibt innerhalb des Bestätigungsfensters"
+    claim: "Bei nominalem Beobachtungsversatz von 70 µs und Abweichung bis 25 µs bleibt die Beobachtung strikt nach Ankunft und vor Fensterschluss bei 150 µs."
+    lean: "Research.RecruitedPrefixFeedback.jitter_grid_confirmed"
+    scope: "Ganzzahlige Zeitstempel und die geprüften Zeitabstände."
+    assumptions: []
+    goals: [G4, G5]
+    depends_on: [KM-312, KM-318]
+    nerva: "Begründet, warum die drei verschiedenen Rohpräfixabstände Evidenz für dieselbe Bindung liefern."
+    status: proved
+
+  - id: KM-320
+    level: 4
+    category: IMP
+    title: "Die verspätete Beobachtung trifft auch keinen anderen Rasterpunkt"
+    claim: "Der zusätzliche Brückenversatz von 200 µs hebt die Bestätigung der gelernten Laufzeit auf und erreicht beim geprüften Abstand keinen anderen Kandidaten."
+    lean: "Research.RecruitedPrefixFeedback.delayed_bridge_misses_delay_grid"
+    scope: "Striktes 150-µs-Fenster, Versatz bis 25 µs und Mindestabstand der Laufzeiten von 1.300 µs."
+    assumptions: []
+    goals: [G4, G5]
+    depends_on: [KM-313, KM-317, KM-319]
+    nerva: "Trennt die Markeremission von der eigentlichen Lernbestätigung."
     status: proved
