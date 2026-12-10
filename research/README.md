@@ -203,6 +203,7 @@ der Bericht. Alle in den Berichten genannten Namen lassen sich mit
 | `Research.Model.RecruitedRelayCycle` | Ganz-oder-gar-nicht-Bedingung für volle Relaiszyklen und unabhängige Domänenbuchung | abgeschlossen |
 | `Research.Model.RecruitedRelayFeedback` | Lokale Markerschwelle, Evidenzfenster und gerichtete Rückkopplung zwischen Relaisdomänen | abgeschlossen |
 | `Research.Model.RecruitedPrefixFeedback` | Leckspur des Rohpräfixes, Zeitversatz und striktes Lernfenster | abgeschlossen |
+| `Research.Model.RecruitedAmbiguousFeedback` | Gewichtserhalt unter widersprüchlichen Zielbeobachtungen | abgeschlossen |
 | `Research.NERVALink` | die Anknüpfung an die vorhandene Bibliotheksverifikation | abgeschlossen |
 
 Kein Modul enthält `sorry` oder `admit`; es gibt keine zusätzlichen Axiome.

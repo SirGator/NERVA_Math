@@ -26,7 +26,7 @@ Diese Karte trennt deshalb streng:
 
 | Frage | Beantwortet durch |
 |---|---|
-| **Was wissen wir?** | §5 — alle 276 katalogisierten Aussagen mit Geltungsbereich |
+| **Was wissen wir?** | §5 — alle 281 katalogisierten Aussagen mit Geltungsbereich |
 | **Woher wissen wir es?** | §5 (*Lean:*-Feld) — jeder Eintrag nennt den bewiesenen Satz |
 | **Unter welchen Bedingungen gilt es?** | §5 (*Geltung:*- und *Annahmen:*-Feld) |
 | **Was folgt daraus?** | §6 — die Abhängigkeitsketten von Definition zu Mechanismus |
@@ -57,11 +57,11 @@ eine eigene Frage und stützt sich auf die darunterliegende.
 | 1 | **Mathematische Grundlagen** | Was ist ein System, ein Zustand, ein Übergang, eine lokale Regel? | `Research.Framework` | 9 |
 | 2 | **Funktionale Sollzustände** | Was bedeutet Gedächtnis, Lernen, Vorhersage, Generalisierung? | `Research.Goals` | 18 |
 | 3 | **Allgemeine Systemgesetze** | Welche Eigenschaften folgen unabhängig von einer konkreten Implementierung? | `Research.Necessary`, `Research.Dependencies`, `Research.Counterexamples` | 23 |
-| 4 | **Mathematische Systemmodelle** | Wie verhalten sich konkrete Kombinationen von Regeln? | `Research.Model.*` | 200 |
+| 4 | **Mathematische Systemmodelle** | Wie verhalten sich konkrete Kombinationen von Regeln? | `Research.Model.*` | 205 |
 | 5 | **Forschungserkenntnisse** | Was ist möglich, was ist unmöglich, was ist notwendig? | — (dokumentarisch) | 11 |
 | 6 | **Neue Mechanismen** | Was müssen wir entwickeln, damit das System seine Ziele erreicht? | — (dokumentarisch) | 15 |
 
-**Summe: 276 Einträge.**
+**Summe: 281 Einträge.**
 
 Die Ebenen 5 und 6 haben bewusst kein eigenes Lean-Modul: sie sind Verdichtungen
 der Ebenen 1–4 zu benannten, referenzierbaren Aussagen. Ebene 5 verdichtet zu
@@ -83,12 +83,12 @@ und umgekehrt das, was eine neue Implementation erfüllen *muss*.
 Die Zahlen des Forschungsbereichs dürfen nicht miteinander verwechselt werden:
 
 ```text
- 496  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
+ 501  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
       ├── 123  in der Bibliotheksverifikation (NERVA/)
-      └── 373  im Forschungsbereich (research/lean/)
-              ├── 220  in der Wissenskarte zitierte Lean-Sätze
+      └── 378  im Forschungsbereich (research/lean/)
+              ├── 225  in der Wissenskarte zitierte Lean-Sätze
               └── 153  Hilfssätze (LEM)
- 276  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
+ 281  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
   11  Forschungserkenntnisse (F-1 … F-11)
   11  Mechanismen (M-1 … M-11)
 ```
@@ -146,7 +146,8 @@ Lean-Quellen und gleicht sie mit dem Katalog ab.
 | `Research.Model.RecruitedRelayCycle` | 5 | 5 | 0 |
 | `Research.Model.RecruitedRelayFeedback` | 5 | 5 | 0 |
 | `Research.Model.RecruitedPrefixFeedback` | 5 | 5 | 0 |
-| **Summe** | **373** | **220** | **153** |
+| `Research.Model.RecruitedAmbiguousFeedback` | 5 | 5 | 0 |
+| **Summe** | **378** | **225** | **153** |
 
 ---
 
@@ -187,7 +188,7 @@ Damit die Karte keine neuen trivialen Aussagen aufnimmt, gilt je Kategorie:
 
 ## 5 Die Einträge Ebene für Ebene
 
-Die folgenden Abschnitte listen alle 276 Einträge. Die Reihenfolge innerhalb einer
+Die folgenden Abschnitte listen alle 281 Einträge. Die Reihenfolge innerhalb einer
 Ebene ist thematisch, nicht alphabetisch; die Ebene selbst ist die
 Gliederung, weil sie den Erkenntnisstand von unten nach oben abbildet.
 
@@ -2234,6 +2235,46 @@ Jeder Eintrag nennt:
 *Lean:* `Research.RecruitedPrefixFeedback.delayed_bridge_misses_delay_grid` · *Geltung:* Striktes 150-µs-Fenster, Versatz bis 25 µs und Mindestabstand der Laufzeiten von 1.300 µs. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G5 kontinuierliches Lernen · *Hängt ab von:* KM-313, KM-317, KM-319 · *Status:* bewiesen
 
 *NERVA:* Trennt die Markeremission von der eigentlichen Lernbestätigung.
+
+**KM-321 · LAW · Ein stummes Fenster kann das Gewicht weiter senken**
+
+> Ohne beobachtetes Ziel führt der vollendete Gewichtsschritt unabhängig vom Konfliktschutz zur üblichen begrenzten Abwertung.
+
+*Lean:* `Research.RecruitedAmbiguousFeedback.silence_still_depresses` · *Geltung:* Gewicht eines Altpfads und ein stummes Beobachtungsfenster. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G5 kontinuierliches Lernen · *Hängt ab von:* KM-295, KM-313 · *Status:* bewiesen
+
+*NERVA:* Begrenzt den Schutz auf Konflikte mit vorhandener alternativer Evidenz.
+
+**KM-322 · LAW · Die direkt bestätigte Altverbindung behält die Potenzierung**
+
+> Wenn das bisherige Ziel beobachtet wird, erzeugt der vollendete Schritt seinen normalen begrenzten Zuwachs, auch bei zusätzlichen Beobachtungen.
+
+*Lean:* `Research.RecruitedAmbiguousFeedback.direct_confirmation_still_potentiates` · *Geltung:* Gewicht eines exklusiven Altpfads mit rechtzeitiger eigener Beobachtung. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G5 kontinuierliches Lernen · *Hängt ab von:* KM-297 · *Status:* bewiesen
+
+*NERVA:* Trennt den neutralen Konfliktschutz von direkter Nutzungsbestätigung.
+
+**KM-323 · LAW · Die alte Regel senkt das Gewicht auch bei Streit zwischen Alternativen**
+
+> Ohne eigene Bestätigung und ohne Schutz ist das neue Gewicht bei positivem Gewicht und positivem Abwertungsschritt streng kleiner.
+
+*Lean:* `Research.RecruitedAmbiguousFeedback.legacy_loses_weight_without_incumbent` · *Geltung:* Ein Gewichtsschritt mit positiver Abwertung und gegebenen lokalen Beobachtungen. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G5 kontinuierliches Lernen · *Hängt ab von:* KM-296, KM-321 · *Status:* bewiesen
+
+*NERVA:* Erklärt, warum der Erhalt der Kontakt-ID im Kontrollarm den Abruf nicht erhält.
+
+**KM-324 · LAW · Eine Folge widersprüchlicher Fenster lässt das geschützte Gewicht konstant**
+
+> Wenn in jedem Fenster mindestens zwei unterschiedliche Alternativen und kein Altziel beobachtet werden, erhält der Schutz das Gewicht nach jeder endlichen Fensterfolge exakt.
+
+*Lean:* `Research.RecruitedAmbiguousFeedback.repeated_ambiguity_preserves_weight` · *Geltung:* Abgeschlossene, dem Altpfad zugeordnete Gewichtsschritte ohne andere Gewichtseingriffe. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G5 kontinuierliches Lernen, G7 Rekombination · *Hängt ab von:* KM-296, KM-321, KM-322 · *Status:* bewiesen
+
+*NERVA:* Gibt die lokale Erhaltungsbedingung für die widersprüchlichen nativen Rückmeldungen an.
+
+**KM-325 · SUF · Nach einem Konflikt benötigt die Alternative wieder drei Fenster**
+
+> Zwei bereits gesammelte Stimmen werden durch zwei verschiedene Alternativen verworfen. Die ersten zwei nachfolgenden eindeutigen Fenster lassen die Bindung bestehen, das dritte lässt wechseln.
+
+*Lean:* `Research.RecruitedAmbiguousFeedback.conflict_requires_fresh_unambiguous_windows` · *Geltung:* Drei Zielplätze und Bestätigungsschwelle drei, abstrahiert vom Platzbudget. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G7 Rekombination · *Hängt ab von:* KM-296, KM-300 · *Status:* bewiesen
+
+*NERVA:* Verknüpft den erhaltenen Abruf mit der weiter bestehenden Fähigkeit zur erneuten Anpassung.
 
 ### 5.5 Forschungserkenntnisse
 

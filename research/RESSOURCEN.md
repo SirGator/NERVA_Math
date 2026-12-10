@@ -30,6 +30,7 @@ beschreiben die Arbeitsaufteilung.
 | 10.12.2026, Beginn LR-0047 | 3 674 831 | 26 386 s | NERVA `be18272`, NERVA_Math `d63f584`, NERVA_Modell `1e4b7e3` |
 | 10.12.2026, Beginn LR-0048 | 3 774 364 | 27 266 s | NERVA `c6e27e2`, NERVA_Math `9780580`, NERVA_Modell `5c0a041` |
 | 10.12.2026, Beginn LR-0049 | 3 846 212 | 27 957 s | NERVA `3263e00`, NERVA_Math `8c7b04b`, NERVA_Modell `97c69f7` |
+| 10.12.2026, Beginn LR-0050 | 3 923 425 | 28 704 s | NERVA `aaf3241`, NERVA_Math `4993bd5`, NERVA_Modell `6d83a26` |
 
 | Repository | Git-Bereich am Stichtag | Commits |
 | --- | --- | ---: |
@@ -698,3 +699,30 @@ derselben Binärdatei dauerte insgesamt 28,74 s.
 Das gemeinsame Archiv für das Vollmodell und den
 Ring liegt lokal unter
 `NERVA_Modell/research/results/recruited_native_prefix_relay_feedback_6acc03bf35015b46/`.
+
+### Gewichtsschutz bei widersprüchlicher Nachbarrückmeldung
+
+[LR-0050](investigations/LR-0050.md) prüft 75, 225
+und 375 Zellen. Entwicklung und Validierung umfassen
+je 18 native Läufe und eine deterministische
+Wiederholung pro Lauf. Im größten Versuch werden
+pro Seed 180 Konfliktfenster in fünf unabhängigen
+Empfängerdomänen beobachtet.
+
+| Phase | Wallclock-Zeit | CPU-Zeit | Max. Prozess-RSS |
+| --- | ---: | ---: | ---: |
+| Cargo-Release-Build | 32,48 s | 127,53 s | 1.295,30 MiB |
+| Nativer Runner, Entwicklung | 18,03 s | 17,51 s | 44,78 MiB |
+| Nativer Runner, Validierung | 19,14 s | 18,67 s | 44,10 MiB |
+| Nativer Runner, Regression LR-0049 | 31,67 s | 31,20 s | 35,56 MiB |
+| Bibliothekstests mit allen Features | 5,65 s | 8,14 s | 503,33 MiB |
+| Bibliothekstests ohne optionale Features | 6,35 s | 11,68 s | 710,20 MiB |
+| Modell-Harness-Tests | 28,19 s | 56,64 s | 1.462,74 MiB |
+| Gezieltes Lean-Modul mit vorhandenem Build-Cache | 13,47 s | 19,65 s | 6.442,79 MiB |
+| Vollständige Lean-Prüfung mit vorhandenem Build-Cache | 29,93 s | 49,02 s | 6.470,32 MiB |
+
+Der abschließende Entwicklungsaufruf dauerte inklusive
+Build und Katalogisierung 51,06 s. Die Validierung mit
+derselben Binärdatei dauerte insgesamt 19,64 s. Die
+Prüfdaten liegen lokal unter
+`NERVA_Modell/research/results/recruited_native_conflicting_feedback_0c87a2aa6236a73a/`.

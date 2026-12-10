@@ -34,12 +34,12 @@
 
 meta:
   version: 1
-  theorem_total: 496          # 123 (Bibliothek) + 373 (Forschungsbereich)
-  research_theorems: 373
+  theorem_total: 501          # 123 (Bibliothek) + 378 (Forschungsbereich)
+  research_theorems: 378
   library_theorems: 123
   findings: 11
   note: >-
-    Von den 373 Sätzen des Forschungsbereichs sind 220 in der Wissenskarte
+    Von den 378 Sätzen des Forschungsbereichs sind 225 in der Wissenskarte
     katalogisiert. Die übrigen 153 werden als Hilfssätze (LEM) gezählt.
     Die Karte enthält 11 dokumentierte Forschungserkenntnisse (F-1 bis F-11)
     und 11 Mechanismen.
@@ -221,6 +221,10 @@ lemma_accounting:
     cited: 5
     helper: 0
   - module: "Research.Model.RecruitedPrefixFeedback"
+    theorems: 5
+    cited: 5
+    helper: 0
+  - module: "Research.Model.RecruitedAmbiguousFeedback"
     theorems: 5
     cited: 5
     helper: 0
@@ -4127,4 +4131,69 @@ entries:
     goals: [G4, G5]
     depends_on: [KM-313, KM-317, KM-319]
     nerva: "Trennt die Markeremission von der eigentlichen Lernbestätigung."
+    status: proved
+
+  - id: KM-321
+    level: 4
+    category: LAW
+    title: "Ein stummes Fenster kann das Gewicht weiter senken"
+    claim: "Ohne beobachtetes Ziel führt der vollendete Gewichtsschritt unabhängig vom Konfliktschutz zur üblichen begrenzten Abwertung."
+    lean: "Research.RecruitedAmbiguousFeedback.silence_still_depresses"
+    scope: "Gewicht eines Altpfads und ein stummes Beobachtungsfenster."
+    assumptions: []
+    goals: [G4, G5]
+    depends_on: [KM-295, KM-313]
+    nerva: "Begrenzt den Schutz auf Konflikte mit vorhandener alternativer Evidenz."
+    status: proved
+
+  - id: KM-322
+    level: 4
+    category: LAW
+    title: "Die direkt bestätigte Altverbindung behält die Potenzierung"
+    claim: "Wenn das bisherige Ziel beobachtet wird, erzeugt der vollendete Schritt seinen normalen begrenzten Zuwachs, auch bei zusätzlichen Beobachtungen."
+    lean: "Research.RecruitedAmbiguousFeedback.direct_confirmation_still_potentiates"
+    scope: "Gewicht eines exklusiven Altpfads mit rechtzeitiger eigener Beobachtung."
+    assumptions: []
+    goals: [G1, G5]
+    depends_on: [KM-297]
+    nerva: "Trennt den neutralen Konfliktschutz von direkter Nutzungsbestätigung."
+    status: proved
+
+  - id: KM-323
+    level: 4
+    category: LAW
+    title: "Die alte Regel senkt das Gewicht auch bei Streit zwischen Alternativen"
+    claim: "Ohne eigene Bestätigung und ohne Schutz ist das neue Gewicht bei positivem Gewicht und positivem Abwertungsschritt streng kleiner."
+    lean: "Research.RecruitedAmbiguousFeedback.legacy_loses_weight_without_incumbent"
+    scope: "Ein Gewichtsschritt mit positiver Abwertung und gegebenen lokalen Beobachtungen."
+    assumptions: []
+    goals: [G1, G5]
+    depends_on: [KM-296, KM-321]
+    nerva: "Erklärt, warum der Erhalt der Kontakt-ID im Kontrollarm den Abruf nicht erhält."
+    status: proved
+
+  - id: KM-324
+    level: 4
+    category: LAW
+    title: "Eine Folge widersprüchlicher Fenster lässt das geschützte Gewicht konstant"
+    claim: "Wenn in jedem Fenster mindestens zwei unterschiedliche Alternativen und kein Altziel beobachtet werden, erhält der Schutz das Gewicht nach jeder endlichen Fensterfolge exakt."
+    lean: "Research.RecruitedAmbiguousFeedback.repeated_ambiguity_preserves_weight"
+    scope: "Abgeschlossene, dem Altpfad zugeordnete Gewichtsschritte ohne andere Gewichtseingriffe."
+    assumptions: []
+    goals: [G1, G5, G7]
+    depends_on: [KM-296, KM-321, KM-322]
+    nerva: "Gibt die lokale Erhaltungsbedingung für die widersprüchlichen nativen Rückmeldungen an."
+    status: proved
+
+  - id: KM-325
+    level: 4
+    category: SUF
+    title: "Nach einem Konflikt benötigt die Alternative wieder drei Fenster"
+    claim: "Zwei bereits gesammelte Stimmen werden durch zwei verschiedene Alternativen verworfen. Die ersten zwei nachfolgenden eindeutigen Fenster lassen die Bindung bestehen, das dritte lässt wechseln."
+    lean: "Research.RecruitedAmbiguousFeedback.conflict_requires_fresh_unambiguous_windows"
+    scope: "Drei Zielplätze und Bestätigungsschwelle drei, abstrahiert vom Platzbudget."
+    assumptions: []
+    goals: [G5, G7]
+    depends_on: [KM-296, KM-300]
+    nerva: "Verknüpft den erhaltenen Abruf mit der weiter bestehenden Fähigkeit zur erneuten Anpassung."
     status: proved

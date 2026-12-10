@@ -58,6 +58,7 @@ enthalten die formalen Aussagen und Beweise.
 | [`LR-0047`](LR-0047.md) | Rotation dreier voller Relaisplätze | G5, G7 | `Research.Model.RecruitedRelayCycle` | Native Hin- und Rückrotation, Erhalt der Ausgänge und CPU-Ring mit messbaren Domänenübergängen. |
 | [`LR-0048`](LR-0048.md) | Lernen über gerichtete Rückkopplung | G5, G7 | `Research.Model.RecruitedRelayFeedback` | Native Hin- und Rückwirkung mit drei kausalen Kontrollen bis 416 Zellen. |
 | [`LR-0049`](LR-0049.md) | Relaisfeedback mit Präfixspur | G4, G5, G7 | `Research.Model.RecruitedPrefixFeedback` | Rohpräfixe treiben den Lernmarker mit Zeitversatz und kausalen Kontrollen. |
+| [`LR-0050`](LR-0050.md) | Abrufschutz bei widersprüchlichen Nachbarspikes | G1, G5, G7 | `Research.Model.RecruitedAmbiguousFeedback` | Erhalt des aktiven Altpfads mit späterem Umlernen bis 375 Zellen. |
 
 ## Vorlage
 

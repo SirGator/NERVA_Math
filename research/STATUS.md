@@ -1,7 +1,7 @@
 # STATUS — Der aktuelle Forschungsstand
 
 Dieser Bericht dokumentiert die Grundlagenforschung bis `LR-0012` und die
-referenzgestützte Entwicklungsphase bis `LR-0049`. Der ursprüngliche
+referenzgestützte Entwicklungsphase bis `LR-0050`. Der ursprüngliche
 Rust-Abgleich bezieht sich auf `main/NERVA/` (Git-Stand `455a1e4`).
 Die neueren Versuchsberichte nennen die jeweils geprüften Versionen.
 
@@ -11,7 +11,7 @@ Die neueren Versuchsberichte nennen die jeweils geprüften Versionen.
 
 > **Zur Wissenskarte.** Dieses Dokument zählt Beweise. Die Frage *was davon
 > eine Erkenntnis ist* beantwortet [`KNOWLEDGE_MAP.md`](KNOWLEDGE_MAP.md):
-> dort stehen 276 Katalogeinträge, darunter 220 der 373 Sätze des
+> dort stehen 281 Katalogeinträge, darunter 225 der 378 Sätze des
 > Forschungsbereichs. Die Karte dokumentiert 11 Forschungserkenntnisse und
 > 11 Mechanismen und zählt 153 Hilfssätze.
 
@@ -54,6 +54,7 @@ Die neueren Versuchsberichte nennen die jeweils geprüften Versionen.
 - [LR-0047](investigations/LR-0047.md) prüft den vollständigen Zyklus dreier belegter Relais. Bei 352 Zellen gelingen pro Validierungsseed 16 Hin- und Rückrotationen mit 96 korrekten Abrufen und 48 erhaltenen Pfaden. Ein separater CPU-Ring mit 312.000 Zellen bestätigt pro Seed 24.000 Hin- und 24.000 Rückrotationen und 216.000 korrekte Nachbarempfänge.
 - [LR-0048](investigations/LR-0048.md) zeigt rückgekoppeltes Umlernen bei gleichbleibender Präfixfolge auf dem Rückweg. Bei 416 Zellen gelingen pro Validierungsseed acht Rotationen je Richtung, 48 aktive Abrufe und der Erhalt aller 48 nachgelagerten Pfade. Drei gerichtete Unterbrechungen prüfen die Kausalität.
 - [LR-0049](investigations/LR-0049.md) erzeugt die Bestätigung aus Rohpräfixspur und Nachbarspike. Im 400-Zellen-Netz gelingen je Validierungsseed acht Rotationen pro Richtung und 48 Abrufe. Bei einer verspäteten Brücke feuern die Marker weiter, während die Kontakt-IDs erhalten bleiben. In einem gerichteten Ring aus 300.000 Zellen übernehmen pro Seed insgesamt 20.000 Domänen die Rotation in zwei Wellen.
+- [LR-0050](investigations/LR-0050.md) prüft zwei gleichzeitig widersprechende Nachbarn. Der optionale Gewichtsschutz erhält bei 375 Zellen je Validierungsseed 15 von 15 Abrufen während des Konflikts. Die bisherige Exklusivregel behält die Kontakt-IDs, während die 15 Abrufe ausbleiben. Nach neuer eindeutiger Evidenz passen sich alle fünf Empfängerdomänen erneut an.
 - Der [räumliche CPU-Lasttest](RESSOURCEN.md#räumliche-cpu-netze-bis-300000-zellen) verarbeitet mit 300.000 Zellen und aktiver Strukturentwicklung in beiden optimierten Läufen 11.676.484 Ereignisse. Der Wechselversuch für gelernte Vorhersagen läuft in einer kleineren Topologie.
 
 ## 1. Bewiesene Eigenschaften

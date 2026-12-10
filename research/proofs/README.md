@@ -87,6 +87,7 @@ nachgerechnet.
 | `Research.Model.RecruitedRelayCycle` | Volle Umlaufbahn, fehlende Freigabe und unabhängige Domänen | `LR-0047` |
 | `Research.Model.RecruitedRelayFeedback` | Koinzidenz, Fensterrand und Wirkung der gerichteten Unterbrechungen | `LR-0048` |
 | `Research.Model.RecruitedPrefixFeedback` | Unterschwelligkeit, Zerfallsschranke und Gültigkeit des Laufzeitrasters | `LR-0049` |
+| `Research.Model.RecruitedAmbiguousFeedback` | Mehrdeutigkeit erhält den Altpfad, Stille senkt das Gewicht, eindeutige Beobachtung erlaubt erneuten Wechsel | `LR-0050` |
 
 ## Satzregister
 

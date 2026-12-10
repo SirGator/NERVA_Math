@@ -139,9 +139,12 @@ Nachbardomäne zurück und trennt beide Wirkungsrichtungen
 durch Unterbrechung.
 [LR-0049](investigations/LR-0049.md) ersetzt den
 separaten Takteingang durch die Spur des Rohpräfixes.
-Spontane Reihenfolgen mit mehreren gleichzeitig
-aktiven Nachbarn, überlappende Lernzyklen mit gemeinsam
-belegten Zielen und längere Präfixe bleiben offen.
+[LR-0050](investigations/LR-0050.md) erhält bei
+widersprüchlichen Rückmeldungen zweier Nachbarn die
+Abruffähigkeit und prüft das spätere Umlernen.
+Spontane Reihenfolgen, überlappende Lernzyklen mit
+gemeinsam belegten Zielen und längere Präfixe bleiben
+offen.
 
 ---
 
