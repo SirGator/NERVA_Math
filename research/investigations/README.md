@@ -37,6 +37,7 @@ enthalten die formalen Aussagen und Beweise.
 | [`LR-0026`](LR-0026.md) | Afferenzbudget bei gemeinsamen Wiederbesuchen | G0, G3, G5 | `Research.Model.RecruitedAfferentBudget` | Lokale Graduntergrenze bewiesen. Vollständiger Erhalt und Erwerb in den beiden größten Netzen gemessen. |
 | [`LR-0027`](LR-0027.md) | Gelernter Vorrang für geteilte Teilreize | G1, G3, G5 | `Research.Model.RecruitedPriority` | Vier Abruffehler behoben. Vollständiger Erhalt in allen 30 Läufen mit gelerntem Vorrang. |
 | [`LR-0028`](LR-0028.md) | Erwerb aus einer von Beginn an gemischten Reizfolge | G1, G2, G3, G5 | `recruited_native_cold`, `Reference.FiniteReadout.class_count_le_output_count` | 63 Vollreize aus leerem Synapsengraph gelernt und nach 120 Sekunden selektiv abrufbar. |
+| [`LR-0029`](LR-0029.md) | Native Spike-gesteuerte Strukturentwicklung | G0, G2, G3, G5 | `Research.Model.RecruitedDevelopmentBatch` | 260 Vergleichsläufe mit identischen Metriken und Laufdetails. |
 
 ## Vorlage
 

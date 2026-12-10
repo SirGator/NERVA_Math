@@ -85,6 +85,8 @@ und misst die Folgen gemeinsamer Wiederbesuche alter und neuer Muster.
 Afferenzen gelernten Vorrang und prüft den Erhalt alter Teilreizpfade.
 [LR-0028](investigations/LR-0028.md) prüft den Erwerb von Paaren und
 Mischreizen ohne anfängliche Trennung in Lernphasen.
+[LR-0029](investigations/LR-0029.md) überträgt den Spike-gesteuerten
+Strukturcontroller in die Rust-Laufzeit und vergleicht seine Replays.
 
 ---
 

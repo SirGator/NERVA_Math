@@ -34,12 +34,12 @@
 
 meta:
   version: 1
-  theorem_total: 385          # 123 (Bibliothek) + 262 (Forschungsbereich)
-  research_theorems: 262
+  theorem_total: 390          # 123 (Bibliothek) + 267 (Forschungsbereich)
+  research_theorems: 267
   library_theorems: 123
   findings: 11
   note: >-
-    Von den 262 Sätzen des Forschungsbereichs sind 109 in der Wissenskarte
+    Von den 267 Sätzen des Forschungsbereichs sind 114 in der Wissenskarte
     katalogisiert. Die übrigen 153 werden als Hilfssätze (LEM) gezählt.
     Die Karte enthält 11 dokumentierte Forschungserkenntnisse (F-1 bis F-11)
     und 9 offene Mechanismen.
@@ -139,6 +139,10 @@ lemma_accounting:
   - module: "Research.Model.RecruitedPriority"
     theorems: 4
     cited: 4
+    helper: 0
+  - module: "Research.Model.RecruitedDevelopmentBatch"
+    theorems: 5
+    cited: 5
     helper: 0
   - module: "Research.NERVALink"
     theorems: 8
@@ -2572,4 +2576,69 @@ entries:
     goals: [G1, G3]
     depends_on: [KM-188]
     nerva: "Begrenzt die mögliche Selektivität bei gemeinsam genutzten Eingängen und begründet getrennte Vollreizabfragen."
+    status: proved
+
+  - id: KM-208
+    level: 4
+    category: LAW
+    title: "Pruning-Frist als nächstes Periodenvielfaches"
+    claim: "Die nach einem abgeschlossenen Batch berechnete Frist ist das nächste Vielfache der positiven Pruning-Periode."
+    lean: "Research.RecruitedDevelopmentBatch.nextDeadline_eq_multiple"
+    scope: "Exakte diskrete Zeitstempel ohne Überlauf und ganzzahlige Restrechnung."
+    assumptions: []
+    goals: [G0, G2]
+    depends_on: [KM-196]
+    nerva: "Bindet den nativen Pruning-Takt an die Simulationszeit."
+    status: proved
+
+  - id: KM-209
+    level: 4
+    category: SUF
+    title: "Nächste Strukturfrist liegt in der Zukunft"
+    claim: "Nach einer fälligen Prüfung liegt die nächste Frist bei positiver Periode strikt hinter der aktuellen Zeit."
+    lean: "Research.RecruitedDevelopmentBatch.nextDeadline_future"
+    scope: "Diskrete Zeit und positive Periode."
+    assumptions: []
+    goals: [G0]
+    depends_on: [KM-208]
+    nerva: "Vermeidet weitere Prüfungen zur selben Frist nach einem verarbeiteten Batch."
+    status: proved
+
+  - id: KM-210
+    level: 4
+    category: SUF
+    title: "Keine Strukturentscheidung im stillen Batch vor Frist"
+    claim: "Ein Batch mit Spikezahl null vor der nächsten Pruning-Frist fordert weder Formation noch Entfernung an."
+    lean: "Research.RecruitedDevelopmentBatch.quiet_before_deadline"
+    scope: "Auslöser des nativen Strukturcontrollers für einen abgeschlossenen Ereignisbatch."
+    assumptions: []
+    goals: [G0, G2]
+    depends_on: [KM-197, KM-209]
+    nerva: "Hält Formation an Spike-Ereignisse und Pruning an fällige Zeitprüfungen gebunden."
+    status: proved
+
+  - id: KM-211
+    level: 4
+    category: LAW
+    title: "Pruning-Frist gilt einschließlich Randzeit"
+    claim: "Ein abgeschlossener Batch auf der nächsten Frist löst die Pruning-Prüfung aus."
+    lean: "Research.RecruitedDevelopmentBatch.pruning_due_at_boundary"
+    scope: "Inklusive diskrete Fristprüfung bei beliebiger Spikezahl."
+    assumptions: []
+    goals: [G0, G2]
+    depends_on: [KM-208]
+    nerva: "Legt die Grenzbehandlung des nativen Prüftermins fest."
+    status: proved
+
+  - id: KM-212
+    level: 4
+    category: LAW
+    title: "Strukturtakt bei verschiedenen Laufhorizonten"
+    claim: "Bei identischer Folge abgeschlossener Batches ergibt zusammenhängende oder abschnittsweise Verarbeitung denselben Endzustand des Pruning-Takts."
+    lean: "Research.RecruitedDevelopmentBatch.deadline_replay_append"
+    scope: "Deterministische Faltung über dieselben Batchsignale in derselben Reihenfolge."
+    assumptions: []
+    goals: [G0, G2]
+    depends_on: [KM-208, KM-211]
+    nerva: "Begründet die Unabhängigkeit des nativen Takts von den Laufgrenzen des Harness."
     status: proved

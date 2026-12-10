@@ -1315,6 +1315,46 @@ Jeder Eintrag nennt:
 
 *NERVA:* Begrenzt die mögliche Selektivität bei gemeinsam genutzten Eingängen und begründet getrennte Vollreizabfragen.
 
+**KM-208 · LAW · Pruning-Frist als nächstes Periodenvielfaches**
+
+> Die nach einem abgeschlossenen Batch berechnete Frist ist das nächste Vielfache der positiven Pruning-Periode.
+
+*Lean:* `Research.RecruitedDevelopmentBatch.nextDeadline_eq_multiple` · *Geltung:* Exakte diskrete Zeitstempel ohne Überlauf und ganzzahlige Restrechnung. · *Annahmen:* — · *Ziele:* G0 Stabilität, G2 Gedächtnis · *Hängt ab von:* KM-196 · *Status:* bewiesen
+
+*NERVA:* Bindet den nativen Pruning-Takt an die Simulationszeit.
+
+**KM-209 · SUF · Nächste Strukturfrist liegt in der Zukunft**
+
+> Nach einer fälligen Prüfung liegt die nächste Frist bei positiver Periode strikt hinter der aktuellen Zeit.
+
+*Lean:* `Research.RecruitedDevelopmentBatch.nextDeadline_future` · *Geltung:* Diskrete Zeit und positive Periode. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* KM-208 · *Status:* bewiesen
+
+*NERVA:* Vermeidet weitere Prüfungen zur selben Frist nach einem verarbeiteten Batch.
+
+**KM-210 · SUF · Keine Strukturentscheidung im stillen Batch vor Frist**
+
+> Ein Batch mit Spikezahl null vor der nächsten Pruning-Frist fordert weder Formation noch Entfernung an.
+
+*Lean:* `Research.RecruitedDevelopmentBatch.quiet_before_deadline` · *Geltung:* Auslöser des nativen Strukturcontrollers für einen abgeschlossenen Ereignisbatch. · *Annahmen:* — · *Ziele:* G0 Stabilität, G2 Gedächtnis · *Hängt ab von:* KM-197, KM-209 · *Status:* bewiesen
+
+*NERVA:* Hält Formation an Spike-Ereignisse und Pruning an fällige Zeitprüfungen gebunden.
+
+**KM-211 · LAW · Pruning-Frist gilt einschließlich Randzeit**
+
+> Ein abgeschlossener Batch auf der nächsten Frist löst die Pruning-Prüfung aus.
+
+*Lean:* `Research.RecruitedDevelopmentBatch.pruning_due_at_boundary` · *Geltung:* Inklusive diskrete Fristprüfung bei beliebiger Spikezahl. · *Annahmen:* — · *Ziele:* G0 Stabilität, G2 Gedächtnis · *Hängt ab von:* KM-208 · *Status:* bewiesen
+
+*NERVA:* Legt die Grenzbehandlung des nativen Prüftermins fest.
+
+**KM-212 · LAW · Strukturtakt bei verschiedenen Laufhorizonten**
+
+> Bei identischer Folge abgeschlossener Batches ergibt zusammenhängende oder abschnittsweise Verarbeitung denselben Endzustand des Pruning-Takts.
+
+*Lean:* `Research.RecruitedDevelopmentBatch.deadline_replay_append` · *Geltung:* Deterministische Faltung über dieselben Batchsignale in derselben Reihenfolge. · *Annahmen:* — · *Ziele:* G0 Stabilität, G2 Gedächtnis · *Hängt ab von:* KM-208, KM-211 · *Status:* bewiesen
+
+*NERVA:* Begründet die Unabhängigkeit des nativen Takts von den Laufgrenzen des Harness.
+
 ### 5.5 Forschungserkenntnisse
 
 *Was ist möglich, was ist unmöglich, was ist notwendig?*
