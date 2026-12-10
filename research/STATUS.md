@@ -1,7 +1,7 @@
 # STATUS — Der aktuelle Forschungsstand
 
 Dieser Bericht dokumentiert die Grundlagenforschung bis `LR-0012` und die
-referenzgestützte Entwicklungsphase bis `LR-0038`. Der ursprüngliche
+referenzgestützte Entwicklungsphase bis `LR-0039`. Der ursprüngliche
 Rust-Abgleich bezieht sich auf `main/NERVA/` (Git-Stand `455a1e4`).
 Die neueren Versuchsberichte nennen die jeweils geprüften Versionen.
 
@@ -11,8 +11,8 @@ Die neueren Versuchsberichte nennen die jeweils geprüften Versionen.
 
 > **Zur Wissenskarte.** Dieses Dokument zählt Beweise. Die Frage *was davon
 > eine Erkenntnis ist* beantwortet [`KNOWLEDGE_MAP.md`](KNOWLEDGE_MAP.md):
-> dort sind die 311 Sätze des Forschungsbereichs auf 213 katalogisierte
-> Aussagen, 11 Forschungserkenntnisse und 10 Mechanismen verdichtet — die
+> dort sind die 318 Sätze des Forschungsbereichs auf 221 katalogisierte
+> Aussagen, 11 Forschungserkenntnisse und 11 Mechanismen verdichtet — die
 > 153 Hilfssätze sind darin gezählt, nicht einzeln geführt.
 
 ## Referenzgestützte Entwicklungsphase
@@ -43,6 +43,7 @@ Die neueren Versuchsberichte nennen die jeweils geprüften Versionen.
 - [LR-0036](investigations/LR-0036.md) beweist G4 und G6 am selben reduzierten System. Im nativen Netz bis 320 Zellen treffen beide lokalen Verzögerungspfade pro Seed alle zwölf Vorhersageabfragen 75 bis 150 µs vor dem Termin des Folgereizes.
 - [LR-0037](investigations/LR-0037.md) bildet die Verzögerungspfade aus lokalen Beobachtungen. Das vollständige Sensor-Motor-Modell lernt bis 1.280 Zellen vier Kontextfolgen mit zwölf neuen Kandidaten. Der direkte CPU-Vorhersagetest erreicht bei 300.000 Zellen je Seed 75.000 korrekte Antworten.
 - [LR-0038](investigations/LR-0038.md) prüft Umlernen bei voller Kontaktquote. Die Regel erhält beide unveränderten Folgen und ersetzt nach drei übereinstimmenden Beobachtungen genau die zwei betroffenen langen Pfade. Nach der achten Lernrunde sind beim Wechsel und Rückwechsel alle vier Folgen wieder vorhersagbar.
+- [LR-0039](investigations/LR-0039.md) beweist das Kriterium für eindeutige irredundante Abdeckung und einen G7-Zeugen für Reize mit gemeinsamer Quelle. Im 256-Zellen-Netz sind je Seed alle 80 eindeutigen Kombinationen korrekt. Alle 32 mehrdeutigen und 816 unvollständigen Abfragen bleiben ohne Motorantwort.
 - Der [räumliche CPU-Lasttest](RESSOURCEN.md#räumliche-cpu-netze-bis-300000-zellen) verarbeitet mit 300.000 Zellen und aktiver Strukturentwicklung in beiden optimierten Läufen 11.676.484 Ereignisse. Der Wechselversuch für gelernte Vorhersagen läuft in einer kleineren Topologie.
 
 ## 1. Bewiesene Eigenschaften
@@ -202,7 +203,7 @@ Widerlegt heißt: es existiert ein formalisiertes Gegenbeispiel.
 | P-3 | `Selectivity` ohne die `sep`-Klauseln — reicht der Kreuzrede-Ausschluss? | G3 | `LR-0006` |
 | P-4 | Kontextabhängige Vorhersage bei längeren Folgen und mehreren aufeinanderfolgenden Kontextwechseln | G4 | [LR-0038](investigations/LR-0038.md) |
 | P-5 | G6 für mehrdeutige Teilreize mit unterscheidbarem Kontext | G6 | [LR-0034](investigations/LR-0034.md) |
-| P-6 | G7 für überlappende gelernte Stützen mit konkurrierenden Zerlegungen | G7 | [LR-0035](investigations/LR-0035.md) |
+| P-6 | Kontextabhängige Wahl bei mehreren irredundanten Zerlegungen | G7 | [LR-0039](investigations/LR-0039.md) |
 | P-7 | Kopplung G4 ∧ G6 bei neuen Reizfamilien und flexiblen Abständen | G4, G6 | [LR-0036](investigations/LR-0036.md) |
 | P-8 | Konvergenz statt nur Stabilität: strebt das System unter wiederholter Reizung einen Fixpunkt an? | G0 | `ROADMAP.md` M1 |
 | P-9 | Strukturelle Anpassung (R7) formal abbilden: Kanalentstehung/-entfernung | alle | `ROADMAP.md` M3 |
@@ -264,7 +265,7 @@ erwirbt die Reizzuordnung aus lokalen Ankünften auf anfangs stummen Pfaden.
 | ID | Thema | Zustand |
 |---|---|---|
 | `LR-0007` | stärkere Form von G1, Schwellenbindung | offen |
-| [`LR-0034`](investigations/LR-0034.md), [`LR-0035`](investigations/LR-0035.md), [`LR-0036`](investigations/LR-0036.md) | Erreichbarkeit G4/G6/G7 | G6-Teilreizzeuge, G7 für disjunkte Reize und G4 ∧ G6 für kontextabhängige Vorhersage mit ungezeigtem Spike-Versatz. Größere Kontextfamilien und überlappende Rekombination bleiben offen. |
+| [`LR-0034`](investigations/LR-0034.md), [`LR-0036`](investigations/LR-0036.md), [`LR-0039`](investigations/LR-0039.md) | Erreichbarkeit G4/G6/G7 | G6-Teilreizzeuge, G4 ∧ G6 für kontextabhängige Vorhersage und G7 für eindeutig abdeckbare überlappende Reize. Größere Kontextfamilien und die Wahl bei mehreren Zerlegungen bleiben offen. |
 | — | strukturelle Dynamik | nicht begonnen |
 | [LR-0016](investigations/LR-0016.md) | Emergenz der Kanalzuordnung (P-12, `LR-0012` O-3) | für disjunkte Reizpaare im Minimalmodell bewiesen |
 

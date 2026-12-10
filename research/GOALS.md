@@ -27,7 +27,7 @@ Robustheit.
 | G4 | Vorhersage | Antizipation | `G4 s err gap` | für vier kontextabhängige Folgen konstruiert |
 | G5 | Kontinuierliches Lernen | Erwerb ohne Verlust | `G5 s gap` | spezifiziert |
 | G6 | Generalisierung | Übertragung | `G6 s gap` | spezifiziert |
-| G7 | Rekombination | Superposition | `G7 s err gap` | konstruiert für disjunkte Reize |
+| G7 | Rekombination | Superposition | `G7 s err gap` | konstruiert für disjunkte und eindeutig abdeckbare überlappende Reize |
 
 ## Der Rahmen `Research.System`
 
@@ -402,6 +402,9 @@ sind — sonst könnte die Superposition durch Zufall zustande kommen.
 Das reduzierte Modell aus [LR-0035](investigations/LR-0035.md) erfüllt
 `G7 s 0 1` mit zwei separat erworbenen, disjunkten Reizen und einem
 gemeinsamen Reiz, der in beiden Lernumgebungen fehlt.
+[LR-0039](investigations/LR-0039.md) konstruiert `G7 s 0 1`
+für zwei Reize mit gemeinsamer Quelle und eindeutiger
+irredundanter Abdeckung.
 
 ## Meilenstein-Prädikate (SPEC §8)
 
@@ -555,7 +558,7 @@ lokalen Regeln prüfen, ohne den globalen Zustandsraum zu enumerieren.
 | O-2 | Quantitative Mindestwerte für `gap`, `d`, `err` — derzeit frei wählbar, ohne Bindung an eine physikalische Skala | `LR-0007` |
 | O-3 | G4 ∧ G6 bei flexiblen Zeitabständen und neuen Reizfamilien | [LR-0036](investigations/LR-0036.md) |
 | O-4 | Ob `Selectivity` ohne die `sep`-Klauseln (nur Kreuzrede-Ausschluss) bereits ausreicht | `LR-0006` |
-| O-5 | Kontextabhängige Verallgemeinerung jenseits der geprüften vier Folgen und Rekombination überlappender Stützen | `ROADMAP.md`, Meilenstein M2 |
+| O-5 | Kontextabhängige Verallgemeinerung jenseits der geprüften vier Folgen und Wahl zwischen mehreren irredundanten Zerlegungen | `ROADMAP.md`, Meilenstein M2 |
 | O-6 | Erreichbarkeit von `ChannelIndependence` — existiert überhaupt eine lokale Regel, die die Lernkanäle entkoppelt? | `LR-0012` (O-3), `ROADMAP.md` M3 |
 | O-7 | Die Zuordnung Reiz → Gedächtniskanal ist in allen bisherigen Modellen *vorgegeben*; wie sie entsteht, ist formal unberührt | `ROADMAP.md` M2 |
 | O-8 | Gilt das unausweichliche Vergessen (`LR-0011`) auch bei gemischten Reizfolgen? | `LR-0011` (O-1) |

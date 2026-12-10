@@ -19,6 +19,7 @@ beschreiben die Arbeitsaufteilung.
 | 10.12.2026, Beginn LR-0036 | 2 527 232 | 16 832 s | NERVA `3358e43`, NERVA_Math `65d6b58`, NERVA_Modell `d384508` |
 | 10.12.2026, Beginn LR-0037 | 2 639 047 | 17 713 s | NERVA `3358e43`, NERVA_Math `490d39d`, NERVA_Modell `142890a` |
 | 10.12.2026, Beginn LR-0038 | 2 756 388 | 18 735 s | NERVA `83082f9`, NERVA_Math `1ea7ced`, NERVA_Modell `fa348c7` |
+| 10.12.2026, Beginn LR-0039 | 2 853 686 | 19 749 s | NERVA `731585b`, NERVA_Math `987aeb7`, NERVA_Modell `8417c98` |
 
 | Repository | Git-Bereich am Stichtag | Commits |
 | --- | --- | ---: |
@@ -375,3 +376,31 @@ Die gebündelte Stornierung und der Afferenzindex sind in
 beiden Lastfällen aktiv. Das Archiv mit Quellcode, Binärhashes,
 Rohdaten, CPU-Messungen und Prüfsummen liegt unter
 `NERVA_Modell/research/results/recruited_native_context_replacement_d029f759ca7dacd1/`.
+
+### Rekombination überlappender Reize
+
+Der Vorlauf mit Build `d99b6c8b341e8d24` prüft das
+Entwicklungsraster. Der abschließende Build
+`b3f67ccce3d0dc93` prüft zusätzlich die vollständigen
+positiven Quellenstützen der erworbenen Einzelantworten.
+Je 18 Entwicklungs- und Validierungsläufe mit
+deterministischen Wiederholungen verwenden Netze mit
+32, 96 und 256 Zellen. [Versuchsbericht LR-0039](investigations/LR-0039.md)
+
+| Phase | Wallclock-Zeit | CPU-Zeit | Max. Prozess-RSS |
+| --- | ---: | ---: | ---: |
+| Cargo-Build des Vorlaufs | 20,95 s | 96,62 s | 1.142,27 MiB |
+| Nativer Runner, Vorlauf | 13,23 s | 12,91 s | 21,56 MiB |
+| Cargo-Build des abschließenden Rasters | 18,11 s | 69,02 s | 1.104,95 MiB |
+| Nativer Runner, Entwicklung | 12,54 s | 12,32 s | 21,38 MiB |
+| Nativer Runner, Validierung | 15,16 s | 14,72 s | 20,81 MiB |
+| Nativer Runner, 24 frühere Läufe zur disjunkten Rekombination | 8,57 s | 8,34 s | 24,91 MiB |
+| Nativer Runner, 18 frühere Läufe zum selektiven Umlernen | 16,69 s | 16,33 s | 19,88 MiB |
+
+Der Entwicklungsaufruf dauerte inklusive Build und
+Katalogisierung 30,82 s. Der Validierungsaufruf
+verwendete dieselbe Binärdatei und dauerte 15,33 s.
+Die Rohdaten, die Quellen und das Prüfprotokoll für
+die Abdeckung aus einer zweiten Enumeration liegen im
+lokalen Archiv
+`NERVA_Modell/research/results/recruited_native_overlapping_recombination_b3f67ccce3d0dc93/`.

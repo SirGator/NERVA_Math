@@ -76,6 +76,7 @@ nachgerechnet.
 | `Research.Model.RecruitedContextPrediction` | Eingangsgrenze, Verzögerungsausrichtung, vier kontextabhängige G4-Zeugen und G4 ∧ G6 | `LR-0036` |
 | `Research.Model.RecruitedForecastGrowth` | Exakter Quellzeitbereich, beschränkte Afferenzbildung und lineares Kontaktbudget | `LR-0037` |
 | `Research.Model.RecruitedForecastReplacement` | Wiederholte Konkurrenzbeobachtung, Erhalt der Kontaktquote und unveränderter Pfade | `LR-0038` |
+| `Research.Model.RecruitedUniqueCover` | Erzwungene Stützen, exakte Charakterisierung der eindeutigen Abdeckung und überlappender G7-Zeuge | `LR-0039` |
 
 ## Satzregister
 

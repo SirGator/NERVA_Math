@@ -66,7 +66,7 @@ eine eigene Frage und stützt sich auf die darunterliegende.
 Die Ebenen 5 und 6 haben bewusst kein eigenes Lean-Modul: sie sind Verdichtungen
 der Ebenen 1–4 zu benannten, referenzierbaren Aussagen. Ebene 5 verdichtet zu
 *Erkenntnissen* (`F-1` … `F-11`, siehe `research/findings/`), Ebene 6 zu
-*Mechanismen* (`M-1` … `M-10`, siehe `research/mechanisms/`).
+*Mechanismen* (`M-1` … `M-11`, siehe `research/mechanisms/`).
 
 ### Warum die Ebene 3 wichtig ist
 
@@ -83,14 +83,14 @@ und umgekehrt das, was eine neue Implementation erfüllen *muss*.
 Die Zahlen des Forschungsbereichs dürfen nicht miteinander verwechselt werden:
 
 ```text
- 434  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
+ 441  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
       ├── 123  in der Bibliotheksverifikation (NERVA/)
-      └── 311  im Forschungsbereich (research/lean/)
-              ├── 158  in der Wissenskarte zitierte Lean-Sätze
+      └── 318  im Forschungsbereich (research/lean/)
+              ├── 165  in der Wissenskarte zitierte Lean-Sätze
               └── 153  Hilfssätze (LEM)
- 213  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
+ 221  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
   11  Forschungserkenntnisse (F-1 … F-11)
-  10  Mechanismen (M-1 … M-10)
+  11  Mechanismen (M-1 … M-11)
 ```
 
 Die 153 Hilfssätze tragen katalogisierte Aussagen. Die Prüfung
@@ -135,7 +135,8 @@ Lean-Quellen und gleicht sie mit dem Katalog ab.
 | `Research.Model.RecruitedContextPrediction` | 7 | 7 | 0 |
 | `Research.Model.RecruitedForecastGrowth` | 5 | 5 | 0 |
 | `Research.Model.RecruitedForecastReplacement` | 6 | 6 | 0 |
-| **Summe** | **311** | **158** | **153** |
+| `Research.Model.RecruitedUniqueCover` | 7 | 7 | 0 |
+| **Summe** | **318** | **165** | **153** |
 
 ---
 
@@ -1728,6 +1729,62 @@ Jeder Eintrag nennt:
 
 *NERVA:* Präzisiert den Erhalt der anderen Kontaktidentitäten bei selektivem Umlernen.
 
+**KM-258 · LAW · Eine exklusive Quelle hat genau einen Kandidaten**
+
+> Unter den zulässigen Zellen stützt genau eine Zelle die Quelle, wenn jede stützende Zelle mit ihr übereinstimmt.
+
+*Lean:* `Research.RecruitedUniqueCover.private_source_iff_one_candidate` · *Geltung:* Endliche Kandidatenmenge und eine gegebene beobachtete Quelle. · *Annahmen:* — · *Ziele:* G7 Rekombination · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Verbindet die Beobachtung einer exklusiven Quelle mit der Besitzerzählung im Pool.
+
+**KM-259 · NEC · Jede Abdeckung enthält die erzwungenen Zellen**
+
+> Jede vollständige Auswahl innerhalb der zulässigen Kandidaten enthält die Zellen mit mindestens einer exklusiven Quelle.
+
+*Lean:* `Research.RecruitedUniqueCover.forced_cell_in_every_cover` · *Geltung:* Endliche Quellmengen und vollständig beobachtete Stützen. · *Annahmen:* — · *Ziele:* G7 Rekombination · *Hängt ab von:* KM-258 · *Status:* bewiesen
+
+*NERVA:* Beweist die notwendige Auswahl aus lokalen Besitzern.
+
+**KM-260 · SUF · Eine vollständige erzwungene Abdeckung ist eindeutig**
+
+> Decken die erzwungenen Zellen alle beobachteten Quellen ab, ist ihre Auswahl die einzige irredundante Abdeckung.
+
+*Lean:* `Research.RecruitedUniqueCover.forced_cover_is_unique_irredundant` · *Geltung:* Irredundanz über echte Teilmengen. · *Annahmen:* — · *Ziele:* G7 Rekombination · *Hängt ab von:* KM-259 · *Status:* bewiesen
+
+*NERVA:* Erlaubt ein gemeinsames Auslösen ohne willkürliche Auswahl zwischen Kandidaten.
+
+**KM-261 · LAW · Eindeutigkeit entspricht vollständiger erzwungener Abdeckung**
+
+> Genau dann gibt es eine einzige irredundante Abdeckung, wenn die erzwungenen Zellen zusammen alle beobachteten Quellen abdecken.
+
+*Lean:* `Research.RecruitedUniqueCover.unique_irredundant_iff_forced_cover` · *Geltung:* Beliebige endliche Kandidatenfamilie und sichtbare Quellmenge. · *Annahmen:* — · *Ziele:* G7 Rekombination · *Hängt ab von:* KM-259, KM-260 · *Status:* bewiesen
+
+*NERVA:* Begründet die Zählregel sowie die Unterdrückung mehrdeutiger und unvollständiger Eingaben.
+
+**KM-262 · LAW · Gemeinsame Quelle erlaubt eindeutige Rekombination**
+
+> Zwei Paarstützen mit gemeinsamer Quelle werden zusammen ausgewählt. Die dritte Paarstütze über dieselben drei Eingänge macht die Auswahl mehrdeutig.
+
+*Lean:* `Research.RecruitedUniqueCover.shared_source_selection` · *Geltung:* Drei Quellen und zwei beziehungsweise drei vollständig sichtbare Zweierstützen. · *Annahmen:* — · *Ziele:* G7 Rekombination · *Hängt ab von:* KM-261 · *Status:* bewiesen
+
+*NERVA:* Erfasst das Zusammenwirken zweier gelernter Muster sowie die Dreieckskontrolle.
+
+**KM-263 · LAW · Entbehrliche Brücke wird übergangen**
+
+> Die äußeren Stützen einer Viererkette decken die Eingabe eindeutig ab. Die mittlere Stütze bleibt ungewählt.
+
+*Lean:* `Research.RecruitedUniqueCover.redundant_bridge_is_omitted` · *Geltung:* Vier Quellen und drei vollständig beobachtete Stützen in einer Kette. · *Annahmen:* — · *Ziele:* G7 Rekombination · *Hängt ab von:* KM-237, KM-261 · *Status:* bewiesen
+
+*NERVA:* Behebt die zuvor nachgewiesene Blockade durch priorisierte Überlappung.
+
+**KM-264 · SUF · G7-Zeuge für zwei Reize mit gemeinsamer Quelle**
+
+> Ein reduzierter Pool erfüllt G7 mit Fehler null und Trennmarge eins für zwei getrennt gelernte Reize mit gemeinsamer Eingangsquelle.
+
+*Lean:* `Research.RecruitedUniqueCover.g7_overlapping_volleys` · *Geltung:* Drei Quellen, zwei lokal belegte Plätze und gemeinsamer ungezeigter Dreierreiz. · *Annahmen:* — · *Ziele:* G7 Rekombination · *Hängt ab von:* KM-238, KM-262 · *Status:* bewiesen
+
+*NERVA:* Belegt die exakte Superposition überlappender Gedächtnisinhalte im geprüften Modell.
+
 ### 5.5 Forschungserkenntnisse
 
 *Was ist möglich, was ist unmöglich, was ist notwendig?*
@@ -1943,6 +2000,14 @@ Jeder Eintrag nennt:
 *Lean:* `Research.RecruitedForecastGrowth.source_range_iff_confirmation` · *Geltung:* Ein Beobachtungspfad je Ziel, begrenzter Quellzeitindex und feste Leitungsverzögerungen. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G6 Generalisierung · *Hängt ab von:* KM-246, KM-249 · *Mechanismus:* `M-10` · *Status:* bewiesen
 
 *NERVA:* Bildet die Kandidaten im nativen Netz aus lokalen Ereignissen. Die Gewichte lernen aus späteren realen Ankünften.
+
+**KM-265 · MEC · Eindeutige Abdeckung durch exklusive Quellen**
+
+> Ein Pool aktiviert die durch exklusive Quellen erzwungenen Zellen, wenn sie alle beobachteten Quellen abdecken.
+
+*Lean:* `Research.RecruitedUniqueCover.unique_irredundant_iff_forced_cover` · *Geltung:* Zellpool mit sichtbaren Quellen und vollständig eintreffenden positiven Stützen. · *Annahmen:* — · *Ziele:* G7 Rekombination · *Hängt ab von:* KM-258, KM-261 · *Mechanismus:* `M-11` · *Status:* bewiesen
+
+*NERVA:* Zählt die Kandidatenstützen pro Quelle und ermöglicht eindeutig rekombinierbare überlappende Erfahrungen.
 
 <!-- END: generierter Teil -->
 ---

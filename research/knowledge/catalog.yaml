@@ -34,15 +34,15 @@
 
 meta:
   version: 1
-  theorem_total: 434          # 123 (Bibliothek) + 311 (Forschungsbereich)
-  research_theorems: 311
+  theorem_total: 441          # 123 (Bibliothek) + 318 (Forschungsbereich)
+  research_theorems: 318
   library_theorems: 123
   findings: 11
   note: >-
-    Von den 311 Sätzen des Forschungsbereichs sind 158 in der Wissenskarte
+    Von den 318 Sätzen des Forschungsbereichs sind 165 in der Wissenskarte
     katalogisiert. Die übrigen 153 werden als Hilfssätze (LEM) gezählt.
     Die Karte enthält 11 dokumentierte Forschungserkenntnisse (F-1 bis F-11)
-    und 10 Mechanismen.
+    und 11 Mechanismen.
 
 # Rechnerische Herkunft der Zahlen in `lemma_accounting`:
 #   je Modul alle `theorem`/`lemma`-Deklarationen zählen und diejenigen
@@ -179,6 +179,10 @@ lemma_accounting:
   - module: "Research.Model.RecruitedForecastReplacement"
     theorems: 6
     cited: 6
+    helper: 0
+  - module: "Research.Model.RecruitedUniqueCover"
+    theorems: 7
+    cited: 7
     helper: 0
   - module: "Research.NERVALink"
     theorems: 8
@@ -3263,4 +3267,109 @@ entries:
     goals: [G4, G5]
     depends_on: [KM-255]
     nerva: "Präzisiert den Erhalt der anderen Kontaktidentitäten bei selektivem Umlernen."
+    status: proved
+
+  - id: KM-258
+    level: 4
+    category: LAW
+    title: "Eine exklusive Quelle hat genau einen Kandidaten"
+    claim: "Unter den zulässigen Zellen stützt genau eine Zelle die Quelle, wenn jede stützende Zelle mit ihr übereinstimmt."
+    lean: "Research.RecruitedUniqueCover.private_source_iff_one_candidate"
+    scope: "Endliche Kandidatenmenge und eine gegebene beobachtete Quelle."
+    assumptions: []
+    goals: [G7]
+    depends_on: []
+    nerva: "Verbindet die Beobachtung einer exklusiven Quelle mit der Besitzerzählung im Pool."
+    status: proved
+
+  - id: KM-259
+    level: 4
+    category: NEC
+    title: "Jede Abdeckung enthält die erzwungenen Zellen"
+    claim: "Jede vollständige Auswahl innerhalb der zulässigen Kandidaten enthält die Zellen mit mindestens einer exklusiven Quelle."
+    lean: "Research.RecruitedUniqueCover.forced_cell_in_every_cover"
+    scope: "Endliche Quellmengen und vollständig beobachtete Stützen."
+    assumptions: []
+    goals: [G7]
+    depends_on: [KM-258]
+    nerva: "Beweist die notwendige Auswahl aus lokalen Besitzern."
+    status: proved
+
+  - id: KM-260
+    level: 4
+    category: SUF
+    title: "Eine vollständige erzwungene Abdeckung ist eindeutig"
+    claim: "Decken die erzwungenen Zellen alle beobachteten Quellen ab, ist ihre Auswahl die einzige irredundante Abdeckung."
+    lean: "Research.RecruitedUniqueCover.forced_cover_is_unique_irredundant"
+    scope: "Irredundanz über echte Teilmengen."
+    assumptions: []
+    goals: [G7]
+    depends_on: [KM-259]
+    nerva: "Erlaubt ein gemeinsames Auslösen ohne willkürliche Auswahl zwischen Kandidaten."
+    status: proved
+
+  - id: KM-261
+    level: 4
+    category: LAW
+    title: "Eindeutigkeit entspricht vollständiger erzwungener Abdeckung"
+    claim: "Genau dann gibt es eine einzige irredundante Abdeckung, wenn die erzwungenen Zellen zusammen alle beobachteten Quellen abdecken."
+    lean: "Research.RecruitedUniqueCover.unique_irredundant_iff_forced_cover"
+    scope: "Beliebige endliche Kandidatenfamilie und sichtbare Quellmenge."
+    assumptions: []
+    goals: [G7]
+    depends_on: [KM-259, KM-260]
+    nerva: "Begründet die Zählregel sowie die Unterdrückung mehrdeutiger und unvollständiger Eingaben."
+    status: proved
+
+  - id: KM-262
+    level: 4
+    category: LAW
+    title: "Gemeinsame Quelle erlaubt eindeutige Rekombination"
+    claim: "Zwei Paarstützen mit gemeinsamer Quelle werden zusammen ausgewählt. Die dritte Paarstütze über dieselben drei Eingänge macht die Auswahl mehrdeutig."
+    lean: "Research.RecruitedUniqueCover.shared_source_selection"
+    scope: "Drei Quellen und zwei beziehungsweise drei vollständig sichtbare Zweierstützen."
+    assumptions: []
+    goals: [G7]
+    depends_on: [KM-261]
+    nerva: "Erfasst das Zusammenwirken zweier gelernter Muster sowie die Dreieckskontrolle."
+    status: proved
+
+  - id: KM-263
+    level: 4
+    category: LAW
+    title: "Entbehrliche Brücke wird übergangen"
+    claim: "Die äußeren Stützen einer Viererkette decken die Eingabe eindeutig ab. Die mittlere Stütze bleibt ungewählt."
+    lean: "Research.RecruitedUniqueCover.redundant_bridge_is_omitted"
+    scope: "Vier Quellen und drei vollständig beobachtete Stützen in einer Kette."
+    assumptions: []
+    goals: [G7]
+    depends_on: [KM-237, KM-261]
+    nerva: "Behebt die zuvor nachgewiesene Blockade durch priorisierte Überlappung."
+    status: proved
+
+  - id: KM-264
+    level: 4
+    category: SUF
+    title: "G7-Zeuge für zwei Reize mit gemeinsamer Quelle"
+    claim: "Ein reduzierter Pool erfüllt G7 mit Fehler null und Trennmarge eins für zwei getrennt gelernte Reize mit gemeinsamer Eingangsquelle."
+    lean: "Research.RecruitedUniqueCover.g7_overlapping_volleys"
+    scope: "Drei Quellen, zwei lokal belegte Plätze und gemeinsamer ungezeigter Dreierreiz."
+    assumptions: []
+    goals: [G7]
+    depends_on: [KM-238, KM-262]
+    nerva: "Belegt die exakte Superposition überlappender Gedächtnisinhalte im geprüften Modell."
+    status: proved
+
+  - id: KM-265
+    level: 6
+    category: MEC
+    title: "Eindeutige Abdeckung durch exklusive Quellen"
+    claim: "Ein Pool aktiviert die durch exklusive Quellen erzwungenen Zellen, wenn sie alle beobachteten Quellen abdecken."
+    lean: "Research.RecruitedUniqueCover.unique_irredundant_iff_forced_cover"
+    scope: "Zellpool mit sichtbaren Quellen und vollständig eintreffenden positiven Stützen."
+    assumptions: []
+    goals: [G7]
+    depends_on: [KM-258, KM-261]
+    mechanism: "M-11"
+    nerva: "Zählt die Kandidatenstützen pro Quelle und ermöglicht eindeutig rekombinierbare überlappende Erfahrungen."
     status: proved

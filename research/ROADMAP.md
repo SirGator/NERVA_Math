@@ -113,6 +113,8 @@ Vorhersagekandidaten durch lokal bestätigte Afferenzbildung
 und prüft getrennte Vorhersagegruppen auf der CPU bis 300.000 Zellen.
 [LR-0038](investigations/LR-0038.md) prüft den gezielten Ersatz
 voller Kontakte beim Wechsel und Rückwechsel der Kontextrelation.
+[LR-0039](investigations/LR-0039.md) beweist und prüft
+die eindeutige Rekombination gelernter Reize mit gemeinsamer Quelle.
 
 ---
 
@@ -240,6 +242,12 @@ Annahmen über die Umwelt.
   beide Motorantworten bei ungezeigten Vereinigungen disjunkter gelernter
   Reize bis 256 Zellen. Ein überlappender Kandidat kann im Lean-Gegenbeispiel
   eine mögliche vollständige Abdeckung blockieren.
+* **Erweiterung:** [LR-0039](investigations/LR-0039.md) beweist
+  `G7 s 0 1` für überlappende Reize und charakterisiert die
+  eindeutige irredundante Abdeckung. Native Läufe prüfen
+  Überlappung, entbehrliche Stützen und Mehrdeutigkeit getrennt.
+  Kontextabhängige Entscheidungen bei mehreren Zerlegungen
+  bleiben offen.
 
 ### M2.4 Kopplung G4 ∧ G6
 
