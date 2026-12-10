@@ -63,6 +63,8 @@ zeigt die Lücken.
 | [`LR-0019`](investigations/LR-0019.md) | Native Rust-Übertragung im synchronen Minimalmodell. Lokaler Abgleich und laterale Hemmung erhalten selektiven Abruf und bilden einen dritten Pfad. Gepaarte Negativkontrollen und getrennte Seeds | 6 |
 
 Die 38 Commit-Einheiten sind eine Schätzung für die Arbeitsaufteilung.
+Tokenstand, gemessene Rechenzeit und Speicherverbrauch stehen im
+[Ressourcenprotokoll](RESSOURCEN.md).
 Der Einzelschritt in LR-0014 liefert eine bedingte freie Energieabnahme auf
 der reellen Ebene. Das diskrete Netzwerk aus LR-0016 erzeugt seine
 Plastizität aus sensorischen und postsynaptischen Signalen. LR-0017 und
