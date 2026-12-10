@@ -127,6 +127,11 @@ Schaltkreise bis 306.000 CPU-Zellen und prüft die Sammelstornierung.
 aus den Nutzreizen und zeigt eine Doppelbindung bei weiter aktiver Formation.
 [LR-0045](investigations/LR-0045.md) verhindert diese Doppelbindung
 im laufenden Abruf und prüft bestätigte Umleitungen.
+[LR-0046](investigations/LR-0046.md) ermöglicht den gemeinsamen
+Tausch voller Relaisplätze, sobald jede beteiligte Bindung
+durch eigene Fenster bestätigt ist. Längere Tauschzyklen,
+überlappende Bestätigungen und längere Präfixe sind weitere
+Forschungsfälle.
 
 ---
 

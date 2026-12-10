@@ -26,7 +26,7 @@ Diese Karte trennt deshalb streng:
 
 | Frage | Beantwortet durch |
 |---|---|
-| **Was wissen wir?** | §5 — alle 256 katalogisierten Aussagen mit Geltungsbereich |
+| **Was wissen wir?** | §5 — alle 261 katalogisierten Aussagen mit Geltungsbereich |
 | **Woher wissen wir es?** | §5 (*Lean:*-Feld) — jeder Eintrag nennt den bewiesenen Satz |
 | **Unter welchen Bedingungen gilt es?** | §5 (*Geltung:*- und *Annahmen:*-Feld) |
 | **Was folgt daraus?** | §6 — die Abhängigkeitsketten von Definition zu Mechanismus |
@@ -57,11 +57,11 @@ eine eigene Frage und stützt sich auf die darunterliegende.
 | 1 | **Mathematische Grundlagen** | Was ist ein System, ein Zustand, ein Übergang, eine lokale Regel? | `Research.Framework` | 9 |
 | 2 | **Funktionale Sollzustände** | Was bedeutet Gedächtnis, Lernen, Vorhersage, Generalisierung? | `Research.Goals` | 18 |
 | 3 | **Allgemeine Systemgesetze** | Welche Eigenschaften folgen unabhängig von einer konkreten Implementierung? | `Research.Necessary`, `Research.Dependencies`, `Research.Counterexamples` | 23 |
-| 4 | **Mathematische Systemmodelle** | Wie verhalten sich konkrete Kombinationen von Regeln? | `Research.Model.*` | 180 |
+| 4 | **Mathematische Systemmodelle** | Wie verhalten sich konkrete Kombinationen von Regeln? | `Research.Model.*` | 185 |
 | 5 | **Forschungserkenntnisse** | Was ist möglich, was ist unmöglich, was ist notwendig? | — (dokumentarisch) | 11 |
 | 6 | **Neue Mechanismen** | Was müssen wir entwickeln, damit das System seine Ziele erreicht? | — (dokumentarisch) | 15 |
 
-**Summe: 256 Einträge.**
+**Summe: 261 Einträge.**
 
 Die Ebenen 5 und 6 haben bewusst kein eigenes Lean-Modul: sie sind Verdichtungen
 der Ebenen 1–4 zu benannten, referenzierbaren Aussagen. Ebene 5 verdichtet zu
@@ -83,12 +83,12 @@ und umgekehrt das, was eine neue Implementation erfüllen *muss*.
 Die Zahlen des Forschungsbereichs dürfen nicht miteinander verwechselt werden:
 
 ```text
- 476  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
+ 481  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
       ├── 123  in der Bibliotheksverifikation (NERVA/)
-      └── 353  im Forschungsbereich (research/lean/)
-              ├── 200  in der Wissenskarte zitierte Lean-Sätze
+      └── 358  im Forschungsbereich (research/lean/)
+              ├── 205  in der Wissenskarte zitierte Lean-Sätze
               └── 153  Hilfssätze (LEM)
- 256  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
+ 261  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
   11  Forschungserkenntnisse (F-1 … F-11)
   11  Mechanismen (M-1 … M-11)
 ```
@@ -142,7 +142,8 @@ Lean-Quellen und gleicht sie mit dem Katalog ab.
 | `Research.Model.RecruitedPoolScaling` | 6 | 6 | 0 |
 | `Research.Model.RecruitedLearnedRelay` | 6 | 6 | 0 |
 | `Research.Model.RecruitedExclusiveRelay` | 6 | 6 | 0 |
-| **Summe** | **353** | **200** | **153** |
+| `Research.Model.RecruitedRelayExchange` | 5 | 5 | 0 |
+| **Summe** | **358** | **205** | **153** |
 
 ---
 
@@ -183,7 +184,7 @@ Damit die Karte keine neuen trivialen Aussagen aufnimmt, gilt je Kategorie:
 
 ## 5 Die Einträge Ebene für Ebene
 
-Die folgenden Abschnitte listen alle 256 Einträge. Die Reihenfolge innerhalb einer
+Die folgenden Abschnitte listen alle 261 Einträge. Die Reihenfolge innerhalb einer
 Ebene ist thematisch, nicht alphabetisch; die Ebene selbst ist die
 Gliederung, weil sie den Erkenntnisstand von unten nach oben abbildet.
 
@@ -2070,6 +2071,46 @@ Jeder Eintrag nennt:
 *Lean:* `Research.RecruitedExclusiveRelay.three_unambiguous_windows_allow_round_trip` · *Geltung:* Zwei Relais, ein Quell-Laufzeit-Paar und eindeutig bestätigende Fenster. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G7 Rekombination · *Hängt ab von:* KM-299 · *Status:* bewiesen
 
 *NERVA:* Prüft die Anpassbarkeit der Zeitbindung ohne ein dauerhaft festgeschriebenes Ziel.
+
+**KM-301 · LAW · Die gemeinsame Zulassung erhält das Kontaktbudget**
+
+> Bei gültigem Anfangsbestand ist die verbleibende Kapazität nach Abzug der Abgänge genau die Obergrenze für neue Quellen.
+
+*Lean:* `Research.RecruitedRelayExchange.fits_iff_capacity` · *Geltung:* Ein Ziel und eine Laufzeit im Zählmodell. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G7 Rekombination · *Hängt ab von:* KM-300 · *Status:* bewiesen
+
+*NERVA:* Prüft die Kapazitätsbedingung während eines gebündelten Routentauschs.
+
+**KM-302 · NEC · Ein volles Ziel braucht eine Freigabe je neuer Quelle**
+
+> Wenn der Platz vollständig belegt ist, darf die Zahl der Zugänge die Zahl der tatsächlich freigegebenen Plätze nicht überschreiten.
+
+*Lean:* `Research.RecruitedRelayExchange.saturated_requires_departure` · *Geltung:* Ein belegter Ziel-Laufzeit-Platz mit gültiger Zahl an Abgängen. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G7 Rekombination · *Hängt ab von:* KM-301 · *Status:* bewiesen
+
+*NERVA:* Erfasst die Abhängigkeit eines Wechsels von den benachbarten Abgängen.
+
+**KM-303 · LAW · Eine ausgeglichene Umbuchung bewahrt die Belegung**
+
+> Wenn jedes Ziel ebenso viele Zugänge wie Abgänge hat, hat es danach genau so viele Quellen wie zuvor.
+
+*Lean:* `Research.RecruitedRelayExchange.balanced_exchange_preserves_occupancy` · *Geltung:* Beliebige Menge von Ziel-Laufzeit-Plätzen und tatsächliche Abgänge. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G7 Rekombination · *Hängt ab von:* KM-301 · *Status:* bewiesen
+
+*NERVA:* Begründet den Erhalt der Belegung für geschlossene Tauschzyklen.
+
+**KM-304 · SUF · Zwei volle Relais können bestätigte Quellen tauschen**
+
+> Bei Budget eins sind für das Paar entweder keine Änderung oder zwei wechselseitige Änderungen zulässig.
+
+*Lean:* `Research.RecruitedRelayExchange.full_pair_requires_both_moves` · *Geltung:* Zwei voll belegte Relaisplätze bei gemeinsamer Laufzeit. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G7 Rekombination · *Hängt ab von:* KM-302, KM-303 · *Status:* bewiesen
+
+*NERVA:* Verbindet zwei getrennte bestätigte Beobachtungsfolgen mit einem gemeinsamen Umbau.
+
+**KM-305 · NEC · Ein blockiertes Kettenende verhindert vorgelagerte Ankünfte**
+
+> Eine bestätigte Route kann an einem belegten Kettenende ohne Abgang keinen Platz freimachen. Damit ist auch die Ankunft an ihrem Ursprung blockiert.
+
+*Lean:* `Research.RecruitedRelayExchange.blocked_tail_propagates` · *Geltung:* Zwei aufeinanderfolgende Reservierungen mit Platzbudget eins. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G7 Rekombination · *Hängt ab von:* KM-302 · *Status:* bewiesen
+
+*NERVA:* Erfasst, warum ein abgelehnter Wechsel auch seine zugesagte Freigabe zurückzieht.
 
 ### 5.5 Forschungserkenntnisse
 

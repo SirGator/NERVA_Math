@@ -34,12 +34,12 @@
 
 meta:
   version: 1
-  theorem_total: 476          # 123 (Bibliothek) + 353 (Forschungsbereich)
-  research_theorems: 353
+  theorem_total: 481          # 123 (Bibliothek) + 358 (Forschungsbereich)
+  research_theorems: 358
   library_theorems: 123
   findings: 11
   note: >-
-    Von den 353 Sätzen des Forschungsbereichs sind 200 in der Wissenskarte
+    Von den 358 Sätzen des Forschungsbereichs sind 205 in der Wissenskarte
     katalogisiert. Die übrigen 153 werden als Hilfssätze (LEM) gezählt.
     Die Karte enthält 11 dokumentierte Forschungserkenntnisse (F-1 bis F-11)
     und 11 Mechanismen.
@@ -207,6 +207,10 @@ lemma_accounting:
   - module: "Research.Model.RecruitedExclusiveRelay"
     theorems: 6
     cited: 6
+    helper: 0
+  - module: "Research.Model.RecruitedRelayExchange"
+    theorems: 5
+    cited: 5
     helper: 0
   - module: "Research.NERVALink"
     theorems: 8
@@ -3851,4 +3855,69 @@ entries:
     goals: [G5, G7]
     depends_on: [KM-299]
     nerva: "Prüft die Anpassbarkeit der Zeitbindung ohne ein dauerhaft festgeschriebenes Ziel."
+    status: proved
+
+  - id: KM-301
+    level: 4
+    category: LAW
+    title: "Die gemeinsame Zulassung erhält das Kontaktbudget"
+    claim: "Bei gültigem Anfangsbestand ist die verbleibende Kapazität nach Abzug der Abgänge genau die Obergrenze für neue Quellen."
+    lean: "Research.RecruitedRelayExchange.fits_iff_capacity"
+    scope: "Ein Ziel und eine Laufzeit im Zählmodell."
+    assumptions: []
+    goals: [G5, G7]
+    depends_on: [KM-300]
+    nerva: "Prüft die Kapazitätsbedingung während eines gebündelten Routentauschs."
+    status: proved
+
+  - id: KM-302
+    level: 4
+    category: NEC
+    title: "Ein volles Ziel braucht eine Freigabe je neuer Quelle"
+    claim: "Wenn der Platz vollständig belegt ist, darf die Zahl der Zugänge die Zahl der tatsächlich freigegebenen Plätze nicht überschreiten."
+    lean: "Research.RecruitedRelayExchange.saturated_requires_departure"
+    scope: "Ein belegter Ziel-Laufzeit-Platz mit gültiger Zahl an Abgängen."
+    assumptions: []
+    goals: [G5, G7]
+    depends_on: [KM-301]
+    nerva: "Erfasst die Abhängigkeit eines Wechsels von den benachbarten Abgängen."
+    status: proved
+
+  - id: KM-303
+    level: 4
+    category: LAW
+    title: "Eine ausgeglichene Umbuchung bewahrt die Belegung"
+    claim: "Wenn jedes Ziel ebenso viele Zugänge wie Abgänge hat, hat es danach genau so viele Quellen wie zuvor."
+    lean: "Research.RecruitedRelayExchange.balanced_exchange_preserves_occupancy"
+    scope: "Beliebige Menge von Ziel-Laufzeit-Plätzen und tatsächliche Abgänge."
+    assumptions: []
+    goals: [G5, G7]
+    depends_on: [KM-301]
+    nerva: "Begründet den Erhalt der Belegung für geschlossene Tauschzyklen."
+    status: proved
+
+  - id: KM-304
+    level: 4
+    category: SUF
+    title: "Zwei volle Relais können bestätigte Quellen tauschen"
+    claim: "Bei Budget eins sind für das Paar entweder keine Änderung oder zwei wechselseitige Änderungen zulässig."
+    lean: "Research.RecruitedRelayExchange.full_pair_requires_both_moves"
+    scope: "Zwei voll belegte Relaisplätze bei gemeinsamer Laufzeit."
+    assumptions: []
+    goals: [G5, G7]
+    depends_on: [KM-302, KM-303]
+    nerva: "Verbindet zwei getrennte bestätigte Beobachtungsfolgen mit einem gemeinsamen Umbau."
+    status: proved
+
+  - id: KM-305
+    level: 4
+    category: NEC
+    title: "Ein blockiertes Kettenende verhindert vorgelagerte Ankünfte"
+    claim: "Eine bestätigte Route kann an einem belegten Kettenende ohne Abgang keinen Platz freimachen. Damit ist auch die Ankunft an ihrem Ursprung blockiert."
+    lean: "Research.RecruitedRelayExchange.blocked_tail_propagates"
+    scope: "Zwei aufeinanderfolgende Reservierungen mit Platzbudget eins."
+    assumptions: []
+    goals: [G5, G7]
+    depends_on: [KM-302]
+    nerva: "Erfasst, warum ein abgelehnter Wechsel auch seine zugesagte Freigabe zurückzieht."
     status: proved

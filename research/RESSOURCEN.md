@@ -26,6 +26,7 @@ beschreiben die Arbeitsaufteilung.
 | 10.12.2026, Beginn LR-0043 | 3 281 378 | 23 105 s | NERVA `94edd79`, NERVA_Math `ff7d177`, NERVA_Modell `c0aecb5` |
 | 10.12.2026, Beginn LR-0044 | 3 360 121 | 23 873 s | NERVA `8eeb445`, NERVA_Math `206e4f5`, NERVA_Modell `41602e3` |
 | 10.12.2026, Beginn LR-0045 | 3 435 773 | 24 706 s | NERVA `75080da`, NERVA_Math `5e49dae`, NERVA_Modell `574acc4` |
+| 10.12.2026, Beginn LR-0046 | 3 520 357 | 25 500 s | NERVA `0be42df`, NERVA_Math `d53fc3e`, NERVA_Modell `13e3805` |
 
 | Repository | Git-Bereich am Stichtag | Commits |
 | --- | --- | ---: |
@@ -561,3 +562,33 @@ Build und Katalogisierung 36,16 s. Die Validierung
 verwendete dieselbe Binärdatei und dauerte 15,42 s.
 Die Prüfdaten liegen lokal unter
 `NERVA_Modell/research/results/recruited_native_exclusive_relay_recombination_4259354d20f96ba5/`.
+
+### Tausch gelernter Relaispfade bei belegtem Ziel
+
+[LR-0046](investigations/LR-0046.md) prüft 22, 88 und
+352 Zellen. Jedes Entwicklungs- und Validierungsraster
+umfasst 18 native Läufe und je eine deterministische
+Wiederholung. Zwei zusätzliche Entwicklungsraster
+prüften die Widerrufskontrolle und die abschließende
+Protokollierung der effektiven Konfiguration.
+
+| Phase | Wallclock-Zeit | CPU-Zeit | Max. Prozess-RSS |
+| --- | ---: | ---: | ---: |
+| Cargo-Release-Build, erster Vorlauf | 23,03 s | 108,98 s | 1.233,09 MiB |
+| Nativer Runner, erster Vorlauf | 17,29 s | 17,07 s | 25,61 MiB |
+| Cargo-Release-Build, korrigierter Vorlauf | 24,02 s | 113,80 s | 1.250,88 MiB |
+| Nativer Runner, korrigierter Vorlauf | 17,20 s | 16,97 s | 25,96 MiB |
+| Cargo-Release-Build des abschließenden Rasters | 20,31 s | 78,31 s | 1.262,44 MiB |
+| Nativer Runner, Entwicklung | 17,61 s | 17,40 s | 25,97 MiB |
+| Nativer Runner, Validierung | 17,50 s | 17,27 s | 25,71 MiB |
+| Nativer Runner, Regression LR-0045 | 15,90 s | 15,66 s | 29,62 MiB |
+| Bibliothekstests mit allen Features | 5,49 s | 33,34 s | 525,46 MiB |
+| Modell-Harness-Tests | 14,01 s | 33,52 s | 1.308,40 MiB |
+| Lean-Prüfung mit vorhandenem Build-Cache | 22,50 s | 39,82 s | 6.452,01 MiB |
+
+Der abschließende Entwicklungsaufruf einschließlich
+Build und Katalogisierung dauerte 38,11 s. Das
+Validierungsraster mit derselben Binärdatei dauerte
+insgesamt 17,68 s. Build-ID, Laufdaten und Prüfsummen
+liegen lokal unter
+`NERVA_Modell/research/results/recruited_native_relay_exchange_ab1af70e682b96bc/`.
