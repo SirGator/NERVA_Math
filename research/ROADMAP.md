@@ -129,9 +129,12 @@ aus den Nutzreizen und zeigt eine Doppelbindung bei weiter aktiver Formation.
 im laufenden Abruf und prüft bestätigte Umleitungen.
 [LR-0046](investigations/LR-0046.md) ermöglicht den gemeinsamen
 Tausch voller Relaisplätze, sobald jede beteiligte Bindung
-durch eigene Fenster bestätigt ist. Längere Tauschzyklen,
-überlappende Bestätigungen und längere Präfixe sind weitere
-Forschungsfälle.
+durch eigene Fenster bestätigt ist.
+[LR-0047](investigations/LR-0047.md) prüft dies für drei
+Relais mit demselben Nutzreiz sowie mit gestaffelten
+Bestätigungen im CPU-Ring. Überlappende Lernzyklen mit
+gemeinsam belegten Zielen und längere Präfixe sind
+weitere Forschungsfälle.
 
 ---
 

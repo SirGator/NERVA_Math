@@ -27,6 +27,7 @@ beschreiben die Arbeitsaufteilung.
 | 10.12.2026, Beginn LR-0044 | 3 360 121 | 23 873 s | NERVA `8eeb445`, NERVA_Math `206e4f5`, NERVA_Modell `41602e3` |
 | 10.12.2026, Beginn LR-0045 | 3 435 773 | 24 706 s | NERVA `75080da`, NERVA_Math `5e49dae`, NERVA_Modell `574acc4` |
 | 10.12.2026, Beginn LR-0046 | 3 520 357 | 25 500 s | NERVA `0be42df`, NERVA_Math `d53fc3e`, NERVA_Modell `13e3805` |
+| 10.12.2026, Beginn LR-0047 | 3 674 831 | 26 386 s | NERVA `be18272`, NERVA_Math `d63f584`, NERVA_Modell `1e4b7e3` |
 
 | Repository | Git-Bereich am Stichtag | Commits |
 | --- | --- | ---: |
@@ -592,3 +593,42 @@ Validierungsraster mit derselben Binärdatei dauerte
 insgesamt 17,68 s. Build-ID, Laufdaten und Prüfsummen
 liegen lokal unter
 `NERVA_Modell/research/results/recruited_native_relay_exchange_ab1af70e682b96bc/`.
+
+### Dreierrotation und CPU-Ring mit 312.000 Zellen
+
+[LR-0047](investigations/LR-0047.md) prüft 22, 88 und
+352 Zellen mit plastischer Rekrutierung. Jedes
+Versuchsraster umfasst 18 Läufe und je eine
+deterministische Wiederholung. Der getrennte CPU-Ring
+verwendet feste Ausgangsafferenzen und misst alle
+drei gelernten Relaiswege vor der Rotation, nach der
+Rotation und nach dem Rücktausch. CPU-Zeit addiert
+User- und System-Zeit. Der Spitzenwert ist Prozess-RSS.
+
+| Phase | Wallclock-Zeit | CPU-Zeit | Max. Prozess-RSS |
+| --- | ---: | ---: | ---: |
+| Cargo-Release-Build, Vorlauf | 26,01 s | 117,34 s | 1.240,99 MiB |
+| Nativer Runner, Vorlauf | 21,33 s | 21,10 s | 34,36 MiB |
+| Cargo-Release-Build des abschließenden Rasters | 29,33 s | 142,88 s | 1.264,78 MiB |
+| Nativer Runner, Entwicklung | 22,44 s | 22,13 s | 34,30 MiB |
+| Nativer Runner, Validierung | 20,86 s | 20,60 s | 34,80 MiB |
+| Nativer Runner, Regression LR-0046 | 19,52 s | 19,31 s | 25,99 MiB |
+| Release-Build des Ring-Harness | 1,80 s | 6,35 s | 225,79 MiB |
+| CPU-Ring, Vorlauf, 3.328 Zellen | 0,50 s | 0,49 s | 8,44 MiB |
+| CPU-Ring, 26.624 Zellen, LR-0046 | 16,40 s | 16,38 s | 43,95 MiB |
+| CPU-Ring, 26.624 Zellen, domänenlokale Fassung | 5,43 s | 5,43 s | 44,64 MiB |
+| CPU-Ring, 312.000 Zellen, Seed 14243 | 125,26 s | 125,22 s | 474,89 MiB |
+| CPU-Ring, 312.000 Zellen, Seed 14249 | 126,85 s | 126,78 s | 474,58 MiB |
+| Bibliothekstests mit allen Features | 2,91 s | 4,10 s | 284,31 MiB |
+| Modell-Harness-Tests | 17,97 s | 41,83 s | 1.387,33 MiB |
+| Lean-Prüfung mit vorhandenem Build-Cache | 27,71 s | 47,22 s | 6.452,05 MiB |
+
+Der abschließende Entwicklungsaufruf dauerte inklusive
+Build und Katalogisierung 52,01 s. Die Validierung mit
+derselben Binärdatei dauerte insgesamt 21,08 s. Der
+Leistungsvergleich bei 26.624 Zellen verwendet denselben
+Ring-Harness und Seed für beide Bibliotheksstände.
+Die Messungen der CPU-Laufzeit vergleichen einzelne
+Ausführungen auf demselben Rechner. Die Prüfdaten für
+Harness und Ring liegen lokal im gemeinsamen Archiv
+`NERVA_Modell/research/results/recruited_native_relay_cycle_c4a700b2707955d4/`.

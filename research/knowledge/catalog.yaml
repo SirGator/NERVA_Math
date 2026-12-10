@@ -34,12 +34,12 @@
 
 meta:
   version: 1
-  theorem_total: 481          # 123 (Bibliothek) + 358 (Forschungsbereich)
-  research_theorems: 358
+  theorem_total: 486          # 123 (Bibliothek) + 363 (Forschungsbereich)
+  research_theorems: 363
   library_theorems: 123
   findings: 11
   note: >-
-    Von den 358 Sätzen des Forschungsbereichs sind 205 in der Wissenskarte
+    Von den 363 Sätzen des Forschungsbereichs sind 210 in der Wissenskarte
     katalogisiert. Die übrigen 153 werden als Hilfssätze (LEM) gezählt.
     Die Karte enthält 11 dokumentierte Forschungserkenntnisse (F-1 bis F-11)
     und 11 Mechanismen.
@@ -209,6 +209,10 @@ lemma_accounting:
     cited: 6
     helper: 0
   - module: "Research.Model.RecruitedRelayExchange"
+    theorems: 5
+    cited: 5
+    helper: 0
+  - module: "Research.Model.RecruitedRelayCycle"
     theorems: 5
     cited: 5
     helper: 0
@@ -3920,4 +3924,69 @@ entries:
     goals: [G5, G7]
     depends_on: [KM-302]
     nerva: "Erfasst, warum ein abgelehnter Wechsel auch seine zugesagte Freigabe zurückzieht."
+    status: proved
+
+  - id: KM-306
+    level: 4
+    category: NEC
+    title: "Ein voller Relaisnachfolger muss beim Zugriff freigeben"
+    claim: "Wenn der Vorgänger seinen Kontakt im Ziel beantragt und die Umbuchung zulässig ist, muss der Nachfolger seinen bisherigen Kontakt abgeben."
+    lean: "Research.RecruitedRelayCycle.follow"
+    scope: "Ein voll belegter Relaisplatz mit Kapazität eins in einer Zielpermutation."
+    assumptions: []
+    goals: [G5, G7]
+    depends_on: [KM-302]
+    nerva: "Erfasst die Abhängigkeit zwischen zwei aufeinanderfolgenden Relaiswechseln."
+    status: proved
+
+  - id: KM-307
+    level: 4
+    category: NEC
+    title: "Die Freigabepflicht setzt sich entlang der Umlaufbahn fort"
+    claim: "Von einem beantragten Abgang aus sind bei zulässiger Umbuchung alle endlich vielen Nachfolger auf dem Weg ebenfalls als Abgänge gesetzt."
+    lean: "Research.RecruitedRelayCycle.follow_iterate"
+    scope: "Beliebige Iteration einer Relaispermutation, Kapazität eins."
+    assumptions: []
+    goals: [G5, G7]
+    depends_on: [KM-306]
+    nerva: "Erklärt die Kopplung über mehr als zwei Relaisplätze."
+    status: proved
+
+  - id: KM-308
+    level: 4
+    category: LAW
+    title: "Ein voller Einzelzyklus lässt nur einen vollständigen oder leeren Tausch zu"
+    claim: "Erreicht jeder Platz jeden anderen durch Iteration der Permutation, ist die Kapazitätsbedingung genau dann erfüllt, wenn alle oder keine vorgesehenen Abgänge gewählt sind."
+    lean: "Research.RecruitedRelayCycle.full_cycle_all_or_none"
+    scope: "Ein zusammenhängender Permutationszyklus voll belegter Plätze mit Kapazität eins."
+    assumptions: []
+    goals: [G5, G7]
+    depends_on: [KM-303, KM-307]
+    nerva: "Verallgemeinert die Kapazitätsaussage über den paarweisen Tausch hinaus."
+    status: proved
+
+  - id: KM-309
+    level: 4
+    category: IMP
+    title: "Eine fehlende Freigabe blockiert den unvollständigen Zyklus"
+    claim: "Bei mindestens einer angeforderten und einer ausbleibenden Freigabe ist die Teilumbuchung eines vollen Zyklus unmöglich."
+    lean: "Research.RecruitedRelayCycle.missing_release_blocks_cycle"
+    scope: "Eine einzige volle Umlaufbahn und mindestens ein bestätigter Kandidat."
+    assumptions: []
+    goals: [G5, G7]
+    depends_on: [KM-308]
+    nerva: "Formuliert die Kapazitätserwartung für den Kontrollarm mit fehlender dritter Bestätigung."
+    status: proved
+
+  - id: KM-310
+    level: 4
+    category: LAW
+    title: "Kontaktbuchungen disjunkter Domänen kommutieren"
+    claim: "Zwei Buchungen, die jeweils nur ihre eigenen Zielplätze ändern, erzeugen in beiden Reihenfolgen dieselbe Belegung."
+    lean: "Research.RecruitedRelayCycle.independent_domain_updates_commute"
+    scope: "Disjunkte Zielzuordnung und gegebene Änderungen der Belegungszahlen."
+    assumptions: []
+    goals: [G5, G7]
+    depends_on: [KM-301]
+    nerva: "Erfasst im Zählmodell die Unabhängigkeit der Buchung nach Kandidatendomänen."
     status: proved

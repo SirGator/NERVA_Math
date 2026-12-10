@@ -26,7 +26,7 @@ Diese Karte trennt deshalb streng:
 
 | Frage | Beantwortet durch |
 |---|---|
-| **Was wissen wir?** | §5 — alle 261 katalogisierten Aussagen mit Geltungsbereich |
+| **Was wissen wir?** | §5 — alle 266 katalogisierten Aussagen mit Geltungsbereich |
 | **Woher wissen wir es?** | §5 (*Lean:*-Feld) — jeder Eintrag nennt den bewiesenen Satz |
 | **Unter welchen Bedingungen gilt es?** | §5 (*Geltung:*- und *Annahmen:*-Feld) |
 | **Was folgt daraus?** | §6 — die Abhängigkeitsketten von Definition zu Mechanismus |
@@ -57,11 +57,11 @@ eine eigene Frage und stützt sich auf die darunterliegende.
 | 1 | **Mathematische Grundlagen** | Was ist ein System, ein Zustand, ein Übergang, eine lokale Regel? | `Research.Framework` | 9 |
 | 2 | **Funktionale Sollzustände** | Was bedeutet Gedächtnis, Lernen, Vorhersage, Generalisierung? | `Research.Goals` | 18 |
 | 3 | **Allgemeine Systemgesetze** | Welche Eigenschaften folgen unabhängig von einer konkreten Implementierung? | `Research.Necessary`, `Research.Dependencies`, `Research.Counterexamples` | 23 |
-| 4 | **Mathematische Systemmodelle** | Wie verhalten sich konkrete Kombinationen von Regeln? | `Research.Model.*` | 185 |
+| 4 | **Mathematische Systemmodelle** | Wie verhalten sich konkrete Kombinationen von Regeln? | `Research.Model.*` | 190 |
 | 5 | **Forschungserkenntnisse** | Was ist möglich, was ist unmöglich, was ist notwendig? | — (dokumentarisch) | 11 |
 | 6 | **Neue Mechanismen** | Was müssen wir entwickeln, damit das System seine Ziele erreicht? | — (dokumentarisch) | 15 |
 
-**Summe: 261 Einträge.**
+**Summe: 266 Einträge.**
 
 Die Ebenen 5 und 6 haben bewusst kein eigenes Lean-Modul: sie sind Verdichtungen
 der Ebenen 1–4 zu benannten, referenzierbaren Aussagen. Ebene 5 verdichtet zu
@@ -83,12 +83,12 @@ und umgekehrt das, was eine neue Implementation erfüllen *muss*.
 Die Zahlen des Forschungsbereichs dürfen nicht miteinander verwechselt werden:
 
 ```text
- 481  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
+ 486  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
       ├── 123  in der Bibliotheksverifikation (NERVA/)
-      └── 358  im Forschungsbereich (research/lean/)
-              ├── 205  in der Wissenskarte zitierte Lean-Sätze
+      └── 363  im Forschungsbereich (research/lean/)
+              ├── 210  in der Wissenskarte zitierte Lean-Sätze
               └── 153  Hilfssätze (LEM)
- 261  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
+ 266  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
   11  Forschungserkenntnisse (F-1 … F-11)
   11  Mechanismen (M-1 … M-11)
 ```
@@ -143,7 +143,8 @@ Lean-Quellen und gleicht sie mit dem Katalog ab.
 | `Research.Model.RecruitedLearnedRelay` | 6 | 6 | 0 |
 | `Research.Model.RecruitedExclusiveRelay` | 6 | 6 | 0 |
 | `Research.Model.RecruitedRelayExchange` | 5 | 5 | 0 |
-| **Summe** | **358** | **205** | **153** |
+| `Research.Model.RecruitedRelayCycle` | 5 | 5 | 0 |
+| **Summe** | **363** | **210** | **153** |
 
 ---
 
@@ -184,7 +185,7 @@ Damit die Karte keine neuen trivialen Aussagen aufnimmt, gilt je Kategorie:
 
 ## 5 Die Einträge Ebene für Ebene
 
-Die folgenden Abschnitte listen alle 261 Einträge. Die Reihenfolge innerhalb einer
+Die folgenden Abschnitte listen alle 266 Einträge. Die Reihenfolge innerhalb einer
 Ebene ist thematisch, nicht alphabetisch; die Ebene selbst ist die
 Gliederung, weil sie den Erkenntnisstand von unten nach oben abbildet.
 
@@ -2111,6 +2112,46 @@ Jeder Eintrag nennt:
 *Lean:* `Research.RecruitedRelayExchange.blocked_tail_propagates` · *Geltung:* Zwei aufeinanderfolgende Reservierungen mit Platzbudget eins. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G7 Rekombination · *Hängt ab von:* KM-302 · *Status:* bewiesen
 
 *NERVA:* Erfasst, warum ein abgelehnter Wechsel auch seine zugesagte Freigabe zurückzieht.
+
+**KM-306 · NEC · Ein voller Relaisnachfolger muss beim Zugriff freigeben**
+
+> Wenn der Vorgänger seinen Kontakt im Ziel beantragt und die Umbuchung zulässig ist, muss der Nachfolger seinen bisherigen Kontakt abgeben.
+
+*Lean:* `Research.RecruitedRelayCycle.follow` · *Geltung:* Ein voll belegter Relaisplatz mit Kapazität eins in einer Zielpermutation. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G7 Rekombination · *Hängt ab von:* KM-302 · *Status:* bewiesen
+
+*NERVA:* Erfasst die Abhängigkeit zwischen zwei aufeinanderfolgenden Relaiswechseln.
+
+**KM-307 · NEC · Die Freigabepflicht setzt sich entlang der Umlaufbahn fort**
+
+> Von einem beantragten Abgang aus sind bei zulässiger Umbuchung alle endlich vielen Nachfolger auf dem Weg ebenfalls als Abgänge gesetzt.
+
+*Lean:* `Research.RecruitedRelayCycle.follow_iterate` · *Geltung:* Beliebige Iteration einer Relaispermutation, Kapazität eins. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G7 Rekombination · *Hängt ab von:* KM-306 · *Status:* bewiesen
+
+*NERVA:* Erklärt die Kopplung über mehr als zwei Relaisplätze.
+
+**KM-308 · LAW · Ein voller Einzelzyklus lässt nur einen vollständigen oder leeren Tausch zu**
+
+> Erreicht jeder Platz jeden anderen durch Iteration der Permutation, ist die Kapazitätsbedingung genau dann erfüllt, wenn alle oder keine vorgesehenen Abgänge gewählt sind.
+
+*Lean:* `Research.RecruitedRelayCycle.full_cycle_all_or_none` · *Geltung:* Ein zusammenhängender Permutationszyklus voll belegter Plätze mit Kapazität eins. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G7 Rekombination · *Hängt ab von:* KM-303, KM-307 · *Status:* bewiesen
+
+*NERVA:* Verallgemeinert die Kapazitätsaussage über den paarweisen Tausch hinaus.
+
+**KM-309 · IMP · Eine fehlende Freigabe blockiert den unvollständigen Zyklus**
+
+> Bei mindestens einer angeforderten und einer ausbleibenden Freigabe ist die Teilumbuchung eines vollen Zyklus unmöglich.
+
+*Lean:* `Research.RecruitedRelayCycle.missing_release_blocks_cycle` · *Geltung:* Eine einzige volle Umlaufbahn und mindestens ein bestätigter Kandidat. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G7 Rekombination · *Hängt ab von:* KM-308 · *Status:* bewiesen
+
+*NERVA:* Formuliert die Kapazitätserwartung für den Kontrollarm mit fehlender dritter Bestätigung.
+
+**KM-310 · LAW · Kontaktbuchungen disjunkter Domänen kommutieren**
+
+> Zwei Buchungen, die jeweils nur ihre eigenen Zielplätze ändern, erzeugen in beiden Reihenfolgen dieselbe Belegung.
+
+*Lean:* `Research.RecruitedRelayCycle.independent_domain_updates_commute` · *Geltung:* Disjunkte Zielzuordnung und gegebene Änderungen der Belegungszahlen. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G7 Rekombination · *Hängt ab von:* KM-301 · *Status:* bewiesen
+
+*NERVA:* Erfasst im Zählmodell die Unabhängigkeit der Buchung nach Kandidatendomänen.
 
 ### 5.5 Forschungserkenntnisse
 

@@ -55,6 +55,7 @@ enthalten die formalen Aussagen und Beweise.
 | [`LR-0044`](LR-0044.md) | Gelernte Relaislaufzeiten | G4, G5, G7 | `Research.Model.RecruitedLearnedRelay` | Erwerb aus Nutzreizen und kausal geprüfte Doppelbindung bis 352 Zellen. |
 | [`LR-0045`](LR-0045.md) | Stabile Relaisbindung bei laufendem Abruf | G5, G7 | `Research.Model.RecruitedExclusiveRelay` | Fensterschluss, stabiler Abruf und bestätigte reversible Umleitung bis 352 Zellen. |
 | [`LR-0046`](LR-0046.md) | Bestätigter Relaiswechsel bei voller Kontaktquote | G5, G7 | `Research.Model.RecruitedRelayExchange` | Hin- und Rücktausch nach getrennt bestätigten Beobachtungen bis 352 Zellen. |
+| [`LR-0047`](LR-0047.md) | Rotation dreier voller Relaisplätze | G5, G7 | `Research.Model.RecruitedRelayCycle` | Native Hin- und Rückrotation, Erhalt der Ausgänge und CPU-Ring mit messbaren Domänenübergängen. |
 
 ## Vorlage
 
