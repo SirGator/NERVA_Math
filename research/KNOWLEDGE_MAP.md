@@ -26,7 +26,7 @@ Diese Karte trennt deshalb streng:
 
 | Frage | Beantwortet durch |
 |---|---|
-| **Was wissen wir?** | §5 — alle 227 katalogisierten Aussagen mit Geltungsbereich |
+| **Was wissen wir?** | §5 — alle 232 katalogisierten Aussagen mit Geltungsbereich |
 | **Woher wissen wir es?** | §5 (*Lean:*-Feld) — jeder Eintrag nennt den bewiesenen Satz |
 | **Unter welchen Bedingungen gilt es?** | §5 (*Geltung:*- und *Annahmen:*-Feld) |
 | **Was folgt daraus?** | §6 — die Abhängigkeitsketten von Definition zu Mechanismus |
@@ -57,11 +57,11 @@ eine eigene Frage und stützt sich auf die darunterliegende.
 | 1 | **Mathematische Grundlagen** | Was ist ein System, ein Zustand, ein Übergang, eine lokale Regel? | `Research.Framework` | 9 |
 | 2 | **Funktionale Sollzustände** | Was bedeutet Gedächtnis, Lernen, Vorhersage, Generalisierung? | `Research.Goals` | 18 |
 | 3 | **Allgemeine Systemgesetze** | Welche Eigenschaften folgen unabhängig von einer konkreten Implementierung? | `Research.Necessary`, `Research.Dependencies`, `Research.Counterexamples` | 23 |
-| 4 | **Mathematische Systemmodelle** | Wie verhalten sich konkrete Kombinationen von Regeln? | `Research.Model.*` | 151 |
+| 4 | **Mathematische Systemmodelle** | Wie verhalten sich konkrete Kombinationen von Regeln? | `Research.Model.*` | 156 |
 | 5 | **Forschungserkenntnisse** | Was ist möglich, was ist unmöglich, was ist notwendig? | — (dokumentarisch) | 11 |
 | 6 | **Neue Mechanismen** | Was müssen wir entwickeln, damit das System seine Ziele erreicht? | — (dokumentarisch) | 15 |
 
-**Summe: 227 Einträge.**
+**Summe: 232 Einträge.**
 
 Die Ebenen 5 und 6 haben bewusst kein eigenes Lean-Modul: sie sind Verdichtungen
 der Ebenen 1–4 zu benannten, referenzierbaren Aussagen. Ebene 5 verdichtet zu
@@ -83,12 +83,12 @@ und umgekehrt das, was eine neue Implementation erfüllen *muss*.
 Die Zahlen des Forschungsbereichs dürfen nicht miteinander verwechselt werden:
 
 ```text
- 447  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
+ 452  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
       ├── 123  in der Bibliotheksverifikation (NERVA/)
-      └── 324  im Forschungsbereich (research/lean/)
-              ├── 171  in der Wissenskarte zitierte Lean-Sätze
+      └── 329  im Forschungsbereich (research/lean/)
+              ├── 176  in der Wissenskarte zitierte Lean-Sätze
               └── 153  Hilfssätze (LEM)
- 227  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
+ 232  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
   11  Forschungserkenntnisse (F-1 … F-11)
   11  Mechanismen (M-1 … M-11)
 ```
@@ -137,7 +137,8 @@ Lean-Quellen und gleicht sie mit dem Katalog ab.
 | `Research.Model.RecruitedForecastReplacement` | 6 | 6 | 0 |
 | `Research.Model.RecruitedUniqueCover` | 7 | 7 | 0 |
 | `Research.Model.RecruitedContextualCover` | 6 | 6 | 0 |
-| **Summe** | **324** | **171** | **153** |
+| `Research.Model.RecruitedContinualCover` | 5 | 5 | 0 |
+| **Summe** | **329** | **176** | **153** |
 
 ---
 
@@ -178,7 +179,7 @@ Damit die Karte keine neuen trivialen Aussagen aufnimmt, gilt je Kategorie:
 
 ## 5 Die Einträge Ebene für Ebene
 
-Die folgenden Abschnitte listen alle 227 Einträge. Die Reihenfolge innerhalb einer
+Die folgenden Abschnitte listen alle 232 Einträge. Die Reihenfolge innerhalb einer
 Ebene ist thematisch, nicht alphabetisch; die Ebene selbst ist die
 Gliederung, weil sie den Erkenntnisstand von unten nach oben abbildet.
 
@@ -1833,6 +1834,46 @@ Jeder Eintrag nennt:
 *Lean:* `Research.RecruitedContextualCover.fixed_payload_readout_cannot_reproduce_both_contexts` · *Geltung:* Derselbe gespeicherte Zustand und zwei verschiedene Kontextreize. · *Annahmen:* — · *Ziele:* G7 Rekombination · *Hängt ab von:* KM-269 · *Status:* bewiesen
 
 *NERVA:* Formuliert, warum eine zustandsabhängige Antwort auf denselben sensorischen Nutzreiz nötig ist.
+
+**KM-272 · LAW · Ein breiterer Reiz belegt keinen weiteren Platz**
+
+> Eine Quellmenge oberhalb der Erwerbsgröße verändert die gespeicherten Einzelstützen nicht.
+
+*Lean:* `Research.RecruitedContinualCover.wide_volley_does_not_reserve_slot` · *Geltung:* Abgeschlossene lokale Koinzidenzfenster und feste Erwerbsgröße. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G7 Rekombination · *Hängt ab von:* KM-269 · *Status:* bewiesen
+
+*NERVA:* Erhält freie Plätze für Einzelerfahrungen, während breitere Reize abgerufen werden.
+
+**KM-273 · LAW · Eine späte Quelle kann vorzeitigen Erwerb verhindern**
+
+> Eine weitere verschiedene Quelle lässt einen vorläufig passenden Reiz über die Erwerbsgröße wachsen und verhindert die Reservierung.
+
+*Lean:* `Research.RecruitedContinualCover.late_source_prevents_premature_reservation` · *Geltung:* Ein beobachteter Teilreiz mit freier Kapazität und eine weitere Quelle im selben Fenster. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G7 Rekombination · *Hängt ab von:* KM-272 · *Status:* bewiesen
+
+*NERVA:* Begründet, warum die Strukturentwicklung das Ende des Koinzidenzfensters abwartet.
+
+**KM-274 · LAW · Neue Bestätigung erhält die alten Stützen**
+
+> Die frühere Liste bleibt Präfix der Liste nach lokaler Bestätigung.
+
+*Lean:* `Research.RecruitedContinualCover.confirmation_preserves_old_supports` · *Geltung:* Erwerb in freien Plätzen ohne Pruning im reduzierten Modell. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* KM-272 · *Status:* bewiesen
+
+*NERVA:* Isoliert die Erhaltung alter Stützen durch die Bestätigungsregel.
+
+**KM-275 · LAW · Eine beim Abruf unvollständige neue Stütze verändert die Auswahl nicht**
+
+> Wird einem Speicher eine Stütze hinzugefügt, deren Quellenmenge nicht vollständig im Reiz liegt, bleibt seine Auswahl gleich.
+
+*Lean:* `Research.RecruitedContinualCover.unrelated_support_preserves_selection` · *Geltung:* Beliebige endliche beobachtete Quellenmenge und vollständige Stützenwahl. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G7 Rekombination · *Hängt ab von:* KM-261, KM-266 · *Status:* bewiesen
+
+*NERVA:* Verbindet isolierte Bestätigung und Erhalt des Abrufs früher gelernter Erfahrungen.
+
+**KM-276 · SUF · Weiterlernen vervollständigt B bei erhaltenem A-Abruf**
+
+> Das reduzierte Modell erwirbt die fehlende B-Stütze bei erhaltenem A-Abruf und gibt anschließend beide B-Stützen gemeinsam aus.
+
+*Lean:* `Research.RecruitedContinualCover.live_context_acquisition_and_preservation` · *Geltung:* Zwei Kontexte, drei ursprüngliche Stützen und ein freier Platz. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G7 Rekombination · *Hängt ab von:* KM-269, KM-272, KM-274, KM-275 · *Status:* bewiesen
+
+*NERVA:* Belegt eine kontrollierte Verbindung von kontinuierlichem Lernen und Rekombination.
 
 ### 5.5 Forschungserkenntnisse
 

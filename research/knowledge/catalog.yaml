@@ -34,12 +34,12 @@
 
 meta:
   version: 1
-  theorem_total: 447          # 123 (Bibliothek) + 324 (Forschungsbereich)
-  research_theorems: 324
+  theorem_total: 452          # 123 (Bibliothek) + 329 (Forschungsbereich)
+  research_theorems: 329
   library_theorems: 123
   findings: 11
   note: >-
-    Von den 324 Sätzen des Forschungsbereichs sind 171 in der Wissenskarte
+    Von den 329 Sätzen des Forschungsbereichs sind 176 in der Wissenskarte
     katalogisiert. Die übrigen 153 werden als Hilfssätze (LEM) gezählt.
     Die Karte enthält 11 dokumentierte Forschungserkenntnisse (F-1 bis F-11)
     und 11 Mechanismen.
@@ -187,6 +187,10 @@ lemma_accounting:
   - module: "Research.Model.RecruitedContextualCover"
     theorems: 6
     cited: 6
+    helper: 0
+  - module: "Research.Model.RecruitedContinualCover"
+    theorems: 5
+    cited: 5
     helper: 0
   - module: "Research.NERVALink"
     theorems: 8
@@ -3454,4 +3458,69 @@ entries:
     goals: [G7]
     depends_on: [KM-269]
     nerva: "Formuliert, warum eine zustandsabhängige Antwort auf denselben sensorischen Nutzreiz nötig ist."
+    status: proved
+
+  - id: KM-272
+    level: 4
+    category: LAW
+    title: "Ein breiterer Reiz belegt keinen weiteren Platz"
+    claim: "Eine Quellmenge oberhalb der Erwerbsgröße verändert die gespeicherten Einzelstützen nicht."
+    lean: "Research.RecruitedContinualCover.wide_volley_does_not_reserve_slot"
+    scope: "Abgeschlossene lokale Koinzidenzfenster und feste Erwerbsgröße."
+    assumptions: []
+    goals: [G5, G7]
+    depends_on: [KM-269]
+    nerva: "Erhält freie Plätze für Einzelerfahrungen, während breitere Reize abgerufen werden."
+    status: proved
+
+  - id: KM-273
+    level: 4
+    category: LAW
+    title: "Eine späte Quelle kann vorzeitigen Erwerb verhindern"
+    claim: "Eine weitere verschiedene Quelle lässt einen vorläufig passenden Reiz über die Erwerbsgröße wachsen und verhindert die Reservierung."
+    lean: "Research.RecruitedContinualCover.late_source_prevents_premature_reservation"
+    scope: "Ein beobachteter Teilreiz mit freier Kapazität und eine weitere Quelle im selben Fenster."
+    assumptions: []
+    goals: [G5, G7]
+    depends_on: [KM-272]
+    nerva: "Begründet, warum die Strukturentwicklung das Ende des Koinzidenzfensters abwartet."
+    status: proved
+
+  - id: KM-274
+    level: 4
+    category: LAW
+    title: "Neue Bestätigung erhält die alten Stützen"
+    claim: "Die frühere Liste bleibt Präfix der Liste nach lokaler Bestätigung."
+    lean: "Research.RecruitedContinualCover.confirmation_preserves_old_supports"
+    scope: "Erwerb in freien Plätzen ohne Pruning im reduzierten Modell."
+    assumptions: []
+    goals: [G2, G5]
+    depends_on: [KM-272]
+    nerva: "Isoliert die Erhaltung alter Stützen durch die Bestätigungsregel."
+    status: proved
+
+  - id: KM-275
+    level: 4
+    category: LAW
+    title: "Eine beim Abruf unvollständige neue Stütze verändert die Auswahl nicht"
+    claim: "Wird einem Speicher eine Stütze hinzugefügt, deren Quellenmenge nicht vollständig im Reiz liegt, bleibt seine Auswahl gleich."
+    lean: "Research.RecruitedContinualCover.unrelated_support_preserves_selection"
+    scope: "Beliebige endliche beobachtete Quellenmenge und vollständige Stützenwahl."
+    assumptions: []
+    goals: [G5, G7]
+    depends_on: [KM-261, KM-266]
+    nerva: "Verbindet isolierte Bestätigung und Erhalt des Abrufs früher gelernter Erfahrungen."
+    status: proved
+
+  - id: KM-276
+    level: 4
+    category: SUF
+    title: "Weiterlernen vervollständigt B bei erhaltenem A-Abruf"
+    claim: "Das reduzierte Modell erwirbt die fehlende B-Stütze bei erhaltenem A-Abruf und gibt anschließend beide B-Stützen gemeinsam aus."
+    lean: "Research.RecruitedContinualCover.live_context_acquisition_and_preservation"
+    scope: "Zwei Kontexte, drei ursprüngliche Stützen und ein freier Platz."
+    assumptions: []
+    goals: [G5, G7]
+    depends_on: [KM-269, KM-272, KM-274, KM-275]
+    nerva: "Belegt eine kontrollierte Verbindung von kontinuierlichem Lernen und Rekombination."
     status: proved

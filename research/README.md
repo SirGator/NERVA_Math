@@ -194,6 +194,7 @@ der Bericht. Alle in den Berichten genannten Namen lassen sich mit
 | `Research.Model.RecruitedForecastReplacement` | Erhalt der lokalen Quote beim strukturellen Umlernen | abgeschlossen |
 | `Research.Model.RecruitedUniqueCover` | Eindeutigkeit der irredundanten Abdeckung und G7 mit gemeinsamer Quelle | abgeschlossen |
 | `Research.Model.RecruitedContextualCover` | Kontextabhängige Wahl zweier Rekombinationen derselben Eingabe | abgeschlossen |
+| `Research.Model.RecruitedContinualCover` | Rekombination und Erwerb im selben laufenden System | abgeschlossen |
 | `Research.NERVALink` | die Anknüpfung an die vorhandene Bibliotheksverifikation | abgeschlossen |
 
 Kein Modul enthält `sorry` oder `admit`; es gibt keine zusätzlichen Axiome.

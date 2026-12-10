@@ -408,6 +408,8 @@ irredundanter Abdeckung.
 [LR-0040](investigations/LR-0040.md) weist nach, dass frühere
 Sinnesreize im selben gelernten Zustand zwischen verschiedenen
 Zerlegungen derselben Nutzquellen unterscheiden können.
+[LR-0041](investigations/LR-0041.md) verknüpft diesen Abruf
+mit dem Erwerb einer neuen Stütze im selben laufenden System.
 
 ## Meilenstein-Prädikate (SPEC §8)
 

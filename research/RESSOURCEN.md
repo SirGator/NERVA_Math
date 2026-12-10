@@ -21,6 +21,7 @@ beschreiben die Arbeitsaufteilung.
 | 10.12.2026, Beginn LR-0038 | 2 756 388 | 18 735 s | NERVA `83082f9`, NERVA_Math `1ea7ced`, NERVA_Modell `fa348c7` |
 | 10.12.2026, Beginn LR-0039 | 2 853 686 | 19 749 s | NERVA `731585b`, NERVA_Math `987aeb7`, NERVA_Modell `8417c98` |
 | 10.12.2026, Beginn LR-0040 | 2 945 880 | 20 620 s | NERVA `c2f785c`, NERVA_Math `fce5818`, NERVA_Modell `5454923` |
+| 10.12.2026, Beginn LR-0041 | 3 093 665 | 21 575 s | NERVA `23fcbd9`, NERVA_Math `c121a77`, NERVA_Modell `26a6423` |
 
 | Repository | Git-Bereich am Stichtag | Commits |
 | --- | --- | ---: |
@@ -430,3 +431,27 @@ Der abschließende Entwicklungsaufruf dauerte inklusive Build und
 Katalogisierung 29,87 s. Der Validierungsaufruf dauerte mit derselben
 Binärdatei 11,09 s. Das lokale Prüfarchiv liegt unter
 `NERVA_Modell/research/results/recruited_native_contextual_recombination_6bbbefe7ec9dda90/`.
+
+### Rekombination während des Erwerbs
+
+[LR-0041](investigations/LR-0041.md) verwendet Netze mit 22, 88 und
+352 Zellen. Die finalen Entwicklungs- und Validierungsraster haben
+je 18 native Läufe samt deterministischen Wiederholungen.
+Der Build `28dc5f3cf1ab64ce` reproduziert alle Entwicklungsresultate
+des Vorlaufs nach der Bereinigung offener Fenstertimer beim
+Einfrieren des Lernens.
+
+| Phase | Wallclock-Zeit | CPU-Zeit | Max. Prozess-RSS |
+| --- | ---: | ---: | ---: |
+| Cargo-Build des Vorlaufs | 22,98 s | 103,16 s | 1.161,82 MiB |
+| Nativer Runner, Vorlauf | 9,93 s | 9,70 s | 39,35 MiB |
+| Cargo-Build des abschließenden Rasters | 24,29 s | 110,46 s | 1.176,39 MiB |
+| Nativer Runner, Entwicklung | 15,74 s | 9,86 s | 39,02 MiB |
+| Nativer Runner, Validierung | 10,01 s | 9,80 s | 39,12 MiB |
+| Nativer Runner, Regression LR-0040 | 10,85 s | 10,64 s | 25,79 MiB |
+| Nativer Runner, Regression LR-0039 | 12,74 s | 12,55 s | 21,56 MiB |
+
+Der abschließende Entwicklungsaufruf dauerte inklusive Build und
+Katalogisierung 40,26 s. Die Validierung verwendete dieselbe
+Binärdatei und dauerte 10,22 s. Die Prüfdaten liegen lokal unter
+`NERVA_Modell/research/results/recruited_native_continual_recombination_28dc5f3cf1ab64ce/`.

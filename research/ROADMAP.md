@@ -117,6 +117,8 @@ voller Kontakte beim Wechsel und Rückwechsel der Kontextrelation.
 die eindeutige Rekombination gelernter Reize mit gemeinsamer Quelle.
 [LR-0040](investigations/LR-0040.md) prüft den früheren Sinnesreiz
 als Auswahlkriterium für mehrere Zerlegungen derselben Nutzquellen.
+[LR-0041](investigations/LR-0041.md) prüft den Erwerb eines zusätzlichen
+Teilreizes bei weiter aktivem Rekombinationsabruf.
 
 ---
 
@@ -252,6 +254,8 @@ Annahmen über die Umwelt.
   aus lokal erworbenen Stützen ab und bestätigt sie experimentell
   bis 352 Zellen. Die Reizfolge enthält je einen Präfix. Die Plastizität
   bleibt während des Abrufs eingefroren.
+  [LR-0041](investigations/LR-0041.md) erhält die freie Kapazität bei
+  breiteren Reizen und prüft lokalen Strukturaufbau bei laufendem Abruf.
 
 ### M2.4 Kopplung G4 ∧ G6
 
