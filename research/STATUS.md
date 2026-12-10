@@ -1,7 +1,7 @@
 # STATUS — Der aktuelle Forschungsstand
 
 Dieser Bericht dokumentiert die Grundlagenforschung bis `LR-0012` und die
-referenzgestützte Entwicklungsphase bis `LR-0033`. Der ursprüngliche
+referenzgestützte Entwicklungsphase bis `LR-0034`. Der ursprüngliche
 Rust-Abgleich bezieht sich auf `main/NERVA/` (Git-Stand `455a1e4`).
 Die neueren Versuchsberichte nennen die jeweils geprüften Versionen.
 
@@ -11,7 +11,7 @@ Die neueren Versuchsberichte nennen die jeweils geprüften Versionen.
 
 > **Zur Wissenskarte.** Dieses Dokument zählt Beweise. Die Frage *was davon
 > eine Erkenntnis ist* beantwortet [`KNOWLEDGE_MAP.md`](KNOWLEDGE_MAP.md):
-> dort sind die 282 Sätze des Forschungsbereichs auf 183 katalogisierte
+> dort sind die 288 Sätze des Forschungsbereichs auf 189 katalogisierte
 > Aussagen, 11 Forschungserkenntnisse und 9 Mechanismen verdichtet — die
 > 153 Hilfssätze sind darin gezählt, nicht einzeln geführt.
 
@@ -38,6 +38,7 @@ Die neueren Versuchsberichte nennen die jeweils geprüften Versionen.
 - [LR-0031](investigations/LR-0031.md) bestätigt im 256-Zellen-Netz den Erhalt aller 60 alten Zuordnungen über die 900-Sekunden-Pause und den anschließenden Erwerb dreier weiterer eindeutiger Ausgänge. Die durchgehend langsame Kontrollspur erreicht denselben Abruf. Bei spätem Einfrieren bleiben die alten Zuordnungen erhalten, und es entstehen null neue Pfade.
 - [LR-0032](investigations/LR-0032.md) misst bei den geprüften Folgen einen nativen Vorhersagespike 150 μs vor dem nächsten Reiz. Einfrieren und Blockieren der Übergangsafferenzen entfernen die Frühantwort bei erhaltenem Motorabruf.
 - [LR-0033](investigations/LR-0033.md) bestätigt im 40-Zellen-Netz alle sechs Vorhersagen vier Wiederholungen nach Umkehr und Rückwechsel. Bei deaktivierter Depression bleibt je Wechsel eine Vorhersage eindeutig. Alle sieben Reiz-Ausgangs-Zuordnungen bleiben in beiden Varianten erhalten.
+- [LR-0034](investigations/LR-0034.md) liefert einen konstruktiven G6-Zeugen für einen ungezeigten Teilreiz. Im 256-Zellen-Netz erhält die Poolabdeckung alle 756 zeitlich variierten Abfragen im Fenster und weist pro Seed 3.906 Abfragen mit untrainierten Paaren ab.
 - Der [räumliche CPU-Lasttest](RESSOURCEN.md#räumliche-cpu-netze-bis-300000-zellen) verarbeitet mit 300.000 Zellen und aktiver Strukturentwicklung in beiden optimierten Läufen 11.676.484 Ereignisse. Der Wechselversuch für gelernte Vorhersagen läuft in einer kleineren Topologie.
 
 ## 1. Bewiesene Eigenschaften
@@ -259,7 +260,7 @@ erwirbt die Reizzuordnung aus lokalen Ankünften auf anfangs stummen Pfaden.
 | ID | Thema | Zustand |
 |---|---|---|
 | `LR-0007` | stärkere Form von G1, Schwellenbindung | offen |
-| [`LR-0032`](investigations/LR-0032.md) | Erreichbarkeit G4/G6/G7 | Native Ein-Schritt-Vorhersage für feste gelernte Folgen geprüft. Allgemeines G4 und die gekoppelten Ziele G6 und G7 bleiben offen. |
+| [`LR-0032`](investigations/LR-0032.md), [`LR-0034`](investigations/LR-0034.md) | Erreichbarkeit G4/G6/G7 | Native Ein-Schritt-Vorhersage für geprüfte Folgen und konstruktiver G6-Zeuge im diskreten Modell. Kontextabhängige Vorhersage und G7 bleiben offen. |
 | — | strukturelle Dynamik | nicht begonnen |
 | [LR-0016](investigations/LR-0016.md) | Emergenz der Kanalzuordnung (P-12, `LR-0012` O-3) | für disjunkte Reizpaare im Minimalmodell bewiesen |
 

@@ -1475,6 +1475,54 @@ Jeder Eintrag nennt:
 
 *NERVA:* Gibt eine prüfbare hinreichende Bedingung für die Abschwächung veralteter Vorhersagen.
 
+**KM-228 · LAW · Fester Abstand zweier nativer Einzelantworten**
+
+> Zwei verschiedene Einzelzellantworten unterscheiden sich an genau zwei Koordinaten.
+
+*Lean:* `Research.RecruitedGeneralization.distinct_motor_distance` · *Geltung:* Binärer Motorvektor mit genau einer aktiven Zelle je Antwort. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G3 Assoziation, G6 Generalisierung · *Hängt ab von:* KM-188 · *Status:* bewiesen
+
+*NERVA:* Legt die absolute Hamming-Marge für den Generalisierungstest fest.
+
+**KM-229 · IMP · Stille liefert keine Generalisierungsmarge**
+
+> Ein vollständig stummer Motorvektor hat Abstand eins zu jeder Einzelzellantwort.
+
+*Lean:* `Research.RecruitedGeneralization.silence_motor_distance` · *Geltung:* Stummer binärer Vektor und native Einzelzellantwort. · *Annahmen:* — · *Ziele:* G3 Assoziation, G6 Generalisierung · *Hängt ab von:* KM-228 · *Status:* bewiesen
+
+*NERVA:* Schließt eine Gleichsetzung der stummen Ausgabe mit selektiver Generalisierung aus.
+
+**KM-230 · SUF · Ungezeigte Zeitabstände können den nativen Ausgang erhalten**
+
+> Ankünfte derselben zwei Quellen innerhalb des geschlossenen Beobachtungsfensters liefern denselben Ausgang wie der entsprechende diskrete Vollreiz.
+
+*Lean:* `Research.RecruitedGeneralization.within_window_motor_transfer` · *Geltung:* Diskreter Abgleich mit gegebenem Fensterstart und unverändertem Zustand. · *Annahmen:* — · *Ziele:* G3 Assoziation, G6 Generalisierung · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Begründet den Vergleich der zurückgehaltenen Zeitvarianten innerhalb des Fensters.
+
+**KM-231 · NEC · Ein beobachtetes Paar benötigt gemeinsame Stütze**
+
+> Eine positive Ankunftsmenge ohne beide Quellen kann die gemeinsame Beobachtung beider Quellen nicht abdecken.
+
+*Lean:* `Research.RecruitedGeneralization.reject_pair_without_joint_support` · *Geltung:* Endliche Mengen sichtbarer Quellen desselben Pools. · *Annahmen:* — · *Ziele:* G3 Assoziation, G6 Generalisierung · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Präzisiert die Abweisung einer neuen Kombination aus zwei im Pool sichtbaren Quellen.
+
+**KM-232 · SUF · Eine gestützte Einzelquelle erfüllt die Abdeckung**
+
+> Die Abdeckung einer beobachteten Einzelquelle bleibt erfüllt, wenn die Quelle positiv vertreten ist.
+
+*Lean:* `Research.RecruitedGeneralization.covered_singleton_accepted` · *Geltung:* Einzelne sichtbare Quelle und endliche positive Ankunftsmenge. · *Annahmen:* — · *Ziele:* G3 Assoziation, G6 Generalisierung · *Hängt ab von:* KM-231 · *Status:* bewiesen
+
+*NERVA:* Erhält die Möglichkeit des Teilreizabrufs bei der gemeinsamen Quellenabdeckung.
+
+**KM-233 · SUF · Formaler Generalisierungszeuge mit ungezeigtem Teilreiz**
+
+> Das diskrete rekrutierte Netz erfüllt G6 an einem festen nativen Ausgang mit Marge eins und ungezeigtem Teilreiz.
+
+*Lean:* `Research.RecruitedGeneralization.g6_unseen_partial_cue` · *Geltung:* Diskretes 4×8×4-Netz nach zwei disjunkten Paaren mit fester Zellpriorität und demselben erreichbaren Auswertungszustand. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G3 Assoziation, G6 Generalisierung · *Hängt ab von:* KM-161 · *Status:* bewiesen
+
+*NERVA:* Liefert einen konstruktiven Zeugen für die Existenz von Generalisierung bei lokal erlernten Gewichten.
+
 ### 5.5 Forschungserkenntnisse
 
 *Was ist möglich, was ist unmöglich, was ist notwendig?*

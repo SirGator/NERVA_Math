@@ -14,6 +14,7 @@ beschreiben die Arbeitsaufteilung.
 | 10.12.2026, Zwischenstand LR-0031 | 1 478 240 | 11 547 s | NERVA `fc9a6b1`, NERVA_Math `a73efbb`, NERVA_Modell `3aad267` |
 | 10.12.2026, Beginn LR-0032 | 1 593 968 | 12 105 s | NERVA `fc9a6b1`, NERVA_Math `ba0a351`, NERVA_Modell `7587ea7` |
 | 10.12.2026, Beginn LR-0033 | 1 690 852 | 12 890 s | NERVA `fc9a6b1`, NERVA_Math `ec14917`, NERVA_Modell `6c2ac65` |
+| 10.12.2026, Beginn LR-0034 | 1 871 494 | 14 748 s | NERVA `246e640`, NERVA_Math `9469e00`, NERVA_Modell `d336075` |
 
 | Repository | Git-Bereich am Stichtag | Commits |
 | --- | --- | ---: |
@@ -215,3 +216,30 @@ Vergleichstraces.
 cargo build --locked --offline --release --features development --example self_organisation_profile
 /usr/bin/time -v target/release/examples/self_organisation_profile --case 300000 42 developing
 ```
+
+### Zeitliche Generalisierung und Abweisung untrainierter Paare
+
+Die Vorläufe mit Build `fdadd3e0d463db0d` und
+`d51897b09e36bf88` zeigen die Ausgangsbasis und die
+Entwicklung der Abfragekontrollen. Der abschließende Build
+`952c69d3ee3079b9` umfasst 30 Entwicklungs- und
+30 Validierungsläufe mit deterministischen Wiederholungen.
+[Versuchsbericht LR-0034](investigations/LR-0034.md)
+
+| Phase | Wallclock-Zeit | CPU-Zeit | Max. Prozess-RSS |
+| --- | ---: | ---: | ---: |
+| Cargo-Build des ersten Rasters | 19,85 s | 89,13 s | 1.087,98 MiB |
+| Nativer Runner, erstes Raster mit 18 Läufen | 12,69 s | 11,75 s | 36,91 MiB |
+| Cargo-Build für Poolabdeckung | 21,72 s | 99,85 s | 1.075,18 MiB |
+| Nativer Runner, Abdeckung während der Entwicklung | 23,78 s | 22,16 s | 58,05 MiB |
+| Cargo-Build der abschließenden Auswertung | 17,50 s | 65,38 s | 1.128,43 MiB |
+| Nativer Runner, abschließende Entwicklung | 24,25 s | 22,60 s | 57,94 MiB |
+| Nativer Runner, Validierung | 24,14 s | 22,52 s | 58,22 MiB |
+| Nativer Runner, 40 Cold-Vergleichsläufe | 22,26 s | 20,68 s | 19,88 MiB |
+| Nativer Runner, 20 Vergleichsläufe Vorhersageanpassung | 1,28 s | 1,04 s | 19,69 MiB |
+
+Die beiden abschließenden Aufrufe dauerten insgesamt
+41,95 Sekunden für die Entwicklung und 24,36 Sekunden für
+die Validierung. Die Validierung verwendete den Build des
+Entwicklungsaufrufs. Die Messdateien und Rohdaten liegen
+unter `NERVA_Modell/research/results/recruited_native_generalization_952c69d3ee3079b9/`.

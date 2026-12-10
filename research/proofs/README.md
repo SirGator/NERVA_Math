@@ -71,6 +71,7 @@ nachgerechnet.
 | `Research.Model.RecruitedLateLearning` | Selektivität über getrennte Lernphasen und Ausgangskapazität ohne Wiederverwendung früherer Zuordnungen | `LR-0031` |
 | `Research.Model.RecruitedForecast` | Leitungslatenz, Vorlauf und lokales Paarfenster bei nativer Vorhersage | `LR-0032` |
 | `Research.Model.RecruitedForecastAdaptation` | Strikte lokale Bestätigung und geometrische Schranke bei wiederholter Depression | `LR-0033` |
+| `Research.Model.RecruitedGeneralization` | Native Hamming-Marge, Abdeckung im Pool und konstruktiver G6-Teilreizzeuge | `LR-0034` |
 
 ## Satzregister
 

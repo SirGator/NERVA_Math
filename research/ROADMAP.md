@@ -99,6 +99,9 @@ auf gelernte Folgen und beweist die Zeitgrenzen der verzögerten
 Übergangsafferenzen.
 [LR-0033](investigations/LR-0033.md) prüft lokale Anpassung
 an einen Wechsel der Folge und den anschließenden Rückwechsel.
+[LR-0034](investigations/LR-0034.md) prüft zuvor unbekannte
+Zeit- und Teilreizvarianten und die Abweisung untrainierter
+Sensorpaare durch Abdeckung im Zellpool.
 
 ---
 
@@ -198,6 +201,12 @@ an einen Wechsel der Folge und den anschließenden Rückwechsel.
   offen und *wichtiger* als die Existenz selbst.
 
 ### M2.2 Erreichbarkeit G6 (Generalisierung)
+
+Der [diskrete G6-Zeuge und die native Prüfung in LR-0034](investigations/LR-0034.md)
+binden die Trennung an feste Margen. Ungezeigte Teilreize
+belegen den Existenzfall. Stabilität über weitere Reizfamilien
+und Generalisierung auf mehrdeutige Teilreize benötigen andere
+Annahmen über die Umwelt.
 
 * **Bezug:** G6
 * **Abhängigkeiten:** M1.1 (Schwellen! ohne absolute Mindestdistanz ist G6

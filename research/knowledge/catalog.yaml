@@ -34,12 +34,12 @@
 
 meta:
   version: 1
-  theorem_total: 405          # 123 (Bibliothek) + 282 (Forschungsbereich)
-  research_theorems: 282
+  theorem_total: 411          # 123 (Bibliothek) + 288 (Forschungsbereich)
+  research_theorems: 288
   library_theorems: 123
   findings: 11
   note: >-
-    Von den 282 Sätzen des Forschungsbereichs sind 129 in der Wissenskarte
+    Von den 288 Sätzen des Forschungsbereichs sind 135 in der Wissenskarte
     katalogisiert. Die übrigen 153 werden als Hilfssätze (LEM) gezählt.
     Die Karte enthält 11 dokumentierte Forschungserkenntnisse (F-1 bis F-11)
     und 9 offene Mechanismen.
@@ -159,6 +159,10 @@ lemma_accounting:
   - module: "Research.Model.RecruitedForecastAdaptation"
     theorems: 5
     cited: 5
+    helper: 0
+  - module: "Research.Model.RecruitedGeneralization"
+    theorems: 6
+    cited: 6
     helper: 0
   - module: "Research.NERVALink"
     theorems: 8
@@ -2852,4 +2856,82 @@ entries:
     goals: [G4, G5]
     depends_on: [KM-226]
     nerva: "Gibt eine prüfbare hinreichende Bedingung für die Abschwächung veralteter Vorhersagen."
+    status: proved
+
+  - id: KM-228
+    level: 4
+    category: LAW
+    title: "Fester Abstand zweier nativer Einzelantworten"
+    claim: "Zwei verschiedene Einzelzellantworten unterscheiden sich an genau zwei Koordinaten."
+    lean: "Research.RecruitedGeneralization.distinct_motor_distance"
+    scope: "Binärer Motorvektor mit genau einer aktiven Zelle je Antwort."
+    assumptions: []
+    goals: [G1, G3, G6]
+    depends_on: [KM-188]
+    nerva: "Legt die absolute Hamming-Marge für den Generalisierungstest fest."
+    status: proved
+
+  - id: KM-229
+    level: 4
+    category: IMP
+    title: "Stille liefert keine Generalisierungsmarge"
+    claim: "Ein vollständig stummer Motorvektor hat Abstand eins zu jeder Einzelzellantwort."
+    lean: "Research.RecruitedGeneralization.silence_motor_distance"
+    scope: "Stummer binärer Vektor und native Einzelzellantwort."
+    assumptions: []
+    goals: [G3, G6]
+    depends_on: [KM-228]
+    nerva: "Schließt eine Gleichsetzung der stummen Ausgabe mit selektiver Generalisierung aus."
+    status: proved
+
+  - id: KM-230
+    level: 4
+    category: SUF
+    title: "Ungezeigte Zeitabstände können den nativen Ausgang erhalten"
+    claim: "Ankünfte derselben zwei Quellen innerhalb des geschlossenen Beobachtungsfensters liefern denselben Ausgang wie der entsprechende diskrete Vollreiz."
+    lean: "Research.RecruitedGeneralization.within_window_motor_transfer"
+    scope: "Diskreter Abgleich mit gegebenem Fensterstart und unverändertem Zustand."
+    assumptions: []
+    goals: [G3, G6]
+    depends_on: []
+    nerva: "Begründet den Vergleich der zurückgehaltenen Zeitvarianten innerhalb des Fensters."
+    status: proved
+
+  - id: KM-231
+    level: 4
+    category: NEC
+    title: "Ein beobachtetes Paar benötigt gemeinsame Stütze"
+    claim: "Eine positive Ankunftsmenge ohne beide Quellen kann die gemeinsame Beobachtung beider Quellen nicht abdecken."
+    lean: "Research.RecruitedGeneralization.reject_pair_without_joint_support"
+    scope: "Endliche Mengen sichtbarer Quellen desselben Pools."
+    assumptions: []
+    goals: [G3, G6]
+    depends_on: []
+    nerva: "Präzisiert die Abweisung einer neuen Kombination aus zwei im Pool sichtbaren Quellen."
+    status: proved
+
+  - id: KM-232
+    level: 4
+    category: SUF
+    title: "Eine gestützte Einzelquelle erfüllt die Abdeckung"
+    claim: "Die Abdeckung einer beobachteten Einzelquelle bleibt erfüllt, wenn die Quelle positiv vertreten ist."
+    lean: "Research.RecruitedGeneralization.covered_singleton_accepted"
+    scope: "Einzelne sichtbare Quelle und endliche positive Ankunftsmenge."
+    assumptions: []
+    goals: [G3, G6]
+    depends_on: [KM-231]
+    nerva: "Erhält die Möglichkeit des Teilreizabrufs bei der gemeinsamen Quellenabdeckung."
+    status: proved
+
+  - id: KM-233
+    level: 4
+    category: SUF
+    title: "Formaler Generalisierungszeuge mit ungezeigtem Teilreiz"
+    claim: "Das diskrete rekrutierte Netz erfüllt G6 an einem festen nativen Ausgang mit Marge eins und ungezeigtem Teilreiz."
+    lean: "Research.RecruitedGeneralization.g6_unseen_partial_cue"
+    scope: "Diskretes 4×8×4-Netz nach zwei disjunkten Paaren mit fester Zellpriorität und demselben erreichbaren Auswertungszustand."
+    assumptions: []
+    goals: [G1, G3, G6]
+    depends_on: [KM-161]
+    nerva: "Liefert einen konstruktiven Zeugen für die Existenz von Generalisierung bei lokal erlernten Gewichten."
     status: proved
