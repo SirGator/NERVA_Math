@@ -123,6 +123,8 @@ Teilreizes bei weiter aktivem Rekombinationsabruf.
 Austausch einer Quelle bei vollständiger Belegung.
 [LR-0043](investigations/LR-0043.md) repliziert diese lokalen
 Schaltkreise bis 306.000 CPU-Zellen und prüft die Sammelstornierung.
+[LR-0044](investigations/LR-0044.md) lernt Relaisverzögerungen
+aus den Nutzreizen und zeigt eine Doppelbindung bei weiter aktiver Formation.
 
 ---
 

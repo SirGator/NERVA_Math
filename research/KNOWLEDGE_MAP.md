@@ -26,7 +26,7 @@ Diese Karte trennt deshalb streng:
 
 | Frage | Beantwortet durch |
 |---|---|
-| **Was wissen wir?** | §5 — alle 244 katalogisierten Aussagen mit Geltungsbereich |
+| **Was wissen wir?** | §5 — alle 250 katalogisierten Aussagen mit Geltungsbereich |
 | **Woher wissen wir es?** | §5 (*Lean:*-Feld) — jeder Eintrag nennt den bewiesenen Satz |
 | **Unter welchen Bedingungen gilt es?** | §5 (*Geltung:*- und *Annahmen:*-Feld) |
 | **Was folgt daraus?** | §6 — die Abhängigkeitsketten von Definition zu Mechanismus |
@@ -57,11 +57,11 @@ eine eigene Frage und stützt sich auf die darunterliegende.
 | 1 | **Mathematische Grundlagen** | Was ist ein System, ein Zustand, ein Übergang, eine lokale Regel? | `Research.Framework` | 9 |
 | 2 | **Funktionale Sollzustände** | Was bedeutet Gedächtnis, Lernen, Vorhersage, Generalisierung? | `Research.Goals` | 18 |
 | 3 | **Allgemeine Systemgesetze** | Welche Eigenschaften folgen unabhängig von einer konkreten Implementierung? | `Research.Necessary`, `Research.Dependencies`, `Research.Counterexamples` | 23 |
-| 4 | **Mathematische Systemmodelle** | Wie verhalten sich konkrete Kombinationen von Regeln? | `Research.Model.*` | 168 |
+| 4 | **Mathematische Systemmodelle** | Wie verhalten sich konkrete Kombinationen von Regeln? | `Research.Model.*` | 174 |
 | 5 | **Forschungserkenntnisse** | Was ist möglich, was ist unmöglich, was ist notwendig? | — (dokumentarisch) | 11 |
 | 6 | **Neue Mechanismen** | Was müssen wir entwickeln, damit das System seine Ziele erreicht? | — (dokumentarisch) | 15 |
 
-**Summe: 244 Einträge.**
+**Summe: 250 Einträge.**
 
 Die Ebenen 5 und 6 haben bewusst kein eigenes Lean-Modul: sie sind Verdichtungen
 der Ebenen 1–4 zu benannten, referenzierbaren Aussagen. Ebene 5 verdichtet zu
@@ -83,12 +83,12 @@ und umgekehrt das, was eine neue Implementation erfüllen *muss*.
 Die Zahlen des Forschungsbereichs dürfen nicht miteinander verwechselt werden:
 
 ```text
- 464  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
+ 470  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
       ├── 123  in der Bibliotheksverifikation (NERVA/)
-      └── 341  im Forschungsbereich (research/lean/)
-              ├── 188  in der Wissenskarte zitierte Lean-Sätze
+      └── 347  im Forschungsbereich (research/lean/)
+              ├── 194  in der Wissenskarte zitierte Lean-Sätze
               └── 153  Hilfssätze (LEM)
- 244  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
+ 250  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
   11  Forschungserkenntnisse (F-1 … F-11)
   11  Mechanismen (M-1 … M-11)
 ```
@@ -140,7 +140,8 @@ Lean-Quellen und gleicht sie mit dem Katalog ab.
 | `Research.Model.RecruitedContinualCover` | 5 | 5 | 0 |
 | `Research.Model.RecruitedSaturatedCover` | 6 | 6 | 0 |
 | `Research.Model.RecruitedPoolScaling` | 6 | 6 | 0 |
-| **Summe** | **341** | **188** | **153** |
+| `Research.Model.RecruitedLearnedRelay` | 6 | 6 | 0 |
+| **Summe** | **347** | **194** | **153** |
 
 ---
 
@@ -181,7 +182,7 @@ Damit die Karte keine neuen trivialen Aussagen aufnimmt, gilt je Kategorie:
 
 ## 5 Die Einträge Ebene für Ebene
 
-Die folgenden Abschnitte listen alle 244 Einträge. Die Reihenfolge innerhalb einer
+Die folgenden Abschnitte listen alle 250 Einträge. Die Reihenfolge innerhalb einer
 Ebene ist thematisch, nicht alphabetisch; die Ebene selbst ist die
 Gliederung, weil sie den Erkenntnisstand von unten nach oben abbildet.
 
@@ -1972,6 +1973,54 @@ Jeder Eintrag nennt:
 *Lean:* `Research.RecruitedPoolScaling.equal_local_streams_give_equal_state` · *Geltung:* Unabhängige Poolzustände mit identischen lokalen Ereignisfolgen und demselben Anfangszustand. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G7 Rekombination · *Hängt ab von:* KM-287 · *Status:* bewiesen
 
 *NERVA:* Schränkt die Geltung der Parallelisierung auf unabhängig verarbeitete Ereignisse ein.
+
+**KM-289 · SUF · Ein getrenntes Raster bestimmt eine passende Verzögerung**
+
+> Eine Beobachtung im Bestätigungsfenster identifiziert die passende Verzögerung eindeutig, wenn die Rasterabstände hinreichend groß sind.
+
+*Lean:* `Research.RecruitedLearnedRelay.separated_grid_identifies_arrival` · *Geltung:* Ganzzahlige Zeitstempel, endliches Laufzeitraster und strikt begrenztes Bestätigungsfenster. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G7 Rekombination · *Hängt ab von:* KM-268 · *Status:* bewiesen
+
+*NERVA:* Verbindet lokale Beobachtungen mit dem Erwerb genau einer Laufzeit für den Kontexthinweis.
+
+**KM-290 · LAW · Ein vorzeitiger Nutzreiz bestätigt keinen Querpfad**
+
+> Liegt die Beobachtung zu früh und sind die Rasterzeiten ausreichend getrennt, bestätigt sie keinen Laufzeitkandidaten.
+
+*Lean:* `Research.RecruitedLearnedRelay.earlier_payload_cannot_form_cross_route` · *Geltung:* Früher sekundärer Nutzreiz vor der passenden virtuellen Ankunft. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G7 Rekombination · *Hängt ab von:* KM-289 · *Status:* bewiesen
+
+*NERVA:* Erklärt die getrennte Bindung der beiden Relais anhand der Reihenfolge der Nutzspikes.
+
+**KM-291 · NEC · Ein gerade vorhandener Nutzreiz ist kein früherer Hinweis**
+
+> Liegt die mögliche Laufzeit über dem verstrichenen Abstand, landet der Kandidat nicht vor der beobachteten Afferenz.
+
+*Lean:* `Research.RecruitedLearnedRelay.recent_payload_cannot_supply_long_route` · *Geltung:* Kandidat aus dem aktuellen Nutzreiz außerhalb der kausalen Bestätigungsspanne. · *Annahmen:* — · *Ziele:* G4 Vorhersage · *Hängt ab von:* KM-289 · *Status:* bewiesen
+
+*NERVA:* Schließt die aktuellen Nutzsensoren als lange Präfixafferenzen im Prüfprotokoll aus.
+
+**KM-292 · LAW · Ein gemeinsames Zeitfenster kann zwei Relais bestätigen**
+
+> Liegen zwei Beobachtungen strikt im passenden Fenster, kann dieselbe Laufzeit an beiden Relais bestätigt werden.
+
+*Lean:* `Research.RecruitedLearnedRelay.shared_window_can_confirm_two_relays` · *Geltung:* Zwei lokale Bestätigungsstellen und ein gemeinsamer früherer Quellspike. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G7 Rekombination · *Hängt ab von:* KM-289 · *Status:* bewiesen
+
+*NERVA:* Erklärt, wie bei laufender Formation ein Querpfad für einen kombinierten Abruf entsteht.
+
+**KM-293 · SUF · Zwei Bestätigungen können die Relaisschwelle erreichen**
+
+> Ausgehend von null ist ein einzelner Anstieg unterschwellig und zwei Anstiege überschreiten die Schwelle oder erreichen sie, wenn die Kappung mindestens an der Schwelle liegt.
+
+*Lean:* `Research.RecruitedLearnedRelay.two_confirmations_can_cross_threshold` · *Geltung:* Zwei aufeinanderfolgende Gewichtserhöhungen einer zuvor stillen Leitung ohne Abnahme. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G7 Rekombination · *Hängt ab von:* KM-289 · *Status:* bewiesen
+
+*NERVA:* Trennt die erste strukturelle Anlage von der späteren Fähigkeit, selbst einen Relaisspike auszulösen.
+
+**KM-294 · SUF · Das Versuchsraster trennt passendes und verschobenes Timing**
+
+> Jeder der vier Versuchsabstände führt genau zur passenden Laufzeit. Früher Nutzspike und verschobenes Raster lassen die Kandidatenmenge leer.
+
+*Lean:* `Research.RecruitedLearnedRelay.protocol_grid_and_controls` · *Geltung:* Vier Laufzeiten sowie zwei zeitliche Negativkontrollen aus LR-0044. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G7 Rekombination · *Hängt ab von:* KM-289, KM-290 · *Status:* bewiesen
+
+*NERVA:* Bindet die nativen Kontrollbedingungen an die strikte lokale Bestätigungsregel.
 
 ### 5.5 Forschungserkenntnisse
 

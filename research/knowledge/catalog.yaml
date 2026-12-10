@@ -34,12 +34,12 @@
 
 meta:
   version: 1
-  theorem_total: 464          # 123 (Bibliothek) + 341 (Forschungsbereich)
-  research_theorems: 341
+  theorem_total: 470          # 123 (Bibliothek) + 347 (Forschungsbereich)
+  research_theorems: 347
   library_theorems: 123
   findings: 11
   note: >-
-    Von den 341 Sätzen des Forschungsbereichs sind 188 in der Wissenskarte
+    Von den 347 Sätzen des Forschungsbereichs sind 194 in der Wissenskarte
     katalogisiert. Die übrigen 153 werden als Hilfssätze (LEM) gezählt.
     Die Karte enthält 11 dokumentierte Forschungserkenntnisse (F-1 bis F-11)
     und 11 Mechanismen.
@@ -197,6 +197,10 @@ lemma_accounting:
     cited: 6
     helper: 0
   - module: "Research.Model.RecruitedPoolScaling"
+    theorems: 6
+    cited: 6
+    helper: 0
+  - module: "Research.Model.RecruitedLearnedRelay"
     theorems: 6
     cited: 6
     helper: 0
@@ -3687,4 +3691,82 @@ entries:
     goals: [G5, G7]
     depends_on: [KM-287]
     nerva: "Schränkt die Geltung der Parallelisierung auf unabhängig verarbeitete Ereignisse ein."
+    status: proved
+
+  - id: KM-289
+    level: 4
+    category: SUF
+    title: "Ein getrenntes Raster bestimmt eine passende Verzögerung"
+    claim: "Eine Beobachtung im Bestätigungsfenster identifiziert die passende Verzögerung eindeutig, wenn die Rasterabstände hinreichend groß sind."
+    lean: "Research.RecruitedLearnedRelay.separated_grid_identifies_arrival"
+    scope: "Ganzzahlige Zeitstempel, endliches Laufzeitraster und strikt begrenztes Bestätigungsfenster."
+    assumptions: []
+    goals: [G4, G7]
+    depends_on: [KM-268]
+    nerva: "Verbindet lokale Beobachtungen mit dem Erwerb genau einer Laufzeit für den Kontexthinweis."
+    status: proved
+
+  - id: KM-290
+    level: 4
+    category: LAW
+    title: "Ein vorzeitiger Nutzreiz bestätigt keinen Querpfad"
+    claim: "Liegt die Beobachtung zu früh und sind die Rasterzeiten ausreichend getrennt, bestätigt sie keinen Laufzeitkandidaten."
+    lean: "Research.RecruitedLearnedRelay.earlier_payload_cannot_form_cross_route"
+    scope: "Früher sekundärer Nutzreiz vor der passenden virtuellen Ankunft."
+    assumptions: []
+    goals: [G4, G7]
+    depends_on: [KM-289]
+    nerva: "Erklärt die getrennte Bindung der beiden Relais anhand der Reihenfolge der Nutzspikes."
+    status: proved
+
+  - id: KM-291
+    level: 4
+    category: NEC
+    title: "Ein gerade vorhandener Nutzreiz ist kein früherer Hinweis"
+    claim: "Liegt die mögliche Laufzeit über dem verstrichenen Abstand, landet der Kandidat nicht vor der beobachteten Afferenz."
+    lean: "Research.RecruitedLearnedRelay.recent_payload_cannot_supply_long_route"
+    scope: "Kandidat aus dem aktuellen Nutzreiz außerhalb der kausalen Bestätigungsspanne."
+    assumptions: []
+    goals: [G4]
+    depends_on: [KM-289]
+    nerva: "Schließt die aktuellen Nutzsensoren als lange Präfixafferenzen im Prüfprotokoll aus."
+    status: proved
+
+  - id: KM-292
+    level: 4
+    category: LAW
+    title: "Ein gemeinsames Zeitfenster kann zwei Relais bestätigen"
+    claim: "Liegen zwei Beobachtungen strikt im passenden Fenster, kann dieselbe Laufzeit an beiden Relais bestätigt werden."
+    lean: "Research.RecruitedLearnedRelay.shared_window_can_confirm_two_relays"
+    scope: "Zwei lokale Bestätigungsstellen und ein gemeinsamer früherer Quellspike."
+    assumptions: []
+    goals: [G5, G7]
+    depends_on: [KM-289]
+    nerva: "Erklärt, wie bei laufender Formation ein Querpfad für einen kombinierten Abruf entsteht."
+    status: proved
+
+  - id: KM-293
+    level: 4
+    category: SUF
+    title: "Zwei Bestätigungen können die Relaisschwelle erreichen"
+    claim: "Ausgehend von null ist ein einzelner Anstieg unterschwellig und zwei Anstiege überschreiten die Schwelle oder erreichen sie, wenn die Kappung mindestens an der Schwelle liegt."
+    lean: "Research.RecruitedLearnedRelay.two_confirmations_can_cross_threshold"
+    scope: "Zwei aufeinanderfolgende Gewichtserhöhungen einer zuvor stillen Leitung ohne Abnahme."
+    assumptions: []
+    goals: [G4, G7]
+    depends_on: [KM-289]
+    nerva: "Trennt die erste strukturelle Anlage von der späteren Fähigkeit, selbst einen Relaisspike auszulösen."
+    status: proved
+
+  - id: KM-294
+    level: 4
+    category: SUF
+    title: "Das Versuchsraster trennt passendes und verschobenes Timing"
+    claim: "Jeder der vier Versuchsabstände führt genau zur passenden Laufzeit. Früher Nutzspike und verschobenes Raster lassen die Kandidatenmenge leer."
+    lean: "Research.RecruitedLearnedRelay.protocol_grid_and_controls"
+    scope: "Vier Laufzeiten sowie zwei zeitliche Negativkontrollen aus LR-0044."
+    assumptions: []
+    goals: [G4, G7]
+    depends_on: [KM-289, KM-290]
+    nerva: "Bindet die nativen Kontrollbedingungen an die strikte lokale Bestätigungsregel."
     status: proved

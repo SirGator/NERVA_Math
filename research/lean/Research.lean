@@ -60,5 +60,6 @@ import Research.Model.RecruitedContextualCover
 import Research.Model.RecruitedContinualCover
 import Research.Model.RecruitedSaturatedCover
 import Research.Model.RecruitedPoolScaling
+import Research.Model.RecruitedLearnedRelay
 import Research.Model.SoftLanding
 import Research.NERVALink

@@ -24,6 +24,7 @@ beschreiben die Arbeitsaufteilung.
 | 10.12.2026, Beginn LR-0041 | 3 093 665 | 21 575 s | NERVA `23fcbd9`, NERVA_Math `c121a77`, NERVA_Modell `26a6423` |
 | 10.12.2026, Beginn LR-0042 | 3 195 912 | 22 397 s | NERVA `d43c86c`, NERVA_Math `c11c7a0`, NERVA_Modell `c7c9bf5` |
 | 10.12.2026, Beginn LR-0043 | 3 281 378 | 23 105 s | NERVA `94edd79`, NERVA_Math `ff7d177`, NERVA_Modell `c0aecb5` |
+| 10.12.2026, Beginn LR-0044 | 3 360 121 | 23 873 s | NERVA `8eeb445`, NERVA_Math `206e4f5`, NERVA_Modell `41602e3` |
 
 | Repository | Git-Bereich am Stichtag | Commits |
 | --- | --- | ---: |
@@ -506,3 +507,30 @@ Messphasen überein. Die Dateien unter
 `NERVA_Modell/research/results/coincident_replacement_scale_lr0043/`
 enthalten zusätzlich die Hardwareangaben, exakten
 CPU-Messungen und Binärhashes.
+
+### Gelernte Relaislaufzeiten
+
+[LR-0044](investigations/LR-0044.md) prüft 22, 88 und
+352 physische Zellen. Der Vorlauf `2e8edb3d1c34653b`
+erfasst den Erwerb und eingefrorenen Abruf.
+Der finale Build `a5109ee70b2c96b6` wiederholt
+diese Resultate und prüft zusätzlich die Querpfade
+bei weiter aktiver Formation. Jedes Raster
+umfasst 18 native Läufe samt Wiederholungen.
+
+| Phase | Wallclock-Zeit | CPU-Zeit | Max. Prozess-RSS |
+| --- | ---: | ---: | ---: |
+| Cargo-Release-Build Vorlauf | 19,90 s | 78,98 s | 1.208,22 MiB |
+| Nativer Runner, Vorlauf Entwicklung | 8,41 s | 8,19 s | 21,33 MiB |
+| Nativer Runner, Vorlauf Validierung | 8,71 s | 8,48 s | 21,25 MiB |
+| Cargo-Release-Build mit Aktivtest | 19,78 s | 75,92 s | 1.176,36 MiB |
+| Nativer Runner, Entwicklung | 8,96 s | 8,72 s | 22,07 MiB |
+| Nativer Runner, Validierung | 8,83 s | 8,63 s | 22,01 MiB |
+| Nativer Runner, Regression LR-0040 | 10,75 s | 10,52 s | 26,27 MiB |
+| Nativer Runner, Regression LR-0038 | 16,43 s | 16,20 s | 19,88 MiB |
+
+Der abschließende Entwicklungsaufruf dauerte inklusive
+Build und Katalogisierung 28,92 s. Die Validierung
+verwendete dieselbe Binärdatei und dauerte 9,02 s.
+Die Prüfdaten liegen lokal unter
+`NERVA_Modell/research/results/recruited_native_learned_relay_recombination_a5109ee70b2c96b6/`.

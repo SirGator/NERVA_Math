@@ -52,6 +52,7 @@ enthalten die formalen Aussagen und Beweise.
 | [`LR-0041`](LR-0041.md) | Rekombination bei laufender Plastizität | G5, G7 | `Research.Model.RecruitedContinualCover` | Fensterabschluss und Erhalt formalisiert, Erwerb und gleichzeitiger Abruf bis 352 Zellen. |
 | [`LR-0042`](LR-0042.md) | Selektives Umlernen bei vollem Pool | G5, G7 | `Research.Model.RecruitedSaturatedCover` | Reversibler Kontaktwechsel bei vollständiger Belegung und unveränderter Rekombination bis 368 Zellen. |
 | [`LR-0043`](LR-0043.md) | Simultane lokale Kontaktwechsel | G5, G7 | `Research.Model.RecruitedPoolScaling` | Äquivalenz der Sammelstornierung und CPU-Nachweis bis 306.000 Zellen. |
+| [`LR-0044`](LR-0044.md) | Gelernte Relaislaufzeiten | G4, G5, G7 | `Research.Model.RecruitedLearnedRelay` | Erwerb aus Nutzreizen und kausal geprüfte Doppelbindung bis 352 Zellen. |
 
 ## Vorlage
 

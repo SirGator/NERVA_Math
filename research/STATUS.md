@@ -1,7 +1,7 @@
 # STATUS — Der aktuelle Forschungsstand
 
 Dieser Bericht dokumentiert die Grundlagenforschung bis `LR-0012` und die
-referenzgestützte Entwicklungsphase bis `LR-0043`. Der ursprüngliche
+referenzgestützte Entwicklungsphase bis `LR-0044`. Der ursprüngliche
 Rust-Abgleich bezieht sich auf `main/NERVA/` (Git-Stand `455a1e4`).
 Die neueren Versuchsberichte nennen die jeweils geprüften Versionen.
 
@@ -48,6 +48,7 @@ Die neueren Versuchsberichte nennen die jeweils geprüften Versionen.
 - [LR-0041](investigations/LR-0041.md) verbindet Abruf und Erwerb im laufenden Netz. Bei 352 Zellen bleiben 48 alte Pfade erhalten, 16 neue entstehen und alle 240 A-Abrufe pro Validierungsseed gelingen.
 - [LR-0042](investigations/LR-0042.md) erhält die 64 belegten Verarbeitungs- und Motorplätze pro Pool. Bei 368 Zellen gelingen pro Validierungsseed 16 Wechsel und 16 Rückwechsel, 48 Pfade bleiben unverändert.
 - [LR-0043](investigations/LR-0043.md) prüft 306.000 CPU-Zellen in 18.000 unabhängigen Schaltkreisen. Wechsel und Rückwechsel gelingen pro Seed in allen Schaltkreisen bei 486.000 korrekten Abfragen.
+- [LR-0044](investigations/LR-0044.md) erwirbt bei 352 Zellen 32 Relaisverzögerungen aus den Nutzreizen. Bei wiederholtem Abruf mit aktiver Formation entsteht je Motiv ein kausal bestätigter Querpfad.
 - Der [räumliche CPU-Lasttest](RESSOURCEN.md#räumliche-cpu-netze-bis-300000-zellen) verarbeitet mit 300.000 Zellen und aktiver Strukturentwicklung in beiden optimierten Läufen 11.676.484 Ereignisse. Der Wechselversuch für gelernte Vorhersagen läuft in einer kleineren Topologie.
 
 ## 1. Bewiesene Eigenschaften
@@ -207,7 +208,7 @@ Widerlegt heißt: es existiert ein formalisiertes Gegenbeispiel.
 | P-3 | `Selectivity` ohne die `sep`-Klauseln — reicht der Kreuzrede-Ausschluss? | G3 | `LR-0006` |
 | P-4 | Kontextabhängige Vorhersage bei längeren Folgen und mehreren aufeinanderfolgenden Kontextwechseln | G4 | [LR-0038](investigations/LR-0038.md) |
 | P-5 | G6 für mehrdeutige Teilreize mit unterscheidbarem Kontext | G6 | [LR-0034](investigations/LR-0034.md) |
-| P-6 | Kontextabhängige Wahl bei längeren Präfixen und Austausch mehrerer Quellen in vollen Pools | G5, G7 | [LR-0042](investigations/LR-0042.md) |
+| P-6 | Doppelte Relaisbindung bei laufendem Abruf, längere Präfixe und Austausch mehrerer Quellen | G5, G7 | [LR-0044](investigations/LR-0044.md), [LR-0042](investigations/LR-0042.md) |
 | P-7 | Kopplung G4 ∧ G6 bei neuen Reizfamilien und flexiblen Abständen | G4, G6 | [LR-0036](investigations/LR-0036.md) |
 | P-8 | Konvergenz statt nur Stabilität: strebt das System unter wiederholter Reizung einen Fixpunkt an? | G0 | `ROADMAP.md` M1 |
 | P-9 | Strukturelle Anpassung (R7) formal abbilden: Kanalentstehung/-entfernung | alle | `ROADMAP.md` M3 |
