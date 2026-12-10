@@ -49,5 +49,6 @@ import Research.Model.RecruitedDevelopmentBatch
 import Research.Model.RecruitedConsolidation
 import Research.Model.RecruitedLateLearning
 import Research.Model.RecruitedForecast
+import Research.Model.RecruitedForecastAdaptation
 import Research.Model.SoftLanding
 import Research.NERVALink

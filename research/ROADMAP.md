@@ -97,6 +97,8 @@ der Wiederverwendung früherer Zuordnungen.
 [LR-0032](investigations/LR-0032.md) prüft vorauseilende Spike-Antworten
 auf gelernte Folgen und beweist die Zeitgrenzen der verzögerten
 Übergangsafferenzen.
+[LR-0033](investigations/LR-0033.md) prüft lokale Anpassung
+an einen Wechsel der Folge und den anschließenden Rückwechsel.
 
 ---
 

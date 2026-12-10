@@ -1435,6 +1435,46 @@ Jeder Eintrag nennt:
 
 *NERVA:* Legt die geprüfte Zeitkonfiguration als explizites Lean-Beispiel fest.
 
+**KM-223 · NEC · Bestätigung verlangt einen späteren Zeitstempel**
+
+> Eine zum selben Zeitstempel eintreffende Beobachtung bestätigt die Kandidatenankunft nicht.
+
+*Lean:* `Research.RecruitedForecastAdaptation.same_time_cannot_confirm` · *Geltung:* Ganzzahlige Zeitstempel lokal empfangener Ereignisse. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G5 kontinuierliches Lernen · *Hängt ab von:* KM-220 · *Status:* bewiesen
+
+*NERVA:* Bindet die Bestätigung an eine nachfolgende Beobachtung.
+
+**KM-224 · NEC · Abgelaufene Vorhersagespur ist nicht mehr bestätigbar**
+
+> Eine Beobachtung zum Ende oder nach Ende des lokalen Zeitfensters kann die Kandidatenankunft nicht mehr bestätigen.
+
+*Lean:* `Research.RecruitedForecastAdaptation.expired_arrival_cannot_confirm` · *Geltung:* Striktes Zeitfenster mit diskreten Ankunftszeiten. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G5 kontinuierliches Lernen · *Hängt ab von:* KM-220, KM-223 · *Status:* bewiesen
+
+*NERVA:* Begrenzt den Einfluss zeitlich entfernter Beobachtungen auf die Vorhersageafferenz.
+
+**KM-225 · LAW · Weiche Depression beschränkt den nächsten Abstand zur Untergrenze**
+
+> Bei maximalem Abstand C bleibt nach einem negativen Schritt d höchstens der vorherige Abstand multipliziert mit exp(-d/C) übrig.
+
+*Lean:* `Research.RecruitedForecastAdaptation.remaining_le_scaled` · *Geltung:* Reelles Gewichtsupdate mit nichtnegativem verbleibendem Abstand und angeforderter Depression. · *Annahmen:* — · *Ziele:* G0 Stabilität, G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Liefert eine Kontraktionsschranke für eine unbestätigte Übergangsafferenz.
+
+**KM-226 · SUF · Geometrische Schranke für wiederholte fehlende Bestätigung**
+
+> Der Restabstand zur unteren Schranke bleibt nichtnegativ und liegt nach n gleichen Depressionsschritten höchstens bei C mal exp(-d/C) hoch n.
+
+*Lean:* `Research.RecruitedForecastAdaptation.repeated_depression_bound` · *Geltung:* Reelle Iteration der weichen Depression an derselben Afferenz. · *Annahmen:* — · *Ziele:* G0 Stabilität, G4 Vorhersage, G5 kontinuierliches Lernen · *Hängt ab von:* KM-225 · *Status:* bewiesen
+
+*NERVA:* Erfasst die Abnahme über wiederholte unbestätigte Ankünfte.
+
+**KM-227 · SUF · Unterdrückung eines alten Vorhersagepfads unter der Schwelle**
+
+> Liegt die obere Schranke der Gewichtsspur unter der betrachteten Schwelle, liegt auch das tatsächliche reelle Gewicht darunter.
+
+*Lean:* `Research.RecruitedForecastAdaptation.obsolete_weight_below_threshold` · *Geltung:* Reelle Synapsenspur nach wiederholten abgeschlossenen Depressionsereignissen. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G5 kontinuierliches Lernen · *Hängt ab von:* KM-226 · *Status:* bewiesen
+
+*NERVA:* Gibt eine prüfbare hinreichende Bedingung für die Abschwächung veralteter Vorhersagen.
+
 ### 5.5 Forschungserkenntnisse
 
 *Was ist möglich, was ist unmöglich, was ist notwendig?*

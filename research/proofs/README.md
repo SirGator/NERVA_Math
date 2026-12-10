@@ -70,6 +70,7 @@ nachgerechnet.
 | `Research.Model.RecruitedConsolidation` | Zeitlich getrennte Bestätigung, Anschluss am Zeitanker und passiver Erhalt bei langsamerer Nutzenspur | `LR-0030` |
 | `Research.Model.RecruitedLateLearning` | Selektivität über getrennte Lernphasen und Ausgangskapazität ohne Wiederverwendung früherer Zuordnungen | `LR-0031` |
 | `Research.Model.RecruitedForecast` | Leitungslatenz, Vorlauf und lokales Paarfenster bei nativer Vorhersage | `LR-0032` |
+| `Research.Model.RecruitedForecastAdaptation` | Strikte lokale Bestätigung und geometrische Schranke bei wiederholter Depression | `LR-0033` |
 
 ## Satzregister
 

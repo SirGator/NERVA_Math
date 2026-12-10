@@ -13,6 +13,7 @@ beschreiben die Arbeitsaufteilung.
 | 10.12.2026, Beginn LR-0030 | 1 308 782 | 10 527 s | NERVA `6c69125`, NERVA_Math `6df156d`, NERVA_Modell `33fcf0c` |
 | 10.12.2026, Zwischenstand LR-0031 | 1 478 240 | 11 547 s | NERVA `fc9a6b1`, NERVA_Math `a73efbb`, NERVA_Modell `3aad267` |
 | 10.12.2026, Beginn LR-0032 | 1 593 968 | 12 105 s | NERVA `fc9a6b1`, NERVA_Math `ba0a351`, NERVA_Modell `7587ea7` |
+| 10.12.2026, Beginn LR-0033 | 1 690 852 | 12 890 s | NERVA `fc9a6b1`, NERVA_Math `ec14917`, NERVA_Modell `6c2ac65` |
 
 | Repository | Git-Bereich am Stichtag | Commits |
 | --- | --- | ---: |
@@ -126,3 +127,25 @@ Die Messdateien liegen unter
 Das lokale Archiv des Vorversuchs enthält die abweichenden Quellen,
 vier Roh-Records und die Ressourcenmessung.
 `NERVA_Modell/research/results/exploratory_prediction_order_switch_59aee3d18637998d/`
+
+### Anpassung an wechselnde Vorhersageregeln
+
+Der Linux-Build `b99227f955076a2e` wertete je 20 Entwicklungs-
+und Validierungsläufe mit deterministischen Wiederholungen aus.
+Validierung und Vergleichsläufe verwendeten den bereits erstellten
+Build. [Versuchsbericht LR-0033](investigations/LR-0033.md)
+
+| Phase | Wallclock-Zeit | CPU-Zeit | Max. Prozess-RSS |
+| --- | ---: | ---: | ---: |
+| Vorheriger Entwicklungsbuild | 19,57 s | 87,28 s | 1 088,20 MiB |
+| Nativer Runner der ersten Entwicklung | 1,24 s | 0,99 s | 19,88 MiB |
+| Cargo-Build der abschließenden Auswertung | 19,56 s | 89,33 s | 1 083,53 MiB |
+| Nativer Runner, Entwicklung | 1,28 s | 1,02 s | 19,88 MiB |
+| Nativer Runner, Validierung | 1,24 s | 0,99 s | 19,88 MiB |
+| Nativer Runner, 16 Vergleichsläufe stationäre Vorhersage | 0,52 s | 0,35 s | 19,88 MiB |
+| Nativer Runner, 20 Vergleichsläufe später Erwerb | 71,50 s | 67,35 s | 26,49 MiB |
+
+Die abschließenden Aufrufe dauerten insgesamt 21,01 Sekunden
+für die Entwicklung und 1,41 Sekunden für die Validierung.
+Die Messdateien liegen unter
+`NERVA_Modell/research/results/recruited_prediction_adaptation_b99227f955076a2e/`.

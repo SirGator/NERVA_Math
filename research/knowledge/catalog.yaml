@@ -34,12 +34,12 @@
 
 meta:
   version: 1
-  theorem_total: 400          # 123 (Bibliothek) + 277 (Forschungsbereich)
-  research_theorems: 277
+  theorem_total: 405          # 123 (Bibliothek) + 282 (Forschungsbereich)
+  research_theorems: 282
   library_theorems: 123
   findings: 11
   note: >-
-    Von den 277 Sätzen des Forschungsbereichs sind 124 in der Wissenskarte
+    Von den 282 Sätzen des Forschungsbereichs sind 129 in der Wissenskarte
     katalogisiert. Die übrigen 153 werden als Hilfssätze (LEM) gezählt.
     Die Karte enthält 11 dokumentierte Forschungserkenntnisse (F-1 bis F-11)
     und 9 offene Mechanismen.
@@ -155,6 +155,10 @@ lemma_accounting:
   - module: "Research.Model.RecruitedForecast"
     theorems: 3
     cited: 3
+    helper: 0
+  - module: "Research.Model.RecruitedForecastAdaptation"
+    theorems: 5
+    cited: 5
     helper: 0
   - module: "Research.NERVALink"
     theorems: 8
@@ -2783,4 +2787,69 @@ entries:
     goals: [G4]
     depends_on: [KM-220, KM-221]
     nerva: "Legt die geprüfte Zeitkonfiguration als explizites Lean-Beispiel fest."
+    status: proved
+
+  - id: KM-223
+    level: 4
+    category: NEC
+    title: "Bestätigung verlangt einen späteren Zeitstempel"
+    claim: "Eine zum selben Zeitstempel eintreffende Beobachtung bestätigt die Kandidatenankunft nicht."
+    lean: "Research.RecruitedForecastAdaptation.same_time_cannot_confirm"
+    scope: "Ganzzahlige Zeitstempel lokal empfangener Ereignisse."
+    assumptions: []
+    goals: [G4, G5]
+    depends_on: [KM-220]
+    nerva: "Bindet die Bestätigung an eine nachfolgende Beobachtung."
+    status: proved
+
+  - id: KM-224
+    level: 4
+    category: NEC
+    title: "Abgelaufene Vorhersagespur ist nicht mehr bestätigbar"
+    claim: "Eine Beobachtung zum Ende oder nach Ende des lokalen Zeitfensters kann die Kandidatenankunft nicht mehr bestätigen."
+    lean: "Research.RecruitedForecastAdaptation.expired_arrival_cannot_confirm"
+    scope: "Striktes Zeitfenster mit diskreten Ankunftszeiten."
+    assumptions: []
+    goals: [G4, G5]
+    depends_on: [KM-220, KM-223]
+    nerva: "Begrenzt den Einfluss zeitlich entfernter Beobachtungen auf die Vorhersageafferenz."
+    status: proved
+
+  - id: KM-225
+    level: 4
+    category: LAW
+    title: "Weiche Depression beschränkt den nächsten Abstand zur Untergrenze"
+    claim: "Bei maximalem Abstand C bleibt nach einem negativen Schritt d höchstens der vorherige Abstand multipliziert mit exp(-d/C) übrig."
+    lean: "Research.RecruitedForecastAdaptation.remaining_le_scaled"
+    scope: "Reelles Gewichtsupdate mit nichtnegativem verbleibendem Abstand und angeforderter Depression."
+    assumptions: []
+    goals: [G0, G4]
+    depends_on: []
+    nerva: "Liefert eine Kontraktionsschranke für eine unbestätigte Übergangsafferenz."
+    status: proved
+
+  - id: KM-226
+    level: 4
+    category: SUF
+    title: "Geometrische Schranke für wiederholte fehlende Bestätigung"
+    claim: "Der Restabstand zur unteren Schranke bleibt nichtnegativ und liegt nach n gleichen Depressionsschritten höchstens bei C mal exp(-d/C) hoch n."
+    lean: "Research.RecruitedForecastAdaptation.repeated_depression_bound"
+    scope: "Reelle Iteration der weichen Depression an derselben Afferenz."
+    assumptions: []
+    goals: [G0, G4, G5]
+    depends_on: [KM-225]
+    nerva: "Erfasst die Abnahme über wiederholte unbestätigte Ankünfte."
+    status: proved
+
+  - id: KM-227
+    level: 4
+    category: SUF
+    title: "Unterdrückung eines alten Vorhersagepfads unter der Schwelle"
+    claim: "Liegt die obere Schranke der Gewichtsspur unter der betrachteten Schwelle, liegt auch das tatsächliche reelle Gewicht darunter."
+    lean: "Research.RecruitedForecastAdaptation.obsolete_weight_below_threshold"
+    scope: "Reelle Synapsenspur nach wiederholten abgeschlossenen Depressionsereignissen."
+    assumptions: []
+    goals: [G4, G5]
+    depends_on: [KM-226]
+    nerva: "Gibt eine prüfbare hinreichende Bedingung für die Abschwächung veralteter Vorhersagen."
     status: proved

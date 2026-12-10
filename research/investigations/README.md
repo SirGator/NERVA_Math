@@ -41,6 +41,7 @@ enthalten die formalen Aussagen und Beweise.
 | [`LR-0030`](LR-0030.md) | Lokale Konsolidierung nach späterer positiver Bestätigung | G2, G5 | `Research.Model.RecruitedConsolidation` | 63 Vollreize bis 900 Sekunden erhalten. Pruning nach ausreichend langer Inaktivität im Rust-Test geprüft. |
 | [`LR-0031`](LR-0031.md) | Weiterer Erwerb nach 900 Sekunden Reizpause | G2, G3, G5 | `Research.Model.RecruitedLateLearning` | 60 alte Ausgänge erhalten und drei neue belegt. Die späte Einfrierkontrolle belegt keine neuen Ausgänge. |
 | [`LR-0032`](LR-0032.md) | Native Ein-Schritt-Vorhersage bei gelernten Reizfolgen | G3, G4 | `Research.Model.RecruitedForecast` | Zeitfenster bewiesen und selektive Frühausgabe für die geprüften Folgen gemessen. |
+| [`LR-0033`](LR-0033.md) | Lokale Anpassung an wechselnde Reizfolgen | G4, G5 | `Research.Model.RecruitedForecastAdaptation` | Umkehr und Rückwechsel durch lokale Bestätigung und Depression geprüft. |
 
 ## Vorlage
 
