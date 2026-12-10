@@ -34,12 +34,12 @@
 
 meta:
   version: 1
-  theorem_total: 470          # 123 (Bibliothek) + 347 (Forschungsbereich)
-  research_theorems: 347
+  theorem_total: 476          # 123 (Bibliothek) + 353 (Forschungsbereich)
+  research_theorems: 353
   library_theorems: 123
   findings: 11
   note: >-
-    Von den 347 Sätzen des Forschungsbereichs sind 194 in der Wissenskarte
+    Von den 353 Sätzen des Forschungsbereichs sind 200 in der Wissenskarte
     katalogisiert. Die übrigen 153 werden als Hilfssätze (LEM) gezählt.
     Die Karte enthält 11 dokumentierte Forschungserkenntnisse (F-1 bis F-11)
     und 11 Mechanismen.
@@ -201,6 +201,10 @@ lemma_accounting:
     cited: 6
     helper: 0
   - module: "Research.Model.RecruitedLearnedRelay"
+    theorems: 6
+    cited: 6
+    helper: 0
+  - module: "Research.Model.RecruitedExclusiveRelay"
     theorems: 6
     cited: 6
     helper: 0
@@ -3769,4 +3773,82 @@ entries:
     goals: [G4, G7]
     depends_on: [KM-289, KM-290]
     nerva: "Bindet die nativen Kontrollbedingungen an die strikte lokale Bestätigungsregel."
+    status: proved
+
+  - id: KM-295
+    level: 4
+    category: LAW
+    title: "Ein leeres Beobachtungsfenster verändert die Bindung nicht"
+    claim: "Ohne bestätigende Zielbeobachtung bleiben die Bindung und die bisherige lokale Wechselspur erhalten."
+    lean: "Research.RecruitedExclusiveRelay.silence_preserves_binding"
+    scope: "Abstrakter Zustand eines Quell-Laufzeit-Paars."
+    assumptions: []
+    goals: [G5, G7]
+    depends_on: [KM-278]
+    nerva: "Trennt reine Stille von aktiver Wechselbestätigung."
+    status: proved
+
+  - id: KM-296
+    level: 4
+    category: LAW
+    title: "Konkurrierende Zielbeobachtungen setzen die Wechselspur zurück"
+    claim: "Bei mindestens zwei unterschiedlichen Kandidaten bleibt die Bindung erhalten und offene Evidenz wird gelöscht."
+    lean: "Research.RecruitedExclusiveRelay.competing_targets_cancel_challenge"
+    scope: "Ein abgeschlossenes Fenster und ein lokaler Quell-Laufzeit-Zustand."
+    assumptions: []
+    goals: [G5, G7]
+    depends_on: [KM-292]
+    nerva: "Verhindert eine Reihenfolgeentscheidung zwischen zwei im Fenster bestätigten Relais."
+    status: proved
+
+  - id: KM-297
+    level: 4
+    category: LAW
+    title: "Die beobachtete alte Bindung hat Bestand"
+    claim: "Sobald das bisherige Ziel im abgeschlossenen Fenster erscheint, bleibt die Bindung erhalten und offene Umleitungsevidenz wird gelöscht."
+    lean: "Research.RecruitedExclusiveRelay.incumbent_observation_preserves_binding"
+    scope: "Eine bindende Leitung im reduzierten Modell mit möglichen weiteren Zielbeobachtungen."
+    assumptions: []
+    goals: [G5, G7]
+    depends_on: [KM-279, KM-296]
+    nerva: "Schützt den bestehenden Präfixpfad beim erneut präsentierten kombinierten Nutzreiz."
+    status: proved
+
+  - id: KM-298
+    level: 4
+    category: LAW
+    title: "Ganzzahlige Zeitstempel bestimmen den genauen Fensterrand"
+    claim: "Das offene Bestätigungsintervall entspricht auf der ganzzahligen Zeitachse den inklusiven Grenzen von Ankunft plus eins bis zum Fensterrand minus eins."
+    lean: "Research.RecruitedExclusiveRelay.confirmation_boundary"
+    scope: "Ganzzahlige Zeitstempel und strikte Bestätigung."
+    assumptions: []
+    goals: [G4, G7]
+    depends_on: [KM-289]
+    nerva: "Bestimmt den Zeitpunkt, an dem alle zulässigen Zielbeobachtungen vorliegen."
+    status: proved
+
+  - id: KM-299
+    level: 4
+    category: LAW
+    title: "Ein bekräftigtes Ziel setzt die Bestätigung nach einem Ausreißer zurück"
+    claim: "Nach einem Ausreißer und einer erneuten Beobachtung des alten Ziels benötigt die Alternative wieder drei eindeutige Beobachtungen."
+    lean: "Research.RecruitedExclusiveRelay.a_reaffirmed_incumbent_blocks_early_rebinding"
+    scope: "Zwei Relais und eine Bestätigungsschwelle von drei."
+    assumptions: []
+    goals: [G5, G7]
+    depends_on: [KM-297]
+    nerva: "Erfasst den Unterschied zwischen einem einzelnen Ausreißer und einer anhaltenden Umlenkung."
+    status: proved
+
+  - id: KM-300
+    level: 4
+    category: SUF
+    title: "Dieselbe Regel ermöglicht Umleitung und Rückwechsel"
+    claim: "Drei eindeutige alternative Fenster ändern das Ziel und drei spätere Fenster für das erste Ziel stellen dessen Bindung wieder her."
+    lean: "Research.RecruitedExclusiveRelay.three_unambiguous_windows_allow_round_trip"
+    scope: "Zwei Relais, ein Quell-Laufzeit-Paar und eindeutig bestätigende Fenster."
+    assumptions: []
+    goals: [G5, G7]
+    depends_on: [KM-299]
+    nerva: "Prüft die Anpassbarkeit der Zeitbindung ohne ein dauerhaft festgeschriebenes Ziel."
     status: proved

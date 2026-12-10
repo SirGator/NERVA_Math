@@ -26,7 +26,7 @@ Diese Karte trennt deshalb streng:
 
 | Frage | Beantwortet durch |
 |---|---|
-| **Was wissen wir?** | §5 — alle 250 katalogisierten Aussagen mit Geltungsbereich |
+| **Was wissen wir?** | §5 — alle 256 katalogisierten Aussagen mit Geltungsbereich |
 | **Woher wissen wir es?** | §5 (*Lean:*-Feld) — jeder Eintrag nennt den bewiesenen Satz |
 | **Unter welchen Bedingungen gilt es?** | §5 (*Geltung:*- und *Annahmen:*-Feld) |
 | **Was folgt daraus?** | §6 — die Abhängigkeitsketten von Definition zu Mechanismus |
@@ -57,11 +57,11 @@ eine eigene Frage und stützt sich auf die darunterliegende.
 | 1 | **Mathematische Grundlagen** | Was ist ein System, ein Zustand, ein Übergang, eine lokale Regel? | `Research.Framework` | 9 |
 | 2 | **Funktionale Sollzustände** | Was bedeutet Gedächtnis, Lernen, Vorhersage, Generalisierung? | `Research.Goals` | 18 |
 | 3 | **Allgemeine Systemgesetze** | Welche Eigenschaften folgen unabhängig von einer konkreten Implementierung? | `Research.Necessary`, `Research.Dependencies`, `Research.Counterexamples` | 23 |
-| 4 | **Mathematische Systemmodelle** | Wie verhalten sich konkrete Kombinationen von Regeln? | `Research.Model.*` | 174 |
+| 4 | **Mathematische Systemmodelle** | Wie verhalten sich konkrete Kombinationen von Regeln? | `Research.Model.*` | 180 |
 | 5 | **Forschungserkenntnisse** | Was ist möglich, was ist unmöglich, was ist notwendig? | — (dokumentarisch) | 11 |
 | 6 | **Neue Mechanismen** | Was müssen wir entwickeln, damit das System seine Ziele erreicht? | — (dokumentarisch) | 15 |
 
-**Summe: 250 Einträge.**
+**Summe: 256 Einträge.**
 
 Die Ebenen 5 und 6 haben bewusst kein eigenes Lean-Modul: sie sind Verdichtungen
 der Ebenen 1–4 zu benannten, referenzierbaren Aussagen. Ebene 5 verdichtet zu
@@ -83,12 +83,12 @@ und umgekehrt das, was eine neue Implementation erfüllen *muss*.
 Die Zahlen des Forschungsbereichs dürfen nicht miteinander verwechselt werden:
 
 ```text
- 470  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
+ 476  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
       ├── 123  in der Bibliotheksverifikation (NERVA/)
-      └── 347  im Forschungsbereich (research/lean/)
-              ├── 194  in der Wissenskarte zitierte Lean-Sätze
+      └── 353  im Forschungsbereich (research/lean/)
+              ├── 200  in der Wissenskarte zitierte Lean-Sätze
               └── 153  Hilfssätze (LEM)
- 250  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
+ 256  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
   11  Forschungserkenntnisse (F-1 … F-11)
   11  Mechanismen (M-1 … M-11)
 ```
@@ -141,7 +141,8 @@ Lean-Quellen und gleicht sie mit dem Katalog ab.
 | `Research.Model.RecruitedSaturatedCover` | 6 | 6 | 0 |
 | `Research.Model.RecruitedPoolScaling` | 6 | 6 | 0 |
 | `Research.Model.RecruitedLearnedRelay` | 6 | 6 | 0 |
-| **Summe** | **347** | **194** | **153** |
+| `Research.Model.RecruitedExclusiveRelay` | 6 | 6 | 0 |
+| **Summe** | **353** | **200** | **153** |
 
 ---
 
@@ -182,7 +183,7 @@ Damit die Karte keine neuen trivialen Aussagen aufnimmt, gilt je Kategorie:
 
 ## 5 Die Einträge Ebene für Ebene
 
-Die folgenden Abschnitte listen alle 250 Einträge. Die Reihenfolge innerhalb einer
+Die folgenden Abschnitte listen alle 256 Einträge. Die Reihenfolge innerhalb einer
 Ebene ist thematisch, nicht alphabetisch; die Ebene selbst ist die
 Gliederung, weil sie den Erkenntnisstand von unten nach oben abbildet.
 
@@ -2021,6 +2022,54 @@ Jeder Eintrag nennt:
 *Lean:* `Research.RecruitedLearnedRelay.protocol_grid_and_controls` · *Geltung:* Vier Laufzeiten sowie zwei zeitliche Negativkontrollen aus LR-0044. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G7 Rekombination · *Hängt ab von:* KM-289, KM-290 · *Status:* bewiesen
 
 *NERVA:* Bindet die nativen Kontrollbedingungen an die strikte lokale Bestätigungsregel.
+
+**KM-295 · LAW · Ein leeres Beobachtungsfenster verändert die Bindung nicht**
+
+> Ohne bestätigende Zielbeobachtung bleiben die Bindung und die bisherige lokale Wechselspur erhalten.
+
+*Lean:* `Research.RecruitedExclusiveRelay.silence_preserves_binding` · *Geltung:* Abstrakter Zustand eines Quell-Laufzeit-Paars. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G7 Rekombination · *Hängt ab von:* KM-278 · *Status:* bewiesen
+
+*NERVA:* Trennt reine Stille von aktiver Wechselbestätigung.
+
+**KM-296 · LAW · Konkurrierende Zielbeobachtungen setzen die Wechselspur zurück**
+
+> Bei mindestens zwei unterschiedlichen Kandidaten bleibt die Bindung erhalten und offene Evidenz wird gelöscht.
+
+*Lean:* `Research.RecruitedExclusiveRelay.competing_targets_cancel_challenge` · *Geltung:* Ein abgeschlossenes Fenster und ein lokaler Quell-Laufzeit-Zustand. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G7 Rekombination · *Hängt ab von:* KM-292 · *Status:* bewiesen
+
+*NERVA:* Verhindert eine Reihenfolgeentscheidung zwischen zwei im Fenster bestätigten Relais.
+
+**KM-297 · LAW · Die beobachtete alte Bindung hat Bestand**
+
+> Sobald das bisherige Ziel im abgeschlossenen Fenster erscheint, bleibt die Bindung erhalten und offene Umleitungsevidenz wird gelöscht.
+
+*Lean:* `Research.RecruitedExclusiveRelay.incumbent_observation_preserves_binding` · *Geltung:* Eine bindende Leitung im reduzierten Modell mit möglichen weiteren Zielbeobachtungen. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G7 Rekombination · *Hängt ab von:* KM-279, KM-296 · *Status:* bewiesen
+
+*NERVA:* Schützt den bestehenden Präfixpfad beim erneut präsentierten kombinierten Nutzreiz.
+
+**KM-298 · LAW · Ganzzahlige Zeitstempel bestimmen den genauen Fensterrand**
+
+> Das offene Bestätigungsintervall entspricht auf der ganzzahligen Zeitachse den inklusiven Grenzen von Ankunft plus eins bis zum Fensterrand minus eins.
+
+*Lean:* `Research.RecruitedExclusiveRelay.confirmation_boundary` · *Geltung:* Ganzzahlige Zeitstempel und strikte Bestätigung. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G7 Rekombination · *Hängt ab von:* KM-289 · *Status:* bewiesen
+
+*NERVA:* Bestimmt den Zeitpunkt, an dem alle zulässigen Zielbeobachtungen vorliegen.
+
+**KM-299 · LAW · Ein bekräftigtes Ziel setzt die Bestätigung nach einem Ausreißer zurück**
+
+> Nach einem Ausreißer und einer erneuten Beobachtung des alten Ziels benötigt die Alternative wieder drei eindeutige Beobachtungen.
+
+*Lean:* `Research.RecruitedExclusiveRelay.a_reaffirmed_incumbent_blocks_early_rebinding` · *Geltung:* Zwei Relais und eine Bestätigungsschwelle von drei. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G7 Rekombination · *Hängt ab von:* KM-297 · *Status:* bewiesen
+
+*NERVA:* Erfasst den Unterschied zwischen einem einzelnen Ausreißer und einer anhaltenden Umlenkung.
+
+**KM-300 · SUF · Dieselbe Regel ermöglicht Umleitung und Rückwechsel**
+
+> Drei eindeutige alternative Fenster ändern das Ziel und drei spätere Fenster für das erste Ziel stellen dessen Bindung wieder her.
+
+*Lean:* `Research.RecruitedExclusiveRelay.three_unambiguous_windows_allow_round_trip` · *Geltung:* Zwei Relais, ein Quell-Laufzeit-Paar und eindeutig bestätigende Fenster. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G7 Rekombination · *Hängt ab von:* KM-299 · *Status:* bewiesen
+
+*NERVA:* Prüft die Anpassbarkeit der Zeitbindung ohne ein dauerhaft festgeschriebenes Ziel.
 
 ### 5.5 Forschungserkenntnisse
 

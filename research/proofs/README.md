@@ -82,6 +82,7 @@ nachgerechnet.
 | `Research.Model.RecruitedSaturatedCover` | Erhalt der Kontaktzahl, Bestätigung und reversible Rekombination bei vollem Pool | `LR-0042` |
 | `Research.Model.RecruitedPoolScaling` | Stornierungsäquivalenz und Projektion auf unabhängige Pools | `LR-0043` |
 | `Research.Model.RecruitedLearnedRelay` | Laufzeiterwerb aus Nutzreizen und Bedingungen für eine doppelte Bindung | `LR-0044` |
+| `Research.Model.RecruitedExclusiveRelay` | Fensterrand, Erhalt bei konkurrierenden Beobachtungen und bestätigter Rückwechsel | `LR-0045` |
 
 ## Satzregister
 

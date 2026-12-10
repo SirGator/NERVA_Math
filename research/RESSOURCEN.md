@@ -25,6 +25,7 @@ beschreiben die Arbeitsaufteilung.
 | 10.12.2026, Beginn LR-0042 | 3 195 912 | 22 397 s | NERVA `d43c86c`, NERVA_Math `c11c7a0`, NERVA_Modell `c7c9bf5` |
 | 10.12.2026, Beginn LR-0043 | 3 281 378 | 23 105 s | NERVA `94edd79`, NERVA_Math `ff7d177`, NERVA_Modell `c0aecb5` |
 | 10.12.2026, Beginn LR-0044 | 3 360 121 | 23 873 s | NERVA `8eeb445`, NERVA_Math `206e4f5`, NERVA_Modell `41602e3` |
+| 10.12.2026, Beginn LR-0045 | 3 435 773 | 24 706 s | NERVA `75080da`, NERVA_Math `5e49dae`, NERVA_Modell `574acc4` |
 
 | Repository | Git-Bereich am Stichtag | Commits |
 | --- | --- | ---: |
@@ -534,3 +535,29 @@ Build und Katalogisierung 28,92 s. Die Validierung
 verwendete dieselbe Binärdatei und dauerte 9,02 s.
 Die Prüfdaten liegen lokal unter
 `NERVA_Modell/research/results/recruited_native_learned_relay_recombination_a5109ee70b2c96b6/`.
+
+### Laufender Abruf mit bestätigter Relaisumleitung
+
+[LR-0045](investigations/LR-0045.md) prüft 22, 88 und
+352 physische Zellen. Der Vorlauf `3a926572fe1d0a42`
+verwendete beim Rückwechsel ein anderes Nutzpaar.
+Der abschließende Build `4259354d20f96ba5` verwendet
+das gemeinsame Nutzpaar bc für beide Richtungen.
+Jedes Raster umfasst 18 native Läufe samt
+deterministischen Wiederholungen.
+
+| Phase | Wallclock-Zeit | CPU-Zeit | Max. Prozess-RSS |
+| --- | ---: | ---: | ---: |
+| Cargo-Release-Build Vorlauf | 22,90 s | 107,99 s | 1.232,85 MiB |
+| Nativer Runner, Vorlauf | 15,08 s | 14,89 s | 29,90 MiB |
+| Cargo-Release-Build des abschließenden Rasters | 20,68 s | 81,63 s | 1.229,81 MiB |
+| Nativer Runner, Entwicklung | 15,27 s | 15,06 s | 29,78 MiB |
+| Nativer Runner, Validierung | 15,22 s | 15,02 s | 29,95 MiB |
+| Nativer Runner, Regression LR-0044 | 8,68 s | 8,47 s | 22,61 MiB |
+| Nativer Runner, Regression LR-0038 | 16,64 s | 16,41 s | 19,88 MiB |
+
+Der abschließende Entwicklungsaufruf dauerte inklusive
+Build und Katalogisierung 36,16 s. Die Validierung
+verwendete dieselbe Binärdatei und dauerte 15,42 s.
+Die Prüfdaten liegen lokal unter
+`NERVA_Modell/research/results/recruited_native_exclusive_relay_recombination_4259354d20f96ba5/`.

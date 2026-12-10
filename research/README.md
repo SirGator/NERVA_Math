@@ -198,6 +198,7 @@ der Bericht. Alle in den Berichten genannten Namen lassen sich mit
 | `Research.Model.RecruitedSaturatedCover` | Selektives Umlernen bei voller Belegung | abgeschlossen |
 | `Research.Model.RecruitedPoolScaling` | Gemeinsame Stornierung und Replikation unabhängiger Pools | abgeschlossen |
 | `Research.Model.RecruitedLearnedRelay` | Gelernte Relaislaufzeiten für die Rekombination | abgeschlossen |
+| `Research.Model.RecruitedExclusiveRelay` | Schutz und bestätigte Umleitung gelernter Relaisbindungen | abgeschlossen |
 | `Research.NERVALink` | die Anknüpfung an die vorhandene Bibliotheksverifikation | abgeschlossen |
 
 Kein Modul enthält `sorry` oder `admit`; es gibt keine zusätzlichen Axiome.

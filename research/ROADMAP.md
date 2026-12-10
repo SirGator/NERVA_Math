@@ -125,6 +125,8 @@ Austausch einer Quelle bei vollständiger Belegung.
 Schaltkreise bis 306.000 CPU-Zellen und prüft die Sammelstornierung.
 [LR-0044](investigations/LR-0044.md) lernt Relaisverzögerungen
 aus den Nutzreizen und zeigt eine Doppelbindung bei weiter aktiver Formation.
+[LR-0045](investigations/LR-0045.md) verhindert diese Doppelbindung
+im laufenden Abruf und prüft bestätigte Umleitungen.
 
 ---
 
