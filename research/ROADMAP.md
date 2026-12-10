@@ -111,6 +111,8 @@ Generalisierung im reduzierten Modell.
 [LR-0037](investigations/LR-0037.md) ersetzt die dichte Anlage der
 Vorhersagekandidaten durch lokal bestätigte Afferenzbildung
 und prüft getrennte Vorhersagegruppen auf der CPU bis 300.000 Zellen.
+[LR-0038](investigations/LR-0038.md) prüft den gezielten Ersatz
+voller Kontakte beim Wechsel und Rückwechsel der Kontextrelation.
 
 ---
 
@@ -205,8 +207,9 @@ und prüft getrennte Vorhersagegruppen auf der CPU bis 300.000 Zellen.
   zeitlich abgestimmte Afferenzen genügen, um die unterschiedliche
   Folge desselben aktuellen Reizes nach zwei Kontextreizen
   vorherzusagen. Die nativen Kontrollen isolieren beide Pfade.
-* **Offen:** Variable Reizabstände, längere Kontexte und neue
-  Kontextbeziehungen bei fortgesetztem Lernen.
+* **Erweiterung:** [LR-0038](investigations/LR-0038.md) prüft
+  selektives Umlernen beim Wechsel zweier Kontextfolgen unter
+  voller Quote. Variable Reizabstände und längere Kontexte bleiben offen.
 
 ### M2.2 Erreichbarkeit G6 (Generalisierung)
 
@@ -279,8 +282,9 @@ Annahmen über die Umwelt.
 * **Zwischenergebnis:** [LR-0037](investigations/LR-0037.md) beweist
   das Kontaktbudget der zeitlich bestätigten Formation. Native
   Läufe prüfen Afferenzbildung für die Kontextfolgen und die
-  Skalierung der Vorhersagestufe. Der Ersatz veralteter Kontakte
-  bei neuem Lernen und der vollständige Strukturabgleich bleiben offen.
+  Skalierung der Vorhersagestufe. [LR-0038](investigations/LR-0038.md)
+  prüft den Ersatz veralteter Kontakte bei einem Wechsel und
+  Rückwechsel. Der vollständige Strukturabgleich bleibt offen.
 * **Achtung:** Der Rahmen darf nur so erweitert werden, dass die bereits
   bewiesenen Sätze erhalten bleiben.
 

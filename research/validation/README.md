@@ -78,6 +78,7 @@ wird.
 | maskierter STDP-Kern | `pair_stdp.rs` | `NERVA.windowMaskReal` | ✓ | ✓ | **offen** | **offen** | **offen** |
 | Dämpfung | `decay.rs` | `NERVA.decayFactor` | ✓ | ✓ | **offen** | **offen** | **offen** |
 | Lokal bestätigte Afferenzbildung | `development/confirmed.rs` | `Research.RecruitedForecastGrowth.source_range_iff_confirmation` | ✓ | ✓ | Ganzzahlige Zeit und Quoten geprüft | Gleitkomma-Gewichtslernen getrennt | vier Kontextfolgen im nativen Modell. [LR-0037](../investigations/LR-0037.md) |
+| Ersatz bei voller Kontaktquote | `development/confirmed.rs` | `Research.RecruitedForecastReplacement.full_replacement_preserves_quota` | ✓ | ✓ | Ganzzahlige Quoten und Zähler geprüft | Beobachtungs- und Lernspuren getrennt | Kontextwechsel mit Kontrollarmen und Rückwechsel. [LR-0038](../investigations/LR-0038.md) |
 | BCM-Regel des TAM-Modells | **nur Forschung** | `Research.Tam.State.delta` | n/a | **A2 offen** | **offen** | n/a | **offen** |
 | postsynaptischer Antrieb (Kanalkopplung) | **nur Forschung** | `Research.Tam.State.drive`, `Research.Tam.State.deltaA` | n/a | n/a | n/a | **offen** | **offen** |
 

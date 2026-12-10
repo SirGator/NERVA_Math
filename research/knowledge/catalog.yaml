@@ -34,12 +34,12 @@
 
 meta:
   version: 1
-  theorem_total: 428          # 123 (Bibliothek) + 305 (Forschungsbereich)
-  research_theorems: 305
+  theorem_total: 434          # 123 (Bibliothek) + 311 (Forschungsbereich)
+  research_theorems: 311
   library_theorems: 123
   findings: 11
   note: >-
-    Von den 305 Sätzen des Forschungsbereichs sind 152 in der Wissenskarte
+    Von den 311 Sätzen des Forschungsbereichs sind 158 in der Wissenskarte
     katalogisiert. Die übrigen 153 werden als Hilfssätze (LEM) gezählt.
     Die Karte enthält 11 dokumentierte Forschungserkenntnisse (F-1 bis F-11)
     und 10 Mechanismen.
@@ -175,6 +175,10 @@ lemma_accounting:
   - module: "Research.Model.RecruitedForecastGrowth"
     theorems: 5
     cited: 5
+    helper: 0
+  - module: "Research.Model.RecruitedForecastReplacement"
+    theorems: 6
+    cited: 6
     helper: 0
   - module: "Research.NERVALink"
     theorems: 8
@@ -3181,4 +3185,82 @@ entries:
     depends_on: [KM-246, KM-249]
     mechanism: "M-10"
     nerva: "Bildet die Kandidaten im nativen Netz aus lokalen Ereignissen. Die Gewichte lernen aus späteren realen Ankünften."
+    status: proved
+
+  - id: KM-252
+    level: 4
+    category: LAW
+    title: "Geänderter Kandidat beginnt eine neue Konkurrenzspur"
+    claim: "Eine abweichende Beobachtung mit einer anderen Quelle startet ihren eigenen Zähler bei eins."
+    lean: "Research.RecruitedForecastReplacement.different_challenger_restarts"
+    scope: "Ein beobachteter Zielkontakt und zwei verschiedene zulässige Quellidentitäten."
+    assumptions: []
+    goals: [G4, G5]
+    depends_on: [KM-246]
+    nerva: "Verhindert, dass wechselnde einzelne Hinweise denselben Bestandskontakt verdrängen."
+    status: proved
+
+  - id: KM-253
+    level: 4
+    category: LAW
+    title: "Bestätigung löscht die Konkurrenzspur"
+    claim: "Eine Bestätigung des Bestandskontakts beendet seine offene Konkurrenzspur."
+    lean: "Research.RecruitedForecastReplacement.confirmation_resets"
+    scope: "Eine lokale Beobachtung mit passender Ankunft des Bestandskontakts."
+    assumptions: []
+    goals: [G4, G5]
+    depends_on: [KM-246]
+    nerva: "Erhält einen Pfad, der beim lokalen Folgereiz weiterhin wirksam ist."
+    status: proved
+
+  - id: KM-254
+    level: 4
+    category: SUF
+    title: "Gleiche abweichende Beobachtungen bauen Evidenz auf"
+    claim: "Aufeinanderfolgende Beobachtungen für dieselbe Alternative erhöhen ihren Zähler auf die genaue Beobachtungszahl."
+    lean: "Research.RecruitedForecastReplacement.repeated_challenger_counts"
+    scope: "Ein Bestandskontakt ohne Bestätigung und eine gleichbleibende Alternative."
+    assumptions: []
+    goals: [G4, G5]
+    depends_on: [KM-252, KM-253]
+    nerva: "Legt die Bedingung für Ersatz bei fortgesetzter Änderung fest."
+    status: proved
+
+  - id: KM-255
+    level: 4
+    category: LAW
+    title: "Austausch lässt die Kontaktquote unverändert"
+    claim: "Das Entfernen eines vorhandenen Kontakts und Einfügen einer neuen Quelle bewahrt die Kardinalität."
+    lean: "Research.RecruitedForecastReplacement.full_replacement_preserves_quota"
+    scope: "Endliche Quellenmenge an einem Ziel und einer Verzögerung, frische Alternative."
+    assumptions: []
+    goals: [G4, G5]
+    depends_on: [KM-249]
+    nerva: "Ermöglicht strukturelles Umlernen bei bereits ausgeschöpfter Quote."
+    status: proved
+
+  - id: KM-256
+    level: 4
+    category: LAW
+    title: "Stille erhöht die lokale Evidenz nicht"
+    claim: "Ohne Beobachtung bleibt der Zustand einer offenen Konkurrenzspur erhalten."
+    lean: "Research.RecruitedForecastReplacement.silence_preserves_evidence"
+    scope: "Diskreter Zustand zwischen lokalen Beobachtungsereignissen."
+    assumptions: []
+    goals: [G4, G5]
+    depends_on: [KM-254]
+    nerva: "Verhindert strukturelles Umlernen allein aufgrund einer Reizpause."
+    status: proved
+
+  - id: KM-257
+    level: 4
+    category: LAW
+    title: "Ein lokaler Ersatz erhält andere Pfade"
+    claim: "Der Ersatz eines langen Pfads ändert weder kurze Pfade noch lange Pfade an anderen Zielzellen."
+    lean: "Research.RecruitedForecastReplacement.replacement_preserves_other_paths"
+    scope: "Je ein langer und kurzer Pfad pro Ziel im diskreten Modell."
+    assumptions: []
+    goals: [G4, G5]
+    depends_on: [KM-255]
+    nerva: "Präzisiert den Erhalt der anderen Kontaktidentitäten bei selektivem Umlernen."
     status: proved

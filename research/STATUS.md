@@ -1,7 +1,7 @@
 # STATUS — Der aktuelle Forschungsstand
 
 Dieser Bericht dokumentiert die Grundlagenforschung bis `LR-0012` und die
-referenzgestützte Entwicklungsphase bis `LR-0037`. Der ursprüngliche
+referenzgestützte Entwicklungsphase bis `LR-0038`. Der ursprüngliche
 Rust-Abgleich bezieht sich auf `main/NERVA/` (Git-Stand `455a1e4`).
 Die neueren Versuchsberichte nennen die jeweils geprüften Versionen.
 
@@ -11,7 +11,7 @@ Die neueren Versuchsberichte nennen die jeweils geprüften Versionen.
 
 > **Zur Wissenskarte.** Dieses Dokument zählt Beweise. Die Frage *was davon
 > eine Erkenntnis ist* beantwortet [`KNOWLEDGE_MAP.md`](KNOWLEDGE_MAP.md):
-> dort sind die 305 Sätze des Forschungsbereichs auf 207 katalogisierte
+> dort sind die 311 Sätze des Forschungsbereichs auf 213 katalogisierte
 > Aussagen, 11 Forschungserkenntnisse und 10 Mechanismen verdichtet — die
 > 153 Hilfssätze sind darin gezählt, nicht einzeln geführt.
 
@@ -42,6 +42,7 @@ Die neueren Versuchsberichte nennen die jeweils geprüften Versionen.
 - [LR-0035](investigations/LR-0035.md) liefert einen G7-Zeugen für disjunkte Reize. Bei 256 Zellen rufen beide beteiligten Pools pro Seed alle 992 ungezeigten Kombinationen mit exakt zwei Motorantworten ab und weisen alle 992 unvollständigen Kombinationen ab.
 - [LR-0036](investigations/LR-0036.md) beweist G4 und G6 am selben reduzierten System. Im nativen Netz bis 320 Zellen treffen beide lokalen Verzögerungspfade pro Seed alle zwölf Vorhersageabfragen 75 bis 150 µs vor dem Termin des Folgereizes.
 - [LR-0037](investigations/LR-0037.md) bildet die Verzögerungspfade aus lokalen Beobachtungen. Das vollständige Sensor-Motor-Modell lernt bis 1.280 Zellen vier Kontextfolgen mit zwölf neuen Kandidaten. Der direkte CPU-Vorhersagetest erreicht bei 300.000 Zellen je Seed 75.000 korrekte Antworten.
+- [LR-0038](investigations/LR-0038.md) prüft Umlernen bei voller Kontaktquote. Die Regel erhält beide unveränderten Folgen und ersetzt nach drei übereinstimmenden Beobachtungen genau die zwei betroffenen langen Pfade. Nach der achten Lernrunde sind beim Wechsel und Rückwechsel alle vier Folgen wieder vorhersagbar.
 - Der [räumliche CPU-Lasttest](RESSOURCEN.md#räumliche-cpu-netze-bis-300000-zellen) verarbeitet mit 300.000 Zellen und aktiver Strukturentwicklung in beiden optimierten Läufen 11.676.484 Ereignisse. Der Wechselversuch für gelernte Vorhersagen läuft in einer kleineren Topologie.
 
 ## 1. Bewiesene Eigenschaften
@@ -199,7 +200,7 @@ Widerlegt heißt: es existiert ein formalisiertes Gegenbeispiel.
 | P-1 | G1 in der Form „unterscheidbar in *jedem* erreichbaren Zustand" | G1 | `LR-0007` |
 | P-2 | Quantitative Mindestwerte für `gap`/`d`/`err` an eine Referenzskala binden | G1–G7 | `LR-0007` |
 | P-3 | `Selectivity` ohne die `sep`-Klauseln — reicht der Kreuzrede-Ausschluss? | G3 | `LR-0006` |
-| P-4 | Kontextabhängige Vorhersage bei längeren Folgen und wechselnden Kontextbeziehungen | G4 | [LR-0036](investigations/LR-0036.md) |
+| P-4 | Kontextabhängige Vorhersage bei längeren Folgen und mehreren aufeinanderfolgenden Kontextwechseln | G4 | [LR-0038](investigations/LR-0038.md) |
 | P-5 | G6 für mehrdeutige Teilreize mit unterscheidbarem Kontext | G6 | [LR-0034](investigations/LR-0034.md) |
 | P-6 | G7 für überlappende gelernte Stützen mit konkurrierenden Zerlegungen | G7 | [LR-0035](investigations/LR-0035.md) |
 | P-7 | Kopplung G4 ∧ G6 bei neuen Reizfamilien und flexiblen Abständen | G4, G6 | [LR-0036](investigations/LR-0036.md) |

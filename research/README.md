@@ -191,6 +191,7 @@ der Bericht. Alle in den Berichten genannten Namen lassen sich mit
 | `Research.Model.RecruitedRecombination` | G7-Zeuge für disjunkte Stützen und Gegenbeispiel mit überlappender Stütze | abgeschlossen |
 | `Research.Model.RecruitedContextPrediction` | Konstruktiver G4-Zeuge und G4 ∧ G6 bei zeitlichem Transfer | abgeschlossen |
 | `Research.Model.RecruitedForecastGrowth` | Quellzeitindex und Kontaktbudget der lokal bestätigten Formation | abgeschlossen |
+| `Research.Model.RecruitedForecastReplacement` | Erhalt der lokalen Quote beim strukturellen Umlernen | abgeschlossen |
 | `Research.NERVALink` | die Anknüpfung an die vorhandene Bibliotheksverifikation | abgeschlossen |
 
 Kein Modul enthält `sorry` oder `admit`; es gibt keine zusätzlichen Axiome.

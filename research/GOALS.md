@@ -314,6 +314,10 @@ Erfahrung die erste überschreibt.
 **Erhaltung.** `persists` ist die Erhaltungsklausel; sie ist quantitativ und
 über alle Fortsetzungen formuliert.
 
+[LR-0038](investigations/LR-0038.md) prüft in Rust den Erhalt
+zweier unveränderter Kontextfolgen beim Umlernen zweier
+anderer Folgen unter voller Kontaktquote.
+
 **Abhängigkeiten.** G5 impliziert G2 (`G5_implies_G2`) und G1
 (`G5_implies_G1`). G5 ist damit das stärkste der „Lern"-Ziele im Sinne der
 Vorbedingungen: es trägt die Gedächtnis- und Repräsentationsanforderungen

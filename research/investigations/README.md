@@ -46,6 +46,7 @@ enthalten die formalen Aussagen und Beweise.
 | [`LR-0035`](LR-0035.md) | Rekombination disjunkter gelernter Reize | G7 | `Research.Model.RecruitedRecombination` | G7-Zeuge, native Superposition bis 256 Zellen und Gegenbeispiel mit überlappenden Stützen. |
 | [`LR-0036`](LR-0036.md) | Kontextabhängige Vorhersage und Zeittransfer | G4, G6 | `Research.Model.RecruitedContextPrediction` | G4 ∧ G6 im selben Modell, native Frühantworten auf vier Folgen bis 320 Zellen. |
 | [`LR-0037`](LR-0037.md) | Lokal bestätigte Formation von Vorhersagepfaden | G4, G6 | `Research.Model.RecruitedForecastGrowth` | Zeitindex und Kontaktbudget bewiesen, native Kontextfolgen bis 1.280 Zellen und direkter Lasttest mit 300.000 Zellen. |
+| [`LR-0038`](LR-0038.md) | Selektives Umlernen unter voller Kontaktquote | G4, G5 | `Research.Model.RecruitedForecastReplacement` | Ersatz bei wiederholter lokaler Evidenz, Erhalt unveränderter Folgen und Wechsel mit Rückwechsel. |
 
 ## Vorlage
 

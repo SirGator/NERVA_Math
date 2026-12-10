@@ -18,6 +18,7 @@ beschreiben die Arbeitsaufteilung.
 | 10.12.2026, Beginn LR-0035 | 2 378 138 | 15 826 s | NERVA `8523fc2`, NERVA_Math `80f3c8d`, NERVA_Modell `b8ff4a3` |
 | 10.12.2026, Beginn LR-0036 | 2 527 232 | 16 832 s | NERVA `3358e43`, NERVA_Math `65d6b58`, NERVA_Modell `d384508` |
 | 10.12.2026, Beginn LR-0037 | 2 639 047 | 17 713 s | NERVA `3358e43`, NERVA_Math `490d39d`, NERVA_Modell `142890a` |
+| 10.12.2026, Beginn LR-0038 | 2 756 388 | 18 735 s | NERVA `83082f9`, NERVA_Math `1ea7ced`, NERVA_Modell `fa348c7` |
 
 | Repository | Git-Bereich am Stichtag | Commits |
 | --- | --- | ---: |
@@ -335,3 +336,42 @@ entstanden 225.000 verzögerte Afferenzen. Die
 Speicherspitzen, Binärhashes und exakten Ereigniszähler
 liegen im lokalen Archiv
 `NERVA_Modell/research/results/recruited_native_context_growth_8b709c4e0723350c/`.
+
+### Selektives Umlernen bei voller Kontaktquote
+
+Build `d029f759ca7dacd1` umfasst 18 Entwicklungs- und
+18 Validierungsläufe mit deterministischen Wiederholungen.
+Die drei Varianten haben 80, 320 und 1.280 Zellen.
+Die Validierung verwendet dieselbe Binärdatei wie die
+Entwicklung. [Versuchsbericht LR-0038](investigations/LR-0038.md)
+
+| Phase | Wallclock-Zeit | CPU-Zeit | Max. Prozess-RSS |
+| --- | ---: | ---: | ---: |
+| Cargo-Build des Vorlaufs `acae0172d7886b15` | 21,41 s | 94,76 s | 1.131,42 MiB |
+| Nativer Runner, Vorlauf | 17,91 s | 16,50 s | 19,88 MiB |
+| Cargo-Build vor gebündelter Ereignisstornierung `b5a6ba7c783b1897` | 19,19 s | 69,22 s | 1.113,42 MiB |
+| Nativer Runner, Entwicklung vor gebündelter Ereignisstornierung | 17,48 s | 16,24 s | 19,88 MiB |
+| Nativer Runner, Validierung vor gebündelter Ereignisstornierung | 17,83 s | 16,63 s | 19,69 MiB |
+| Cargo-Build des abschließenden Rasters | 23,96 s | 112,65 s | 1.120,53 MiB |
+| Nativer Runner, Entwicklung | 17,23 s | 16,72 s | 19,88 MiB |
+| Nativer Runner, Validierung | 19,56 s | 16,78 s | 19,88 MiB |
+| Nativer Runner, 18 frühere Afferenzbildungsläufe | 11,23 s | 10,69 s | 19,88 MiB |
+| Nativer Runner, 20 frühere Läufe zur Vorhersageanpassung | 1,23 s | 1,01 s | 19,69 MiB |
+
+Der Entwicklungsaufruf dauerte inklusive Build und
+Katalogisierung 42,68 s. Der Validierungsaufruf
+dauerte insgesamt 19,74 s.
+
+Der CPU-Lasttest verwendet Seed `42` und misst den gesamten
+Prozess mit `/usr/bin/time -v`. Die Phasenzeiten innerhalb
+des Prozesses stehen separat in den CSV-Dateien.
+
+| Zellen | Wallclock-Zeit | CPU-Zeit | Max. Prozess-RSS | Korrekte Vorhersagen über fünf Prüfpunkte | Ersetzte Kontakte je Wechsel |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 16.000 | 4,22 s | 5,38 s | 30,14 MiB | 20.000 / 20.000 | 2.000 |
+| 300.000 | 166,03 s | 165,53 s | 510,32 MiB | 375.000 / 375.000 | 37.500 |
+
+Die gebündelte Stornierung und der Afferenzindex sind in
+beiden Lastfällen aktiv. Das Archiv mit Quellcode, Binärhashes,
+Rohdaten, CPU-Messungen und Prüfsummen liegt unter
+`NERVA_Modell/research/results/recruited_native_context_replacement_d029f759ca7dacd1/`.

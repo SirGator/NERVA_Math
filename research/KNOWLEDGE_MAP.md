@@ -83,12 +83,12 @@ und umgekehrt das, was eine neue Implementation erfüllen *muss*.
 Die Zahlen des Forschungsbereichs dürfen nicht miteinander verwechselt werden:
 
 ```text
- 428  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
+ 434  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
       ├── 123  in der Bibliotheksverifikation (NERVA/)
-      └── 305  im Forschungsbereich (research/lean/)
-              ├── 152  in der Wissenskarte zitierte Lean-Sätze
+      └── 311  im Forschungsbereich (research/lean/)
+              ├── 158  in der Wissenskarte zitierte Lean-Sätze
               └── 153  Hilfssätze (LEM)
- 207  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
+ 213  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
   11  Forschungserkenntnisse (F-1 … F-11)
   10  Mechanismen (M-1 … M-10)
 ```
@@ -134,7 +134,8 @@ Lean-Quellen und gleicht sie mit dem Katalog ab.
 | `Research.NERVALink` | 8 | 3 | 5 |
 | `Research.Model.RecruitedContextPrediction` | 7 | 7 | 0 |
 | `Research.Model.RecruitedForecastGrowth` | 5 | 5 | 0 |
-| **Summe** | **305** | **152** | **153** |
+| `Research.Model.RecruitedForecastReplacement` | 6 | 6 | 0 |
+| **Summe** | **311** | **158** | **153** |
 
 ---
 
@@ -1678,6 +1679,54 @@ Jeder Eintrag nennt:
 *Lean:* `Research.RecruitedForecastGrowth.only_unconfirmed_keeps_zero` · *Geltung:* Reelle weiche Gewichtsänderung mit unterer Schranke null. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G6 Generalisierung · *Hängt ab von:* KM-226 · *Status:* bewiesen
 
 *NERVA:* Erklärt, warum vorab angelegte Kandidaten ohne Bestätigung keine positive Vorhersage tragen.
+
+**KM-252 · LAW · Geänderter Kandidat beginnt eine neue Konkurrenzspur**
+
+> Eine abweichende Beobachtung mit einer anderen Quelle startet ihren eigenen Zähler bei eins.
+
+*Lean:* `Research.RecruitedForecastReplacement.different_challenger_restarts` · *Geltung:* Ein beobachteter Zielkontakt und zwei verschiedene zulässige Quellidentitäten. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G5 kontinuierliches Lernen · *Hängt ab von:* KM-246 · *Status:* bewiesen
+
+*NERVA:* Verhindert, dass wechselnde einzelne Hinweise denselben Bestandskontakt verdrängen.
+
+**KM-253 · LAW · Bestätigung löscht die Konkurrenzspur**
+
+> Eine Bestätigung des Bestandskontakts beendet seine offene Konkurrenzspur.
+
+*Lean:* `Research.RecruitedForecastReplacement.confirmation_resets` · *Geltung:* Eine lokale Beobachtung mit passender Ankunft des Bestandskontakts. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G5 kontinuierliches Lernen · *Hängt ab von:* KM-246 · *Status:* bewiesen
+
+*NERVA:* Erhält einen Pfad, der beim lokalen Folgereiz weiterhin wirksam ist.
+
+**KM-254 · SUF · Gleiche abweichende Beobachtungen bauen Evidenz auf**
+
+> Aufeinanderfolgende Beobachtungen für dieselbe Alternative erhöhen ihren Zähler auf die genaue Beobachtungszahl.
+
+*Lean:* `Research.RecruitedForecastReplacement.repeated_challenger_counts` · *Geltung:* Ein Bestandskontakt ohne Bestätigung und eine gleichbleibende Alternative. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G5 kontinuierliches Lernen · *Hängt ab von:* KM-252, KM-253 · *Status:* bewiesen
+
+*NERVA:* Legt die Bedingung für Ersatz bei fortgesetzter Änderung fest.
+
+**KM-255 · LAW · Austausch lässt die Kontaktquote unverändert**
+
+> Das Entfernen eines vorhandenen Kontakts und Einfügen einer neuen Quelle bewahrt die Kardinalität.
+
+*Lean:* `Research.RecruitedForecastReplacement.full_replacement_preserves_quota` · *Geltung:* Endliche Quellenmenge an einem Ziel und einer Verzögerung, frische Alternative. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G5 kontinuierliches Lernen · *Hängt ab von:* KM-249 · *Status:* bewiesen
+
+*NERVA:* Ermöglicht strukturelles Umlernen bei bereits ausgeschöpfter Quote.
+
+**KM-256 · LAW · Stille erhöht die lokale Evidenz nicht**
+
+> Ohne Beobachtung bleibt der Zustand einer offenen Konkurrenzspur erhalten.
+
+*Lean:* `Research.RecruitedForecastReplacement.silence_preserves_evidence` · *Geltung:* Diskreter Zustand zwischen lokalen Beobachtungsereignissen. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G5 kontinuierliches Lernen · *Hängt ab von:* KM-254 · *Status:* bewiesen
+
+*NERVA:* Verhindert strukturelles Umlernen allein aufgrund einer Reizpause.
+
+**KM-257 · LAW · Ein lokaler Ersatz erhält andere Pfade**
+
+> Der Ersatz eines langen Pfads ändert weder kurze Pfade noch lange Pfade an anderen Zielzellen.
+
+*Lean:* `Research.RecruitedForecastReplacement.replacement_preserves_other_paths` · *Geltung:* Je ein langer und kurzer Pfad pro Ziel im diskreten Modell. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G5 kontinuierliches Lernen · *Hängt ab von:* KM-255 · *Status:* bewiesen
+
+*NERVA:* Präzisiert den Erhalt der anderen Kontaktidentitäten bei selektivem Umlernen.
 
 ### 5.5 Forschungserkenntnisse
 
