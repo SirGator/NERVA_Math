@@ -34,12 +34,12 @@
 
 meta:
   version: 1
-  theorem_total: 397          # 123 (Bibliothek) + 274 (Forschungsbereich)
-  research_theorems: 274
+  theorem_total: 400          # 123 (Bibliothek) + 277 (Forschungsbereich)
+  research_theorems: 277
   library_theorems: 123
   findings: 11
   note: >-
-    Von den 274 Sätzen des Forschungsbereichs sind 121 in der Wissenskarte
+    Von den 277 Sätzen des Forschungsbereichs sind 124 in der Wissenskarte
     katalogisiert. Die übrigen 153 werden als Hilfssätze (LEM) gezählt.
     Die Karte enthält 11 dokumentierte Forschungserkenntnisse (F-1 bis F-11)
     und 9 offene Mechanismen.
@@ -151,6 +151,10 @@ lemma_accounting:
   - module: "Research.Model.RecruitedLateLearning"
     theorems: 2
     cited: 2
+    helper: 0
+  - module: "Research.Model.RecruitedForecast"
+    theorems: 3
+    cited: 3
     helper: 0
   - module: "Research.NERVALink"
     theorems: 8
@@ -2740,4 +2744,43 @@ entries:
     goals: [G2, G3, G5]
     depends_on: [KM-188, KM-218]
     nerva: "Begrenzt den späteren Erwerb unter Ausschluss historisch belegter Ausgänge auch bei zwischenzeitlichem Vergessen."
+    status: proved
+
+  - id: KM-220
+    level: 4
+    category: SUF
+    title: "Zeitlich vorauseilende Afferenz im lokalen Lernfenster"
+    claim: "Eine zulässige Afferenz trifft vor dem nächsten Reiz und innerhalb des Paar-STDP-Fensters von dessen lokaler Antwort ein."
+    lean: "Research.RecruitedForecast.arrival_precedes_observation_and_pairs"
+    scope: "Ganzzahlige Zeitstempel bei gleicher Motorlatenz beider Reize und fester verzögerter Afferenz."
+    assumptions: []
+    goals: [G4]
+    depends_on: []
+    nerva: "Bindet den nativen Vorlauf und die lokale Lernmöglichkeit an messbare Verzögerungen."
+    status: proved
+
+  - id: KM-221
+    level: 4
+    category: NEC
+    title: "Existenzgrenze für einen lernbaren Vorlauf"
+    claim: "Es gibt genau dann eine positive ganzzahlige Verzögerung mit Vorlauf und lokalem Paarabstand, wenn der Reizabstand größer als Motorlatenz plus ein Schritt und das Lernfenster größer als beide Antwortlatenzen plus ein Schritt ist."
+    lean: "Research.RecruitedForecast.usable_delay_exists_iff"
+    scope: "Diskrete Zeit mit streng positivem Leitungsschritt und exklusivem Ende des Paarfensters."
+    assumptions: []
+    goals: [G4]
+    depends_on: [KM-220]
+    nerva: "Identifiziert Konfigurationen, bei denen keine Wahl der Leitungsverzögerung für die untersuchte lokale Regel genügt."
+    status: proved
+
+  - id: KM-222
+    level: 4
+    category: SUF
+    title: "Zeitfenster der nativen Einzelreizprobe"
+    claim: "Motorlatenz 500 µs, Kopierverzögerung 50 µs, Reizabstand 3650 µs, Lernfenster 800 µs und Leitungsverzögerung 3000 µs erfüllen die Zeitbedingungen."
+    lean: "Research.RecruitedForecast.configured_delay_usable"
+    scope: "Konkret konfigurierte synchrone Reizprobe."
+    assumptions: []
+    goals: [G4]
+    depends_on: [KM-220, KM-221]
+    nerva: "Legt die geprüfte Zeitkonfiguration als explizites Lean-Beispiel fest."
     status: proved

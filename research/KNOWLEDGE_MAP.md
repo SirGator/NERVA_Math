@@ -1411,6 +1411,30 @@ Jeder Eintrag nennt:
 
 *NERVA:* Begrenzt den späteren Erwerb unter Ausschluss historisch belegter Ausgänge auch bei zwischenzeitlichem Vergessen.
 
+**KM-220 · SUF · Zeitlich vorauseilende Afferenz im lokalen Lernfenster**
+
+> Eine zulässige Afferenz trifft vor dem nächsten Reiz und innerhalb des Paar-STDP-Fensters von dessen lokaler Antwort ein.
+
+*Lean:* `Research.RecruitedForecast.arrival_precedes_observation_and_pairs` · *Geltung:* Ganzzahlige Zeitstempel bei gleicher Motorlatenz beider Reize und fester verzögerter Afferenz. · *Annahmen:* — · *Ziele:* G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Bindet den nativen Vorlauf und die lokale Lernmöglichkeit an messbare Verzögerungen.
+
+**KM-221 · NEC · Existenzgrenze für einen lernbaren Vorlauf**
+
+> Es gibt genau dann eine positive ganzzahlige Verzögerung mit Vorlauf und lokalem Paarabstand, wenn der Reizabstand größer als Motorlatenz plus ein Schritt und das Lernfenster größer als beide Antwortlatenzen plus ein Schritt ist.
+
+*Lean:* `Research.RecruitedForecast.usable_delay_exists_iff` · *Geltung:* Diskrete Zeit mit streng positivem Leitungsschritt und exklusivem Ende des Paarfensters. · *Annahmen:* — · *Ziele:* G4 Vorhersage · *Hängt ab von:* KM-220 · *Status:* bewiesen
+
+*NERVA:* Identifiziert Konfigurationen, bei denen keine Wahl der Leitungsverzögerung für die untersuchte lokale Regel genügt.
+
+**KM-222 · SUF · Zeitfenster der nativen Einzelreizprobe**
+
+> Motorlatenz 500 µs, Kopierverzögerung 50 µs, Reizabstand 3650 µs, Lernfenster 800 µs und Leitungsverzögerung 3000 µs erfüllen die Zeitbedingungen.
+
+*Lean:* `Research.RecruitedForecast.configured_delay_usable` · *Geltung:* Konkret konfigurierte synchrone Reizprobe. · *Annahmen:* — · *Ziele:* G4 Vorhersage · *Hängt ab von:* KM-220, KM-221 · *Status:* bewiesen
+
+*NERVA:* Legt die geprüfte Zeitkonfiguration als explizites Lean-Beispiel fest.
+
 ### 5.5 Forschungserkenntnisse
 
 *Was ist möglich, was ist unmöglich, was ist notwendig?*

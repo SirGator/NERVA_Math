@@ -12,6 +12,7 @@ beschreiben die Arbeitsaufteilung.
 | 10.12.2026, Beginn der Ressourcenaufzeichnung | 1 276 166 | 10 223 s | NERVA `6c69125`, NERVA_Math `02f8cb9`, NERVA_Modell `9bbf815` |
 | 10.12.2026, Beginn LR-0030 | 1 308 782 | 10 527 s | NERVA `6c69125`, NERVA_Math `6df156d`, NERVA_Modell `33fcf0c` |
 | 10.12.2026, Zwischenstand LR-0031 | 1 478 240 | 11 547 s | NERVA `fc9a6b1`, NERVA_Math `a73efbb`, NERVA_Modell `3aad267` |
+| 10.12.2026, Beginn LR-0032 | 1 593 968 | 12 105 s | NERVA `fc9a6b1`, NERVA_Math `ba0a351`, NERVA_Modell `7587ea7` |
 
 | Repository | Git-Bereich am Stichtag | Commits |
 | --- | --- | ---: |
@@ -96,3 +97,32 @@ den zuvor erstellten Build. Die Messdateien liegen im Laufarchiv
 `NERVA_Modell/research/results/recruited_late_learning_96aa066930438afd/`
 und für den Vorversuch unter
 `NERVA_Modell/research/results/exploratory_late_learning_e4ba9a36c471771b/`.
+
+### Native Vorhersage
+
+Der Entwicklungsbuild `83cdc71bf6b15974` prüfte 16 Läufe.
+Der abschließende Build `4df577455d812cee` protokolliert
+zusätzlich die sensorischen Eingaben, Motorantworten und schnellen
+Kopien beider Übertragungszustände. Die beiden abschließenden
+Messungen umfassen jeweils 16 Läufe und 16 Wiederholungen.
+[Versuchsbericht LR-0032](investigations/LR-0032.md)
+
+| Phase | Wallclock-Zeit | CPU-Zeit | Max. Prozess-RSS |
+| --- | ---: | ---: | ---: |
+| Cargo-Build der ersten Entwicklung | 16,64 s | 62,21 s | 1 084,91 MiB |
+| Nativer Runner, erste Entwicklung | 0,52 s | 0,36 s | 19,88 MiB |
+| Cargo-Build für abschließende Auswertung | 17,24 s | 68,01 s | 1 080,50 MiB |
+| Nativer Runner, Entwicklung | 0,52 s | 0,36 s | 19,88 MiB |
+| Nativer Runner, Validierung | 0,50 s | 0,35 s | 19,88 MiB |
+| Nativer Runner, 40 Cold-Vergleichsläufe | 21,43 s | 19,95 s | 19,88 MiB |
+| Nativer Runner, 20 Vergleichsläufe zum späten Erwerb | 71,97 s | 68,00 s | 26,11 MiB |
+| Cargo-Build des Richtungswechsel-Vorversuchs | 20,00 s | 98,05 s | 1 057,54 MiB |
+| Nativer Runner, vier Läufe zum Richtungswechsel | 0,20 s | 0,13 s | 19,88 MiB |
+
+Die gesamten abschließenden Aufrufe dauerten 17,91 und 0,66 Sekunden.
+Die Validierung verwendete den Build des Entwicklungsaufrufs.
+Die Messdateien liegen unter
+`NERVA_Modell/research/results/recruited_prediction_4df577455d812cee/`.
+Das lokale Archiv des Vorversuchs enthält die abweichenden Quellen,
+vier Roh-Records und die Ressourcenmessung.
+`NERVA_Modell/research/results/exploratory_prediction_order_switch_59aee3d18637998d/`

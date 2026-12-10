@@ -94,6 +94,9 @@ nach einer späteren positiven Bestätigung und Erhalt bis 900 Sekunden.
 [LR-0031](investigations/LR-0031.md) prüft zusätzlichen Erwerb
 nach einer langen Reizpause und unterscheidet neue Ausgänge von
 der Wiederverwendung früherer Zuordnungen.
+[LR-0032](investigations/LR-0032.md) prüft vorauseilende Spike-Antworten
+auf gelernte Folgen und beweist die Zeitgrenzen der verzögerten
+Übergangsafferenzen.
 
 ---
 

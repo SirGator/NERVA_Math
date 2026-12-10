@@ -1,7 +1,7 @@
 # STATUS — Der aktuelle Forschungsstand
 
 Dieser Bericht dokumentiert die Grundlagenforschung bis `LR-0012` und die
-referenzgestützte Entwicklungsphase bis `LR-0031`. Der ursprüngliche
+referenzgestützte Entwicklungsphase bis `LR-0032`. Der ursprüngliche
 Rust-Abgleich bezieht sich auf `main/NERVA/` (Git-Stand `455a1e4`).
 Die neueren Versuchsberichte nennen die jeweils geprüften Versionen.
 
@@ -11,7 +11,7 @@ Die neueren Versuchsberichte nennen die jeweils geprüften Versionen.
 
 > **Zur Wissenskarte.** Dieses Dokument zählt Beweise. Die Frage *was davon
 > eine Erkenntnis ist* beantwortet [`KNOWLEDGE_MAP.md`](KNOWLEDGE_MAP.md):
-> dort sind die 274 Sätze des Forschungsbereichs auf 175 katalogisierte
+> dort sind die 277 Sätze des Forschungsbereichs auf 178 katalogisierte
 > Aussagen, 11 Forschungserkenntnisse und 9 Mechanismen verdichtet — die
 > 153 Hilfssätze sind darin gezählt, nicht einzeln geführt.
 
@@ -36,6 +36,7 @@ Die neueren Versuchsberichte nennen die jeweils geprüften Versionen.
 - [LR-0029](investigations/LR-0029.md) verschiebt Spike-gesteuerte Formation und Pruning aus dem Harness in die Rust-Laufzeit. In 260 gepaarten Wiederholungen bleiben Metriken, beobachtete Antworten und Topologiefingerabdrücke identisch.
 - [LR-0030](investigations/LR-0030.md) lässt später bestätigte positive Nutzbarkeit lokal langsamer zerfallen. Alle 63 Vollreize im 256-Zellen-Netz bleiben nach 900 Sekunden abrufbar. Die schnelle Kontrollspur verlor bis 600 Sekunden alle 63 Antworten.
 - [LR-0031](investigations/LR-0031.md) bestätigt im 256-Zellen-Netz den Erhalt aller 60 alten Zuordnungen über die 900-Sekunden-Pause und den anschließenden Erwerb dreier weiterer eindeutiger Ausgänge. Die durchgehend langsame Kontrollspur erreicht denselben Abruf. Bei spätem Einfrieren bleiben die alten Zuordnungen erhalten, und es entstehen null neue Pfade.
+- [LR-0032](investigations/LR-0032.md) misst bei den geprüften Folgen einen nativen Vorhersagespike 150 μs vor dem nächsten Reiz. Einfrieren und Blockieren der Übergangsafferenzen entfernen die Frühantwort bei erhaltenem Motorabruf.
 
 ## 1. Bewiesene Eigenschaften
 
@@ -256,7 +257,7 @@ erwirbt die Reizzuordnung aus lokalen Ankünften auf anfangs stummen Pfaden.
 | ID | Thema | Zustand |
 |---|---|---|
 | `LR-0007` | stärkere Form von G1, Schwellenbindung | offen |
-| — | Erreichbarkeit G4/G6/G7 | nicht begonnen |
+| [`LR-0032`](investigations/LR-0032.md) | Erreichbarkeit G4/G6/G7 | Native Ein-Schritt-Vorhersage für feste gelernte Folgen geprüft. Allgemeines G4 und die gekoppelten Ziele G6 und G7 bleiben offen. |
 | — | strukturelle Dynamik | nicht begonnen |
 | [LR-0016](investigations/LR-0016.md) | Emergenz der Kanalzuordnung (P-12, `LR-0012` O-3) | für disjunkte Reizpaare im Minimalmodell bewiesen |
 
