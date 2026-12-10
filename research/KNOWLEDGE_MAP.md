@@ -2469,6 +2469,54 @@ Jeder Eintrag nennt:
 
 *NERVA:* Spezifiziert das Zeitfenster für den nativen Frühspike bei zeitlich variierter Probe.
 
+**KM-350 · SUF · Die beobachtete Wirkung bestimmt den passenden Motorport**
+
+> Im bijektiven Zweikanalfall reicht die beobachtete Wirkung eines Ports, um für jede gewünschte Richtung einen wirksamen Port zu bestimmen.
+
+*Lean:* `Research.PaddleMotor.observed_effect_is_sufficient` · *Geltung:* Zwei Ports, zwei Richtungen und eine feste normale oder vertauschte Belegung. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Begründet die inverse Zuordnung aus natürlichen Aktionsfolgen.
+
+**KM-351 · LAW · Das Gegenlayout kehrt die Wirkung eines gelernten Ports um**
+
+> Eine für die bisherige Belegung richtige Aktion bewegt den Schläger nach Vertauschung in die Gegenrichtung.
+
+*Lean:* `Research.PaddleMotor.crossed_layout_moves_opposite` · *Geltung:* Ein unveränderter Motorpuls und eine vertauschte symmetrische Schlägersteuerung. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G5 kontinuierliches Lernen · *Hängt ab von:* KM-350 · *Status:* bewiesen
+
+*NERVA:* Spezifiziert den gepaarten Eingriff bei derselben nativen Motorspur.
+
+**KM-352 · LAW · Zeitgerechte Wirkung bestätigt die lokale Aktionskopie**
+
+> Die normale Ankunft liegt im Bestätigungsfenster. Eine um 1.200 Mikrosekunden versetzte Bildfolge erreicht es zu spät.
+
+*Lean:* `Research.PaddleMotor.timed_effect_confirms` · *Geltung:* Die festen Leitungszeiten und der Kontrollversatz der beiden Praxisbilder. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G5 kontinuierliches Lernen · *Hängt ab von:* KM-349 · *Status:* bewiesen
+
+*NERVA:* Trennt die sichtbare Bewegung von ihrer zeitgerechten Verbindung mit dem ausgeführten Port.
+
+**KM-353 · LAW · Unbestätigte Ankünfte summieren sich zur gekappten Depression**
+
+> Wiederholt gekappte Verringerung ohne Bestätigung entspricht in der diskreten Abstraktion der einmaligen Abziehung des Gesamtbetrags.
+
+*Lean:* `Research.PaddleMotor.residual_after_misses` · *Geltung:* Ganzzahliges nichtnegatives Gewicht und konstanter Depressionsschritt. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Beschreibt die Abnahme früher brauchbarer Afferenzen nach Ausbleiben ihrer Bestätigung.
+
+**KM-354 · SUF · Sechzehn unbestätigte Ankünfte können einen alten Pfad abbauen**
+
+> Bei Skalierung auf Gewicht 200 und Depressionsschritt 18 fällt der alte Kandidat nach 16 unbestätigten Ankünften auf null.
+
+*Lean:* `Research.PaddleMotor.old_binding_expires_after_sixteen` · *Geltung:* Diskrete Abstraktion der Gewichte des Umstellungsversuchs. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G5 kontinuierliches Lernen · *Hängt ab von:* KM-353 · *Status:* bewiesen
+
+*NERVA:* Gibt eine hinreichende Schranke für das Verschwinden der alten Zuordnung im Modell.
+
+**KM-355 · LAW · Jeder Motorpuls bleibt bei geprüftem Versatz im zugehörigen Bildfenster**
+
+> Die mechanische Zuordnung der fünf zeitlich getrennten Motorpulse bleibt bei bis zu 55 Mikrosekunden Prüfversatz eindeutig.
+
+*Lean:* `Research.PaddleMotor.burst_pulse_in_its_frame` · *Geltung:* Zeitlicher Teil der Schlägeraktion mit 50 Millisekunden pro Bild. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G5 kontinuierliches Lernen · *Hängt ab von:* KM-349 · *Status:* bewiesen
+
+*NERVA:* Verknüpft nativen Motorzeitpunkt mit der physischen Aktion im korrekten Bildfenster.
+
 ### 5.5 Forschungserkenntnisse
 
 *Was ist möglich, was ist unmöglich, was ist notwendig?*

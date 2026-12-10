@@ -183,12 +183,22 @@ zum Abfangen. Im CPU-Test lernen 400
 getrennte visuelle Schaltkreise mit insgesamt
 307.200 Zellen.
 
-Offen bleiben der Transfer auf neue Bildspuren,
-die lokal gelernte Kopplung der Vorhersage an
-Motoraktionen und die Anpassung bei geänderter
-Ballgeschwindigkeit. Darauf baut der
-räumlich komplexere Versuch mit bewegten
-Zielen und Hindernissen auf.
+[LR-0056](investigations/LR-0056.md) lernt die
+Verbindung zur physischen Aktion aus
+Schlägerbewegung und Ausführungskopie.
+Beim Tausch der Portbelegung baut das
+laufende Netz alte Motorverbindungen ab
+und lernt die neue Zuordnung.
+
+Der nächste Vergleich variiert Flugbahn
+und Geschwindigkeit zwischen Angabe und
+Prüfung. Er prüft räumlichen Transfer und
+erneute sensorische Korrektur nach einem
+Motorpuls. Die längere Bewegung bei
+wechselnder Flugbahn erfordert eine
+orts- und zeitabhängige Fortsetzung.
+Darauf baut der räumlich komplexere Versuch
+mit bewegten Zielen und Hindernissen auf.
 
 ---
 

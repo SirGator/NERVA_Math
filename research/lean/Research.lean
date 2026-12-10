@@ -72,5 +72,6 @@ import Research.Model.RecruitedRankedSlotCycle
 import Research.Model.PaddleBall
 import Research.Model.PaddlePlasticity
 import Research.Model.PaddleForecast
+import Research.Model.PaddleMotor
 import Research.Model.SoftLanding
 import Research.NERVALink

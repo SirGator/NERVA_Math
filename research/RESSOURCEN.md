@@ -36,6 +36,7 @@ beschreiben die Arbeitsaufteilung.
 | 10.12.2026, Beginn LR-0053 | 4 221 805 | 31 059 s | NERVA `c36898f`, NERVA_Math `6967649`, NERVA_Modell `c68cae9` |
 | 10.12.2026, Beginn LR-0054 | 4 322 189 | 31 990 s | NERVA `c36898f`, NERVA_Math `98e2bde`, NERVA_Modell `f191426` |
 | 10.12.2026, Beginn LR-0055 | 4 478 106 | 33 451 s | NERVA `c36898f`, NERVA_Math `4b9b75f`, NERVA_Modell `b519a80` |
+| 10.12.2026, Beginn LR-0056 | 4 569 671 | 34 546 s | NERVA `c36898f`, NERVA_Math `48378f0`, NERVA_Modell `54e0a9a` |
 
 | Repository | Git-Bereich am Stichtag | Commits |
 | --- | --- | ---: |
@@ -899,3 +900,30 @@ pro Lauf verwenden weiterhin die rohen
 Bildmuster aus der Ballwelt. Rohdaten,
 Quellstand und Prüfsummen liegen lokal unter
 `NERVA_Modell/research/results/paddle_ball_forecast_f3c668acb7a33b11/`.
+
+### Lokal gelernte Motorports beim Ballabfangen
+
+[LR-0056](investigations/LR-0056.md) prüft
+1.148 Zellen. Die 18 Entwicklungsläufe und
+36 Validierungsläufe werden vollständig
+deterministisch wiederholt. Jeder positive
+Validierungslauf enthält zwölf Ballkontakte
+mit je fünf nativen Motorpulsen. RSS bezeichnet
+den Spitzenwert des jeweiligen Prozesses.
+
+| Phase | Wallclock-Zeit | CPU-Zeit | Max. Prozess-RSS |
+| --- | ---: | ---: | ---: |
+| Vorlauf mit Kopie aller Motorpulse | 0,98 s | 0,52 s | 32,44 MiB |
+| Vorlauf mit tatsächlicher Ausführungskopie | 1,09 s | 0,61 s | 32,62 MiB |
+| Cargo-Release-Build der abschließenden Raster | 28,86 s | 113,05 s | 1.373,03 MiB |
+| Nativer Runner, Entwicklung | 2,14 s | 1,79 s | 41,06 MiB |
+| Nativer Runner, Validierung | 4,39 s | 3,50 s | 73,82 MiB |
+| Zwölf native Regressionen aus LR-0055 | 1,23 s | 0,94 s | 19,69 MiB |
+| Modell-Harness-Tests mit Sensorimotorik | 44,57 s | 93,50 s | 841,34 MiB |
+| Gezieltes Lean-Modul mit vorhandenem Build-Cache | 11,65 s | 16,57 s | 6.430,62 MiB |
+| Vollständige Lean-Prüfung mit vorhandenem Build-Cache | 25,40 s | 45,26 s | 6.476,85 MiB |
+| WebM-Export mit 126 Bildern | 1,17 s | 1,57 s | 124,12 MiB |
+
+Rohdaten, Prüfskript, Quellen und Prüfsummen
+liegen lokal unter
+`NERVA_Modell/research/results/paddle_ball_motor_d8ed76b7b3bd6244/`.

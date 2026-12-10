@@ -34,12 +34,12 @@
 
 meta:
   version: 1
-  theorem_total: 525          # 123 (Bibliothek) + 402 (Forschungsbereich)
-  research_theorems: 402
+  theorem_total: 531          # 123 (Bibliothek) + 408 (Forschungsbereich)
+  research_theorems: 408
   library_theorems: 123
   findings: 11
   note: >-
-    Von den 402 Sätzen des Forschungsbereichs sind 249 in der Wissenskarte
+    Von den 408 Sätzen des Forschungsbereichs sind 255 in der Wissenskarte
     katalogisiert. Die übrigen 153 werden als Hilfssätze (LEM) gezählt.
     Die Karte enthält 11 dokumentierte Forschungserkenntnisse (F-1 bis F-11)
     und 11 Mechanismen.
@@ -245,6 +245,10 @@ lemma_accounting:
     cited: 3
     helper: 0
   - module: "Research.Model.PaddleForecast"
+    theorems: 6
+    cited: 6
+    helper: 0
+  - module: "Research.Model.PaddleMotor"
     theorems: 6
     cited: 6
     helper: 0
@@ -4528,4 +4532,82 @@ entries:
     goals: [G4]
     depends_on: []
     nerva: "Spezifiziert das Zeitfenster für den nativen Frühspike bei zeitlich variierter Probe."
+    status: proved
+
+  - id: KM-350
+    level: 4
+    category: SUF
+    title: "Die beobachtete Wirkung bestimmt den passenden Motorport"
+    claim: "Im bijektiven Zweikanalfall reicht die beobachtete Wirkung eines Ports, um für jede gewünschte Richtung einen wirksamen Port zu bestimmen."
+    lean: "Research.PaddleMotor.observed_effect_is_sufficient"
+    scope: "Zwei Ports, zwei Richtungen und eine feste normale oder vertauschte Belegung."
+    assumptions: []
+    goals: [G4, G5]
+    depends_on: []
+    nerva: "Begründet die inverse Zuordnung aus natürlichen Aktionsfolgen."
+    status: proved
+
+  - id: KM-351
+    level: 4
+    category: LAW
+    title: "Das Gegenlayout kehrt die Wirkung eines gelernten Ports um"
+    claim: "Eine für die bisherige Belegung richtige Aktion bewegt den Schläger nach Vertauschung in die Gegenrichtung."
+    lean: "Research.PaddleMotor.crossed_layout_moves_opposite"
+    scope: "Ein unveränderter Motorpuls und eine vertauschte symmetrische Schlägersteuerung."
+    assumptions: []
+    goals: [G4, G5]
+    depends_on: [KM-350]
+    nerva: "Spezifiziert den gepaarten Eingriff bei derselben nativen Motorspur."
+    status: proved
+
+  - id: KM-352
+    level: 4
+    category: LAW
+    title: "Zeitgerechte Wirkung bestätigt die lokale Aktionskopie"
+    claim: "Die normale Ankunft liegt im Bestätigungsfenster. Eine um 1.200 Mikrosekunden versetzte Bildfolge erreicht es zu spät."
+    lean: "Research.PaddleMotor.timed_effect_confirms"
+    scope: "Die festen Leitungszeiten und der Kontrollversatz der beiden Praxisbilder."
+    assumptions: []
+    goals: [G4, G5]
+    depends_on: [KM-349]
+    nerva: "Trennt die sichtbare Bewegung von ihrer zeitgerechten Verbindung mit dem ausgeführten Port."
+    status: proved
+
+  - id: KM-353
+    level: 4
+    category: LAW
+    title: "Unbestätigte Ankünfte summieren sich zur gekappten Depression"
+    claim: "Wiederholt gekappte Verringerung ohne Bestätigung entspricht in der diskreten Abstraktion der einmaligen Abziehung des Gesamtbetrags."
+    lean: "Research.PaddleMotor.residual_after_misses"
+    scope: "Ganzzahliges nichtnegatives Gewicht und konstanter Depressionsschritt."
+    assumptions: []
+    goals: [G4, G5]
+    depends_on: []
+    nerva: "Beschreibt die Abnahme früher brauchbarer Afferenzen nach Ausbleiben ihrer Bestätigung."
+    status: proved
+
+  - id: KM-354
+    level: 4
+    category: SUF
+    title: "Sechzehn unbestätigte Ankünfte können einen alten Pfad abbauen"
+    claim: "Bei Skalierung auf Gewicht 200 und Depressionsschritt 18 fällt der alte Kandidat nach 16 unbestätigten Ankünften auf null."
+    lean: "Research.PaddleMotor.old_binding_expires_after_sixteen"
+    scope: "Diskrete Abstraktion der Gewichte des Umstellungsversuchs."
+    assumptions: []
+    goals: [G4, G5]
+    depends_on: [KM-353]
+    nerva: "Gibt eine hinreichende Schranke für das Verschwinden der alten Zuordnung im Modell."
+    status: proved
+
+  - id: KM-355
+    level: 4
+    category: LAW
+    title: "Jeder Motorpuls bleibt bei geprüftem Versatz im zugehörigen Bildfenster"
+    claim: "Die mechanische Zuordnung der fünf zeitlich getrennten Motorpulse bleibt bei bis zu 55 Mikrosekunden Prüfversatz eindeutig."
+    lean: "Research.PaddleMotor.burst_pulse_in_its_frame"
+    scope: "Zeitlicher Teil der Schlägeraktion mit 50 Millisekunden pro Bild."
+    assumptions: []
+    goals: [G4, G5]
+    depends_on: [KM-349]
+    nerva: "Verknüpft nativen Motorzeitpunkt mit der physischen Aktion im korrekten Bildfenster."
     status: proved
