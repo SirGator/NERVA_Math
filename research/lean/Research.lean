@@ -43,5 +43,6 @@ import Research.Model.RecruitedDevelopment
 import Research.Model.RecruitedScaling
 import Research.Model.RecruitedInterleaving
 import Research.Model.RecruitedDevelopmentClock
+import Research.Model.RecruitedAfferentBudget
 import Research.Model.SoftLanding
 import Research.NERVALink

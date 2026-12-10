@@ -1267,6 +1267,22 @@ Jeder Eintrag nennt:
 
 *NERVA:* Begründet den Vergleich mit zeitlich getrennten Sensorspikes.
 
+**KM-202 · NEC · Notwendige Beobachtung für den Ausschluss eines Zweierreizes**
+
+> Ein Zweierreiz mit sichtbarer positiver Afferenz lässt sich durch den lokalen Abgleich nur ausschließen, wenn die andere Quelle sichtbar ist.
+
+*Lean:* `Research.RecruitedNetwork.pair_veto_requires_observation` · *Geltung:* Zwei aktive Quellen, lokale Sichtmaske und die bestehende Regel Recognizes.covered. · *Annahmen:* — · *Ziele:* G3 Assoziation, G5 kontinuierliches Lernen · *Hängt ab von:* KM-184, KM-185 · *Status:* bewiesen
+
+*NERVA:* Ermittelt eine notwendige Kante zur Beobachtung eines überlappenden Reizes.
+
+**KM-203 · NEC · Sechs Afferenzen für den eigenständigen Ausschluss aller Nachbarn**
+
+> Eine Verarbeitungszelle braucht sechs sichtbare Afferenzen, wenn sie einen inneren Mischreiz über zwei positive Afferenzen erkennt und alle vier überlappenden Nachbarn selbst ausschließt.
+
+*Lean:* `Research.RecruitedNetwork.interior_mixture_requires_six_afferents` · *Geltung:* Ein innerer Mischreiz einer Kette mit zwei alten Paaren und zwei benachbarten Mischreizen. Sechs verschiedene Quellen und der lokale Abgleich mit sichtbaren Ankünften. · *Annahmen:* — · *Ziele:* G0 Stabilität, G3 Assoziation, G5 kontinuierliches Lernen · *Hängt ab von:* KM-202 · *Status:* bewiesen
+
+*NERVA:* Leitet die erhöhte Gradgrenze im gepaarten Rust-Vergleich aus den überlappenden Reizen ab.
+
 ### 5.5 Forschungserkenntnisse
 
 *Was ist möglich, was ist unmöglich, was ist notwendig?*

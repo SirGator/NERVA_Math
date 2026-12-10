@@ -64,6 +64,7 @@ nachgerechnet.
 | `Research.Model.RecruitedScaling` | Endliche Ausgangskapazität und berechenbare Kreuzungszeit der Nutzenspur | `LR-0023` |
 | `Research.Model.RecruitedInterleaving` | Gruppenformation unter Gradgrenze, Reservierungen und Probezeit über den Wiederbesuchsabstand | `LR-0024` |
 | `Research.Model.RecruitedDevelopmentClock` | Zeitverschiebung, Altersgrenze und geschlossener Fensterrand bei Spike-gesteuerter Formation | `LR-0025` |
+| `Research.Model.RecruitedAfferentBudget` | Notwendige Afferenzen für die Ablehnung von vier überlappenden Nachbarn ohne Unterstützung des Pools | `LR-0026` |
 
 ## Satzregister
 

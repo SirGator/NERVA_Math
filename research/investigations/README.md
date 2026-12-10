@@ -34,6 +34,7 @@ enthalten die formalen Aussagen und Beweise.
 | [`LR-0023`](LR-0023.md) | Kapazitätsgrenzen, Skalierung und Haltedauer lokaler Nutzenspuren | G0, G2, G3, G5 | `Research.Model.RecruitedScaling` | Formale Kapazität und native Skalierung bis 256 Zellen geprüft |
 | [`LR-0024`](LR-0024.md) | Gemeinsame Formation und Probezeit bei verschachtelten Reizen | G0, G2, G3, G5 | `Research.Model.RecruitedInterleaving` | Strukturelle Voraussetzungen bewiesen und verschachtelter Erwerb bis 256 Zellen gemessen |
 | [`LR-0025`](LR-0025.md) | Spike-gesteuerte Strukturentwicklung und gemeinsame Wiederbesuche | G1, G2, G3, G5 | `Research.Model.RecruitedDevelopmentClock` | Lokale Zeitbedingungen bewiesen. Gleichwertiger Abruf für beide Auslöser gemessen. Wechselwirkung mit Wiederbesuchen bleibt größenabhängig. |
+| [`LR-0026`](LR-0026.md) | Afferenzbudget bei gemeinsamen Wiederbesuchen | G0, G3, G5 | `Research.Model.RecruitedAfferentBudget` | Lokale Graduntergrenze bewiesen. Vollständiger Erhalt und Erwerb in den beiden größten Netzen gemessen. |
 
 ## Vorlage
 

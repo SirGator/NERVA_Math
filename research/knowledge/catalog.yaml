@@ -34,12 +34,12 @@
 
 meta:
   version: 1
-  theorem_total: 379          # 123 (Bibliothek) + 256 (Forschungsbereich)
-  research_theorems: 256
+  theorem_total: 381          # 123 (Bibliothek) + 258 (Forschungsbereich)
+  research_theorems: 258
   library_theorems: 123
   findings: 11
   note: >-
-    Von den 256 Sätzen des Forschungsbereichs sind 103 in der Wissenskarte
+    Von den 258 Sätzen des Forschungsbereichs sind 105 in der Wissenskarte
     katalogisiert. Die übrigen 153 werden als Hilfssätze (LEM) gezählt.
     Die Karte enthält 11 dokumentierte Forschungserkenntnisse (F-1 bis F-11)
     und 9 offene Mechanismen.
@@ -131,6 +131,10 @@ lemma_accounting:
   - module: "Research.Model.RecruitedDevelopmentClock"
     theorems: 5
     cited: 5
+    helper: 0
+  - module: "Research.Model.RecruitedAfferentBudget"
+    theorems: 2
+    cited: 2
     helper: 0
   - module: "Research.NERVALink"
     theorems: 8
@@ -2486,4 +2490,30 @@ entries:
     goals: [G3]
     depends_on: [KM-197]
     nerva: "Begründet den Vergleich mit zeitlich getrennten Sensorspikes."
+    status: proved
+
+  - id: KM-202
+    level: 4
+    category: NEC
+    title: "Notwendige Beobachtung für den Ausschluss eines Zweierreizes"
+    claim: "Ein Zweierreiz mit sichtbarer positiver Afferenz lässt sich durch den lokalen Abgleich nur ausschließen, wenn die andere Quelle sichtbar ist."
+    lean: "Research.RecruitedNetwork.pair_veto_requires_observation"
+    scope: "Zwei aktive Quellen, lokale Sichtmaske und die bestehende Regel Recognizes.covered."
+    assumptions: []
+    goals: [G3, G5]
+    depends_on: [KM-184, KM-185]
+    nerva: "Ermittelt eine notwendige Kante zur Beobachtung eines überlappenden Reizes."
+    status: proved
+
+  - id: KM-203
+    level: 4
+    category: NEC
+    title: "Sechs Afferenzen für den eigenständigen Ausschluss aller Nachbarn"
+    claim: "Eine Verarbeitungszelle braucht sechs sichtbare Afferenzen, wenn sie einen inneren Mischreiz über zwei positive Afferenzen erkennt und alle vier überlappenden Nachbarn selbst ausschließt."
+    lean: "Research.RecruitedNetwork.interior_mixture_requires_six_afferents"
+    scope: "Ein innerer Mischreiz einer Kette mit zwei alten Paaren und zwei benachbarten Mischreizen. Sechs verschiedene Quellen und der lokale Abgleich mit sichtbaren Ankünften."
+    assumptions: []
+    goals: [G0, G3, G5]
+    depends_on: [KM-202]
+    nerva: "Leitet die erhöhte Gradgrenze im gepaarten Rust-Vergleich aus den überlappenden Reizen ab."
     status: proved

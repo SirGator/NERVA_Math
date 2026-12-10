@@ -10,7 +10,7 @@ referenzgestützte Entwicklungsphase. Der Rust-Abgleich bezieht sich auf
 
 > **Zur Wissenskarte.** Dieses Dokument zählt Beweise. Die Frage *was davon
 > eine Erkenntnis ist* beantwortet [`KNOWLEDGE_MAP.md`](KNOWLEDGE_MAP.md):
-> dort sind die 256 Sätze des Forschungsbereichs auf 157 katalogisierte
+> dort sind die 258 Sätze des Forschungsbereichs auf 159 katalogisierte
 > Aussagen, 11 Forschungserkenntnisse und 9 Mechanismen verdichtet — die
 > 153 Hilfssätze sind darin gezählt, nicht einzeln geführt.
 
@@ -29,6 +29,7 @@ referenzgestützte Entwicklungsphase. Der Rust-Abgleich bezieht sich auf
 - [LR-0023](investigations/LR-0023.md) vergleicht Netzgrößen bis 256 Zellen und trennt Kapazität, Erhalt und Reihenfolge der Erfahrungen mit unabhängigen mathematischen Schranken und nativen Kontrollen.
 - [LR-0024](investigations/LR-0024.md) beweist strukturelle Bedingungen für gemeinsame Formation. Im nativen Versuch mit 256 Zellen bleiben 32 Paare und 31 Mischreize bei phasenweise verschachtelter Exposition nach 120 Sekunden abrufbar.
 - [LR-0025](investigations/LR-0025.md) prüft Spike-gesteuerte Formation ohne reizbezogene Prüftermine. Im 256-Zellen-Netz bleiben bei getrennten Lernphasen alle 63 Muster abrufbar. Beim Wiederbesuch alter Paare zusammen mit neuen Mischreizen bleiben 32 Paare und bei längerer Probezeit 16 von 31 Mischreizen abrufbar.
+- [LR-0026](investigations/LR-0026.md) beweist die lokale Graduntergrenze sechs für den eigenständigen Ausschluss von vier überlappenden Nachbarreizen. Damit erreicht das native 256-Zellen-Netz auch bei gemeinsamen Wiederbesuchen nach 120 Sekunden 32 Paare und 31 Mischreize.
 
 ## 1. Bewiesene Eigenschaften
 
@@ -234,7 +235,7 @@ Ziel von NERVA beschreibt:
 | 02 | vollständiger sequenzieller A/B-Nachweis | **erreicht** (`Research.Model.Sequential`) |
 | 03 | unabhängige Reize mit überlappenden Eingängen | teilweise — die Unabhängigkeit der *Lernprozesse* ist widerlegt (`Research.Model.Coupling`) |
 | 04 | **emergente** Gedächtniszuordnung | im 4×8×4-Minimalmodell bewiesen ([LR-0016](investigations/LR-0016.md)) |
-| 05 | strukturelle Plastizität und Interferenz | Moderates LTD im Minimalnetz und aktives Pruning bis 256 Zellen bei geblocktem und phasenweise verschachteltem Training geprüft ([LR-0021](investigations/LR-0021.md), [LR-0024](investigations/LR-0024.md)). Erwerb bei durchgehend gemischter Exposition und längere Haltedauer bleiben offen. |
+| 05 | strukturelle Plastizität und Interferenz | Moderates LTD im Minimalnetz und aktives Pruning bis 256 Zellen beim Wechsel von Paarerwerb zu gemeinsamem Wiederbesuch geprüft ([LR-0021](investigations/LR-0021.md), [LR-0026](investigations/LR-0026.md)). Erwerb aus einer von Beginn an gemischten Folge und längere Haltedauer bleiben offen. |
 | 06 | Übertragung auf das Rust-Netzwerk | synchroner Minimalversuch bestätigt ([LR-0019](investigations/LR-0019.md)); integrierte Langzeitversuche offen |
 
 Stufe 03 hat eine **negative** Antwort in der Kanalfrage erhalten: getrennte

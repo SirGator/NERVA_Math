@@ -79,6 +79,8 @@ zeitnah aktiver Afferenzen und eine längere Probezeit bei verschachtelter
 Darbietung.
 [LR-0025](investigations/LR-0025.md) prüft Spike-gesteuerte Formation
 und misst die Folgen gemeinsamer Wiederbesuche alter und neuer Muster.
+[LR-0026](investigations/LR-0026.md) leitet den Afferenzbedarf bei
+überlappenden Reizen her und prüft die erhöhte Gradgrenze im nativen Netz.
 
 ---
 
