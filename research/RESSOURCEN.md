@@ -842,3 +842,25 @@ RSS ist der Spitzenwert eines Prozesses.
 Die Archivpfade, Zeitmessungen und
 Prüfsummen liegen lokal unter
 `NERVA_Modell/research/results/paddle_ball_plasticity_and_regulation_419b96bf4ae9fc43/`.
+
+### Lokale Aufzeichnung des Schläger-Ball-Versuchs
+
+Für Seed `16267` aus LR-0053 wurden die vier
+Versuchsarme mit 388 physischen Zellen erneut
+ausgeführt. Konfiguration, Metriken und
+Laufdetails stimmen mit dem Validierungsarchiv
+überein. Das vollständige Video zeigt NERVA
+und Stillhalten für alle 24 Prüfangaben.
+Die Zeitlupe zeigt den Eingriff in der
+16. Angabe. Beide Videos wurden vollständig
+dekodiert und auf die Bildzahl geprüft.
+
+| Phase | Wallclock-Zeit | CPU-Zeit | Max. Prozess-RSS |
+| --- | ---: | ---: | ---: |
+| Vier native Läufe samt Wiederholungen und Speicherung | 5,90 s | 5,26 s | 53,10 MiB |
+| WebM-Export des Prüflaufs mit 1.176 Bildern | 9,50 s | 14,19 s | 125,81 MiB |
+| WebM-Export der Zeitlupe mit 49 Bildern | 0,59 s | 0,74 s | 122,44 MiB |
+
+Aufnahmen, Rohprotokoll, Ressourcenmessungen
+und Prüfsummen liegen lokal unter
+`NERVA_Modell/research/results/recordings/lr0053_seed16267/`.
