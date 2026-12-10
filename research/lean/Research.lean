@@ -67,5 +67,6 @@ import Research.Model.RecruitedRelayCycle
 import Research.Model.RecruitedRelayFeedback
 import Research.Model.RecruitedPrefixFeedback
 import Research.Model.RecruitedAmbiguousFeedback
+import Research.Model.RecruitedSharedSlotCycle
 import Research.Model.SoftLanding
 import Research.NERVALink

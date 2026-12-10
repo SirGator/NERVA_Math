@@ -142,9 +142,13 @@ separaten Takteingang durch die Spur des Rohpräfixes.
 [LR-0050](investigations/LR-0050.md) erhält bei
 widersprüchlichen Rückmeldungen zweier Nachbarn die
 Abruffähigkeit und prüft das spätere Umlernen.
-Spontane Reihenfolgen, überlappende Lernzyklen mit
-gemeinsam belegten Zielen und längere Präfixe bleiben
-offen.
+[LR-0051](investigations/LR-0051.md) prüft
+überlappende Zyklen bei einer gemeinsam beanspruchten
+Freigabe. Unter beiden Bestätigungen warten
+die Zyklen. Ein lokaler Widerruf gibt den
+jeweils anderen frei. Spontane Reihenfolgen,
+Priorität bei dauerhaftem Kapazitätskonflikt
+und längere Präfixe bleiben offen.
 
 ---
 

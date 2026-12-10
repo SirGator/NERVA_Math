@@ -26,7 +26,7 @@ Diese Karte trennt deshalb streng:
 
 | Frage | Beantwortet durch |
 |---|---|
-| **Was wissen wir?** | §5 — alle 281 katalogisierten Aussagen mit Geltungsbereich |
+| **Was wissen wir?** | §5 — alle 286 katalogisierten Aussagen mit Geltungsbereich |
 | **Woher wissen wir es?** | §5 (*Lean:*-Feld) — jeder Eintrag nennt den bewiesenen Satz |
 | **Unter welchen Bedingungen gilt es?** | §5 (*Geltung:*- und *Annahmen:*-Feld) |
 | **Was folgt daraus?** | §6 — die Abhängigkeitsketten von Definition zu Mechanismus |
@@ -57,11 +57,11 @@ eine eigene Frage und stützt sich auf die darunterliegende.
 | 1 | **Mathematische Grundlagen** | Was ist ein System, ein Zustand, ein Übergang, eine lokale Regel? | `Research.Framework` | 9 |
 | 2 | **Funktionale Sollzustände** | Was bedeutet Gedächtnis, Lernen, Vorhersage, Generalisierung? | `Research.Goals` | 18 |
 | 3 | **Allgemeine Systemgesetze** | Welche Eigenschaften folgen unabhängig von einer konkreten Implementierung? | `Research.Necessary`, `Research.Dependencies`, `Research.Counterexamples` | 23 |
-| 4 | **Mathematische Systemmodelle** | Wie verhalten sich konkrete Kombinationen von Regeln? | `Research.Model.*` | 205 |
+| 4 | **Mathematische Systemmodelle** | Wie verhalten sich konkrete Kombinationen von Regeln? | `Research.Model.*` | 210 |
 | 5 | **Forschungserkenntnisse** | Was ist möglich, was ist unmöglich, was ist notwendig? | — (dokumentarisch) | 11 |
 | 6 | **Neue Mechanismen** | Was müssen wir entwickeln, damit das System seine Ziele erreicht? | — (dokumentarisch) | 15 |
 
-**Summe: 281 Einträge.**
+**Summe: 286 Einträge.**
 
 Die Ebenen 5 und 6 haben bewusst kein eigenes Lean-Modul: sie sind Verdichtungen
 der Ebenen 1–4 zu benannten, referenzierbaren Aussagen. Ebene 5 verdichtet zu
@@ -83,12 +83,12 @@ und umgekehrt das, was eine neue Implementation erfüllen *muss*.
 Die Zahlen des Forschungsbereichs dürfen nicht miteinander verwechselt werden:
 
 ```text
- 501  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
+ 506  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
       ├── 123  in der Bibliotheksverifikation (NERVA/)
-      └── 378  im Forschungsbereich (research/lean/)
-              ├── 225  in der Wissenskarte zitierte Lean-Sätze
+      └── 383  im Forschungsbereich (research/lean/)
+              ├── 230  in der Wissenskarte zitierte Lean-Sätze
               └── 153  Hilfssätze (LEM)
- 281  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
+ 286  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
   11  Forschungserkenntnisse (F-1 … F-11)
   11  Mechanismen (M-1 … M-11)
 ```
@@ -147,7 +147,8 @@ Lean-Quellen und gleicht sie mit dem Katalog ab.
 | `Research.Model.RecruitedRelayFeedback` | 5 | 5 | 0 |
 | `Research.Model.RecruitedPrefixFeedback` | 5 | 5 | 0 |
 | `Research.Model.RecruitedAmbiguousFeedback` | 5 | 5 | 0 |
-| **Summe** | **378** | **225** | **153** |
+| `Research.Model.RecruitedSharedSlotCycle` | 5 | 5 | 0 |
+| **Summe** | **383** | **230** | **153** |
 
 ---
 
@@ -188,7 +189,7 @@ Damit die Karte keine neuen trivialen Aussagen aufnimmt, gilt je Kategorie:
 
 ## 5 Die Einträge Ebene für Ebene
 
-Die folgenden Abschnitte listen alle 281 Einträge. Die Reihenfolge innerhalb einer
+Die folgenden Abschnitte listen alle 286 Einträge. Die Reihenfolge innerhalb einer
 Ebene ist thematisch, nicht alphabetisch; die Ebene selbst ist die
 Gliederung, weil sie den Erkenntnisstand von unten nach oben abbildet.
 
@@ -2275,6 +2276,46 @@ Jeder Eintrag nennt:
 *Lean:* `Research.RecruitedAmbiguousFeedback.conflict_requires_fresh_unambiguous_windows` · *Geltung:* Drei Zielplätze und Bestätigungsschwelle drei, abstrahiert vom Platzbudget. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G7 Rekombination · *Hängt ab von:* KM-296, KM-300 · *Status:* bewiesen
 
 *NERVA:* Verknüpft den erhaltenen Abruf mit der weiter bestehenden Fähigkeit zur erneuten Anpassung.
+
+**KM-326 · LAW · Eine volle Zweierbelegung braucht einen Abgang für jeden Zugang**
+
+> Bei zwei belegten Kontakten lässt die Kapazitätsregel eine Eingangsgruppe genau dann zu, wenn mindestens so viele Kontakte tatsächlich abgehen.
+
+*Lean:* `Research.RecruitedSharedSlotCycle.full_slot_fits_iff` · *Geltung:* Ein Ziel, eine Laufzeit und eine Kapazität von zwei Kontakten. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G7 Rekombination · *Hängt ab von:* KM-301, KM-302 · *Status:* bewiesen
+
+*NERVA:* Spezialisiert die lokale Freigabebilanz auf den verwendeten Vier-Relais-Versuch.
+
+**KM-327 · LAW · Überlappende Zyklen haben genau drei kapazitätsgültige Teilmengen**
+
+> Zwei dreiteilige Zyklen mit gemeinsamem Abgang erlauben jeweils einen vollständigen Zyklus oder die leere Änderung. Ihre Vereinigung würde den gemeinsamen Eingangsplatz überbuchen.
+
+*Lean:* `Research.RecruitedSharedSlotCycle.feasible_batches` · *Geltung:* Vier volle Plätze und die fünf vorgesehenen Umleitungen des Versuchs. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G7 Rekombination · *Hängt ab von:* KM-308, KM-326 · *Status:* bewiesen
+
+*NERVA:* Trennt die Kapazitätsfrage von der Auswahl einer gültigen Teilmenge.
+
+**KM-328 · LAW · Die konservative Streichung lässt bei beiden Bestätigungen alles warten**
+
+> Wenn beide Rückwege dieselbe Freigabe beanspruchen, streicht die Regel beide und anschließend die Umleitungen, die auf deren Freigaben angewiesen sind.
+
+*Lean:* `Research.RecruitedSharedSlotCycle.overlapping_cycles_block_without_priority` · *Geltung:* Rundenweise Streichung im konkreten Modell der beiden überlappenden Zyklen. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G7 Rekombination · *Hängt ab von:* KM-305, KM-327 · *Status:* bewiesen
+
+*NERVA:* Erfasst den dokumentierten Fall ohne Priorität zwischen gültigen Teilzyklen.
+
+**KM-329 · NEC · Ohne den gemeinsamen Abgang kann keiner der vorbereiteten Äste wechseln**
+
+> Vor Bestätigung der gemeinsamen Leitung gibt es am vollen Ziel keinen freien Kontakt für einen Rückweg. Die vorbereiteten Äste finden dadurch keine vollständige Umbuchung.
+
+*Lean:* `Research.RecruitedSharedSlotCycle.no_cycle_without_shared_release` · *Geltung:* Beide vorbereiteten Äste vor der Bestätigung der gemeinsamen Abfahrt. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G7 Rekombination · *Hängt ab von:* KM-306, KM-326 · *Status:* bewiesen
+
+*NERVA:* Erklärt den Topologieerhalt in der ersten Hälfte der nativen Beobachtungen.
+
+**KM-330 · SUF · Ein widerrufener Rückweg macht den jeweils anderen Zyklus ausführbar**
+
+> Nach Widerruf eines Rückwegs bleibt der andere Zyklus vollständig kapazitätsgültig. Der vorgelagerte Teil des widerrufenen Astes wird in derselben Entscheidung verworfen.
+
+*Lean:* `Research.RecruitedSharedSlotCycle.one_revocation_unblocks_the_other` · *Geltung:* Vier volle Ziele mit gemeinsamem Abgang und einer zurückgenommenen Rückverbindung. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G7 Rekombination · *Hängt ab von:* KM-327, KM-328 · *Status:* bewiesen
+
+*NERVA:* Formuliert den erwarteten nativen Wechsel beider symmetrischer Widerrufsarme.
 
 ### 5.5 Forschungserkenntnisse
 

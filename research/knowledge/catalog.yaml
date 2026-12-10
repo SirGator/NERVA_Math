@@ -34,12 +34,12 @@
 
 meta:
   version: 1
-  theorem_total: 501          # 123 (Bibliothek) + 378 (Forschungsbereich)
-  research_theorems: 378
+  theorem_total: 506          # 123 (Bibliothek) + 383 (Forschungsbereich)
+  research_theorems: 383
   library_theorems: 123
   findings: 11
   note: >-
-    Von den 378 Sätzen des Forschungsbereichs sind 225 in der Wissenskarte
+    Von den 383 Sätzen des Forschungsbereichs sind 230 in der Wissenskarte
     katalogisiert. Die übrigen 153 werden als Hilfssätze (LEM) gezählt.
     Die Karte enthält 11 dokumentierte Forschungserkenntnisse (F-1 bis F-11)
     und 11 Mechanismen.
@@ -225,6 +225,10 @@ lemma_accounting:
     cited: 5
     helper: 0
   - module: "Research.Model.RecruitedAmbiguousFeedback"
+    theorems: 5
+    cited: 5
+    helper: 0
+  - module: "Research.Model.RecruitedSharedSlotCycle"
     theorems: 5
     cited: 5
     helper: 0
@@ -4196,4 +4200,69 @@ entries:
     goals: [G5, G7]
     depends_on: [KM-296, KM-300]
     nerva: "Verknüpft den erhaltenen Abruf mit der weiter bestehenden Fähigkeit zur erneuten Anpassung."
+    status: proved
+
+  - id: KM-326
+    level: 4
+    category: LAW
+    title: "Eine volle Zweierbelegung braucht einen Abgang für jeden Zugang"
+    claim: "Bei zwei belegten Kontakten lässt die Kapazitätsregel eine Eingangsgruppe genau dann zu, wenn mindestens so viele Kontakte tatsächlich abgehen."
+    lean: "Research.RecruitedSharedSlotCycle.full_slot_fits_iff"
+    scope: "Ein Ziel, eine Laufzeit und eine Kapazität von zwei Kontakten."
+    assumptions: []
+    goals: [G5, G7]
+    depends_on: [KM-301, KM-302]
+    nerva: "Spezialisiert die lokale Freigabebilanz auf den verwendeten Vier-Relais-Versuch."
+    status: proved
+
+  - id: KM-327
+    level: 4
+    category: LAW
+    title: "Überlappende Zyklen haben genau drei kapazitätsgültige Teilmengen"
+    claim: "Zwei dreiteilige Zyklen mit gemeinsamem Abgang erlauben jeweils einen vollständigen Zyklus oder die leere Änderung. Ihre Vereinigung würde den gemeinsamen Eingangsplatz überbuchen."
+    lean: "Research.RecruitedSharedSlotCycle.feasible_batches"
+    scope: "Vier volle Plätze und die fünf vorgesehenen Umleitungen des Versuchs."
+    assumptions: []
+    goals: [G5, G7]
+    depends_on: [KM-308, KM-326]
+    nerva: "Trennt die Kapazitätsfrage von der Auswahl einer gültigen Teilmenge."
+    status: proved
+
+  - id: KM-328
+    level: 4
+    category: LAW
+    title: "Die konservative Streichung lässt bei beiden Bestätigungen alles warten"
+    claim: "Wenn beide Rückwege dieselbe Freigabe beanspruchen, streicht die Regel beide und anschließend die Umleitungen, die auf deren Freigaben angewiesen sind."
+    lean: "Research.RecruitedSharedSlotCycle.overlapping_cycles_block_without_priority"
+    scope: "Rundenweise Streichung im konkreten Modell der beiden überlappenden Zyklen."
+    assumptions: []
+    goals: [G5, G7]
+    depends_on: [KM-305, KM-327]
+    nerva: "Erfasst den dokumentierten Fall ohne Priorität zwischen gültigen Teilzyklen."
+    status: proved
+
+  - id: KM-329
+    level: 4
+    category: NEC
+    title: "Ohne den gemeinsamen Abgang kann keiner der vorbereiteten Äste wechseln"
+    claim: "Vor Bestätigung der gemeinsamen Leitung gibt es am vollen Ziel keinen freien Kontakt für einen Rückweg. Die vorbereiteten Äste finden dadurch keine vollständige Umbuchung."
+    lean: "Research.RecruitedSharedSlotCycle.no_cycle_without_shared_release"
+    scope: "Beide vorbereiteten Äste vor der Bestätigung der gemeinsamen Abfahrt."
+    assumptions: []
+    goals: [G5, G7]
+    depends_on: [KM-306, KM-326]
+    nerva: "Erklärt den Topologieerhalt in der ersten Hälfte der nativen Beobachtungen."
+    status: proved
+
+  - id: KM-330
+    level: 4
+    category: SUF
+    title: "Ein widerrufener Rückweg macht den jeweils anderen Zyklus ausführbar"
+    claim: "Nach Widerruf eines Rückwegs bleibt der andere Zyklus vollständig kapazitätsgültig. Der vorgelagerte Teil des widerrufenen Astes wird in derselben Entscheidung verworfen."
+    lean: "Research.RecruitedSharedSlotCycle.one_revocation_unblocks_the_other"
+    scope: "Vier volle Ziele mit gemeinsamem Abgang und einer zurückgenommenen Rückverbindung."
+    assumptions: []
+    goals: [G5, G7]
+    depends_on: [KM-327, KM-328]
+    nerva: "Formuliert den erwarteten nativen Wechsel beider symmetrischer Widerrufsarme."
     status: proved

@@ -204,6 +204,7 @@ der Bericht. Alle in den Berichten genannten Namen lassen sich mit
 | `Research.Model.RecruitedRelayFeedback` | Lokale Markerschwelle, Evidenzfenster und gerichtete Rückkopplung zwischen Relaisdomänen | abgeschlossen |
 | `Research.Model.RecruitedPrefixFeedback` | Leckspur des Rohpräfixes, Zeitversatz und striktes Lernfenster | abgeschlossen |
 | `Research.Model.RecruitedAmbiguousFeedback` | Gewichtserhalt unter widersprüchlichen Zielbeobachtungen | abgeschlossen |
+| `Research.Model.RecruitedSharedSlotCycle` | Kapazitätsgrenze und Widerruf bei überlappenden Relaiszyklen | abgeschlossen |
 | `Research.NERVALink` | die Anknüpfung an die vorhandene Bibliotheksverifikation | abgeschlossen |
 
 Kein Modul enthält `sorry` oder `admit`; es gibt keine zusätzlichen Axiome.

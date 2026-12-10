@@ -31,6 +31,7 @@ beschreiben die Arbeitsaufteilung.
 | 10.12.2026, Beginn LR-0048 | 3 774 364 | 27 266 s | NERVA `c6e27e2`, NERVA_Math `9780580`, NERVA_Modell `5c0a041` |
 | 10.12.2026, Beginn LR-0049 | 3 846 212 | 27 957 s | NERVA `3263e00`, NERVA_Math `8c7b04b`, NERVA_Modell `97c69f7` |
 | 10.12.2026, Beginn LR-0050 | 3 923 425 | 28 704 s | NERVA `aaf3241`, NERVA_Math `4993bd5`, NERVA_Modell `6d83a26` |
+| 10.12.2026, Beginn LR-0051 | 4 014 756 | 29 468 s | NERVA `ed15896`, NERVA_Math `860c645`, NERVA_Modell `77617c5` |
 
 | Repository | Git-Bereich am Stichtag | Commits |
 | --- | --- | ---: |
@@ -726,3 +727,32 @@ Build und Katalogisierung 51,06 s. Die Validierung mit
 derselben Binärdatei dauerte insgesamt 19,64 s. Die
 Prüfdaten liegen lokal unter
 `NERVA_Modell/research/results/recruited_native_conflicting_feedback_0c87a2aa6236a73a/`.
+
+### Überlappende Relaiszyklen mit gemeinsamer Freigabe
+
+[LR-0051](investigations/LR-0051.md) prüft 32, 128
+und 384 Zellen. Entwicklung und Validierung umfassen
+je 18 native Läufe und eine deterministische
+Wiederholung pro Lauf. Im größten Versuch werden
+pro Seed und Arm 96 native Abrufe vor der
+Entscheidung und weitere 96 nach der Reifung
+ausgewertet.
+
+| Phase | Wallclock-Zeit | CPU-Zeit | Max. Prozess-RSS |
+| --- | ---: | ---: | ---: |
+| Cargo-Release-Build, Vorlauf | 33,75 s | 160,06 s | 1.310,27 MiB |
+| Nativer Runner, Vorlauf | 23,87 s | 23,56 s | 42,22 MiB |
+| Cargo-Release-Build des abschließenden Rasters | 30,94 s | 124,01 s | 1.325,50 MiB |
+| Nativer Runner, Entwicklung | 23,39 s | 22,57 s | 42,24 MiB |
+| Nativer Runner, Validierung | 22,89 s | 22,48 s | 42,76 MiB |
+| Nativer Runner, Regression LR-0050 | 16,98 s | 16,66 s | 44,38 MiB |
+| Bibliothekstests mit allen Features | 17,17 s | 48,38 s | 536,92 MiB |
+| Modell-Harness-Tests | 20,56 s | 27,17 s | 1.091,01 MiB |
+| Gezieltes Lean-Modul mit vorhandenem Build-Cache | 12,13 s | 17,54 s | 6.436,64 MiB |
+| Vollständige Lean-Prüfung mit vorhandenem Build-Cache | 28,04 s | 48,57 s | 6.469,60 MiB |
+
+Der abschließende Entwicklungsaufruf dauerte inklusive
+Build und Katalogisierung 54,73 s. Die Validierung mit
+derselben Binärdatei dauerte insgesamt 23,37 s.
+Die Prüfdaten liegen lokal unter
+`NERVA_Modell/research/results/recruited_native_shared_slot_cycle_9220ee8a706de4f9/`.
