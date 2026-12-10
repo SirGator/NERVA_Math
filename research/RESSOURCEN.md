@@ -35,6 +35,7 @@ beschreiben die Arbeitsaufteilung.
 | 10.12.2026, Beginn LR-0052 | 4 075 812 | 30 126 s | NERVA `491522a`, NERVA_Math `25672a9`, NERVA_Modell `4ca771d` |
 | 10.12.2026, Beginn LR-0053 | 4 221 805 | 31 059 s | NERVA `c36898f`, NERVA_Math `6967649`, NERVA_Modell `c68cae9` |
 | 10.12.2026, Beginn LR-0054 | 4 322 189 | 31 990 s | NERVA `c36898f`, NERVA_Math `98e2bde`, NERVA_Modell `f191426` |
+| 10.12.2026, Beginn LR-0055 | 4 478 106 | 33 451 s | NERVA `c36898f`, NERVA_Math `4b9b75f`, NERVA_Modell `b519a80` |
 
 | Repository | Git-Bereich am Stichtag | Commits |
 | --- | --- | ---: |
@@ -864,3 +865,37 @@ dekodiert und auf die Bildzahl geprüft.
 Aufnahmen, Rohprotokoll, Ressourcenmessungen
 und Prüfsummen liegen lokal unter
 `NERVA_Modell/research/results/recordings/lr0053_seed16267/`.
+
+### Visuelle Ballvorhersage und CPU-Skalierung
+
+[LR-0055](investigations/LR-0055.md) prüft 768
+Zellen im visuellen Einzelversuch und 30.720
+beziehungsweise 307.200 Zellen in der
+gekachelten CPU-Simulation. Die sechs
+Entwicklungs- und zwölf Validierungsläufe
+werden vollständig deterministisch wiederholt.
+Der größere Versuch verwendet 400 disjunkte
+Domänen in einem nativen Prozess. RSS ist der
+Spitzenwert dieses Prozesses.
+
+| Phase | Wallclock-Zeit | CPU-Zeit | Max. Prozess-RSS |
+| --- | ---: | ---: | ---: |
+| Cargo-Release-Build | 25,88 s | 105,08 s | 1.388,34 MiB |
+| Nativer Runner, Entwicklung | 0,51 s | 0,41 s | 19,88 MiB |
+| Nativer Runner, Validierung | 1,00 s | 0,84 s | 19,88 MiB |
+| 30.720 Zellen, Seed 16547 | 2,00 s | 1,92 s | 49,37 MiB |
+| 307.200 Zellen, Seed 16547 | 40,59 s | 40,41 s | 439,04 MiB |
+| 307.200 Zellen, Seed 16571 | 41,27 s | 41,61 s | 438,10 MiB |
+| Vier native Regressionen aus LR-0053 | 5,43 s | 4,95 s | 52,72 MiB |
+| Modell-Harness-Tests mit Sensorimotorik | 47,56 s | 90,27 s | 1.063,50 MiB |
+| Gezieltes Lean-Modul mit vorhandenem Build-Cache | 9,97 s | 14,75 s | 6.415,10 MiB |
+| Vollständige Lean-Prüfung mit vorhandenem Build-Cache | 24,64 s | 43,56 s | 6.468,62 MiB |
+| WebM-Export mit 65 Bildern | 0,71 s | 0,86 s | 123,94 MiB |
+
+Je großem CPU-Lauf werden 494.400 initiale
+Afferenzen installiert und 17.600 während
+des Lernens ergänzt. Die 4.800 Abfragen
+pro Lauf verwenden weiterhin die rohen
+Bildmuster aus der Ballwelt. Rohdaten,
+Quellstand und Prüfsummen liegen lokal unter
+`NERVA_Modell/research/results/paddle_ball_forecast_f3c668acb7a33b11/`.

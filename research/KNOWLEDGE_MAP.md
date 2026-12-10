@@ -2421,6 +2421,54 @@ Jeder Eintrag nennt:
 
 *NERVA:* Begrenzt die Schlussfolgerung aus zusammengefassten Ablationseffekten.
 
+**KM-344 · LAW · Der erste Kontakt fällt ins sechste Bildintervall**
+
+> Die Abwärtsbahnen mit den verwendeten Subpixelstarts erreichen die Schlägerebene nach dem vierzigsten und spätestens beim achtundvierzigsten Subschritt.
+
+*Lean:* `Research.PaddleForecast.contact_in_sixth_frame` · *Geltung:* Zwischen 32 und 56 Subpixeln Startversatz ab der gemeinsamen Ansicht und konstante vertikale Schrittweite acht. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G5 kontinuierliches Lernen · *Hängt ab von:* KM-340 · *Status:* bewiesen
+
+*NERVA:* Sichert den verbleibenden Bewegungshorizont in der gepaarten Ballaufgabe.
+
+**KM-345 · LAW · Die beiden ersten Kontaktintervalle liegen auf getrennten Seiten**
+
+> Unter den geprüften Startbedingungen liegt der linke Kontakt bei höchstens vier Pixeln und der rechte bei mindestens zehn Pixeln.
+
+*Lean:* `Research.PaddleForecast.separated_contacts` · *Geltung:* Mittlere Bildspuren sechs und acht mit gespiegelten seitlichen Feldgrenzen. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G5 kontinuierliches Lernen · *Hängt ab von:* KM-337, KM-344 · *Status:* bewiesen
+
+*NERVA:* Verknüpft die Richtung im Bildverlauf mit unterschiedlichen Aufgaben für den Schläger.
+
+**KM-346 · IMP · Das gemeinsame Bild legt keine Schlägerstellung für beide Kontakte fest**
+
+> Die Flugrichtungen teilen die aktuelle beobachtbare Mitte und dieselbe Schlägerposition. Keine einzelne Schlägerstellung deckt beide möglichen ersten Kontaktpunkte ab.
+
+*Lean:* `Research.PaddleForecast.current_view_ambiguous` · *Geltung:* Die zwei Richtungen pro getesteter Bildspur bei unveränderter Abdeckungsbreite. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G5 kontinuierliches Lernen · *Hängt ab von:* KM-345 · *Status:* bewiesen
+
+*NERVA:* Motiviert die kausale Abfrage mit gleicher aktueller Ansicht und anderer zeitlicher Vorgeschichte.
+
+**KM-347 · LAW · Fünf A/D-Schritte erreichen die beiden Abfangstellungen**
+
+> Von der Schlägermitte sieben führen fünf gleichgerichtete Schritte bei geklemmten Feldgrenzen zu zwei beziehungsweise zwölf.
+
+*Lean:* `Research.PaddleForecast.five_moves_reach_centers` · *Geltung:* Der feste A/D-Prüfcontroller mit Schlägergrenzen zwei und dreizehn. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G5 kontinuierliches Lernen · *Hängt ab von:* KM-336 · *Status:* bewiesen
+
+*NERVA:* Stellt die konkrete Aktion des Prüfcontrollers formal dar.
+
+**KM-348 · SUF · Die rechtzeitig erreichten Stellungen fangen die zugehörigen Bälle**
+
+> Die Zielmitte zwei deckt den linken und die Zielmitte zwölf den rechten Kontakt im geprüften Bereich ab.
+
+*Lean:* `Research.PaddleForecast.five_moves_cover` · *Geltung:* Erster Kontakt für die beiden mittleren Bildspuren und den geprüften Subpixelbereich. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G5 kontinuierliches Lernen · *Hängt ab von:* KM-345, KM-347 · *Status:* bewiesen
+
+*NERVA:* Trennt die Machbarkeit des Eingriffs von der gelernten Bestimmung seiner Richtung.
+
+**KM-349 · LAW · Der geprüfte Bildversatz erhält zeitlichen Vorlauf und Bestätigung**
+
+> Ein Versatz der älteren Ansicht um höchstens 55 Mikrosekunden lässt die verzögerte Ankunft vor dem nächsten Bild und innerhalb des verwendeten Bestätigungsfensters.
+
+*Lean:* `Research.PaddleForecast.jitter_keeps_arrival_early` · *Geltung:* Die festen Leitungszeiten und der begrenzte zeitliche Versatz des Versuchs. · *Annahmen:* — · *Ziele:* G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Spezifiziert das Zeitfenster für den nativen Frühspike bei zeitlich variierter Probe.
+
 ### 5.5 Forschungserkenntnisse
 
 *Was ist möglich, was ist unmöglich, was ist notwendig?*

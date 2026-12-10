@@ -92,6 +92,7 @@ nachgerechnet.
 | `Research.Model.RecruitedRankedSlotCycle` | Gleichstand, Vorrang bei strikter Evidenz und Kapazitätsprüfung | `LR-0052` |
 | `Research.Model.PaddleBall` | Kontaktgewinn durch horizontale Aktionen und Begrenzung der Bewegung | `LR-0053` |
 | `Research.Model.PaddlePlasticity` | Bedingte Mechanismenkontraste und Vorzeichen konsistenter oder gemischter Effekte | `LR-0054` |
+| `Research.Model.PaddleForecast` | Horizont, zeitlicher Versatz und getrennte Kontakte aus gleicher Ansicht | `LR-0055` |
 
 ## Satzregister
 

@@ -34,12 +34,12 @@
 
 meta:
   version: 1
-  theorem_total: 519          # 123 (Bibliothek) + 396 (Forschungsbereich)
-  research_theorems: 396
+  theorem_total: 525          # 123 (Bibliothek) + 402 (Forschungsbereich)
+  research_theorems: 402
   library_theorems: 123
   findings: 11
   note: >-
-    Von den 396 Sätzen des Forschungsbereichs sind 243 in der Wissenskarte
+    Von den 402 Sätzen des Forschungsbereichs sind 249 in der Wissenskarte
     katalogisiert. Die übrigen 153 werden als Hilfssätze (LEM) gezählt.
     Die Karte enthält 11 dokumentierte Forschungserkenntnisse (F-1 bis F-11)
     und 11 Mechanismen.
@@ -243,6 +243,10 @@ lemma_accounting:
   - module: "Research.Model.PaddlePlasticity"
     theorems: 3
     cited: 3
+    helper: 0
+  - module: "Research.Model.PaddleForecast"
+    theorems: 6
+    cited: 6
     helper: 0
   - module: "Research.NERVALink"
     theorems: 8
@@ -4446,4 +4450,82 @@ entries:
     goals: [G4, G5]
     depends_on: [KM-342]
     nerva: "Begrenzt die Schlussfolgerung aus zusammengefassten Ablationseffekten."
+    status: proved
+
+  - id: KM-344
+    level: 4
+    category: LAW
+    title: "Der erste Kontakt fällt ins sechste Bildintervall"
+    claim: "Die Abwärtsbahnen mit den verwendeten Subpixelstarts erreichen die Schlägerebene nach dem vierzigsten und spätestens beim achtundvierzigsten Subschritt."
+    lean: "Research.PaddleForecast.contact_in_sixth_frame"
+    scope: "Zwischen 32 und 56 Subpixeln Startversatz ab der gemeinsamen Ansicht und konstante vertikale Schrittweite acht."
+    assumptions: []
+    goals: [G4, G5]
+    depends_on: [KM-340]
+    nerva: "Sichert den verbleibenden Bewegungshorizont in der gepaarten Ballaufgabe."
+    status: proved
+
+  - id: KM-345
+    level: 4
+    category: LAW
+    title: "Die beiden ersten Kontaktintervalle liegen auf getrennten Seiten"
+    claim: "Unter den geprüften Startbedingungen liegt der linke Kontakt bei höchstens vier Pixeln und der rechte bei mindestens zehn Pixeln."
+    lean: "Research.PaddleForecast.separated_contacts"
+    scope: "Mittlere Bildspuren sechs und acht mit gespiegelten seitlichen Feldgrenzen."
+    assumptions: []
+    goals: [G4, G5]
+    depends_on: [KM-337, KM-344]
+    nerva: "Verknüpft die Richtung im Bildverlauf mit unterschiedlichen Aufgaben für den Schläger."
+    status: proved
+
+  - id: KM-346
+    level: 4
+    category: IMP
+    title: "Das gemeinsame Bild legt keine Schlägerstellung für beide Kontakte fest"
+    claim: "Die Flugrichtungen teilen die aktuelle beobachtbare Mitte und dieselbe Schlägerposition. Keine einzelne Schlägerstellung deckt beide möglichen ersten Kontaktpunkte ab."
+    lean: "Research.PaddleForecast.current_view_ambiguous"
+    scope: "Die zwei Richtungen pro getesteter Bildspur bei unveränderter Abdeckungsbreite."
+    assumptions: []
+    goals: [G4, G5]
+    depends_on: [KM-345]
+    nerva: "Motiviert die kausale Abfrage mit gleicher aktueller Ansicht und anderer zeitlicher Vorgeschichte."
+    status: proved
+
+  - id: KM-347
+    level: 4
+    category: LAW
+    title: "Fünf A/D-Schritte erreichen die beiden Abfangstellungen"
+    claim: "Von der Schlägermitte sieben führen fünf gleichgerichtete Schritte bei geklemmten Feldgrenzen zu zwei beziehungsweise zwölf."
+    lean: "Research.PaddleForecast.five_moves_reach_centers"
+    scope: "Der feste A/D-Prüfcontroller mit Schlägergrenzen zwei und dreizehn."
+    assumptions: []
+    goals: [G4, G5]
+    depends_on: [KM-336]
+    nerva: "Stellt die konkrete Aktion des Prüfcontrollers formal dar."
+    status: proved
+
+  - id: KM-348
+    level: 4
+    category: SUF
+    title: "Die rechtzeitig erreichten Stellungen fangen die zugehörigen Bälle"
+    claim: "Die Zielmitte zwei deckt den linken und die Zielmitte zwölf den rechten Kontakt im geprüften Bereich ab."
+    lean: "Research.PaddleForecast.five_moves_cover"
+    scope: "Erster Kontakt für die beiden mittleren Bildspuren und den geprüften Subpixelbereich."
+    assumptions: []
+    goals: [G4, G5]
+    depends_on: [KM-345, KM-347]
+    nerva: "Trennt die Machbarkeit des Eingriffs von der gelernten Bestimmung seiner Richtung."
+    status: proved
+
+  - id: KM-349
+    level: 4
+    category: LAW
+    title: "Der geprüfte Bildversatz erhält zeitlichen Vorlauf und Bestätigung"
+    claim: "Ein Versatz der älteren Ansicht um höchstens 55 Mikrosekunden lässt die verzögerte Ankunft vor dem nächsten Bild und innerhalb des verwendeten Bestätigungsfensters."
+    lean: "Research.PaddleForecast.jitter_keeps_arrival_early"
+    scope: "Die festen Leitungszeiten und der begrenzte zeitliche Versatz des Versuchs."
+    assumptions: []
+    goals: [G4]
+    depends_on: []
+    nerva: "Spezifiziert das Zeitfenster für den nativen Frühspike bei zeitlich variierter Probe."
     status: proved

@@ -174,14 +174,21 @@ die Bewegungen bei beiden Netzgrößen. Eine
 gezielte Auswahl von Bewegungsrichtung und
 Zeitpunkt bleibt die nächste Aufgabe.
 
-Der folgende Versuch prüft, welche Information
-über die Flugbahn aus zwei aufeinanderfolgenden
-Bildern entsteht. Er misst, ob native Aktivität
-den späteren Kontaktort und die Folgen einer
-eigenen Bewegung vorhersagt. Die exakten
-Ballkoordinaten und Kollisionsergebnisse bleiben
-auf der Auswertungsebene. Die nächste räumliche
-Stufe ergänzt bewegte Ziele und Hindernisse.
+[LR-0055](investigations/LR-0055.md) lernt aus
+Pixelbildern die nächste Lage des Balls.
+Beim selben aktuellen Bild entstehen je nach
+Vorgeschichte unterschiedliche Frühspikes.
+Ein fester A/D-Prüfcontroller nutzt sie
+zum Abfangen. Im CPU-Test lernen 400
+getrennte visuelle Schaltkreise mit insgesamt
+307.200 Zellen.
+
+Offen bleiben der Transfer auf neue Bildspuren,
+die lokal gelernte Kopplung der Vorhersage an
+Motoraktionen und die Anpassung bei geänderter
+Ballgeschwindigkeit. Darauf baut der
+räumlich komplexere Versuch mit bewegten
+Zielen und Hindernissen auf.
 
 ---
 
