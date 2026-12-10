@@ -2517,6 +2517,30 @@ Jeder Eintrag nennt:
 
 *NERVA:* Verknüpft nativen Motorzeitpunkt mit der physischen Aktion im korrekten Bildfenster.
 
+**KM-356 · SUF · Die Bildtoleranz deckt die aktuelle Subpixelposition ab**
+
+> Wenn der Bildvergleich Halten ergibt, liegt jede Subpixelposition der aktuellen Ballspalte innerhalb der Fangbreite.
+
+*Lean:* `Research.PaddleTracking.hold_covers_current_pixel` · *Geltung:* Diskrete Rasterspalten mit 64 Subpixeleinheiten und einer Fanghalbbreite von zwei Pixeln. · *Annahmen:* — · *Ziele:* G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Gibt eine geometrische Bedingung für Halten bei einem senkrechten Aufschlag.
+
+**KM-357 · LAW · Ein ausgeführter Bildbefehl verringert den aktuellen Spaltenabstand**
+
+> Bei sichtbarem Ball und gültiger Schlägerposition verkürzt jeder ausgeführte Befehl außerhalb der Bildtoleranz den aktuellen Spaltenabstand um eins.
+
+*Lean:* `Research.PaddleTracking.motion_reduces_current_error` · *Geltung:* Ein Bewegungsschritt mit Randbegrenzung und mit festgehaltener Ballspalte. · *Annahmen:* — · *Ziele:* G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Charakterisiert die unmittelbare geometrische Wirkung vor der nächsten Ballbewegung.
+
+**KM-358 · LAW · Ein Seitenwechsel im Sensorbild kehrt den Bewegungsbefehl um**
+
+> Liegt die sichtbare Ballspalte zuerst links und später rechts jenseits der Toleranz, folgen entgegengesetzte Bewegungsbefehle.
+
+*Lean:* `Research.PaddleTracking.new_view_reverses_drive` · *Geltung:* Zwei Sensorbilder mit beliebigen Schlägerpositionen. · *Annahmen:* — · *Ziele:* G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Verbindet aktualisierte Sicht mit dem Richtungswechsel nach einer abweichenden Ballbewegung.
+
 ### 5.5 Forschungserkenntnisse
 
 *Was ist möglich, was ist unmöglich, was ist notwendig?*

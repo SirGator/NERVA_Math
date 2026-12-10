@@ -190,15 +190,22 @@ Beim Tausch der Portbelegung baut das
 laufende Netz alte Motorverbindungen ab
 und lernt die neue Zuordnung.
 
-Der nächste Vergleich variiert Flugbahn
-und Geschwindigkeit zwischen Angabe und
-Prüfung. Er prüft räumlichen Transfer und
-erneute sensorische Korrektur nach einem
-Motorpuls. Die längere Bewegung bei
-wechselnder Flugbahn erfordert eine
-orts- und zeitabhängige Fortsetzung.
-Darauf baut der räumlich komplexere Versuch
-mit bewegten Zielen und Hindernissen auf.
+[LR-0057](investigations/LR-0057.md) variiert
+Startspur und Geschwindigkeit. Das Netz nutzt
+das aktuelle Bild nach jedem Motorpuls. Bei
+senkrechten Aufschlägen bewirkt das frische
+Schlägerbild das Anhalten. Nach seitlichen
+Abprallern dreht der Schläger auf jedes neue
+Bild hin um, erreicht aber nur einen von
+24 Ballkontakten.
+
+Der nächste Vergleich koppelt die visuelle
+Vorhersage mit der wiederholten Bildrückkopplung.
+Die Abpraller sind eine direkte Prüfung,
+ob die Vorhersage genügend früh eine geeignete
+Korrektur auslöst. Darauf baut der räumlich
+komplexere Versuch mit bewegten Zielen und
+Hindernissen auf.
 
 ---
 

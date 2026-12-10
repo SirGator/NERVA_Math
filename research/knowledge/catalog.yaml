@@ -34,12 +34,12 @@
 
 meta:
   version: 1
-  theorem_total: 531          # 123 (Bibliothek) + 408 (Forschungsbereich)
-  research_theorems: 408
+  theorem_total: 534          # 123 (Bibliothek) + 411 (Forschungsbereich)
+  research_theorems: 411
   library_theorems: 123
   findings: 11
   note: >-
-    Von den 408 Sätzen des Forschungsbereichs sind 255 in der Wissenskarte
+    Von den 411 Sätzen des Forschungsbereichs sind 258 in der Wissenskarte
     katalogisiert. Die übrigen 153 werden als Hilfssätze (LEM) gezählt.
     Die Karte enthält 11 dokumentierte Forschungserkenntnisse (F-1 bis F-11)
     und 11 Mechanismen.
@@ -251,6 +251,10 @@ lemma_accounting:
   - module: "Research.Model.PaddleMotor"
     theorems: 6
     cited: 6
+    helper: 0
+  - module: "Research.Model.PaddleTracking"
+    theorems: 3
+    cited: 3
     helper: 0
   - module: "Research.NERVALink"
     theorems: 8
@@ -4610,4 +4614,43 @@ entries:
     goals: [G4, G5]
     depends_on: [KM-349]
     nerva: "Verknüpft nativen Motorzeitpunkt mit der physischen Aktion im korrekten Bildfenster."
+    status: proved
+
+  - id: KM-356
+    level: 4
+    category: SUF
+    title: "Die Bildtoleranz deckt die aktuelle Subpixelposition ab"
+    claim: "Wenn der Bildvergleich Halten ergibt, liegt jede Subpixelposition der aktuellen Ballspalte innerhalb der Fangbreite."
+    lean: "Research.PaddleTracking.hold_covers_current_pixel"
+    scope: "Diskrete Rasterspalten mit 64 Subpixeleinheiten und einer Fanghalbbreite von zwei Pixeln."
+    assumptions: []
+    goals: [G4]
+    depends_on: []
+    nerva: "Gibt eine geometrische Bedingung für Halten bei einem senkrechten Aufschlag."
+    status: proved
+
+  - id: KM-357
+    level: 4
+    category: LAW
+    title: "Ein ausgeführter Bildbefehl verringert den aktuellen Spaltenabstand"
+    claim: "Bei sichtbarem Ball und gültiger Schlägerposition verkürzt jeder ausgeführte Befehl außerhalb der Bildtoleranz den aktuellen Spaltenabstand um eins."
+    lean: "Research.PaddleTracking.motion_reduces_current_error"
+    scope: "Ein Bewegungsschritt mit Randbegrenzung und mit festgehaltener Ballspalte."
+    assumptions: []
+    goals: [G4]
+    depends_on: []
+    nerva: "Charakterisiert die unmittelbare geometrische Wirkung vor der nächsten Ballbewegung."
+    status: proved
+
+  - id: KM-358
+    level: 4
+    category: LAW
+    title: "Ein Seitenwechsel im Sensorbild kehrt den Bewegungsbefehl um"
+    claim: "Liegt die sichtbare Ballspalte zuerst links und später rechts jenseits der Toleranz, folgen entgegengesetzte Bewegungsbefehle."
+    lean: "Research.PaddleTracking.new_view_reverses_drive"
+    scope: "Zwei Sensorbilder mit beliebigen Schlägerpositionen."
+    assumptions: []
+    goals: [G4]
+    depends_on: []
+    nerva: "Verbindet aktualisierte Sicht mit dem Richtungswechsel nach einer abweichenden Ballbewegung."
     status: proved

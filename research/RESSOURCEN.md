@@ -927,3 +927,31 @@ den Spitzenwert des jeweiligen Prozesses.
 Rohdaten, Prüfskript, Quellen und Prüfsummen
 liegen lokal unter
 `NERVA_Modell/research/results/paddle_ball_motor_d8ed76b7b3bd6244/`.
+
+### Bildrückkopplung und lokale Benchmarkaufnahmen
+
+[LR-0057](investigations/LR-0057.md) prüft 954 physische Zellen mit
+8 Entwicklungsläufen und 24 Validierungsläufen. Jeder Lauf umfasst
+20 Aufschläge bis zum ersten Ballkontakt und wird vollständig
+deterministisch wiederholt. Pro Aufschlag sind bis zu 32 Bildschritte
+von 50 ms vorgesehen. CPU-Zeit ist die Summe aus User- und Systemzeit.
+RSS bezeichnet den gemessenen Spitzenwert des jeweiligen Prozesses.
+
+| Phase | Wallclock-Zeit | CPU-Zeit | Max. Prozess-RSS |
+| --- | ---: | ---: | ---: |
+| Vorlauf mit vier Flugbahnfamilien | 0,77 s | 0,25 s | 33,00 MiB |
+| Cargo-Release-Build | 27,40 s | 107,32 s | 1.411,34 MiB |
+| Nativer Runner, Entwicklung | 0,86 s | 0,47 s | 33,00 MiB |
+| Nativer Runner, Validierung | 1,91 s | 1,35 s | 68,01 MiB |
+| Motorregression LR-0056, 36 Läufe | 4,04 s | 3,30 s | 74,75 MiB |
+| Visuelle Regression LR-0055, zwölf Läufe | 1,33 s | 0,89 s | 33,38 MiB |
+| Rust-Harness, 54 Tests | 239,37 s | 342,27 s | 1.158,11 MiB |
+| Gezieltes Lean-Modul mit vorhandenem Build-Cache | 9,59 s | 14,25 s | 6.436,07 MiB |
+| Vollständige Lean-Prüfung mit vorhandenem Build-Cache | 19,76 s | 39,32 s | 6.480,12 MiB |
+| WebM-Export der Kurzaufnahme, 164 Bilder | 1,51 s | 2,06 s | 123,75 MiB |
+| WebM-Export aller 20 Aufschläge eines Seeds, 532 Bilder | 3,94 s | 5,90 s | 123,94 MiB |
+
+Die WebM-Dateien messen 13,67 s und 44,33 s Wiedergabezeit bei 12 Bildern/s.
+Die unveränderten Rohdaten, Testlogs, Messdateien, Quellstände und
+Prüfsummen liegen lokal unter
+`NERVA_Modell/research/results/paddle_ball_tracking_7428459e6adab0e4/`.

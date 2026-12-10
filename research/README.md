@@ -210,6 +210,7 @@ der Bericht. Alle in den Berichten genannten Namen lassen sich mit
 | `Research.Model.PaddlePlasticity` | Bedingte Einzeleffekte, Zerlegung der Gesamtdifferenz und Vorzeichenwechsel | abgeschlossen |
 | `Research.Model.PaddleForecast` | Mehrdeutiges Einzelbild, Abfangstellungen und zeitlicher Vorlauf | abgeschlossen |
 | `Research.Model.PaddleMotor` | Aktionswirkung, vertauschte Steuerung, lokale Bestätigung und Depressionsgrenze | abgeschlossen |
+| `Research.Model.PaddleTracking` | Bildtoleranz, geometrischer Abstand und Richtungswechsel | abgeschlossen |
 | `Research.NERVALink` | die Anknüpfung an die vorhandene Bibliotheksverifikation | abgeschlossen |
 
 Kein Modul enthält `sorry` oder `admit`; es gibt keine zusätzlichen Axiome.
