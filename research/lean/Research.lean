@@ -47,5 +47,6 @@ import Research.Model.RecruitedAfferentBudget
 import Research.Model.RecruitedPriority
 import Research.Model.RecruitedDevelopmentBatch
 import Research.Model.RecruitedConsolidation
+import Research.Model.RecruitedLateLearning
 import Research.Model.SoftLanding
 import Research.NERVALink

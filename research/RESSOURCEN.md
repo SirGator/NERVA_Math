@@ -11,6 +11,7 @@ beschreiben die Arbeitsaufteilung.
 | --- | ---: | ---: | --- |
 | 10.12.2026, Beginn der Ressourcenaufzeichnung | 1 276 166 | 10 223 s | NERVA `6c69125`, NERVA_Math `02f8cb9`, NERVA_Modell `9bbf815` |
 | 10.12.2026, Beginn LR-0030 | 1 308 782 | 10 527 s | NERVA `6c69125`, NERVA_Math `6df156d`, NERVA_Modell `33fcf0c` |
+| 10.12.2026, Zwischenstand LR-0031 | 1 478 240 | 11 547 s | NERVA `fc9a6b1`, NERVA_Math `a73efbb`, NERVA_Modell `3aad267` |
 
 | Repository | Git-Bereich am Stichtag | Commits |
 | --- | --- | ---: |
@@ -66,3 +67,32 @@ verwendet. Der Validierungsaufruf nutzte denselben Build mit
 
 Die Messdateien liegen im Laufarchiv
 `NERVA_Modell/research/results/recruited_retention_2417422d5b2c4372/`.
+
+### Weitere Lernphase nach 900 Sekunden
+
+Der Vorversuch mit vier Läufen verwendete Build `e4ba9a36c471771b`.
+Bei einer ersten Auswertung brachten 20 Entwicklungsläufe mit Build
+`819fa61738ce94b9` die zeitliche Trennung zwischen vorhandenen
+Reaktionen und neu erworbenen Pfaden zum Vorschein. Der abschließende
+Build `96aa066930438afd` erfasst beide Beobachtungen getrennt.
+[Versuchsbericht LR-0031](investigations/LR-0031.md)
+
+| Phase | Wallclock-Zeit | CPU-Zeit | Max. Prozess-RSS |
+| --- | ---: | ---: | ---: |
+| Cargo-Build des Vorversuchs | 19,89 s | 97,32 s | 1 033,48 MiB |
+| Nativer Runner, Vorversuch | 21,57 s | 20,35 s | 20,06 MiB |
+| Cargo-Build für erste Auswertung | 16,78 s | 63,16 s | 1 041,63 MiB |
+| Nativer Runner, erste Auswertung | 75,04 s | 70,89 s | 26,23 MiB |
+| Cargo-Build für abschließende Auswertung | 16,34 s | 61,77 s | 1 070,04 MiB |
+| Nativer Runner, Entwicklung | 74,06 s | 70,00 s | 26,15 MiB |
+| Nativer Runner, Validierung | 74,63 s | 70,48 s | 26,42 MiB |
+| Nativer Runner, 40 Cold-Vergleichsläufe | 22,48 s | 20,92 s | 19,69 MiB |
+| Nativer Runner, 16 Erhaltungs-Vergleichsläufe | 59,30 s | 55,97 s | 19,69 MiB |
+
+Die abschließenden Entwicklungs- und Validierungsaufrufe liefen
+90,58 und 74,80 Sekunden. Beide umfassten 20 Versuchsläufe und
+20 Wiederholungen. Validierung und Vergleichsläufe verwendeten
+den zuvor erstellten Build. Die Messdateien liegen im Laufarchiv
+`NERVA_Modell/research/results/recruited_late_learning_96aa066930438afd/`
+und für den Vorversuch unter
+`NERVA_Modell/research/results/exploratory_late_learning_e4ba9a36c471771b/`.

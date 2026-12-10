@@ -91,6 +91,9 @@ Mischreizen ohne anfängliche Trennung in Lernphasen.
 Strukturcontroller in die Rust-Laufzeit und vergleicht seine Replays.
 [LR-0030](investigations/LR-0030.md) prüft lokale Konsolidierung
 nach einer späteren positiven Bestätigung und Erhalt bis 900 Sekunden.
+[LR-0031](investigations/LR-0031.md) prüft zusätzlichen Erwerb
+nach einer langen Reizpause und unterscheidet neue Ausgänge von
+der Wiederverwendung früherer Zuordnungen.
 
 ---
 

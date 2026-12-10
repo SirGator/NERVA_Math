@@ -1,8 +1,9 @@
 # STATUS — Der aktuelle Forschungsstand
 
-Dieser Bericht dokumentiert die Ergebnisse bis `LR-0012` und die aktuelle
-referenzgestützte Entwicklungsphase. Der Rust-Abgleich bezieht sich auf
-`main/NERVA/` (Git-Stand `455a1e4`).
+Dieser Bericht dokumentiert die Grundlagenforschung bis `LR-0012` und die
+referenzgestützte Entwicklungsphase bis `LR-0031`. Der ursprüngliche
+Rust-Abgleich bezieht sich auf `main/NERVA/` (Git-Stand `455a1e4`).
+Die neueren Versuchsberichte nennen die jeweils geprüften Versionen.
 
 > **Lesehinweis.** „Bewiesen" bedeutet: von Lean geprüft, ohne `sorry`,
 > ohne `admit`, ohne zusätzliche Axiome. „Offen" bedeutet: als offenes
@@ -10,7 +11,7 @@ referenzgestützte Entwicklungsphase. Der Rust-Abgleich bezieht sich auf
 
 > **Zur Wissenskarte.** Dieses Dokument zählt Beweise. Die Frage *was davon
 > eine Erkenntnis ist* beantwortet [`KNOWLEDGE_MAP.md`](KNOWLEDGE_MAP.md):
-> dort sind die 272 Sätze des Forschungsbereichs auf 173 katalogisierte
+> dort sind die 274 Sätze des Forschungsbereichs auf 175 katalogisierte
 > Aussagen, 11 Forschungserkenntnisse und 9 Mechanismen verdichtet — die
 > 153 Hilfssätze sind darin gezählt, nicht einzeln geführt.
 
@@ -34,6 +35,7 @@ referenzgestützte Entwicklungsphase. Der Rust-Abgleich bezieht sich auf
 - [LR-0028](investigations/LR-0028.md) beginnt mit einem leeren Synapsengraphen und von Beginn an gemischten Reizen. Beide positiven Varianten lernen in allen 40 Läufen sämtliche Vollreize. Bei 256 Zellen bleiben alle 63 Ausgaben nach 120 Sekunden in beiden Zeitreihenfolgen abrufbar.
 - [LR-0029](investigations/LR-0029.md) verschiebt Spike-gesteuerte Formation und Pruning aus dem Harness in die Rust-Laufzeit. In 260 gepaarten Wiederholungen bleiben Metriken, beobachtete Antworten und Topologiefingerabdrücke identisch.
 - [LR-0030](investigations/LR-0030.md) lässt später bestätigte positive Nutzbarkeit lokal langsamer zerfallen. Alle 63 Vollreize im 256-Zellen-Netz bleiben nach 900 Sekunden abrufbar. Die schnelle Kontrollspur verlor bis 600 Sekunden alle 63 Antworten.
+- [LR-0031](investigations/LR-0031.md) bestätigt im 256-Zellen-Netz den Erhalt aller 60 alten Zuordnungen über die 900-Sekunden-Pause und den anschließenden Erwerb dreier weiterer eindeutiger Ausgänge. Die durchgehend langsame Kontrollspur erreicht denselben Abruf. Bei spätem Einfrieren bleiben die alten Zuordnungen erhalten, und es entstehen null neue Pfade.
 
 ## 1. Bewiesene Eigenschaften
 
@@ -239,8 +241,8 @@ Ziel von NERVA beschreibt:
 | 02 | vollständiger sequenzieller A/B-Nachweis | **erreicht** (`Research.Model.Sequential`) |
 | 03 | unabhängige Reize mit überlappenden Eingängen | teilweise — die Unabhängigkeit der *Lernprozesse* ist widerlegt (`Research.Model.Coupling`) |
 | 04 | **emergente** Gedächtniszuordnung | im 4×8×4-Minimalmodell bewiesen ([LR-0016](investigations/LR-0016.md)) |
-| 05 | strukturelle Plastizität und Interferenz | Moderates LTD im Minimalnetz und aktives Pruning bis 256 Zellen bei von Beginn an gemischten Reizen geprüft ([LR-0021](investigations/LR-0021.md), [LR-0028](investigations/LR-0028.md)). Variable Umlaufreihenfolgen und längere Haltedauer bleiben offen. |
-| 06 | Übertragung auf das Rust-Netzwerk | Nativer Strukturcontroller und Wiederholungen bis 256 Zellen verifiziert ([LR-0029](investigations/LR-0029.md)). Längere Erhaltungsphasen und weitere Reizverteilungen bleiben offen. |
+| 05 | strukturelle Plastizität und Interferenz | Moderates LTD im Minimalnetz, aktives Pruning und wechselnde Umlaufreihenfolgen bis 256 Zellen geprüft. Lokal bestätigte Nutzbarkeit erhält den Abruf über eine 900-Sekunden-Pause ([LR-0021](investigations/LR-0021.md), [LR-0030](investigations/LR-0030.md)). |
+| 06 | Übertragung auf das Rust-Netzwerk | Nativer Strukturcontroller und später Erwerb dreier Reize nach 900 Sekunden bis 256 Zellen reproduziert ([LR-0029](investigations/LR-0029.md), [LR-0031](investigations/LR-0031.md)). Weitere Lernzyklen und andere Reizfamilien bleiben offen. |
 
 Stufe 03 hat eine **negative** Antwort in der Kanalfrage erhalten: getrennte
 Kanäle sind nicht automatisch unabhängige Lernprozesse. Das ist eine

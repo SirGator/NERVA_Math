@@ -1395,6 +1395,22 @@ Jeder Eintrag nennt:
 
 *NERVA:* Bindet die Wahl der langsamen Zeitkonstante an den geprüften Erhaltshorizont.
 
+**KM-218 · SUF · Eindeutige Zuordnung über zwei Lernphasen**
+
+> Selektive Antworten beider Phasen bilden gemeinsam eine selektive Zuordnung, wenn beide Phasen getrennte Ausgangsmengen belegen.
+
+*Lean:* `Research.RecruitedLateLearning.selective_of_disjoint_phases` · *Geltung:* Zwei beobachtete endliche oder unendliche Reizklassen mit eindeutiger Einzelantwort je Reiz. · *Annahmen:* — · *Ziele:* G3 Assoziation, G5 kontinuierliches Lernen · *Hängt ab von:* KM-188 · *Status:* bewiesen
+
+*NERVA:* Präzisiert die Prüfung, ob eine spät erworbene Antwort einen früheren Ausgang wiederverwendet.
+
+**KM-219 · NEC · Ausgangskapazität ohne Wiederverwendung alter Zuordnungen**
+
+> Bei selektiven Antworten beider Phasen und ausgeschlossener Wiederverwendung belegen alte und neue Reize zusammen mindestens einen Ausgang je Reiz.
+
+*Lean:* `Research.RecruitedLateLearning.historical_output_budget` · *Geltung:* Endliche Reizklassen und Ausgänge. Die alten Antworten werden beim anfänglichen Erwerb gemessen. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G3 Assoziation, G5 kontinuierliches Lernen · *Hängt ab von:* KM-188, KM-218 · *Status:* bewiesen
+
+*NERVA:* Begrenzt den späteren Erwerb unter Ausschluss historisch belegter Ausgänge auch bei zwischenzeitlichem Vergessen.
+
 ### 5.5 Forschungserkenntnisse
 
 *Was ist möglich, was ist unmöglich, was ist notwendig?*

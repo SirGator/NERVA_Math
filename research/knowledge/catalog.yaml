@@ -34,12 +34,12 @@
 
 meta:
   version: 1
-  theorem_total: 395          # 123 (Bibliothek) + 272 (Forschungsbereich)
-  research_theorems: 272
+  theorem_total: 397          # 123 (Bibliothek) + 274 (Forschungsbereich)
+  research_theorems: 274
   library_theorems: 123
   findings: 11
   note: >-
-    Von den 272 Sätzen des Forschungsbereichs sind 119 in der Wissenskarte
+    Von den 274 Sätzen des Forschungsbereichs sind 121 in der Wissenskarte
     katalogisiert. Die übrigen 153 werden als Hilfssätze (LEM) gezählt.
     Die Karte enthält 11 dokumentierte Forschungserkenntnisse (F-1 bis F-11)
     und 9 offene Mechanismen.
@@ -147,6 +147,10 @@ lemma_accounting:
   - module: "Research.Model.RecruitedConsolidation"
     theorems: 5
     cited: 5
+    helper: 0
+  - module: "Research.Model.RecruitedLateLearning"
+    theorems: 2
+    cited: 2
     helper: 0
   - module: "Research.NERVALink"
     theorems: 8
@@ -2710,4 +2714,30 @@ entries:
     goals: [G2, G5]
     depends_on: [KM-191, KM-216]
     nerva: "Bindet die Wahl der langsamen Zeitkonstante an den geprüften Erhaltshorizont."
+    status: proved
+
+  - id: KM-218
+    level: 4
+    category: SUF
+    title: "Eindeutige Zuordnung über zwei Lernphasen"
+    claim: "Selektive Antworten beider Phasen bilden gemeinsam eine selektive Zuordnung, wenn beide Phasen getrennte Ausgangsmengen belegen."
+    lean: "Research.RecruitedLateLearning.selective_of_disjoint_phases"
+    scope: "Zwei beobachtete endliche oder unendliche Reizklassen mit eindeutiger Einzelantwort je Reiz."
+    assumptions: []
+    goals: [G3, G5]
+    depends_on: [KM-188]
+    nerva: "Präzisiert die Prüfung, ob eine spät erworbene Antwort einen früheren Ausgang wiederverwendet."
+    status: proved
+
+  - id: KM-219
+    level: 4
+    category: NEC
+    title: "Ausgangskapazität ohne Wiederverwendung alter Zuordnungen"
+    claim: "Bei selektiven Antworten beider Phasen und ausgeschlossener Wiederverwendung belegen alte und neue Reize zusammen mindestens einen Ausgang je Reiz."
+    lean: "Research.RecruitedLateLearning.historical_output_budget"
+    scope: "Endliche Reizklassen und Ausgänge. Die alten Antworten werden beim anfänglichen Erwerb gemessen."
+    assumptions: []
+    goals: [G2, G3, G5]
+    depends_on: [KM-188, KM-218]
+    nerva: "Begrenzt den späteren Erwerb unter Ausschluss historisch belegter Ausgänge auch bei zwischenzeitlichem Vergessen."
     status: proved
