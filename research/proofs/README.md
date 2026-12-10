@@ -67,6 +67,7 @@ nachgerechnet.
 | `Research.Model.RecruitedAfferentBudget` | Notwendige Afferenzen für die Ablehnung von vier überlappenden Nachbarn ohne Unterstützung des Pools | `LR-0026` |
 | `Research.Model.RecruitedPriority` | Auswahl nach Evidenzzahl und früherer Stütze. Mehrdeutigkeit identischer Teilreize. | `LR-0027` |
 | `Research.Model.RecruitedDevelopmentBatch` | Periodische Fristen, inklusive Fälligkeit und Laufhorizonte des nativen Strukturcontrollers | `LR-0029` |
+| `Research.Model.RecruitedConsolidation` | Zeitlich getrennte Bestätigung, Anschluss am Zeitanker und passiver Erhalt bei langsamerer Nutzenspur | `LR-0030` |
 
 ## Satzregister
 

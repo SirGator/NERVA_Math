@@ -10,7 +10,7 @@ referenzgestützte Entwicklungsphase. Der Rust-Abgleich bezieht sich auf
 
 > **Zur Wissenskarte.** Dieses Dokument zählt Beweise. Die Frage *was davon
 > eine Erkenntnis ist* beantwortet [`KNOWLEDGE_MAP.md`](KNOWLEDGE_MAP.md):
-> dort sind die 267 Sätze des Forschungsbereichs auf 168 katalogisierte
+> dort sind die 272 Sätze des Forschungsbereichs auf 173 katalogisierte
 > Aussagen, 11 Forschungserkenntnisse und 9 Mechanismen verdichtet — die
 > 153 Hilfssätze sind darin gezählt, nicht einzeln geführt.
 
@@ -33,6 +33,7 @@ referenzgestützte Entwicklungsphase. Der Rust-Abgleich bezieht sich auf
 - [LR-0027](investigations/LR-0027.md) prüft den Vorrang nach beobachteter Quellenzahl und Beginn der positiven Stütze. Alle 30 Läufe mit der Regel behalten den vollständigen Abruf nach 120 Sekunden. In der Kontrollgruppe überlagert der feste Rang in vier Läufen einen alten Teilreizpfad.
 - [LR-0028](investigations/LR-0028.md) beginnt mit einem leeren Synapsengraphen und von Beginn an gemischten Reizen. Beide positiven Varianten lernen in allen 40 Läufen sämtliche Vollreize. Bei 256 Zellen bleiben alle 63 Ausgaben nach 120 Sekunden in beiden Zeitreihenfolgen abrufbar.
 - [LR-0029](investigations/LR-0029.md) verschiebt Spike-gesteuerte Formation und Pruning aus dem Harness in die Rust-Laufzeit. In 260 gepaarten Wiederholungen bleiben Metriken, beobachtete Antworten und Topologiefingerabdrücke identisch.
+- [LR-0030](investigations/LR-0030.md) lässt später bestätigte positive Nutzbarkeit lokal langsamer zerfallen. Alle 63 Vollreize im 256-Zellen-Netz bleiben nach 900 Sekunden abrufbar. Die schnelle Kontrollspur verlor bis 600 Sekunden alle 63 Antworten.
 
 ## 1. Bewiesene Eigenschaften
 

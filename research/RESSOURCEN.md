@@ -10,6 +10,7 @@ beschreiben die Arbeitsaufteilung.
 | Stichtag | Kumulierte Token | Gemeldete Ziel-Laufzeit | Git-Stände beim Ablesen |
 | --- | ---: | ---: | --- |
 | 10.12.2026, Beginn der Ressourcenaufzeichnung | 1 276 166 | 10 223 s | NERVA `6c69125`, NERVA_Math `02f8cb9`, NERVA_Modell `9bbf815` |
+| 10.12.2026, Beginn LR-0030 | 1 308 782 | 10 527 s | NERVA `6c69125`, NERVA_Math `6df156d`, NERVA_Modell `33fcf0c` |
 
 | Repository | Git-Bereich am Stichtag | Commits |
 | --- | --- | ---: |
@@ -47,3 +48,21 @@ Vom Verzeichnis `DSVLM/main/NERVA_Modell/research` ausführen.
 ```bash
 ./run.sh run config/recruited_cold_validation.toml --output results/cold_messung
 ```
+
+### Konsolidierung bis 900 Sekunden
+
+Der Linux-Build `2417422d5b2c4372` wurde für 16 Entwicklungs-
+und 16 Validierungsläufe mit deterministischen Wiederholungen
+verwendet. Der Validierungsaufruf nutzte denselben Build mit
+`--binary`. [Versuchsbericht LR-0030](investigations/LR-0030.md)
+
+| Phase | Wallclock-Zeit | CPU-Zeit | Max. Prozess-RSS |
+| --- | ---: | ---: | ---: |
+| Cargo-Build im Entwicklungsaufruf | 18,64 s | 84,01 s | 1 064,76 MiB |
+| Nativer Runner, Entwicklung | 57,61 s | 54,44 s | 19,69 MiB |
+| Nativer Runner, Validierung | 56,88 s | 53,78 s | 19,69 MiB |
+| Gesamter Entwicklungsaufruf | 76,41 s | — | — |
+| Gesamter Validierungsaufruf | 57,03 s | — | — |
+
+Die Messdateien liegen im Laufarchiv
+`NERVA_Modell/research/results/recruited_retention_2417422d5b2c4372/`.

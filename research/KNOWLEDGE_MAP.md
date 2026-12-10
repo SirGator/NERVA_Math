@@ -1355,6 +1355,46 @@ Jeder Eintrag nennt:
 
 *NERVA:* Begründet die Unabhängigkeit des nativen Takts von den Laufgrenzen des Harness.
 
+**KM-213 · NEC · Konsolidierung erfordert frühere Evidenz**
+
+> Beim ersten Nutzensignal fehlt die frühere Bestätigung für den Wechsel der Zeitkonstante.
+
+*Lean:* `Research.RecruitedConsolidation.first_sample_unconfirmed` · *Geltung:* Lokaler Zeitanker und Nutzenspur einer einzelnen Synapse. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* KM-187 · *Status:* bewiesen
+
+*NERVA:* Hält die erste Evidenz einer provisorischen Afferenz auf der schnellen Spur.
+
+**KM-214 · NEC · Spätere Bestätigung setzt einen neuen Zeitstempel voraus**
+
+> Hinweise zum selben Zeitstempel erfüllen die zeitliche Bestätigungsbedingung nicht.
+
+*Lean:* `Research.RecruitedConsolidation.same_timestamp_unconfirmed` · *Geltung:* Exakte diskrete Zeitstempel in einem abgeschlossenen Ereignisbatch. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* KM-213, KM-212 · *Status:* bewiesen
+
+*NERVA:* Bindet den Wechsel der Zeitkonstante an wiederholte lokale Erfahrung.
+
+**KM-215 · LAW · Wert am Zeitanker bleibt beim Ratenwechsel erhalten**
+
+> Bei verstrichener Zeit null stimmen die Nutzenspuren für beide Zeitkonstanten überein.
+
+*Lean:* `Research.RecruitedConsolidation.time_constant_change_at_anchor` · *Geltung:* Reelle Exponentialspur am gemeinsamen Zeitanker. · *Annahmen:* — · *Ziele:* G0 Stabilität, G2 Gedächtnis · *Hängt ab von:* KM-187 · *Status:* bewiesen
+
+*NERVA:* Verwendet den aktualisierten Wert als kontinuierlichen Anfang der neuen Abklingphase.
+
+**KM-216 · SUF · Langsame Spur hält positive Nutzbarkeit länger**
+
+> Bei nichtnegativem Startwert ist die langsamere Nutzenspur mindestens so groß wie die schnellere mit demselben Zeitanker.
+
+*Lean:* `Research.RecruitedConsolidation.slower_decay_preserves_utility` · *Geltung:* Reiner passiver Zerfall seit einem gemeinsamen Zeitanker bei positiven geordneten Zeitkonstanten. · *Annahmen:* — · *Ziele:* G2 Gedächtnis · *Hängt ab von:* KM-215 · *Status:* bewiesen
+
+*NERVA:* Erklärt den verlängerten Erhalt bestätigter Afferenzen.
+
+**KM-217 · SUF · Erhaltshorizont aus einem Nutzbarkeitsmindestwert**
+
+> Wenn der langsam abgeklungene Mindeststartwert am Ende einer Pause die Pruning-Schwelle erreicht, erreicht sie jede Spur mit mindestens diesem Startwert.
+
+*Lean:* `Research.RecruitedConsolidation.passive_horizon_of_gate` · *Geltung:* Reelle Abklingphase seit einem gemeinsamen Anker mit unterer Schranke für den Startwert. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* KM-191, KM-216 · *Status:* bewiesen
+
+*NERVA:* Bindet die Wahl der langsamen Zeitkonstante an den geprüften Erhaltshorizont.
+
 ### 5.5 Forschungserkenntnisse
 
 *Was ist möglich, was ist unmöglich, was ist notwendig?*

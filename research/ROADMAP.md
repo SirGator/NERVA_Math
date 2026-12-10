@@ -89,6 +89,8 @@ Afferenzen gelernten Vorrang und prüft den Erhalt alter Teilreizpfade.
 Mischreizen ohne anfängliche Trennung in Lernphasen.
 [LR-0029](investigations/LR-0029.md) überträgt den Spike-gesteuerten
 Strukturcontroller in die Rust-Laufzeit und vergleicht seine Replays.
+[LR-0030](investigations/LR-0030.md) prüft lokale Konsolidierung
+nach einer späteren positiven Bestätigung und Erhalt bis 900 Sekunden.
 
 ---
 

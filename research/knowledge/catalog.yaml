@@ -34,12 +34,12 @@
 
 meta:
   version: 1
-  theorem_total: 390          # 123 (Bibliothek) + 267 (Forschungsbereich)
-  research_theorems: 267
+  theorem_total: 395          # 123 (Bibliothek) + 272 (Forschungsbereich)
+  research_theorems: 272
   library_theorems: 123
   findings: 11
   note: >-
-    Von den 267 Sätzen des Forschungsbereichs sind 114 in der Wissenskarte
+    Von den 272 Sätzen des Forschungsbereichs sind 119 in der Wissenskarte
     katalogisiert. Die übrigen 153 werden als Hilfssätze (LEM) gezählt.
     Die Karte enthält 11 dokumentierte Forschungserkenntnisse (F-1 bis F-11)
     und 9 offene Mechanismen.
@@ -141,6 +141,10 @@ lemma_accounting:
     cited: 4
     helper: 0
   - module: "Research.Model.RecruitedDevelopmentBatch"
+    theorems: 5
+    cited: 5
+    helper: 0
+  - module: "Research.Model.RecruitedConsolidation"
     theorems: 5
     cited: 5
     helper: 0
@@ -2641,4 +2645,69 @@ entries:
     goals: [G0, G2]
     depends_on: [KM-208, KM-211]
     nerva: "Begründet die Unabhängigkeit des nativen Takts von den Laufgrenzen des Harness."
+    status: proved
+
+  - id: KM-213
+    level: 4
+    category: NEC
+    title: "Konsolidierung erfordert frühere Evidenz"
+    claim: "Beim ersten Nutzensignal fehlt die frühere Bestätigung für den Wechsel der Zeitkonstante."
+    lean: "Research.RecruitedConsolidation.first_sample_unconfirmed"
+    scope: "Lokaler Zeitanker und Nutzenspur einer einzelnen Synapse."
+    assumptions: []
+    goals: [G2, G5]
+    depends_on: [KM-187]
+    nerva: "Hält die erste Evidenz einer provisorischen Afferenz auf der schnellen Spur."
+    status: proved
+
+  - id: KM-214
+    level: 4
+    category: NEC
+    title: "Spätere Bestätigung setzt einen neuen Zeitstempel voraus"
+    claim: "Hinweise zum selben Zeitstempel erfüllen die zeitliche Bestätigungsbedingung nicht."
+    lean: "Research.RecruitedConsolidation.same_timestamp_unconfirmed"
+    scope: "Exakte diskrete Zeitstempel in einem abgeschlossenen Ereignisbatch."
+    assumptions: []
+    goals: [G2, G5]
+    depends_on: [KM-213, KM-212]
+    nerva: "Bindet den Wechsel der Zeitkonstante an wiederholte lokale Erfahrung."
+    status: proved
+
+  - id: KM-215
+    level: 4
+    category: LAW
+    title: "Wert am Zeitanker bleibt beim Ratenwechsel erhalten"
+    claim: "Bei verstrichener Zeit null stimmen die Nutzenspuren für beide Zeitkonstanten überein."
+    lean: "Research.RecruitedConsolidation.time_constant_change_at_anchor"
+    scope: "Reelle Exponentialspur am gemeinsamen Zeitanker."
+    assumptions: []
+    goals: [G0, G2]
+    depends_on: [KM-187]
+    nerva: "Verwendet den aktualisierten Wert als kontinuierlichen Anfang der neuen Abklingphase."
+    status: proved
+
+  - id: KM-216
+    level: 4
+    category: SUF
+    title: "Langsame Spur hält positive Nutzbarkeit länger"
+    claim: "Bei nichtnegativem Startwert ist die langsamere Nutzenspur mindestens so groß wie die schnellere mit demselben Zeitanker."
+    lean: "Research.RecruitedConsolidation.slower_decay_preserves_utility"
+    scope: "Reiner passiver Zerfall seit einem gemeinsamen Zeitanker bei positiven geordneten Zeitkonstanten."
+    assumptions: []
+    goals: [G2]
+    depends_on: [KM-215]
+    nerva: "Erklärt den verlängerten Erhalt bestätigter Afferenzen."
+    status: proved
+
+  - id: KM-217
+    level: 4
+    category: SUF
+    title: "Erhaltshorizont aus einem Nutzbarkeitsmindestwert"
+    claim: "Wenn der langsam abgeklungene Mindeststartwert am Ende einer Pause die Pruning-Schwelle erreicht, erreicht sie jede Spur mit mindestens diesem Startwert."
+    lean: "Research.RecruitedConsolidation.passive_horizon_of_gate"
+    scope: "Reelle Abklingphase seit einem gemeinsamen Anker mit unterer Schranke für den Startwert."
+    assumptions: []
+    goals: [G2, G5]
+    depends_on: [KM-191, KM-216]
+    nerva: "Bindet die Wahl der langsamen Zeitkonstante an den geprüften Erhaltshorizont."
     status: proved

@@ -38,6 +38,7 @@ enthalten die formalen Aussagen und Beweise.
 | [`LR-0027`](LR-0027.md) | Gelernter Vorrang für geteilte Teilreize | G1, G3, G5 | `Research.Model.RecruitedPriority` | Vier Abruffehler behoben. Vollständiger Erhalt in allen 30 Läufen mit gelerntem Vorrang. |
 | [`LR-0028`](LR-0028.md) | Erwerb aus einer von Beginn an gemischten Reizfolge | G1, G2, G3, G5 | `recruited_native_cold`, `Reference.FiniteReadout.class_count_le_output_count` | 63 Vollreize aus leerem Synapsengraph gelernt und nach 120 Sekunden selektiv abrufbar. |
 | [`LR-0029`](LR-0029.md) | Native Spike-gesteuerte Strukturentwicklung | G0, G2, G3, G5 | `Research.Model.RecruitedDevelopmentBatch` | 260 Vergleichsläufe mit identischen Metriken und Laufdetails. |
+| [`LR-0030`](LR-0030.md) | Lokale Konsolidierung nach späterer positiver Bestätigung | G2, G5 | `Research.Model.RecruitedConsolidation` | 63 Vollreize bis 900 Sekunden erhalten. Pruning nach ausreichend langer Inaktivität im Rust-Test geprüft. |
 
 ## Vorlage
 
