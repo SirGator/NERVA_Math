@@ -31,6 +31,7 @@ referenzgestützte Entwicklungsphase. Der Rust-Abgleich bezieht sich auf
 - [LR-0025](investigations/LR-0025.md) prüft Spike-gesteuerte Formation ohne reizbezogene Prüftermine. Im 256-Zellen-Netz bleiben bei getrennten Lernphasen alle 63 Muster abrufbar. Beim Wiederbesuch alter Paare zusammen mit neuen Mischreizen bleiben 32 Paare und bei längerer Probezeit 16 von 31 Mischreizen abrufbar.
 - [LR-0026](investigations/LR-0026.md) beweist die lokale Graduntergrenze sechs für den eigenständigen Ausschluss von vier überlappenden Nachbarreizen. Damit erreicht das native 256-Zellen-Netz auch bei gemeinsamen Wiederbesuchen nach 120 Sekunden 32 Paare und 31 Mischreize.
 - [LR-0027](investigations/LR-0027.md) prüft den Vorrang nach beobachteter Quellenzahl und Beginn der positiven Stütze. Alle 30 Läufe mit der Regel behalten den vollständigen Abruf nach 120 Sekunden. In der Kontrollgruppe überlagert der feste Rang in vier Läufen einen alten Teilreizpfad.
+- [LR-0028](investigations/LR-0028.md) beginnt mit einem leeren Synapsengraphen und von Beginn an gemischten Reizen. Beide positiven Varianten lernen in allen 40 Läufen sämtliche Vollreize. Bei 256 Zellen bleiben alle 63 Ausgaben nach 120 Sekunden in beiden Zeitreihenfolgen abrufbar.
 
 ## 1. Bewiesene Eigenschaften
 
@@ -236,7 +237,7 @@ Ziel von NERVA beschreibt:
 | 02 | vollständiger sequenzieller A/B-Nachweis | **erreicht** (`Research.Model.Sequential`) |
 | 03 | unabhängige Reize mit überlappenden Eingängen | teilweise — die Unabhängigkeit der *Lernprozesse* ist widerlegt (`Research.Model.Coupling`) |
 | 04 | **emergente** Gedächtniszuordnung | im 4×8×4-Minimalmodell bewiesen ([LR-0016](investigations/LR-0016.md)) |
-| 05 | strukturelle Plastizität und Interferenz | Moderates LTD im Minimalnetz und aktives Pruning bis 256 Zellen beim Wechsel von Paarerwerb zu gemeinsamem Wiederbesuch geprüft ([LR-0021](investigations/LR-0021.md), [LR-0026](investigations/LR-0026.md)). Erwerb aus einer von Beginn an gemischten Folge und längere Haltedauer bleiben offen. |
+| 05 | strukturelle Plastizität und Interferenz | Moderates LTD im Minimalnetz und aktives Pruning bis 256 Zellen bei von Beginn an gemischten Reizen geprüft ([LR-0021](investigations/LR-0021.md), [LR-0028](investigations/LR-0028.md)). Variable Umlaufreihenfolgen und längere Haltedauer bleiben offen. |
 | 06 | Übertragung auf das Rust-Netzwerk | synchroner Minimalversuch bestätigt ([LR-0019](investigations/LR-0019.md)); integrierte Langzeitversuche offen |
 
 Stufe 03 hat eine **negative** Antwort in der Kanalfrage erhalten: getrennte

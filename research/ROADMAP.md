@@ -83,6 +83,8 @@ und misst die Folgen gemeinsamer Wiederbesuche alter und neuer Muster.
 überlappenden Reizen her und prüft die erhöhte Gradgrenze im nativen Netz.
 [LR-0027](investigations/LR-0027.md) ergänzt einen aus positiven
 Afferenzen gelernten Vorrang und prüft den Erhalt alter Teilreizpfade.
+[LR-0028](investigations/LR-0028.md) prüft den Erwerb von Paaren und
+Mischreizen ohne anfängliche Trennung in Lernphasen.
 
 ---
 
