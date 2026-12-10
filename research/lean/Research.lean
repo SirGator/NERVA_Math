@@ -56,5 +56,6 @@ import Research.Model.RecruitedForecastReplacement
 import Research.Model.RecruitedGeneralization
 import Research.Model.RecruitedRecombination
 import Research.Model.RecruitedUniqueCover
+import Research.Model.RecruitedContextualCover
 import Research.Model.SoftLanding
 import Research.NERVALink

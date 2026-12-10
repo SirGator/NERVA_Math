@@ -26,7 +26,7 @@ Diese Karte trennt deshalb streng:
 
 | Frage | Beantwortet durch |
 |---|---|
-| **Was wissen wir?** | §5 — alle 104 katalogisierten Aussagen mit Geltungsbereich |
+| **Was wissen wir?** | §5 — alle 227 katalogisierten Aussagen mit Geltungsbereich |
 | **Woher wissen wir es?** | §5 (*Lean:*-Feld) — jeder Eintrag nennt den bewiesenen Satz |
 | **Unter welchen Bedingungen gilt es?** | §5 (*Geltung:*- und *Annahmen:*-Feld) |
 | **Was folgt daraus?** | §6 — die Abhängigkeitsketten von Definition zu Mechanismus |
@@ -57,11 +57,11 @@ eine eigene Frage und stützt sich auf die darunterliegende.
 | 1 | **Mathematische Grundlagen** | Was ist ein System, ein Zustand, ein Übergang, eine lokale Regel? | `Research.Framework` | 9 |
 | 2 | **Funktionale Sollzustände** | Was bedeutet Gedächtnis, Lernen, Vorhersage, Generalisierung? | `Research.Goals` | 18 |
 | 3 | **Allgemeine Systemgesetze** | Welche Eigenschaften folgen unabhängig von einer konkreten Implementierung? | `Research.Necessary`, `Research.Dependencies`, `Research.Counterexamples` | 23 |
-| 4 | **Mathematische Systemmodelle** | Wie verhalten sich konkrete Kombinationen von Regeln? | `Research.Model.*` | 30 |
+| 4 | **Mathematische Systemmodelle** | Wie verhalten sich konkrete Kombinationen von Regeln? | `Research.Model.*` | 151 |
 | 5 | **Forschungserkenntnisse** | Was ist möglich, was ist unmöglich, was ist notwendig? | — (dokumentarisch) | 11 |
-| 6 | **Neue Mechanismen** | Was müssen wir entwickeln, damit das System seine Ziele erreicht? | — (dokumentarisch) | 13 |
+| 6 | **Neue Mechanismen** | Was müssen wir entwickeln, damit das System seine Ziele erreicht? | — (dokumentarisch) | 15 |
 
-**Summe: 104 Einträge.**
+**Summe: 227 Einträge.**
 
 Die Ebenen 5 und 6 haben bewusst kein eigenes Lean-Modul: sie sind Verdichtungen
 der Ebenen 1–4 zu benannten, referenzierbaren Aussagen. Ebene 5 verdichtet zu
@@ -83,12 +83,12 @@ und umgekehrt das, was eine neue Implementation erfüllen *muss*.
 Die Zahlen des Forschungsbereichs dürfen nicht miteinander verwechselt werden:
 
 ```text
- 441  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
+ 447  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
       ├── 123  in der Bibliotheksverifikation (NERVA/)
-      └── 318  im Forschungsbereich (research/lean/)
-              ├── 165  in der Wissenskarte zitierte Lean-Sätze
+      └── 324  im Forschungsbereich (research/lean/)
+              ├── 171  in der Wissenskarte zitierte Lean-Sätze
               └── 153  Hilfssätze (LEM)
- 221  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
+ 227  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
   11  Forschungserkenntnisse (F-1 … F-11)
   11  Mechanismen (M-1 … M-11)
 ```
@@ -136,7 +136,8 @@ Lean-Quellen und gleicht sie mit dem Katalog ab.
 | `Research.Model.RecruitedForecastGrowth` | 5 | 5 | 0 |
 | `Research.Model.RecruitedForecastReplacement` | 6 | 6 | 0 |
 | `Research.Model.RecruitedUniqueCover` | 7 | 7 | 0 |
-| **Summe** | **318** | **165** | **153** |
+| `Research.Model.RecruitedContextualCover` | 6 | 6 | 0 |
+| **Summe** | **324** | **171** | **153** |
 
 ---
 
@@ -177,7 +178,7 @@ Damit die Karte keine neuen trivialen Aussagen aufnimmt, gilt je Kategorie:
 
 ## 5 Die Einträge Ebene für Ebene
 
-Die folgenden Abschnitte listen alle 104 Einträge. Die Reihenfolge innerhalb einer
+Die folgenden Abschnitte listen alle 227 Einträge. Die Reihenfolge innerhalb einer
 Ebene ist thematisch, nicht alphabetisch; die Ebene selbst ist die
 Gliederung, weil sie den Erkenntnisstand von unten nach oben abbildet.
 
@@ -1784,6 +1785,54 @@ Jeder Eintrag nennt:
 *Lean:* `Research.RecruitedUniqueCover.g7_overlapping_volleys` · *Geltung:* Drei Quellen, zwei lokal belegte Plätze und gemeinsamer ungezeigter Dreierreiz. · *Annahmen:* — · *Ziele:* G7 Rekombination · *Hängt ab von:* KM-238, KM-262 · *Status:* bewiesen
 
 *NERVA:* Belegt die exakte Superposition überlappender Gedächtnisinhalte im geprüften Modell.
+
+**KM-266 · LAW · Vollständige Stütze erfordert ihren Kontext**
+
+> Eine kontextgebundene Stütze ist genau dann vollständig, wenn alle ihre Nutzquellen und ihre Kontextquelle anwesend sind.
+
+*Lean:* `Research.RecruitedContextualCover.eligible_in_context_iff` · *Geltung:* Disjunkte Quellkoordinaten für Nutzreiz und Kontext. · *Annahmen:* — · *Ziele:* G7 Rekombination · *Hängt ab von:* KM-261 · *Status:* bewiesen
+
+*NERVA:* Begründet den Ausschluss einer mit einem anderen Kontext erworbenen Zelle.
+
+**KM-267 · NEC · Fehlender Kontext lässt die Stütze unvollständig**
+
+> Ohne beobachtete Kontextquelle kann keine kontextgebundene Stütze vollständig sein.
+
+*Lean:* `Research.RecruitedContextualCover.without_prefix_no_contextual_support` · *Geltung:* Eine oder mehrere gespeicherte Stützen mit jeweils einer Kontextquelle. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G7 Rekombination · *Hängt ab von:* KM-266 · *Status:* bewiesen
+
+*NERVA:* Erfasst die selektive Abweisung eines unvollständigen Abrufreizes.
+
+**KM-268 · SUF · Beschränkter Zeitversatz passt ins Koinzidenzfenster**
+
+> Nutzreizdauer und maximaler Versatz der Kontextquelle begrenzen die gemeinsame Ankunftsspanne.
+
+*Lean:* `Research.RecruitedContextualCover.jitter_fits_coincidence_window` · *Geltung:* Geordnete erste und letzte Ankunft des Nutzreizes und symmetrische Schranke für den Versatz des Relais. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G7 Rekombination · *Hängt ab von:* KM-266 · *Status:* bewiesen
+
+*NERVA:* Verbindet Zeitvariation mit vollständiger Beobachtung im Koinzidenzfenster.
+
+**KM-269 · LAW · Kontext unterscheidet zwei Rekombinationen derselben Eingabe**
+
+> Vier kontextgebundene Lernereignisse ergeben zwei verschiedene eindeutige Antworten auf denselben Dreierreiz.
+
+*Lean:* `Research.RecruitedContextualCover.context_refines_ambiguous_payload` · *Geltung:* Drei Nutzquellen, zwei erworbene Kontextquellen und vier überlappende Paarmuster. · *Annahmen:* — · *Ziele:* G7 Rekombination · *Hängt ab von:* KM-262, KM-266 · *Status:* bewiesen
+
+*NERVA:* Zeigt die Auswahl zweier gelernten Teilantworten per früherem Reiz.
+
+**KM-270 · LAW · Unvollständige oder konkurrierende Kontextreize bleiben stumm**
+
+> Fehlender, ungesehener oder gleichzeitig konkurrierender Kontext sowie ein Präfix allein lassen die Ausgabe stumm.
+
+*Lean:* `Research.RecruitedContextualCover.incomplete_or_competing_cues_are_silent` · *Geltung:* Vier gelernte kontextgebundene Stützen im reduzierten Modell. · *Annahmen:* — · *Ziele:* G7 Rekombination · *Hängt ab von:* KM-267, KM-269 · *Status:* bewiesen
+
+*NERVA:* Erklärt die definierten Negativkontrollen der vollständigen Abdeckung.
+
+**KM-271 · IMP · Ein fester Nutzreiz-Ausleser kann beide Antworten nicht liefern**
+
+> Jede feste Funktion desselben Nutzreizes verfehlt mindestens eines der beiden geforderten kontextabhängigen Ergebnisse.
+
+*Lean:* `Research.RecruitedContextualCover.fixed_payload_readout_cannot_reproduce_both_contexts` · *Geltung:* Derselbe gespeicherte Zustand und zwei verschiedene Kontextreize. · *Annahmen:* — · *Ziele:* G7 Rekombination · *Hängt ab von:* KM-269 · *Status:* bewiesen
+
+*NERVA:* Formuliert, warum eine zustandsabhängige Antwort auf denselben sensorischen Nutzreiz nötig ist.
 
 ### 5.5 Forschungserkenntnisse
 

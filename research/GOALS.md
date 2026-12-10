@@ -405,6 +405,9 @@ gemeinsamen Reiz, der in beiden Lernumgebungen fehlt.
 [LR-0039](investigations/LR-0039.md) konstruiert `G7 s 0 1`
 für zwei Reize mit gemeinsamer Quelle und eindeutiger
 irredundanter Abdeckung.
+[LR-0040](investigations/LR-0040.md) weist nach, dass frühere
+Sinnesreize im selben gelernten Zustand zwischen verschiedenen
+Zerlegungen derselben Nutzquellen unterscheiden können.
 
 ## Meilenstein-Prädikate (SPEC §8)
 

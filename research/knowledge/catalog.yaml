@@ -34,12 +34,12 @@
 
 meta:
   version: 1
-  theorem_total: 441          # 123 (Bibliothek) + 318 (Forschungsbereich)
-  research_theorems: 318
+  theorem_total: 447          # 123 (Bibliothek) + 324 (Forschungsbereich)
+  research_theorems: 324
   library_theorems: 123
   findings: 11
   note: >-
-    Von den 318 Sätzen des Forschungsbereichs sind 165 in der Wissenskarte
+    Von den 324 Sätzen des Forschungsbereichs sind 171 in der Wissenskarte
     katalogisiert. Die übrigen 153 werden als Hilfssätze (LEM) gezählt.
     Die Karte enthält 11 dokumentierte Forschungserkenntnisse (F-1 bis F-11)
     und 11 Mechanismen.
@@ -183,6 +183,10 @@ lemma_accounting:
   - module: "Research.Model.RecruitedUniqueCover"
     theorems: 7
     cited: 7
+    helper: 0
+  - module: "Research.Model.RecruitedContextualCover"
+    theorems: 6
+    cited: 6
     helper: 0
   - module: "Research.NERVALink"
     theorems: 8
@@ -3372,4 +3376,82 @@ entries:
     depends_on: [KM-258, KM-261]
     mechanism: "M-11"
     nerva: "Zählt die Kandidatenstützen pro Quelle und ermöglicht eindeutig rekombinierbare überlappende Erfahrungen."
+    status: proved
+
+  - id: KM-266
+    level: 4
+    category: LAW
+    title: "Vollständige Stütze erfordert ihren Kontext"
+    claim: "Eine kontextgebundene Stütze ist genau dann vollständig, wenn alle ihre Nutzquellen und ihre Kontextquelle anwesend sind."
+    lean: "Research.RecruitedContextualCover.eligible_in_context_iff"
+    scope: "Disjunkte Quellkoordinaten für Nutzreiz und Kontext."
+    assumptions: []
+    goals: [G7]
+    depends_on: [KM-261]
+    nerva: "Begründet den Ausschluss einer mit einem anderen Kontext erworbenen Zelle."
+    status: proved
+
+  - id: KM-267
+    level: 4
+    category: NEC
+    title: "Fehlender Kontext lässt die Stütze unvollständig"
+    claim: "Ohne beobachtete Kontextquelle kann keine kontextgebundene Stütze vollständig sein."
+    lean: "Research.RecruitedContextualCover.without_prefix_no_contextual_support"
+    scope: "Eine oder mehrere gespeicherte Stützen mit jeweils einer Kontextquelle."
+    assumptions: []
+    goals: [G6, G7]
+    depends_on: [KM-266]
+    nerva: "Erfasst die selektive Abweisung eines unvollständigen Abrufreizes."
+    status: proved
+
+  - id: KM-268
+    level: 4
+    category: SUF
+    title: "Beschränkter Zeitversatz passt ins Koinzidenzfenster"
+    claim: "Nutzreizdauer und maximaler Versatz der Kontextquelle begrenzen die gemeinsame Ankunftsspanne."
+    lean: "Research.RecruitedContextualCover.jitter_fits_coincidence_window"
+    scope: "Geordnete erste und letzte Ankunft des Nutzreizes und symmetrische Schranke für den Versatz des Relais."
+    assumptions: []
+    goals: [G6, G7]
+    depends_on: [KM-266]
+    nerva: "Verbindet Zeitvariation mit vollständiger Beobachtung im Koinzidenzfenster."
+    status: proved
+
+  - id: KM-269
+    level: 4
+    category: LAW
+    title: "Kontext unterscheidet zwei Rekombinationen derselben Eingabe"
+    claim: "Vier kontextgebundene Lernereignisse ergeben zwei verschiedene eindeutige Antworten auf denselben Dreierreiz."
+    lean: "Research.RecruitedContextualCover.context_refines_ambiguous_payload"
+    scope: "Drei Nutzquellen, zwei erworbene Kontextquellen und vier überlappende Paarmuster."
+    assumptions: []
+    goals: [G7]
+    depends_on: [KM-262, KM-266]
+    nerva: "Zeigt die Auswahl zweier gelernten Teilantworten per früherem Reiz."
+    status: proved
+
+  - id: KM-270
+    level: 4
+    category: LAW
+    title: "Unvollständige oder konkurrierende Kontextreize bleiben stumm"
+    claim: "Fehlender, ungesehener oder gleichzeitig konkurrierender Kontext sowie ein Präfix allein lassen die Ausgabe stumm."
+    lean: "Research.RecruitedContextualCover.incomplete_or_competing_cues_are_silent"
+    scope: "Vier gelernte kontextgebundene Stützen im reduzierten Modell."
+    assumptions: []
+    goals: [G7]
+    depends_on: [KM-267, KM-269]
+    nerva: "Erklärt die definierten Negativkontrollen der vollständigen Abdeckung."
+    status: proved
+
+  - id: KM-271
+    level: 4
+    category: IMP
+    title: "Ein fester Nutzreiz-Ausleser kann beide Antworten nicht liefern"
+    claim: "Jede feste Funktion desselben Nutzreizes verfehlt mindestens eines der beiden geforderten kontextabhängigen Ergebnisse."
+    lean: "Research.RecruitedContextualCover.fixed_payload_readout_cannot_reproduce_both_contexts"
+    scope: "Derselbe gespeicherte Zustand und zwei verschiedene Kontextreize."
+    assumptions: []
+    goals: [G7]
+    depends_on: [KM-269]
+    nerva: "Formuliert, warum eine zustandsabhängige Antwort auf denselben sensorischen Nutzreiz nötig ist."
     status: proved

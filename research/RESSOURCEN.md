@@ -20,6 +20,7 @@ beschreiben die Arbeitsaufteilung.
 | 10.12.2026, Beginn LR-0037 | 2 639 047 | 17 713 s | NERVA `3358e43`, NERVA_Math `490d39d`, NERVA_Modell `142890a` |
 | 10.12.2026, Beginn LR-0038 | 2 756 388 | 18 735 s | NERVA `83082f9`, NERVA_Math `1ea7ced`, NERVA_Modell `fa348c7` |
 | 10.12.2026, Beginn LR-0039 | 2 853 686 | 19 749 s | NERVA `731585b`, NERVA_Math `987aeb7`, NERVA_Modell `8417c98` |
+| 10.12.2026, Beginn LR-0040 | 2 945 880 | 20 620 s | NERVA `c2f785c`, NERVA_Math `fce5818`, NERVA_Modell `5454923` |
 
 | Repository | Git-Bereich am Stichtag | Commits |
 | --- | --- | ---: |
@@ -404,3 +405,28 @@ Die Rohdaten, die Quellen und das Prüfprotokoll für
 die Abdeckung aus einer zweiten Enumeration liegen im
 lokalen Archiv
 `NERVA_Modell/research/results/recruited_native_overlapping_recombination_b3f67ccce3d0dc93/`.
+
+### Kontextabhängige Rekombination
+
+[LR-0040](investigations/LR-0040.md) prüft Netze mit 22, 88 und
+352 Zellen. Die finalen Entwicklungs- und Validierungsraster haben
+je 18 Läufe mit deterministischen Wiederholungen. Der Vorlauf
+`3ade9ddd7e477060` hatte dieselben neuronalen Ergebnisse. Der
+abschließende Build `6bbbefe7ec9dda90` enthält die präzisierte
+Beschreibung von Anatomie und Zeitplan im Manifest.
+
+| Phase | Wallclock-Zeit | CPU-Zeit | Max. Prozess-RSS |
+| --- | ---: | ---: | ---: |
+| Cargo-Build des Vorlaufs | 18,19 s | 71,51 s | 1.163,21 MiB |
+| Nativer Runner, Vorlauf Entwicklung | 10,72 s | 10,52 s | 25,71 MiB |
+| Nativer Runner, Vorlauf Validierung | 12,21 s | 11,82 s | 26,06 MiB |
+| Cargo-Build des abschließenden Rasters | 18,91 s | 72,30 s | 1.170,45 MiB |
+| Nativer Runner, Entwicklung | 10,73 s | 10,48 s | 26,20 MiB |
+| Nativer Runner, Validierung | 10,89 s | 10,63 s | 26,07 MiB |
+| Nativer Runner, Regression LR-0039 | 12,97 s | 12,75 s | 21,56 MiB |
+| Nativer Runner, Regression LR-0038 | 16,67 s | 16,40 s | 19,88 MiB |
+
+Der abschließende Entwicklungsaufruf dauerte inklusive Build und
+Katalogisierung 29,87 s. Der Validierungsaufruf dauerte mit derselben
+Binärdatei 11,09 s. Das lokale Prüfarchiv liegt unter
+`NERVA_Modell/research/results/recruited_native_contextual_recombination_6bbbefe7ec9dda90/`.

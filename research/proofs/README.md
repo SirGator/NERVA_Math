@@ -77,6 +77,7 @@ nachgerechnet.
 | `Research.Model.RecruitedForecastGrowth` | Exakter Quellzeitbereich, beschränkte Afferenzbildung und lineares Kontaktbudget | `LR-0037` |
 | `Research.Model.RecruitedForecastReplacement` | Wiederholte Konkurrenzbeobachtung, Erhalt der Kontaktquote und unveränderter Pfade | `LR-0038` |
 | `Research.Model.RecruitedUniqueCover` | Erzwungene Stützen, exakte Charakterisierung der eindeutigen Abdeckung und überlappender G7-Zeuge | `LR-0039` |
+| `Research.Model.RecruitedContextualCover` | Kontextbindung, Koinzidenz und kontextabhängige Abdeckung überlappender Eingaben | `LR-0040` |
 
 ## Satzregister
 

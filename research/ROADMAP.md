@@ -115,6 +115,8 @@ und prüft getrennte Vorhersagegruppen auf der CPU bis 300.000 Zellen.
 voller Kontakte beim Wechsel und Rückwechsel der Kontextrelation.
 [LR-0039](investigations/LR-0039.md) beweist und prüft
 die eindeutige Rekombination gelernter Reize mit gemeinsamer Quelle.
+[LR-0040](investigations/LR-0040.md) prüft den früheren Sinnesreiz
+als Auswahlkriterium für mehrere Zerlegungen derselben Nutzquellen.
 
 ---
 
@@ -246,8 +248,10 @@ Annahmen über die Umwelt.
   `G7 s 0 1` für überlappende Reize und charakterisiert die
   eindeutige irredundante Abdeckung. Native Läufe prüfen
   Überlappung, entbehrliche Stützen und Mehrdeutigkeit getrennt.
-  Kontextabhängige Entscheidungen bei mehreren Zerlegungen
-  bleiben offen.
+  [LR-0040](investigations/LR-0040.md) leitet die kontextabhängige Wahl
+  aus lokal erworbenen Stützen ab und bestätigt sie experimentell
+  bis 352 Zellen. Die Reizfolge enthält je einen Präfix. Die Plastizität
+  bleibt während des Abrufs eingefroren.
 
 ### M2.4 Kopplung G4 ∧ G6
 
