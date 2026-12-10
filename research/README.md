@@ -211,6 +211,7 @@ der Bericht. Alle in den Berichten genannten Namen lassen sich mit
 | `Research.Model.PaddleForecast` | Mehrdeutiges Einzelbild, Abfangstellungen und zeitlicher Vorlauf | abgeschlossen |
 | `Research.Model.PaddleMotor` | Aktionswirkung, vertauschte Steuerung, lokale Bestätigung und Depressionsgrenze | abgeschlossen |
 | `Research.Model.PaddleTracking` | Bildtoleranz, geometrischer Abstand und Richtungswechsel | abgeschlossen |
+| `Research.Model.PaddleIntercept` | Vorlauf, Fangbreite und native Leitungszeiten | abgeschlossen |
 | `Research.NERVALink` | die Anknüpfung an die vorhandene Bibliotheksverifikation | abgeschlossen |
 
 Kein Modul enthält `sorry` oder `admit`; es gibt keine zusätzlichen Axiome.

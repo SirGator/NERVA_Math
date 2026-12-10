@@ -37,6 +37,7 @@ beschreiben die Arbeitsaufteilung.
 | 10.12.2026, Beginn LR-0054 | 4 322 189 | 31 990 s | NERVA `c36898f`, NERVA_Math `98e2bde`, NERVA_Modell `f191426` |
 | 10.12.2026, Beginn LR-0055 | 4 478 106 | 33 451 s | NERVA `c36898f`, NERVA_Math `4b9b75f`, NERVA_Modell `b519a80` |
 | 10.12.2026, Beginn LR-0056 | 4 569 671 | 34 546 s | NERVA `c36898f`, NERVA_Math `48378f0`, NERVA_Modell `54e0a9a` |
+| 10.12.2026, Beginn LR-0058 | 4 774 898 | 36 337 s | NERVA `c36898f`, NERVA_Math `381e189`, NERVA_Modell `28d59c0` |
 
 | Repository | Git-Bereich am Stichtag | Commits |
 | --- | --- | ---: |
@@ -955,3 +956,34 @@ Die WebM-Dateien messen 13,67 s und 44,33 s Wiedergabezeit bei 12 Bildern/s.
 Die unveränderten Rohdaten, Testlogs, Messdateien, Quellstände und
 Prüfsummen liegen lokal unter
 `NERVA_Modell/research/results/paddle_ball_tracking_7428459e6adab0e4/`.
+
+### Kontaktvorhersage mit Kurzzeitspur
+
+[LR-0058](investigations/LR-0058.md) trainiert pro Seed 4.096 passive
+Ballbahnen und prüft das 5.785-Zellen-Netz an 20 Aufschlägen je Arm.
+Acht Entwicklungs- und 24 Validierungsläufe wurden vollständig
+wiederholt. Beim Wechsel der Werkzeugsitzung waren sechs Entwicklungs-
+und vier Validierungsläufe bereits im Rohdatenverzeichnis abgelegt.
+Der Runner übernahm diese nach Integritätsprüfung und wiederholte
+die ausstehenden Läufe. Für diese beiden Zeilen misst die Tabelle
+den fortgesetzten Prozess. Die anfänglichen Laufzettel liegen im Archiv.
+
+| Phase | Wallclock-Zeit | CPU-Zeit | Max. Prozess-RSS |
+| --- | ---: | ---: | ---: |
+| Vorlauf ohne Kurzzeitspur, drei Läufe | 56,63 s | 56,26 s | 43,39 MiB |
+| Cargo-Release-Build | 28,69 s | 111,90 s | 1.395,27 MiB |
+| Entwicklung fortgesetzt, zwei ausstehende Läufe | 34,35 s | 33,84 s | 50,64 MiB |
+| Validierung fortgesetzt, 20 ausstehende Läufe | 396,59 s | 396,47 s | 70,67 MiB |
+| Reaktive Regression LR-0057, 24 Läufe | 2,14 s | 1,45 s | 67,57 MiB |
+| Rust-Harness, 54 Tests | 231,70 s | 297,56 s | 773,51 MiB |
+| Gezieltes Lean-Modul mit vorhandenem Build-Cache | 10,25 s | 16,18 s | 6.442,59 MiB |
+| Vollständige Lean-Prüfung mit vorhandenem Build-Cache | 20,88 s | 41,17 s | 6.481,66 MiB |
+| WebM-Kurzaufnahme, 164 Bilder | 1,61 s | 2,25 s | 123,56 MiB |
+| WebM-Aufnahme eines Seeds, 536 Bilder | 4,47 s | 6,75 s | 123,75 MiB |
+| WebM-Aufnahme der 120 Validierungsaufschläge, 3.184 Bilder | 23,91 s | 38,48 s | 124,12 MiB |
+
+Die vollständige Aufnahme dauert 265,33 s bei 12 Bildern/s.
+Sie zeigt jeden Validierungsaufschlag neben dem passenden
+Kontrollversuch. Rohdaten, Prüfskripte, unveränderte Quellstände,
+Testprotokolle und Prüfsummen liegen unter
+`NERVA_Modell/research/results/paddle_ball_intercept_36057f7dda5cd806/`.

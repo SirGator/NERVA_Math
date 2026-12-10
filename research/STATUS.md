@@ -1,7 +1,7 @@
 # STATUS — Der aktuelle Forschungsstand
 
 Dieser Bericht dokumentiert die Grundlagenforschung bis `LR-0012` und die
-referenzgestützte Entwicklungsphase bis `LR-0057`. Der ursprüngliche
+referenzgestützte Entwicklungsphase bis `LR-0058`. Der ursprüngliche
 Rust-Abgleich bezieht sich auf `main/NERVA/` (Git-Stand `455a1e4`).
 Die neueren Versuchsberichte nennen die jeweils geprüften Versionen.
 
@@ -11,7 +11,7 @@ Die neueren Versuchsberichte nennen die jeweils geprüften Versionen.
 
 > **Zur Wissenskarte.** Dieses Dokument zählt Beweise. Die Frage *was davon
 > eine Erkenntnis ist* beantwortet [`KNOWLEDGE_MAP.md`](KNOWLEDGE_MAP.md):
-> dort stehen 314 Katalogeinträge, darunter 258 der 411 Sätze des
+> dort stehen 318 Katalogeinträge, darunter 262 der 415 Sätze des
 > Forschungsbereichs. Die Karte dokumentiert 11 Forschungserkenntnisse und
 > 11 Mechanismen und zählt 153 Hilfssätze.
 
@@ -62,6 +62,7 @@ Die neueren Versuchsberichte nennen die jeweils geprüften Versionen.
 - [LR-0055](investigations/LR-0055.md) lernt aus gerenderten Bildern zwei Vorhersagen beim selben aktuellen Bild. Je Validierungsseed führen zwölf native Frühspikes mit einem festen A/D-Prüfcontroller zu zwölf abgefangenen Bällen.
 - [LR-0056](investigations/LR-0056.md) verbindet die Bildvorhersage mit lokal gelernten A/D-Pfaden. Das Netz fängt je Validierungsseed alle zwölf geprüften Bälle mit normaler, vertauschter und während des Lernens geänderter Steuerung ab.
 - [LR-0057](investigations/LR-0057.md) nutzt jedes aktuelle Bild für die nächste Bewegung. Das native Netz fängt 91 von 120 Bällen und wechselt nach jedem geprüften seitlichen Abprall die Richtung. Ein Treffer gelingt bei einem der 24 Abpraller.
+- [LR-0058](investigations/LR-0058.md) lernt aus Bildfolgen den späteren Kontaktbereich. Mit nativer Vorhersage und einer Spur über ein Bildintervall fängt der Schläger 106 von 120 Bällen ab. Bei Abprallern sind es 15 statt 3 von 24 im gepaarten reaktiven Versuch.
 - Der [räumliche CPU-Lasttest](RESSOURCEN.md#räumliche-cpu-netze-bis-300000-zellen) verarbeitet mit 300.000 Zellen und aktiver Strukturentwicklung in beiden optimierten Läufen 11.676.484 Ereignisse. Der Wechselversuch für gelernte Vorhersagen läuft in einer kleineren Topologie.
 
 ## 1. Bewiesene Eigenschaften

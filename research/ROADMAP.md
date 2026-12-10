@@ -199,13 +199,18 @@ Abprallern dreht der Schläger auf jedes neue
 Bild hin um, erreicht aber nur einen von
 24 Ballkontakten.
 
-Der nächste Vergleich koppelt die visuelle
-Vorhersage mit der wiederholten Bildrückkopplung.
-Die Abpraller sind eine direkte Prüfung,
-ob die Vorhersage genügend früh eine geeignete
-Korrektur auslöst. Darauf baut der räumlich
-komplexere Versuch mit bewegten Zielen und
-Hindernissen auf.
+[LR-0058](investigations/LR-0058.md) koppelt die gelernte
+Kontaktvorhersage mit erneuter visueller Rückkopplung.
+Die Vorhersage mit Kurzzeitspur fängt 15 von 24 Abprallern
+ab. Die Konstruktion lässt bei wechselnden Kontaktregionen
+und fehlender Sicht weiterhin Treffer liegen.
+
+Der nächste Vergleich führt die Ballwelt über mehrere
+aufeinanderfolgende Kontakte. Er prüft, ob die Vorhersage
+nach dem eigenen Rückschlag weiter funktioniert und auf
+neue Anläufe reagiert. Das schafft einen Vergleichspunkt
+für räumlich komplexere Welten mit mehreren bewegten
+Objekten und Hindernissen.
 
 ---
 

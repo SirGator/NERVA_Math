@@ -2541,6 +2541,38 @@ Jeder Eintrag nennt:
 
 *NERVA:* Verbindet aktualisierte Sicht mit dem Richtungswechsel nach einer abweichenden Ballbewegung.
 
+**KM-359 · LAW · Beim Halten ist die Vorhersage höchstens ein Pixel entfernt**
+
+> Wenn der Bildvergleich Halten ergibt, beträgt der Abstand des Schlägerzentrums zum Ziel höchstens eine Spalte.
+
+*Lean:* `Research.PaddleIntercept.hold_distance` · *Geltung:* Ganzzahliger Bildvergleich mit einer Toleranz von einem Pixel. · *Annahmen:* — · *Ziele:* G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Verbindet motorische Ruhe mit der erreichten Zieltoleranz.
+
+**KM-360 · SUF · Ausreichend viele Schritte erreichen das vorhergesagte Ziel**
+
+> Bei einer konstanten Zielspalte reicht eine Schrittzahl ab dem anfänglichen Abstand minus eins, um den Schläger innerhalb der Toleranz auszurichten.
+
+*Lean:* `Research.PaddleIntercept.forecast_reachable_in` · *Geltung:* Ganzzahlige Schlägerbewegung pro Bild bei gültigem Schlägerzentrum und konstantem gültigem Ziel. · *Annahmen:* — · *Ziele:* G4 Vorhersage · *Hängt ab von:* KM-357, KM-359 · *Status:* bewiesen
+
+*NERVA:* Gibt den nötigen Vorlauf für die geführte Schlägerbewegung an.
+
+**KM-361 · SUF · Ein genauer und rechtzeitiger Zielspike genügt für den Ballkontakt**
+
+> Bei ausreichendem Vorlauf und einem Fehler von höchstens 64 Subpixeleinheiten liegt der tatsächliche Kontakt innerhalb der Fangbreite.
+
+*Lean:* `Research.PaddleIntercept.catch_with_accurate_forecast` · *Geltung:* Konstante gültige Vorhersage mit begrenztem Fehler und genügend Bewegungsschritten bis zur Kontaktebene. · *Annahmen:* — · *Ziele:* G4 Vorhersage · *Hängt ab von:* KM-360 · *Status:* bewiesen
+
+*NERVA:* Verbindet die Genauigkeit und den Vorlauf einer visuell gelernten Region mit dem physischen Kontakt.
+
+**KM-362 · LAW · Die frühere Motorleitung und die reaktive Sperre liegen im selben Bildfenster**
+
+> Frische Vorhersage und Kurzzeitspur hemmen die reaktive Leitung beim Eintreffen ihres Eingangs. Eine frische Vorhersage hemmt zusätzlich die Kurzzeitspur rechtzeitig.
+
+*Lean:* `Research.PaddleIntercept.predictive_pulse_precedes_reactive` · *Geltung:* Ganzzahlige Zeitkonstanten im Pfad vom visuellen Bereich zum Motor. · *Annahmen:* — · *Ziele:* G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Zeigt die relative Laufzeit der beiden Wege in der Probe mit Vorhersage.
+
 ### 5.5 Forschungserkenntnisse
 
 *Was ist möglich, was ist unmöglich, was ist notwendig?*

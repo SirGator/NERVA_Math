@@ -34,12 +34,12 @@
 
 meta:
   version: 1
-  theorem_total: 534          # 123 (Bibliothek) + 411 (Forschungsbereich)
-  research_theorems: 411
+  theorem_total: 538          # 123 (Bibliothek) + 415 (Forschungsbereich)
+  research_theorems: 415
   library_theorems: 123
   findings: 11
   note: >-
-    Von den 411 Sätzen des Forschungsbereichs sind 258 in der Wissenskarte
+    Von den 415 Sätzen des Forschungsbereichs sind 262 in der Wissenskarte
     katalogisiert. Die übrigen 153 werden als Hilfssätze (LEM) gezählt.
     Die Karte enthält 11 dokumentierte Forschungserkenntnisse (F-1 bis F-11)
     und 11 Mechanismen.
@@ -255,6 +255,10 @@ lemma_accounting:
   - module: "Research.Model.PaddleTracking"
     theorems: 3
     cited: 3
+    helper: 0
+  - module: "Research.Model.PaddleIntercept"
+    theorems: 4
+    cited: 4
     helper: 0
   - module: "Research.NERVALink"
     theorems: 8
@@ -4653,4 +4657,56 @@ entries:
     goals: [G4]
     depends_on: []
     nerva: "Verbindet aktualisierte Sicht mit dem Richtungswechsel nach einer abweichenden Ballbewegung."
+    status: proved
+
+  - id: KM-359
+    level: 4
+    category: LAW
+    title: "Beim Halten ist die Vorhersage höchstens ein Pixel entfernt"
+    claim: "Wenn der Bildvergleich Halten ergibt, beträgt der Abstand des Schlägerzentrums zum Ziel höchstens eine Spalte."
+    lean: "Research.PaddleIntercept.hold_distance"
+    scope: "Ganzzahliger Bildvergleich mit einer Toleranz von einem Pixel."
+    assumptions: []
+    goals: [G4]
+    depends_on: []
+    nerva: "Verbindet motorische Ruhe mit der erreichten Zieltoleranz."
+    status: proved
+
+  - id: KM-360
+    level: 4
+    category: SUF
+    title: "Ausreichend viele Schritte erreichen das vorhergesagte Ziel"
+    claim: "Bei einer konstanten Zielspalte reicht eine Schrittzahl ab dem anfänglichen Abstand minus eins, um den Schläger innerhalb der Toleranz auszurichten."
+    lean: "Research.PaddleIntercept.forecast_reachable_in"
+    scope: "Ganzzahlige Schlägerbewegung pro Bild bei gültigem Schlägerzentrum und konstantem gültigem Ziel."
+    assumptions: []
+    goals: [G4]
+    depends_on: [KM-357, KM-359]
+    nerva: "Gibt den nötigen Vorlauf für die geführte Schlägerbewegung an."
+    status: proved
+
+  - id: KM-361
+    level: 4
+    category: SUF
+    title: "Ein genauer und rechtzeitiger Zielspike genügt für den Ballkontakt"
+    claim: "Bei ausreichendem Vorlauf und einem Fehler von höchstens 64 Subpixeleinheiten liegt der tatsächliche Kontakt innerhalb der Fangbreite."
+    lean: "Research.PaddleIntercept.catch_with_accurate_forecast"
+    scope: "Konstante gültige Vorhersage mit begrenztem Fehler und genügend Bewegungsschritten bis zur Kontaktebene."
+    assumptions: []
+    goals: [G4]
+    depends_on: [KM-360]
+    nerva: "Verbindet die Genauigkeit und den Vorlauf einer visuell gelernten Region mit dem physischen Kontakt."
+    status: proved
+
+  - id: KM-362
+    level: 4
+    category: LAW
+    title: "Die frühere Motorleitung und die reaktive Sperre liegen im selben Bildfenster"
+    claim: "Frische Vorhersage und Kurzzeitspur hemmen die reaktive Leitung beim Eintreffen ihres Eingangs. Eine frische Vorhersage hemmt zusätzlich die Kurzzeitspur rechtzeitig."
+    lean: "Research.PaddleIntercept.predictive_pulse_precedes_reactive"
+    scope: "Ganzzahlige Zeitkonstanten im Pfad vom visuellen Bereich zum Motor."
+    assumptions: []
+    goals: [G4]
+    depends_on: []
+    nerva: "Zeigt die relative Laufzeit der beiden Wege in der Probe mit Vorhersage."
     status: proved
