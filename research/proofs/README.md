@@ -89,6 +89,7 @@ nachgerechnet.
 | `Research.Model.RecruitedPrefixFeedback` | Unterschwelligkeit, Zerfallsschranke und Gültigkeit des Laufzeitrasters | `LR-0049` |
 | `Research.Model.RecruitedAmbiguousFeedback` | Mehrdeutigkeit erhält den Altpfad, Stille senkt das Gewicht, eindeutige Beobachtung erlaubt erneuten Wechsel | `LR-0050` |
 | `Research.Model.RecruitedSharedSlotCycle` | Zulässige Teilzyklen, konservativer Aufschub und Auflösung nach einseitigem Widerruf | `LR-0051` |
+| `Research.Model.RecruitedRankedSlotCycle` | Gleichstand, Vorrang bei strikter Evidenz und Kapazitätsprüfung | `LR-0052` |
 
 ## Satzregister
 

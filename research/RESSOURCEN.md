@@ -32,6 +32,7 @@ beschreiben die Arbeitsaufteilung.
 | 10.12.2026, Beginn LR-0049 | 3 846 212 | 27 957 s | NERVA `3263e00`, NERVA_Math `8c7b04b`, NERVA_Modell `97c69f7` |
 | 10.12.2026, Beginn LR-0050 | 3 923 425 | 28 704 s | NERVA `aaf3241`, NERVA_Math `4993bd5`, NERVA_Modell `6d83a26` |
 | 10.12.2026, Beginn LR-0051 | 4 014 756 | 29 468 s | NERVA `ed15896`, NERVA_Math `860c645`, NERVA_Modell `77617c5` |
+| 10.12.2026, Beginn LR-0052 | 4 075 812 | 30 126 s | NERVA `491522a`, NERVA_Math `25672a9`, NERVA_Modell `4ca771d` |
 
 | Repository | Git-Bereich am Stichtag | Commits |
 | --- | --- | ---: |
@@ -756,3 +757,29 @@ Build und Katalogisierung 54,73 s. Die Validierung mit
 derselben Binärdatei dauerte insgesamt 23,37 s.
 Die Prüfdaten liegen lokal unter
 `NERVA_Modell/research/results/recruited_native_shared_slot_cycle_9220ee8a706de4f9/`.
+
+### Evidenzabhängige Auswahl konkurrierender Relaiszyklen
+
+[LR-0052](investigations/LR-0052.md) prüft 32, 128
+und 384 Zellen. Die beiden abschließenden Raster
+umfassen je 24 native Läufe samt deterministischer
+Wiederholung. Der Vorlauf umfasst Build, Ausführung
+und Auswertung. Die ausgewiesenen Runner-Messungen
+umfassen die nativen Läufe und ihre Wiederholungen.
+RSS bezeichnet den Spitzenwert eines Prozesses.
+
+| Phase | Wallclock-Zeit | CPU-Zeit | Max. Prozess-RSS |
+| --- | ---: | ---: | ---: |
+| Vorlauf einschließlich Release-Build | 74,68 s | 143,71 s | 1.329,74 MiB |
+| Cargo-Release-Build der abschließenden Raster | 27,81 s | 116,81 s | 1.303,60 MiB |
+| Nativer Runner, Entwicklung | 31,12 s | 28,75 s | 56,27 MiB |
+| Nativer Runner, Validierung | 27,80 s | 27,42 s | 56,11 MiB |
+| Nativer Runner, Regression LR-0051 | 20,83 s | 20,70 s | 42,51 MiB |
+| Bibliothekstests mit allen Features | 10,97 s | 59,31 s | 992,99 MiB |
+| Modell-Harness-Tests | 10,48 s | 14,64 s | 860,94 MiB |
+| Gezieltes Lean-Modul mit vorhandenem Build-Cache | 14,51 s | 18,99 s | 6.444,66 MiB |
+| Vollständige Lean-Prüfung mit vorhandenem Build-Cache | 26,40 s | 46,49 s | 6.469,95 MiB |
+
+Die Datensätze, Ressourcenprotokolle und Prüfsummen
+liegen lokal unter
+`NERVA_Modell/research/results/recruited_native_ranked_slot_cycle_ed68640256a6a83d/`.

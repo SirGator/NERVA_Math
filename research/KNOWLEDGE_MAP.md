@@ -2317,6 +2317,46 @@ Jeder Eintrag nennt:
 
 *NERVA:* Formuliert den erwarteten nativen Wechsel beider symmetrischer Widerrufsarme.
 
+**KM-331 · LAW · Gleiche Evidenz hält zwei konkurrierende Rückwege offen**
+
+> Bei geschlossenem Fenster und gleichem Bestätigungsstand erhält keiner der beiden Rückwege die einzelne Freigabe.
+
+*Lean:* `Research.RecruitedRankedSlotCycle.equal_evidence_waits` · *Geltung:* Zwei qualifizierte Rückwege, ein gemeinsamer Platz. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G7 Rekombination · *Hängt ab von:* KM-327 · *Status:* bewiesen
+
+*NERVA:* Definiert den Gleichstandsarm des nativen Versuchs.
+
+**KM-332 · LAW · Ein laufendes Folgefenster vertagt die Entscheidung**
+
+> Ein noch offenes Folgefenster an einem schon qualifizierten Rückweg hält den gemeinsamen Zielplatz unabhängig von den bisherigen Bestätigungszahlen.
+
+*Lean:* `Research.RecruitedRankedSlotCycle.open_window_waits` · *Geltung:* Zwei qualifizierte Rückwege mit mindestens einem laufenden Folgefenster. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G7 Rekombination · *Hängt ab von:* KM-331 · *Status:* bewiesen
+
+*NERVA:* Formuliert den Aufschub bei zeitlich versetzten Fensterabschlüssen.
+
+**KM-333 · LAW · Strikt mehr lokale Bestätigungen entscheiden bei geschlossenen Fenstern**
+
+> Die einzelne Freigabe wird genau dann für einen Rückweg eingeplant, wenn sein Bestätigungsstand strikt über dem des anderen liegt.
+
+*Lean:* `Research.RecruitedRankedSlotCycle.strict_evidence_chooses` · *Geltung:* Zwei qualifizierte Rückwege mit geschlossenen Fenstern. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G7 Rekombination · *Hängt ab von:* KM-331, KM-332 · *Status:* bewiesen
+
+*NERVA:* Legt beide Auswahlrichtungen ohne Priorität durch Kontakt-ID fest.
+
+**KM-334 · SUF · Die gewählte Seite kann den vollständigen Zyklus schließen**
+
+> Bei bestehendem gemeinsamen Abgang bleibt nach der Kapazitätsprüfung der gewählte Dreierzyklus oder bei Aufschub die leere Änderung. Alle Ergebnisse erfüllen die Platzgrenzen.
+
+*Lean:* `Research.RecruitedRankedSlotCycle.settled_batches` · *Geltung:* Vier volle Plätze und die vorbereiteten Äste des Versuchs. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G7 Rekombination · *Hängt ab von:* KM-327, KM-328, KM-333 · *Status:* bewiesen
+
+*NERVA:* Legt die exakten kapazitätsgültigen Zielzuordnungen für die Rust-Prüfung fest.
+
+**KM-335 · NEC · Evidenz ersetzt keine tatsächliche Freigabe**
+
+> Ohne gemeinsamen Abgang wird jeder eingeplante Rückweg bei der Kapazitätsprüfung gestrichen. Die Entscheidung bleibt leer.
+
+*Lean:* `Research.RecruitedRankedSlotCycle.rank_cannot_replace_release` · *Geltung:* Vier volle Plätze ohne den gemeinsam benötigten Abgang. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G7 Rekombination · *Hängt ab von:* KM-329, KM-334 · *Status:* bewiesen
+
+*NERVA:* Begrenzt die Wirkung selbst stark bestätigter Umleitungen.
+
 ### 5.5 Forschungserkenntnisse
 
 *Was ist möglich, was ist unmöglich, was ist notwendig?*

@@ -1,7 +1,7 @@
 # STATUS — Der aktuelle Forschungsstand
 
 Dieser Bericht dokumentiert die Grundlagenforschung bis `LR-0012` und die
-referenzgestützte Entwicklungsphase bis `LR-0051`. Der ursprüngliche
+referenzgestützte Entwicklungsphase bis `LR-0052`. Der ursprüngliche
 Rust-Abgleich bezieht sich auf `main/NERVA/` (Git-Stand `455a1e4`).
 Die neueren Versuchsberichte nennen die jeweils geprüften Versionen.
 
@@ -11,7 +11,7 @@ Die neueren Versuchsberichte nennen die jeweils geprüften Versionen.
 
 > **Zur Wissenskarte.** Dieses Dokument zählt Beweise. Die Frage *was davon
 > eine Erkenntnis ist* beantwortet [`KNOWLEDGE_MAP.md`](KNOWLEDGE_MAP.md):
-> dort stehen 286 Katalogeinträge, darunter 230 der 383 Sätze des
+> dort stehen 291 Katalogeinträge, darunter 235 der 388 Sätze des
 > Forschungsbereichs. Die Karte dokumentiert 11 Forschungserkenntnisse und
 > 11 Mechanismen und zählt 153 Hilfssätze.
 
@@ -56,6 +56,7 @@ Die neueren Versuchsberichte nennen die jeweils geprüften Versionen.
 - [LR-0049](investigations/LR-0049.md) erzeugt die Bestätigung aus Rohpräfixspur und Nachbarspike. Im 400-Zellen-Netz gelingen je Validierungsseed acht Rotationen pro Richtung und 48 Abrufe. Bei einer verspäteten Brücke feuern die Marker weiter, während die Kontakt-IDs erhalten bleiben. In einem gerichteten Ring aus 300.000 Zellen übernehmen pro Seed insgesamt 20.000 Domänen die Rotation in zwei Wellen.
 - [LR-0050](investigations/LR-0050.md) prüft zwei gleichzeitig widersprechende Nachbarn. Der optionale Gewichtsschutz erhält bei 375 Zellen je Validierungsseed 15 von 15 Abrufen während des Konflikts. Die bisherige Exklusivregel behält die Kontakt-IDs, während die 15 Abrufe ausbleiben. Nach neuer eindeutiger Evidenz passen sich alle fünf Empfängerdomänen erneut an.
 - [LR-0051](investigations/LR-0051.md) prüft zwei kapazitätsgültige Teilzyklen, die dieselbe Freigabe beanspruchen. Das 384-Zellen-Netz erhält je Seed 96 Abrufe beim Aufschub. Nach einseitigem Widerruf wechseln in jedem der zwölf Motive genau drei Kontakte bei erhaltenem Kontaktbudget.
+- [LR-0052](investigations/LR-0052.md) löst den Kapazitätskonflikt durch eine zusätzliche eindeutige Beobachtung für einen Rückweg. Bei gleichen Zählständen warten beide Zyklen. In allen vier Armen bleiben im 384-Zellen-Netz je Seed 96 aktive Abrufe und 48 nachgelagerte Pfade erhalten.
 - Der [räumliche CPU-Lasttest](RESSOURCEN.md#räumliche-cpu-netze-bis-300000-zellen) verarbeitet mit 300.000 Zellen und aktiver Strukturentwicklung in beiden optimierten Läufen 11.676.484 Ereignisse. Der Wechselversuch für gelernte Vorhersagen läuft in einer kleineren Topologie.
 
 ## 1. Bewiesene Eigenschaften
@@ -215,7 +216,7 @@ Widerlegt heißt: es existiert ein formalisiertes Gegenbeispiel.
 | P-3 | `Selectivity` ohne die `sep`-Klauseln — reicht der Kreuzrede-Ausschluss? | G3 | `LR-0006` |
 | P-4 | Kontextabhängige Vorhersage bei längeren Folgen und mehreren aufeinanderfolgenden Kontextwechseln | G4 | [LR-0038](investigations/LR-0038.md) |
 | P-5 | G6 für mehrdeutige Teilreize mit unterscheidbarem Kontext | G6 | [LR-0034](investigations/LR-0034.md) |
-| P-6 | Längere Präfixe und aktive Auflösung dauerhaft bestätigter konkurrierender Umlaufbahnen | G5, G7 | [LR-0051](investigations/LR-0051.md), [LR-0047](investigations/LR-0047.md) |
+| P-6 | Längere Präfixe, konkurrierende Zyklen mit mehreren gemeinsamen Freigaben und Erhalt des Abrufs bei langem Aufschub | G5, G7 | [LR-0052](investigations/LR-0052.md), [LR-0047](investigations/LR-0047.md) |
 | P-7 | Kopplung G4 ∧ G6 bei neuen Reizfamilien und flexiblen Abständen | G4, G6 | [LR-0036](investigations/LR-0036.md) |
 | P-8 | Konvergenz statt nur Stabilität: strebt das System unter wiederholter Reizung einen Fixpunkt an? | G0 | `ROADMAP.md` M1 |
 | P-9 | Strukturelle Anpassung (R7) formal abbilden: Kanalentstehung/-entfernung | alle | `ROADMAP.md` M3 |

@@ -205,6 +205,7 @@ der Bericht. Alle in den Berichten genannten Namen lassen sich mit
 | `Research.Model.RecruitedPrefixFeedback` | Leckspur des Rohpräfixes, Zeitversatz und striktes Lernfenster | abgeschlossen |
 | `Research.Model.RecruitedAmbiguousFeedback` | Gewichtserhalt unter widersprüchlichen Zielbeobachtungen | abgeschlossen |
 | `Research.Model.RecruitedSharedSlotCycle` | Kapazitätsgrenze und Widerruf bei überlappenden Relaiszyklen | abgeschlossen |
+| `Research.Model.RecruitedRankedSlotCycle` | Lokale Evidenz, Fensterabschluss und Auswahl kapazitätsgültiger Teilzyklen | abgeschlossen |
 | `Research.NERVALink` | die Anknüpfung an die vorhandene Bibliotheksverifikation | abgeschlossen |
 
 Kein Modul enthält `sorry` oder `admit`; es gibt keine zusätzlichen Axiome.

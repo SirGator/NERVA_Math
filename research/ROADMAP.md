@@ -146,9 +146,43 @@ Abruffähigkeit und prüft das spätere Umlernen.
 überlappende Zyklen bei einer gemeinsam beanspruchten
 Freigabe. Unter beiden Bestätigungen warten
 die Zyklen. Ein lokaler Widerruf gibt den
-jeweils anderen frei. Spontane Reihenfolgen,
-Priorität bei dauerhaftem Kapazitätskonflikt
-und längere Präfixe bleiben offen.
+jeweils anderen frei.
+[LR-0052](investigations/LR-0052.md) löst denselben
+Konflikt bei strikt mehr lokalen Bestätigungen
+für einen Rückweg. Überlappende Folgefenster
+werden abgewartet. Längere Präfixe, offene
+Reizreihenfolgen und Zyklen mit mehreren
+Engpässen bleiben Forschungsziele.
+
+### Nächster Umweltversuch · LR-0053
+
+Die vorhandene sensomotorische Bewegungswelt
+liefert ein Vorbild für Bild- und Motorports.
+Der nächste Versuch verwendet diese Schnittstellen
+in einer eigenen Schläger-Ball-Welt mit seitlich
+beweglichem Schläger, Wandreflexion und Kollision.
+NERVA erhält die laufenden Bilder. Die nativen
+Motorereignisse bewegen den Schläger und
+verändern spätere Bilder. Der Evaluator
+misst abgefangene Bälle, verpasste Bälle,
+Aktionslatenz und Ressourcenverbrauch.
+Trefferzahlen bleiben auf der Auswertungsebene.
+
+Der erste Vergleich verwendet dieselben
+Startnetze und Ballstarts bei aktiver und
+eingefrorener Plastizität. Festes Stillhalten
+und zufällige Aktionen liefern getrennte
+Umweltbaselines. Zur Validierung werden
+Startwinkel und Geschwindigkeiten aus
+separaten Seeds gezogen. Zuerst wird geprüft,
+ob Motorereignisse die Flugbahn kausal
+beeinflussen und deterministisch wiederholbar
+sind. Danach wird geprüft, ob das laufende
+Lernen die Trefferquote auf zurückgehaltenen
+Verläufen verbessert. Eine räumlich komplexere
+Welt mit bewegten Zielen und Hindernissen
+folgt, sobald der Rückkopplungstest belastbar
+ist.
 
 ---
 

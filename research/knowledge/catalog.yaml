@@ -34,12 +34,12 @@
 
 meta:
   version: 1
-  theorem_total: 506          # 123 (Bibliothek) + 383 (Forschungsbereich)
-  research_theorems: 383
+  theorem_total: 511          # 123 (Bibliothek) + 388 (Forschungsbereich)
+  research_theorems: 388
   library_theorems: 123
   findings: 11
   note: >-
-    Von den 383 Sätzen des Forschungsbereichs sind 230 in der Wissenskarte
+    Von den 388 Sätzen des Forschungsbereichs sind 235 in der Wissenskarte
     katalogisiert. Die übrigen 153 werden als Hilfssätze (LEM) gezählt.
     Die Karte enthält 11 dokumentierte Forschungserkenntnisse (F-1 bis F-11)
     und 11 Mechanismen.
@@ -229,6 +229,10 @@ lemma_accounting:
     cited: 5
     helper: 0
   - module: "Research.Model.RecruitedSharedSlotCycle"
+    theorems: 5
+    cited: 5
+    helper: 0
+  - module: "Research.Model.RecruitedRankedSlotCycle"
     theorems: 5
     cited: 5
     helper: 0
@@ -4265,4 +4269,69 @@ entries:
     goals: [G5, G7]
     depends_on: [KM-327, KM-328]
     nerva: "Formuliert den erwarteten nativen Wechsel beider symmetrischer Widerrufsarme."
+    status: proved
+
+  - id: KM-331
+    level: 4
+    category: LAW
+    title: "Gleiche Evidenz hält zwei konkurrierende Rückwege offen"
+    claim: "Bei geschlossenem Fenster und gleichem Bestätigungsstand erhält keiner der beiden Rückwege die einzelne Freigabe."
+    lean: "Research.RecruitedRankedSlotCycle.equal_evidence_waits"
+    scope: "Zwei qualifizierte Rückwege, ein gemeinsamer Platz."
+    assumptions: []
+    goals: [G5, G7]
+    depends_on: [KM-327]
+    nerva: "Definiert den Gleichstandsarm des nativen Versuchs."
+    status: proved
+
+  - id: KM-332
+    level: 4
+    category: LAW
+    title: "Ein laufendes Folgefenster vertagt die Entscheidung"
+    claim: "Ein noch offenes Folgefenster an einem schon qualifizierten Rückweg hält den gemeinsamen Zielplatz unabhängig von den bisherigen Bestätigungszahlen."
+    lean: "Research.RecruitedRankedSlotCycle.open_window_waits"
+    scope: "Zwei qualifizierte Rückwege mit mindestens einem laufenden Folgefenster."
+    assumptions: []
+    goals: [G5, G7]
+    depends_on: [KM-331]
+    nerva: "Formuliert den Aufschub bei zeitlich versetzten Fensterabschlüssen."
+    status: proved
+
+  - id: KM-333
+    level: 4
+    category: LAW
+    title: "Strikt mehr lokale Bestätigungen entscheiden bei geschlossenen Fenstern"
+    claim: "Die einzelne Freigabe wird genau dann für einen Rückweg eingeplant, wenn sein Bestätigungsstand strikt über dem des anderen liegt."
+    lean: "Research.RecruitedRankedSlotCycle.strict_evidence_chooses"
+    scope: "Zwei qualifizierte Rückwege mit geschlossenen Fenstern."
+    assumptions: []
+    goals: [G5, G7]
+    depends_on: [KM-331, KM-332]
+    nerva: "Legt beide Auswahlrichtungen ohne Priorität durch Kontakt-ID fest."
+    status: proved
+
+  - id: KM-334
+    level: 4
+    category: SUF
+    title: "Die gewählte Seite kann den vollständigen Zyklus schließen"
+    claim: "Bei bestehendem gemeinsamen Abgang bleibt nach der Kapazitätsprüfung der gewählte Dreierzyklus oder bei Aufschub die leere Änderung. Alle Ergebnisse erfüllen die Platzgrenzen."
+    lean: "Research.RecruitedRankedSlotCycle.settled_batches"
+    scope: "Vier volle Plätze und die vorbereiteten Äste des Versuchs."
+    assumptions: []
+    goals: [G5, G7]
+    depends_on: [KM-327, KM-328, KM-333]
+    nerva: "Legt die exakten kapazitätsgültigen Zielzuordnungen für die Rust-Prüfung fest."
+    status: proved
+
+  - id: KM-335
+    level: 4
+    category: NEC
+    title: "Evidenz ersetzt keine tatsächliche Freigabe"
+    claim: "Ohne gemeinsamen Abgang wird jeder eingeplante Rückweg bei der Kapazitätsprüfung gestrichen. Die Entscheidung bleibt leer."
+    lean: "Research.RecruitedRankedSlotCycle.rank_cannot_replace_release"
+    scope: "Vier volle Plätze ohne den gemeinsam benötigten Abgang."
+    assumptions: []
+    goals: [G5, G7]
+    depends_on: [KM-329, KM-334]
+    nerva: "Begrenzt die Wirkung selbst stark bestätigter Umleitungen."
     status: proved
