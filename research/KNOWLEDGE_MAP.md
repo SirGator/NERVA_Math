@@ -2397,6 +2397,30 @@ Jeder Eintrag nennt:
 
 *NERVA:* Begründet den Vergleich einer ersten Gelegenheit pro Angabe trotz abweichender Schlägeraktionen.
 
+**KM-341 · LAW · Drei einzelne Schaltkontraste ergeben den vollständigen Unterschied**
+
+> Die Differenz zwischen vollständig aktiven und eingefrorenen Regeln zerfällt exakt in drei bedingte Einzeleffekte entlang einer Einschaltreihenfolge.
+
+*Lean:* `Research.PaddlePlasticity.joint_change_decomposes` · *Geltung:* Ganzzahlige Messwerte für drei unabhängig schaltbare Regeln. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Stellt den Vergleich aller aktiven Regeln mit einer kontrollierten Folge gepaarter Änderungen in Beziehung.
+
+**KM-342 · SUF · Einheitliche Dämpfung in vier Hintergründen erzwingt einen negativen Mittelwert**
+
+> Wenn der Effekt in jedem der vier Hintergründe strikt negativ ist, ist auch ihr gleich gewichteter Mittelwert negativ.
+
+*Lean:* `Research.PaddlePlasticity.consistent_suppression` · *Geltung:* Ein Mechanismus mit zwei weiteren unabhängig schaltbaren Regeln. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G5 kontinuierliches Lernen · *Hängt ab von:* KM-341 · *Status:* bewiesen
+
+*NERVA:* Erfasst die stärkere Aussage, dass ein Motoraktivitätseffekt bei denselben Seeds über mehrere Hintergründe erhalten bleibt.
+
+**KM-343 · IMP · Ein negativer Mittelwert lässt positive bedingte Effekte zu**
+
+> Selbst bei nichtnegativen Pulszahlen kann ein Mechanismus im Mittel dämpfen und unter einer der vier Bedingungen mehr Pulse auslösen.
+
+*Lean:* `Research.PaddlePlasticity.negative_average_allows_increase` · *Geltung:* Ein ganzzahliges Gegenbeispiel mit vier Hintergrundbedingungen. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G5 kontinuierliches Lernen · *Hängt ab von:* KM-342 · *Status:* bewiesen
+
+*NERVA:* Begrenzt die Schlussfolgerung aus zusammengefassten Ablationseffekten.
+
 ### 5.5 Forschungserkenntnisse
 
 *Was ist möglich, was ist unmöglich, was ist notwendig?*

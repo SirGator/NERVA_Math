@@ -207,6 +207,7 @@ der Bericht. Alle in den Berichten genannten Namen lassen sich mit
 | `Research.Model.RecruitedSharedSlotCycle` | Kapazitätsgrenze und Widerruf bei überlappenden Relaiszyklen | abgeschlossen |
 | `Research.Model.RecruitedRankedSlotCycle` | Lokale Evidenz, Fensterabschluss und Auswahl kapazitätsgültiger Teilzyklen | abgeschlossen |
 | `Research.Model.PaddleBall` | Schlägergrenzen, Spiegelung, Kausalität des Kontakts und Zeitgrenze der ersten Angabe | abgeschlossen |
+| `Research.Model.PaddlePlasticity` | Bedingte Einzeleffekte, Zerlegung der Gesamtdifferenz und Vorzeichenwechsel | abgeschlossen |
 | `Research.NERVALink` | die Anknüpfung an die vorhandene Bibliotheksverifikation | abgeschlossen |
 
 Kein Modul enthält `sorry` oder `admit`; es gibt keine zusätzlichen Axiome.

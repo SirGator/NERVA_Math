@@ -1,7 +1,7 @@
 # STATUS — Der aktuelle Forschungsstand
 
 Dieser Bericht dokumentiert die Grundlagenforschung bis `LR-0012` und die
-referenzgestützte Entwicklungsphase bis `LR-0053`. Der ursprüngliche
+referenzgestützte Entwicklungsphase bis `LR-0054`. Der ursprüngliche
 Rust-Abgleich bezieht sich auf `main/NERVA/` (Git-Stand `455a1e4`).
 Die neueren Versuchsberichte nennen die jeweils geprüften Versionen.
 
@@ -11,7 +11,7 @@ Die neueren Versuchsberichte nennen die jeweils geprüften Versionen.
 
 > **Zur Wissenskarte.** Dieses Dokument zählt Beweise. Die Frage *was davon
 > eine Erkenntnis ist* beantwortet [`KNOWLEDGE_MAP.md`](KNOWLEDGE_MAP.md):
-> dort stehen 296 Katalogeinträge, darunter 240 der 393 Sätze des
+> dort stehen 299 Katalogeinträge, darunter 243 der 396 Sätze des
 > Forschungsbereichs. Die Karte dokumentiert 11 Forschungserkenntnisse und
 > 11 Mechanismen und zählt 153 Hilfssätze.
 
@@ -58,6 +58,7 @@ Die neueren Versuchsberichte nennen die jeweils geprüften Versionen.
 - [LR-0051](investigations/LR-0051.md) prüft zwei kapazitätsgültige Teilzyklen, die dieselbe Freigabe beanspruchen. Das 384-Zellen-Netz erhält je Seed 96 Abrufe beim Aufschub. Nach einseitigem Widerruf wechseln in jedem der zwölf Motive genau drei Kontakte bei erhaltenem Kontaktbudget.
 - [LR-0052](investigations/LR-0052.md) löst den Kapazitätskonflikt durch eine zusätzliche eindeutige Beobachtung für einen Rückweg. Bei gleichen Zählständen warten beide Zyklen. In allen vier Armen bleiben im 384-Zellen-Netz je Seed 96 aktive Abrufe und 48 nachgelagerte Pfade erhalten.
 - [LR-0053](investigations/LR-0053.md) schließt den Kreis von Pixelbildern über native Motorpulse zur Flugbahn. Bei 388, 516 und 1.284 Zellen verändern die Motoraktionen nachweislich Ballkontakte. Aktive Plastizität steigert die Trefferzahl bei 516 Zellen gegenüber dem eingefrorenen Netz auf 47 statt 35 von 144, bei 47 Treffern in beiden Umweltbaselines.
+- [LR-0054](investigations/LR-0054.md) trennt die Beiträge von STDP mit lokaler Utility, Homöostase und Strukturentwicklung zur Schlägerbewegung. Alle 32 gepaarten Homöostasekontraste verringern die Motoraktivität. Bei 388 Zellen erhöht Regulation im Kern die Bewegungen von 202 auf 940 und die Treffer von 21 auf 24 von 64, gleichauf mit Stillhalten.
 - Der [räumliche CPU-Lasttest](RESSOURCEN.md#räumliche-cpu-netze-bis-300000-zellen) verarbeitet mit 300.000 Zellen und aktiver Strukturentwicklung in beiden optimierten Läufen 11.676.484 Ereignisse. Der Wechselversuch für gelernte Vorhersagen läuft in einer kleineren Topologie.
 
 ## 1. Bewiesene Eigenschaften

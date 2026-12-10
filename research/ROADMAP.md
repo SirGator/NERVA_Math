@@ -165,14 +165,22 @@ in allen drei Netzgrößen seltener. Der Vorteil gegenüber der eingefrorenen
 Kontrolle bei 516 Zellen erreicht die Trefferzahl
 von Stillhalten und Zufallsaktionen.
 
-Der nächste Vergleich trennt die Beiträge von
-STDP, Homöostase und Strukturentwicklung zur
-geringeren Motoraktivität. Ein anschließender
-Versuch kann die Vorhersage des sichtbaren
-Ballverlaufs und der Folgen eigener Aktionen
-aus ihrer zeitlichen Verknüpfung prüfen. Die
-Kollisionsergebnisse bleiben als unabhängige
-Auswertung erhalten. Die nächste räumliche
+[LR-0054](investigations/LR-0054.md) isoliert den
+Effekt der Homöostase in allen Kombinationen
+aus aktiver und eingefrorener synaptischer
+sowie struktureller Anpassung. Auf den
+Verarbeitungskern begrenzte Homöostase erhöht
+die Bewegungen bei beiden Netzgrößen. Eine
+gezielte Auswahl von Bewegungsrichtung und
+Zeitpunkt bleibt die nächste Aufgabe.
+
+Der folgende Versuch prüft, welche Information
+über die Flugbahn aus zwei aufeinanderfolgenden
+Bildern entsteht. Er misst, ob native Aktivität
+den späteren Kontaktort und die Folgen einer
+eigenen Bewegung vorhersagt. Die exakten
+Ballkoordinaten und Kollisionsergebnisse bleiben
+auf der Auswertungsebene. Die nächste räumliche
 Stufe ergänzt bewegte Ziele und Hindernisse.
 
 ---

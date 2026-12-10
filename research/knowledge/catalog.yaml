@@ -34,12 +34,12 @@
 
 meta:
   version: 1
-  theorem_total: 516          # 123 (Bibliothek) + 393 (Forschungsbereich)
-  research_theorems: 393
+  theorem_total: 519          # 123 (Bibliothek) + 396 (Forschungsbereich)
+  research_theorems: 396
   library_theorems: 123
   findings: 11
   note: >-
-    Von den 393 Sätzen des Forschungsbereichs sind 240 in der Wissenskarte
+    Von den 396 Sätzen des Forschungsbereichs sind 243 in der Wissenskarte
     katalogisiert. Die übrigen 153 werden als Hilfssätze (LEM) gezählt.
     Die Karte enthält 11 dokumentierte Forschungserkenntnisse (F-1 bis F-11)
     und 11 Mechanismen.
@@ -239,6 +239,10 @@ lemma_accounting:
   - module: "Research.Model.PaddleBall"
     theorems: 5
     cited: 5
+    helper: 0
+  - module: "Research.Model.PaddlePlasticity"
+    theorems: 3
+    cited: 3
     helper: 0
   - module: "Research.NERVALink"
     theorems: 8
@@ -4403,4 +4407,43 @@ entries:
     goals: [G4, G5]
     depends_on: [KM-337]
     nerva: "Begründet den Vergleich einer ersten Gelegenheit pro Angabe trotz abweichender Schlägeraktionen."
+    status: proved
+
+  - id: KM-341
+    level: 4
+    category: LAW
+    title: "Drei einzelne Schaltkontraste ergeben den vollständigen Unterschied"
+    claim: "Die Differenz zwischen vollständig aktiven und eingefrorenen Regeln zerfällt exakt in drei bedingte Einzeleffekte entlang einer Einschaltreihenfolge."
+    lean: "Research.PaddlePlasticity.joint_change_decomposes"
+    scope: "Ganzzahlige Messwerte für drei unabhängig schaltbare Regeln."
+    assumptions: []
+    goals: [G4, G5]
+    depends_on: []
+    nerva: "Stellt den Vergleich aller aktiven Regeln mit einer kontrollierten Folge gepaarter Änderungen in Beziehung."
+    status: proved
+
+  - id: KM-342
+    level: 4
+    category: SUF
+    title: "Einheitliche Dämpfung in vier Hintergründen erzwingt einen negativen Mittelwert"
+    claim: "Wenn der Effekt in jedem der vier Hintergründe strikt negativ ist, ist auch ihr gleich gewichteter Mittelwert negativ."
+    lean: "Research.PaddlePlasticity.consistent_suppression"
+    scope: "Ein Mechanismus mit zwei weiteren unabhängig schaltbaren Regeln."
+    assumptions: []
+    goals: [G4, G5]
+    depends_on: [KM-341]
+    nerva: "Erfasst die stärkere Aussage, dass ein Motoraktivitätseffekt bei denselben Seeds über mehrere Hintergründe erhalten bleibt."
+    status: proved
+
+  - id: KM-343
+    level: 4
+    category: IMP
+    title: "Ein negativer Mittelwert lässt positive bedingte Effekte zu"
+    claim: "Selbst bei nichtnegativen Pulszahlen kann ein Mechanismus im Mittel dämpfen und unter einer der vier Bedingungen mehr Pulse auslösen."
+    lean: "Research.PaddlePlasticity.negative_average_allows_increase"
+    scope: "Ein ganzzahliges Gegenbeispiel mit vier Hintergrundbedingungen."
+    assumptions: []
+    goals: [G4, G5]
+    depends_on: [KM-342]
+    nerva: "Begrenzt die Schlussfolgerung aus zusammengefassten Ablationseffekten."
     status: proved

@@ -91,6 +91,7 @@ nachgerechnet.
 | `Research.Model.RecruitedSharedSlotCycle` | Zulässige Teilzyklen, konservativer Aufschub und Auflösung nach einseitigem Widerruf | `LR-0051` |
 | `Research.Model.RecruitedRankedSlotCycle` | Gleichstand, Vorrang bei strikter Evidenz und Kapazitätsprüfung | `LR-0052` |
 | `Research.Model.PaddleBall` | Kontaktgewinn durch horizontale Aktionen und Begrenzung der Bewegung | `LR-0053` |
+| `Research.Model.PaddlePlasticity` | Bedingte Mechanismenkontraste und Vorzeichen konsistenter oder gemischter Effekte | `LR-0054` |
 
 ## Satzregister
 

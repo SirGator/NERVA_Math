@@ -62,6 +62,7 @@ enthalten die formalen Aussagen und Beweise.
 | [`LR-0051`](LR-0051.md) | Konkurrierende Tauschzyklen an einem voll belegten Relais | G5, G7 | `Research.Model.RecruitedSharedSlotCycle` | Aufschub beider Zyklen und nativer Wechsel nach lokaler Rücknahme. |
 | [`LR-0052`](LR-0052.md) | Evidenzabhängiger Tausch bei konkurrierenden Relaiszyklen | G5, G7 | `Research.Model.RecruitedRankedSlotCycle` | Umschaltung bei strikter lokaler Evidenz, Warteschritt bei Gleichstand und Erhalt des nativen Abrufs. |
 | [`LR-0053`](LR-0053.md) | Geschlossene Schläger-Ball-Welt | G4, G5 | `Research.Model.PaddleBall` | Native Aktion verändert beobachtete Kollision und Flugbahn. |
+| [`LR-0054`](LR-0054.md) | Mechanismen der Motorreduktion und populationsbegrenzte Homöostase | G4, G5 | `Research.Model.PaddlePlasticity` | Vollständiger Schaltvergleich und Wiedergewinn motorischer Ausgaben auf derselben Physik. |
 
 ## Vorlage
 

@@ -34,6 +34,7 @@ beschreiben die Arbeitsaufteilung.
 | 10.12.2026, Beginn LR-0051 | 4 014 756 | 29 468 s | NERVA `ed15896`, NERVA_Math `860c645`, NERVA_Modell `77617c5` |
 | 10.12.2026, Beginn LR-0052 | 4 075 812 | 30 126 s | NERVA `491522a`, NERVA_Math `25672a9`, NERVA_Modell `4ca771d` |
 | 10.12.2026, Beginn LR-0053 | 4 221 805 | 31 059 s | NERVA `c36898f`, NERVA_Math `6967649`, NERVA_Modell `c68cae9` |
+| 10.12.2026, Beginn LR-0054 | 4 322 189 | 31 990 s | NERVA `c36898f`, NERVA_Math `98e2bde`, NERVA_Modell `f191426` |
 
 | Repository | Git-Bereich am Stichtag | Commits |
 | --- | --- | ---: |
@@ -813,3 +814,31 @@ gegenfaktische Kontakte. Rohdaten, Prüfskript,
 Quellen, Prüfsummen und Ressourcenprotokolle
 liegen lokal unter
 `NERVA_Modell/research/results/closed_loop_paddle_ball_3c4f97a97f53057e/`.
+
+### Schaltervergleich und populationsbegrenzte Homöostase
+
+[LR-0054](investigations/LR-0054.md) verwendet
+388 und 516 physische Zellen. Der
+Schaltervergleich enthält 32 Entwicklungs-
+und 64 Validierungsläufe. Die Eingrenzung
+der Homöostase enthält 28 Entwicklungs-
+und 56 Validierungsläufe. Jede Ausführung
+wird deterministisch wiederholt. Pro Lauf
+gibt es 28 Angaben mit je 48 Bildfenstern.
+RSS ist der Spitzenwert eines Prozesses.
+
+| Phase | Wallclock-Zeit | CPU-Zeit | Max. Prozess-RSS |
+| --- | ---: | ---: | ---: |
+| Nativer Runner, Vorlauf mit 16 Läufen | 33,53 s | 32,68 s | 117,92 MiB |
+| Cargo-Release-Build der abschließenden Raster | 24,86 s | 97,93 s | 1.340,99 MiB |
+| Schaltervergleich, Entwicklung | 74,48 s | 69,84 s | 200,30 MiB |
+| Schaltervergleich, Validierung | 138,44 s | 133,27 s | 390,54 MiB |
+| Populationsvergleich, Entwicklung | 103,99 s | 77,46 s | 175,47 MiB |
+| Populationsvergleich, Validierung | 158,05 s | 141,43 s | 341,80 MiB |
+| Nativer Runner, Regression LR-0053 | 30,88 s | 30,01 s | 98,63 MiB |
+| Gezieltes Lean-Modul mit vorhandenem Build-Cache | 8,83 s | 13,20 s | 6.448,13 MiB |
+| Vollständige Lean-Prüfung mit vorhandenem Build-Cache | 23,75 s | 42,39 s | 6.470,23 MiB |
+
+Die Archivpfade, Zeitmessungen und
+Prüfsummen liegen lokal unter
+`NERVA_Modell/research/results/paddle_ball_plasticity_and_regulation_419b96bf4ae9fc43/`.
