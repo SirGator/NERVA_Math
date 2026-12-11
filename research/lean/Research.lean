@@ -77,4 +77,5 @@ import Research.Model.PaddleTracking
 import Research.Model.PaddleIntercept
 import Research.Model.PaddleRally
 import Research.Model.SoftLanding
+import Research.Model.GuiScaling
 import Research.NERVALink
