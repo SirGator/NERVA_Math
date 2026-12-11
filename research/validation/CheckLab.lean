@@ -1,4 +1,5 @@
 import Research.Model.FrozenLab
+import Research.Model.FrozenCycles
 import Mathlib.Tactic.Ring
 
 /-! Audit of an immutable export. None of the following specifications are
@@ -85,3 +86,71 @@ theorem stacks_spec (groups : List (Nat × Nat × Nat)) :
   simp only [Research.FrozenLab.stacks, highest, grid_spec, steps_spec]
 
 end Research.FrozenLab
+
+namespace Research.FrozenCycles
+
+open Research.FrozenLab
+
+-- A stored operation invokes the actual laboratory definitions.
+def recalled (op n x : Nat) : Nat :=
+  min 15 (match op with
+    | 0 => n
+    | 1 => x
+    | 2 => n + x
+    | 3 => grid n x
+    | 4 => steps n x
+    | 5 => steps x n
+    | 6 => ((ruler [n, x]).getD 0).toNat
+    | _ => ((inverted [n, x]).getD 0).toNat)
+
+-- Independent arithmetic specification of the eight apparatus stations.
+def station (op n x : Nat) : Nat :=
+  min 15 (match op with
+    | 0 => n
+    | 1 => x
+    | 2 => n + x
+    | 3 => n * x
+    | 4 => n * x + n * (n - 1) / 2
+    | 5 => x * n + x * (x - 1) / 2
+    | 6 => max n x
+    | _ => min n x)
+
+theorem operators : recalled = station := by
+  funext op n x
+  have high : ((ruler [n, x]).getD 0).toNat = max n x := by
+    rw [highest]
+    change (max (Int.ofNat n) (Int.ofNat x)).toNat = max n x
+    simp [Int.max_def, Nat.max_def]
+    split <;> simp
+  have low : ((inverted [n, x]).getD 0).toNat = min n x := by
+    rw [lowest]
+    change (min (Int.ofNat n) (Int.ofNat x)).toNat = min n x
+    simp [Int.min_def, Nat.min_def]
+    split <;> simp
+  simp only [recalled, station, grid_spec, steps_spec, high, low]
+
+def run (f : Nat → Nat → Nat → Nat) (word inputs : List Nat) : Nat :=
+  (inputs.foldl (fun (t, n) x =>
+    (t + 1, f (word[t % word.length]?.getD 0) n x)) (0, 2)).2
+
+-- No assumption about an upper bound on the number of input symbols.
+theorem frozen_data :
+    trials.length = 60 ∧ ∀ t ∈ trials,
+    t.selected = t.target ∧ t.target ≠ [] ∧ (∀ j ∈ t.target, j < 8) ∧
+    6 ≤ t.measurements ∧ t.measurements ≤ 13 := by decide
+
+theorem frozen_transfer (t : Trial) (member : t ∈ trials) (inputs : List Nat) :
+    run recalled t.selected inputs = run station t.target inputs := by
+  rw [operators, (frozen_data.2 t member).1]
+
+-- The contradiction comes from a recorded training probe. The evaluator's
+-- shortest post-hoc witness is a different input.
+theorem self_correction :
+    run recalled draft probe = forecast ∧ forecast ≠ observed ∧
+    ∃ t ∈ trials, trials[24]? = some t ∧ run station t.target probe = observed ∧
+      run recalled t.selected probe = observed := by
+  have bound : 24 < trials.length := by decide
+  exact ⟨by decide, by decide, trials[24], List.getElem_mem bound,
+    getElem?_pos trials 24 bound, rfl, rfl⟩
+
+end Research.FrozenCycles

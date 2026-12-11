@@ -86,6 +86,7 @@ import Research.Model.GuiRouting
 import Research.Model.Discovery
 import Research.Model.FrozenPrograms
 import Research.Model.FrozenLab
+import Research.Model.FrozenCycles
 import Research.Model.GuiNavigation
 import Research.GuiHomeostasis
 import Research.NERVALink
