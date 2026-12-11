@@ -15,6 +15,7 @@ Lean-Modul. Dieses Wurzelmodul führt alle Forschungsteile zusammen, damit
 | `Research.Model.TwoAssociation` | das Zwei-Assoziations-Modell und der erste Meilenstein |
 | `Research.Model.GuiNavigation` | Tastenwahl, gepaarte Ziele und kalibrierte Navigation |
 | `Research.Model.GuiScaling` | Lernlänge, kontrollierte Versuchsreihen und Schwellenhypothese |
+| `Research.Model.GuiRouting` | Abdeckung und Erhalt der visuellen Wege zur Motorik |
 | `Research.GuiHomeostasis` | Verlauf des intrinsischen Stroms bei zu geringer Eingangsrate |
 | `Research.Model.Sequential` | der verschärfte Meilenstein: sequenzieller Erwerb und gemeinsamer Abruf |
 | `Research.Model.Horizon` | der Erhaltungshorizont: unausweichliches Vergessen im TAM |
@@ -81,6 +82,7 @@ import Research.Model.PaddleIntercept
 import Research.Model.PaddleRally
 import Research.Model.SoftLanding
 import Research.Model.GuiScaling
+import Research.Model.GuiRouting
 import Research.Model.GuiNavigation
 import Research.GuiHomeostasis
 import Research.NERVALink
