@@ -54,4 +54,20 @@ theorem conjectures_hold : allClaims := by
     simp only [quantity_spec]
     ring
 
+-- Transfer to the seven desktop positions. This is conditional on the
+-- observed key effects and the specified distance objective. The proof
+-- covers either orientation, independently of camera recognition.
+def score (p g : Nat) : Int := -(((p - g) + (g - p) : Nat) : Int)
+
+theorem nearer_step (x g : Nat) (hx : x < 7) (hg : g < 7) (away : x ≠ g) :
+    let l := score (x - 1) g
+    let r := score (min (x + 1) 6) g
+    let next := if x < g then r else l
+    l ≠ r ∧ algorithm [l, r] = some next ∧ algorithm [r, l] = some next ∧
+      next = score x g + 1 := by
+  dsimp only
+  rw [is_largest, is_largest]
+  simp only [List.mem_cons, List.not_mem_nil, or_false, score]
+  split <;> refine ⟨?_, ⟨?_, ?_⟩, ⟨?_, ?_⟩, ?_⟩ <;> intros <;> omega
+
 end Research.FrozenPrograms
