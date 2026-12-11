@@ -25,6 +25,7 @@ echo "== Prüfe die GUI-Skalierung und die exportierten Programme =="
 lake env lean research/validation/CheckMillion.lean
 lake env lean research/validation/CheckDiscoveryScaling.lean
 lake env lean research/validation/CheckRevision.lean
+lake env lean research/validation/CheckCycles.lean
 lake env lean research/validation/CheckLab.lean
 python3 research/validation/check_discovery.py
 
