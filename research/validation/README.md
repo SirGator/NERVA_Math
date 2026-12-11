@@ -212,3 +212,21 @@ die Kontrolle aus. Der Test verändert fünf Kopien im Arbeitsspeicher und
 verlangt, dass Lean alle fünf verwirft. Er schreibt nichts in den
 Lernspeicher. Die Übersetzung aus der kleinen Programmsprache und die
 Gleitkomma-Dynamik von NERVA sind nicht formal verifiziert.
+
+## Korrekturen nach dem Neuladen
+
+[CheckRevision](CheckRevision.lean) beschreibt die Bedingung, unter der
+eine Ausleseschwelle genau die mit sämtlichen Beobachtungen verträglichen
+Vorschläge erkennt. Wenn kein früherer Vorschlag mehr passt, muss ein
+akzeptiertes Programm aus der Erweiterung stammen und trotzdem alle
+früheren Beobachtungen erklären.
+
+Der [eingefrorene Lauf](../lean/Research/Model/FrozenLab.lean) stammt
+aus [vier Dateien im Modell-Repo](https://github.com/SirGator/NERVA_Modell/tree/da6967b/research/discovery/lab/frozen).
+Ihr gemeinsamer Fingerabdruck steht im Kopf des Exports.
+[CheckLab](CheckLab.lean) beweist die Rechteck- und Treppenformeln, alle
+24 ausgegebenen Gleichungen einschließlich ihrer äquivalenten Varianten,
+sechs Bedingungsketten, die beiden Scanrichtungen und die Stapelbildung.
+Die Aussagen betreffen die exportierten Ausdrücke. Ob die Bedingungen
+aus den Daten eindeutig identifizierbar waren und ob jede physische
+Welt korrekt modelliert ist, muss separat untersucht werden.
