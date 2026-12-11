@@ -83,6 +83,7 @@ import Research.Model.PaddleRally
 import Research.Model.SoftLanding
 import Research.Model.GuiScaling
 import Research.Model.GuiRouting
+import Research.Model.Discovery
 import Research.Model.GuiNavigation
 import Research.GuiHomeostasis
 import Research.NERVALink
