@@ -188,4 +188,28 @@ Prüfung. Simulationszeit ist `Nat` in Mikrosekunden.
 * [Bericht V1](docs/bericht/BERICHT_V1.md) und [Fixes V1](docs/fixes/FIXES_V1.md)
 * [Modell und Versuche](https://github.com/SirGator/NERVA_Modell/blob/main/README.md)
 * [Prüfung der gespeicherten Programme](research/validation/CheckDiscovery.lean)
-# NERVA_Math
+
+## Unabhängige Prüfung der Regelentdeckung
+
+Das [Labor](https://github.com/SirGator/NERVA_Modell/tree/main/research/discovery/lab)
+speichert neue Programme, Schlussregeln und Gleichungen. In einem
+[zweiten Versuch](https://github.com/SirGator/NERVA_Modell/tree/main/research/discovery/cycles)
+setzt das Modell gelernte Operationen in selbst gewählter Reihenfolge ein.
+Die Programme und Messprotokolle stehen vor der Prüfung fest.
+
+* [CheckCycles](research/validation/CheckCycles.lean) beweist, wann
+  eine Einzelmessung zur Korrektur ausreicht und unter welcher
+  Voraussetzung Einigkeit auf alle Eingabefolgen übertragbar ist.
+* [CheckLab](research/validation/CheckLab.lean) prüft die
+  [Laborprogramme](research/lean/Research/Model/FrozenLab.lean)
+  und die [60 ausgegebenen Folgen](research/lean/Research/Model/FrozenCycles.lean).
+  Die Beweise gelten für beliebige Eingabelängen im mathematischen Modell.
+  Eine aufgezeichnete Frage widerlegt zudem den vorherigen Entwurf.
+* [Die Negativkontrollen](research/validation/check_discovery.py) verändern
+  Kopien im Speicher. Eine falsche Treppenformel, eine ausgetauschte
+  Operation und ein veränderter Messwert müssen die Prüfung scheitern lassen.
+
+Lean erhält die exportierten Definitionen. Die Entstehung der Gewichte,
+die Übergabe von Python an Lean und der Gerätesimulator werden durch
+Wiederholung und Vergleich in NERVA_Modell getestet. Das Lernverfahren
+erhält keine Rückmeldung aus der Prüfung.

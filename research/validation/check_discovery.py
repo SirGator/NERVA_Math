@@ -4,26 +4,40 @@ import subprocess
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
-CANDIDATE = REPO / "research/lean/Research/Model/FrozenPrograms.lean"
+MODEL = REPO / "research/lean/Research/Model"
 AUDIT = HERE / "CheckDiscovery.lean"
 
 
 def main():
-    subprocess.run(["lake", "build", "Research.Model.FrozenPrograms"], cwd=REPO, check=True)
+    subprocess.run(["lake", "build", "Research.Model.FrozenPrograms", "Research.Model.FrozenLab",
+                    "Research.Model.FrozenCycles"], cwd=REPO, check=True)
     subprocess.run(["lake", "env", "lean", AUDIT], cwd=REPO, check=True)
     # Test the mutations in memory only. Compile the exact unmodified
     # concatenation first to exclude path and import errors.
-    definitions = CANDIDATE.read_text()
-    suite = AUDIT.read_text().split("import Mathlib.Tactic.Ring\n", 1)[1]
-    source = "import Mathlib.Tactic.Ring\n" + definitions + suite
-    cases = [
+    verify((MODEL / "FrozenPrograms.lean").read_text(), AUDIT, [
         ("reference", "", ""),
         ("quantity", "state + y", "state + 1"),
         ("inference", "(A → B) ∧ (B → C)", "(A → B) ∧ (C → B)"),
         ("algorithm", "state < item", "item < state"),
         ("pipeline", "quantity xy.1 xy.2", "quantity xy.1 xy.1"),
         ("conjecture", "quantity a (b + c)", "quantity a (b + b)"),
-    ]
+    ])
+    sessions = (MODEL / "FrozenLab.lean").read_text() + (MODEL / "FrozenCycles.lean").read_text()
+    # In the standalone module "stacks" is a normal identifier. In the
+    # concatenated test Mathlib is already imported and reserves this token.
+    sessions = sessions.replace("def stacks ", "def «stacks» ")
+    verify(sessions, HERE / "CheckLab.lean", [
+        ("lab reference", "", ""),
+        ("staircase", "state + (item + y)", "state + (item + 1)"),
+        ("operation word", ", [5, 5, 0, 5, 3, 5], 8⟩", ", [5, 5, 1, 5, 3, 5], 8⟩"),
+        ("probe result", "def observed : Nat := 2", "def observed : Nat := 3"),
+    ])
+
+
+def verify(definitions, audit, cases):
+    ring = "import Mathlib.Tactic.Ring\n"
+    suite = audit.read_text().split(ring, 1)[1]
+    source = ring + definitions + suite
     for name, old, new in cases:
         if old and definitions.count(old) != 1:
             raise ValueError(f"mutation target changed: {name}")
