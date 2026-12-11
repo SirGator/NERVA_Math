@@ -83,17 +83,17 @@ und umgekehrt das, was eine neue Implementation erfüllen *muss*.
 Die Zahlen des Forschungsbereichs dürfen nicht miteinander verwechselt werden:
 
 ```text
- 506  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
+ 542  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
       ├── 123  in der Bibliotheksverifikation (NERVA/)
-      └── 383  im Forschungsbereich (research/lean/)
-              ├── 230  in der Wissenskarte zitierte Lean-Sätze
-              └── 153  Hilfssätze (LEM)
- 286  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
+      └── 419  im Forschungsbereich (research/lean/)
+              ├── 262  in der Wissenskarte zitierte Lean-Sätze
+              └── 157  Hilfssätze (LEM)
+ 318  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
   11  Forschungserkenntnisse (F-1 … F-11)
   11  Mechanismen (M-1 … M-11)
 ```
 
-Die 153 Hilfssätze tragen katalogisierte Aussagen. Die Prüfung
+Die 157 Hilfssätze tragen katalogisierte Aussagen. Die Prüfung
 `check_catalog.py` zählt Deklarationen mit `theorem` oder `lemma` in den
 Lean-Quellen und gleicht sie mit dem Katalog ab.
 
@@ -131,7 +131,6 @@ Lean-Quellen und gleicht sie mit dem Katalog ab.
 | `Research.Model.RecruitedForecastAdaptation` | 5 | 5 | 0 |
 | `Research.Model.RecruitedGeneralization` | 6 | 6 | 0 |
 | `Research.Model.RecruitedRecombination` | 5 | 5 | 0 |
-| `Research.NERVALink` | 8 | 3 | 5 |
 | `Research.Model.RecruitedContextPrediction` | 7 | 7 | 0 |
 | `Research.Model.RecruitedForecastGrowth` | 5 | 5 | 0 |
 | `Research.Model.RecruitedForecastReplacement` | 6 | 6 | 0 |
@@ -148,7 +147,16 @@ Lean-Quellen und gleicht sie mit dem Katalog ab.
 | `Research.Model.RecruitedPrefixFeedback` | 5 | 5 | 0 |
 | `Research.Model.RecruitedAmbiguousFeedback` | 5 | 5 | 0 |
 | `Research.Model.RecruitedSharedSlotCycle` | 5 | 5 | 0 |
-| **Summe** | **383** | **230** | **153** |
+| `Research.Model.RecruitedRankedSlotCycle` | 5 | 5 | 0 |
+| `Research.Model.PaddleBall` | 5 | 5 | 0 |
+| `Research.Model.PaddlePlasticity` | 3 | 3 | 0 |
+| `Research.Model.PaddleForecast` | 6 | 6 | 0 |
+| `Research.Model.PaddleMotor` | 6 | 6 | 0 |
+| `Research.Model.PaddleTracking` | 3 | 3 | 0 |
+| `Research.Model.PaddleIntercept` | 4 | 4 | 0 |
+| `Research.Model.PaddleRally` | 4 | 0 | 4 |
+| `Research.NERVALink` | 8 | 3 | 5 |
+| **Summe** | **419** | **262** | **157** |
 
 ---
 
@@ -167,7 +175,7 @@ Frage, *was für eine Art von Aussage* das ist — nicht, in welcher Datei sie s
 | **IMP** | Unmöglichkeitsnachweis | Was kann *nicht* gelten? | Ist der Widerlegungsgegenstand präzise benannt? | `KM-078` TAM speichert A nicht dauerhaft |
 | **HYP** | Offene Hypothese | Was vermutet, aber unbewiesen ist? | Ist die Widerlegungsschwelle angebbar? | `KM-131` Kanalzuordnung kann emergieren |
 | **MEC** | Mechanismus | Welche konkrete lokale Regel erfüllt eine notwendige Bedingung? | Ist die notwendige Bedingung referenziert? | `KM-121` Spurenerhaltung |
-| **LEM** | Hilfssatz | Welcher Zwischenschritt trägt eine Aussage? | Wird er je einzeln geführt? **Nein** — je Modul gezählt. | 153 Stück |
+| **LEM** | Hilfssatz | Welcher Zwischenschritt trägt eine Aussage? | Wird er je einzeln geführt? **Nein** — je Modul gezählt. | 157 Stück |
 
 ### Die Nichtentartung der Kategorien
 
