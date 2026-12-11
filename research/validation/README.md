@@ -195,3 +195,20 @@ funktionale Wirkung bestätigt.
 * Lean: `leanprover/lean4:v4.36.0`
 * Mathlib: `v4.36.0` (siehe `lake-manifest.json`)
 * Rust-Bibliothek: `main/NERVA/`, Git-Stand `455a1e4`
+
+## Unabhängige Prüfung gelernter Programme
+
+[Discovery](../lean/Research/Model/Discovery.lean) beweist aufgabenunabhängige
+Aussagen über die Verkleinerung der Kandidatenmenge und den zeitlichen Code.
+[FrozenPrograms](../lean/Research/Model/FrozenPrograms.lean) enthält den
+einseitigen Export eines gespeicherten Versuchs. Die [Kontrolle](CheckDiscovery.lean)
+beweist für diesen Export die Mengenregel, den logischen Schluss, das
+Listenmaximum, die zusammengesetzte Aufgabe und die drei vorgeschlagenen
+Gleichungen. Die Aussagen über Listen gelten einschließlich der leeren
+Liste. Aus der Regelgültigkeit folgt keine Aussage über den Lernmechanismus.
+
+Aus dem Repository-Stamm führt `python3 research/validation/check_discovery.py`
+die Kontrolle aus. Der Test verändert fünf Kopien im Arbeitsspeicher und
+verlangt, dass Lean alle fünf verwirft. Er schreibt nichts in den
+Lernspeicher. Die Übersetzung aus der kleinen Programmsprache und die
+Gleitkomma-Dynamik von NERVA sind nicht formal verifiziert.
