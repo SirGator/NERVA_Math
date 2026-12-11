@@ -83,17 +83,17 @@ und umgekehrt das, was eine neue Implementation erfüllen *muss*.
 Die Zahlen des Forschungsbereichs dürfen nicht miteinander verwechselt werden:
 
 ```text
- 542  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
+ 570  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
       ├── 123  in der Bibliotheksverifikation (NERVA/)
-      └── 419  im Forschungsbereich (research/lean/)
+      └── 447  im Forschungsbereich (research/lean/)
               ├── 262  in der Wissenskarte zitierte Lean-Sätze
-              └── 157  Hilfssätze (LEM)
+              └── 185  Hilfssätze (LEM)
  318  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
   11  Forschungserkenntnisse (F-1 … F-11)
   11  Mechanismen (M-1 … M-11)
 ```
 
-Die 157 Hilfssätze tragen katalogisierte Aussagen. Die Prüfung
+Die 185 Hilfssätze werden nicht einzeln im Katalog geführt. Die Prüfung
 `check_catalog.py` zählt Deklarationen mit `theorem` oder `lemma` in den
 Lean-Quellen und gleicht sie mit dem Katalog ab.
 
@@ -155,8 +155,14 @@ Lean-Quellen und gleicht sie mit dem Katalog ab.
 | `Research.Model.PaddleTracking` | 3 | 3 | 0 |
 | `Research.Model.PaddleIntercept` | 4 | 4 | 0 |
 | `Research.Model.PaddleRally` | 4 | 0 | 4 |
+| `Research.GuiHomeostasis` | 2 | 0 | 2 |
+| `Research.Model.Discovery` | 4 | 0 | 4 |
+| `Research.Model.FrozenPrograms` | 0 | 0 | 0 |
+| `Research.Model.GuiNavigation` | 6 | 0 | 6 |
+| `Research.Model.GuiRouting` | 7 | 0 | 7 |
+| `Research.Model.GuiScaling` | 9 | 0 | 9 |
 | `Research.NERVALink` | 8 | 3 | 5 |
-| **Summe** | **419** | **262** | **157** |
+| **Summe** | **447** | **262** | **185** |
 
 ---
 
@@ -175,7 +181,7 @@ Frage, *was für eine Art von Aussage* das ist — nicht, in welcher Datei sie s
 | **IMP** | Unmöglichkeitsnachweis | Was kann *nicht* gelten? | Ist der Widerlegungsgegenstand präzise benannt? | `KM-078` TAM speichert A nicht dauerhaft |
 | **HYP** | Offene Hypothese | Was vermutet, aber unbewiesen ist? | Ist die Widerlegungsschwelle angebbar? | `KM-131` Kanalzuordnung kann emergieren |
 | **MEC** | Mechanismus | Welche konkrete lokale Regel erfüllt eine notwendige Bedingung? | Ist die notwendige Bedingung referenziert? | `KM-121` Spurenerhaltung |
-| **LEM** | Hilfssatz | Welcher Zwischenschritt trägt eine Aussage? | Wird er je einzeln geführt? **Nein** — je Modul gezählt. | 157 Stück |
+| **LEM** | Hilfssatz | Welcher Zwischenschritt trägt eine Aussage? | Wird er je einzeln geführt? **Nein** — je Modul gezählt. | 185 Stück |
 
 ### Die Nichtentartung der Kategorien
 

@@ -1,6 +1,6 @@
-# NERVA_lean — formale Verifikation und mathematische Verbesserung der NERVA-Regeln
+# NERVA_Math — formale Verifikation und mathematische Verbesserung der NERVA-Regeln
 
-Lean-4-Projekt zur formalen Prüfung der Regeln aus [`../main/NERVA/`](../main/NERVA/README.md).
+Lean-4-Projekt zur formalen Prüfung der Regeln aus [NERVA](https://github.com/SirGator/NERVA/blob/main/README.md).
 
 > **Maßgebliches Dokument:** [`docs/LEAN.md`](docs/LEAN.md) beschreibt
 > Aufbau, Theoremkatalog, Befunde, Verbesserungsvorschläge und das Vorgehen beim
@@ -13,7 +13,7 @@ Lean-4-Projekt zur formalen Prüfung der Regeln aus [`../main/NERVA/`](../main/N
 ## Bauen und Prüfen
 
 ```bash
-cd NERVA_lean
+cd NERVA_Math
 lake update      # einmalig: Toolchain und Mathlib holen
 ./check.sh       # alles übersetzen, prüfen und auf unvollständige Beweise achten
 ```
@@ -186,6 +186,6 @@ Prüfung. Simulationszeit ist `Nat` in Mikrosekunden.
 * [Forschungsbereich (mathematische Untersuchung)](research/README.md)
 * [Dokumentationsübersicht](docs/README.md)
 * [Bericht V1](docs/bericht/BERICHT_V1.md) und [Fixes V1](docs/fixes/FIXES_V1.md)
-* [Projektstartseite](../main/README.md)
-* [Entwicklungsablauf](../main/docs/Doku/ENTWICKLUNG.md)
+* [Modell und Versuche](https://github.com/SirGator/NERVA_Modell/blob/main/README.md)
+* [Prüfung der gespeicherten Programme](research/validation/CheckDiscovery.lean)
 # NERVA_Math

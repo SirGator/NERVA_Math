@@ -13,7 +13,7 @@ zurückbleibt.
 
 | Fragestellung | Antwort |
 | --- | --- |
-| Sind die in der Rust-Bibliothek zugesicherten Eigenschaften mathematisch haltbar? | Ja, soweit sie in [`../../main/NERVA/`](../../main/NERVA/README.md) dokumentiert sind; die geprüften Sätze sind in [Theoremkatalog](#theoremkatalog) gelistet. |
+| Sind die in der Rust-Bibliothek zugesicherten Eigenschaften mathematisch haltbar? | Ja, soweit sie in [NERVA](https://github.com/SirGator/NERVA/blob/main/README.md) dokumentiert sind; die geprüften Sätze sind in [Theoremkatalog](#theoremkatalog) gelistet. |
 | Verhalten sich die Regeln so, wie die Dokumentation behauptet? | Fünf Stellen wichen ab; sie sind in [Befunde](#befunde) mit Beweis und Konsequenz beschrieben. Vier davon sind am 25.11.2026 behoben, die fünfte (die Ratenkorrektur gegen die stetige Fenstermaske) ist am 25.11.2026 behoben worden. |
 | Lässt sich die Mathematik verbessern? | Ja; vier belegte Verbesserungsvorschläge stehen in [Verbesserungen](#verbesserungen). |
 | Wird das Lernen insgesamt konvergieren? | Das ist eine offene Netzwerkfrage. Der [Referenzbereich](../reference/reports/LR-0013.md) beweist die Konvergenz eines externen Scores für eine ausdrücklich spezifizierte Referenzdynamik. |
@@ -31,7 +31,7 @@ festgeschriebenen Version `v4.36.0` über Git bezogen.
 ```bash
 # einmalig: Toolchain und Abhängigkeiten
 elan toolchain install leanprover/lean4:v4.36.0
-cd NERVA_lean
+cd NERVA_Math
 lake update
 
 # laufend: alles übersetzen und prüfen
@@ -42,13 +42,13 @@ lake update
 und die mathematischen Referenzen.
 Es führt die Beweistests aus, prüft das Vorkommen von `sorry` und `admit` und
 bricht beim ersten Fehler ab. Der Aufruf erzeugt Builddateien im Verzeichnis
-`.lake/` und verändert keine Messdaten. Die Prüfung ist unabhängig von
-[`./check.sh`](../../main/check.sh) des Rust-Projekts und läuft nicht mit diesem zusammen.
+`.lake/` und verändert keine Messdaten. Die Lean-Prüfung läuft unabhängig von den
+Rust-Tests in der getrennten NERVA-Bibliothek.
 
 Zum Nachvollziehen einzelner Sätze:
 
 ```bash
-cd NERVA_lean
+cd NERVA_Math
 lake env lean --stdin <<'LEAN'
 import NERVA.Learning.STDP
 #check NERVA.expectedUpdate_eq
@@ -498,11 +498,11 @@ Häufige Stolperstellen in dieser Toolchain- und Mathlib-Version:
 
 ## Verwandte Dokumente
 
-* [Projektstartseite](../../main/README.md)
-* [Projektarchitektur](../../main/ARCHITECTURE.md)
-* [Entwicklungsablauf und Prüfungen](../../main/docs/Doku/ENTWICKLUNG.md)
-* [Forschungsstand und Befundgrenzen](../../main/docs/Doku/FORSCHUNGSSTAND.md)
-* [Rust-Library](../../main/NERVA/README.md)
+* [Modell und Versuche](https://github.com/SirGator/NERVA_Modell/blob/main/README.md)
+* [Bibliotheksarchitektur](https://github.com/SirGator/NERVA/blob/main/docs/architecture.md)
+* [Prüfungen](../research/validation/README.md)
+* [Forschungsprotokolle](https://github.com/SirGator/NERVA_Modell/blob/main/research/dokumentation/README.md)
+* [Rust-Library](https://github.com/SirGator/NERVA/blob/main/README.md)
 * [Formale Verifikation, Quelldokumentation](../README.md)
 * [Forschungsbereich (mathematische Untersuchung)](../research/README.md)
 * [Bericht](bericht/BERICHT_V1.md) und [Fixes](fixes/FIXES_V1.md)

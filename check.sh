@@ -21,7 +21,11 @@ lake --log-level=error build NERVA Research Knowledge:elabArts Reference NERVAKn
 echo "== Prüfe die NERVA-Beweistests =="
 lake --log-level=error test
 
-proof_paths=(src research/lean knowledge/lean reference/lean tests/lean)
+echo "== Prüfe die GUI-Skalierung und die exportierten Programme =="
+lake env lean research/validation/CheckMillion.lean
+python3 research/validation/check_discovery.py
+
+proof_paths=(src research/lean research/validation knowledge/lean reference/lean tests/lean)
 echo "== Prüfe, dass kein 'sorry' oder 'admit' enthalten ist =="
 if grep -rn --include='*.lean' -E '\bsorry\b|\badmit\b' "${proof_paths[@]}"; then
   echo "Unvollständige Beweise gefunden." >&2
