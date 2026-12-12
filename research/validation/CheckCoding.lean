@@ -165,4 +165,18 @@ theorem empty_modules :
     solve0 [] = none ∧ solve1 [] = none ∧ solve2 [] = none ∧
     solve3 [] = none ∧ solve4 [] = none := by decide
 
+-- The installed patch composes the acquired program with a pointwise
+-- transformation. It maximizes total excess relative to the first reading.
+theorem installed_patch (first : Int) (xs : List Int) :
+    let deviations := (first :: xs).map (fun v => v - first)
+    ∃ high, patch (first :: xs) = some high ∧ high ∈ windows deviations ∧
+      ∀ value ∈ windows deviations, value ≤ high := by
+  intro deviations
+  have ne : deviations ≠ [] := by simp [deviations]
+  obtain ⟨_, _, _, high, _, _, solved, _, _, _, bounds⟩ := all_modules deviations ne
+  exact ⟨high, solved, bounds.upper, fun z hz => (bounds.between z hz).2⟩
+
+example : patch [] = none := rfl
+example : patch [5, 8, 7, 1, 6] = some 5 := by decide
+
 end Research.Generated

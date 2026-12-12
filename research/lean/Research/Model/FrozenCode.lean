@@ -30,4 +30,9 @@ def solve4 (xs : List Int) : Option Int := do
   let b ← solve3 xs
   pure (a - b)
 
+-- SHA-256 of installed repair manifest 3a6dc51a370748b492547b945d99f89f9bfb0c542ea2e59ee91a89a83bdd3e01
+def patch : List Int → Option Int
+  | [] => none
+  | first :: xs => solve2 ((first :: xs).map fun item => (item - first))
+
 end Research.Generated
