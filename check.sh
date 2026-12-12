@@ -34,6 +34,7 @@ lake env lean research/validation/CheckGrounding.lean
 lake env lean -DwarningAsError=true research/validation/CheckFileDisclosure.lean
 lake env lean research/validation/CheckPairedMotor.lean
 lake env lean research/validation/CheckEchoMargin.lean
+lake env lean -DwarningAsError=true research/validation/CheckPromptedSequence.lean
 lake env lean research/validation/CheckDelayedObservation.lean
 lake env lean research/validation/CheckLab.lean
 python3 research/validation/check_discovery.py
