@@ -64,6 +64,7 @@ lake env lean -DwarningAsError=true research/validation/CheckEchoMarker.lean
 lake env lean -DwarningAsError=true research/validation/CheckEchoDelay.lean
 lake env lean -DwarningAsError=true research/validation/CheckEchoRepeat.lean
 lake env lean -DwarningAsError=true research/validation/CheckEchoSham.lean
+lake env lean -DwarningAsError=true research/validation/CheckEchoStop.lean
 lake env lean research/validation/CheckDelayedObservation.lean
 lake env lean research/validation/CheckLab.lean
 python3 research/validation/check_discovery.py
