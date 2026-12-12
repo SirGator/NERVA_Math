@@ -129,3 +129,37 @@ theorem uniform (f : Nat → Nat) (n : Nat) :
     · exact False.elim (Nat.lt_irrefl _ (wins .left (Ne.symm same)))
 
 end Research.GuiNavigation
+
+-- A modifier gated on any positive count can prevent every plain key.
+-- A stricter external device profile accepts it only on a strict global lead.
+-- This guarantees availability conditions, not useful key choices.
+namespace Research.GuiRouting.Modifiers
+
+variable {Key : Type} (score : Key → Nat) (modifier : Key → Prop)
+
+def positive (k : Key) := modifier k ∧ 0 < score k
+def lead (k : Key) := positive score modifier k ∧
+  ∀ j, j ≠ k → score j < score k
+
+theorem at_most_one {a b : Key}
+    (ha : lead score modifier a) (hb : lead score modifier b) : a = b := by
+  by_contra h
+  exact Nat.lt_asymm (ha.2 b (Ne.symm h)) (hb.2 a h)
+
+theorem ordinary_at_maximum {a : Key} (plain : ¬ modifier a)
+    (largest : ∀ k, score k ≤ score a) :
+    ¬ ∃ k, lead score modifier k := by
+  rintro ⟨k, hk⟩
+  have ne : a ≠ k := fun e => plain (e.symm ▸ hk.1.1)
+  exact Nat.not_lt_of_ge (largest k) (hk.2 a ne)
+
+theorem positive_blocks_plain (m : Key) (hm : modifier m) (fires : 0 < score m) :
+    ¬ (∀ k, ¬ positive score modifier k) :=
+  fun h => h m ⟨hm, fires⟩
+
+example : lead (fun b : Bool => if b then 5 else 4) (· = true) true := by
+  refine ⟨⟨rfl, by decide⟩, ?_⟩
+  intro b ne
+  cases b <;> simp_all
+
+end Research.GuiRouting.Modifiers
