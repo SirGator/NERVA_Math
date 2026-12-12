@@ -41,6 +41,7 @@ lake env lean -DwarningAsError=true research/validation/CheckMotorRest.lean
 lake env lean -DwarningAsError=true research/validation/CheckGlyphContrast.lean
 lake env lean -DwarningAsError=true research/validation/CheckLearningThreshold.lean
 lake env lean -DwarningAsError=true research/validation/CheckFileChoice.lean
+lake env lean -DwarningAsError=true research/validation/CheckIntrinsicMotivation.lean
 lake env lean -DwarningAsError=true research/validation/CheckSensoryCorrection.lean
 lake env lean research/validation/CheckPairedMotor.lean
 lake env lean research/validation/CheckEchoMargin.lean
