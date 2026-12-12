@@ -62,6 +62,27 @@ theorem leftover {pool ports : Nat} (p : 0 < ports) :
 example : slots 256 7 = 36 ∧ 256 - 7 * slots 256 7 = 4 := by decide
 example : slots 256 2 = 128 := by decide
 
+-- For 16×16 RGB with seven outputs the cap is 256 distinct sources.
+-- Only excitatory cells can enter the pool. One in five is inhibitory.
+def rgbSources (core : Nat) := slots (min 256 (core - core / 5)) 7
+
+theorem full_pool_iff (core : Nat) :
+    rgbSources core = 36 ↔ 314 ≤ core := by
+  unfold rgbSources slots
+  omega
+
+example : rgbSources 256 = 29 ∧ 7 * rgbSources 256 = 203 := by decide
+example : rgbSources 4096 = 36 ∧ rgbSources 1000000 = 36 := by decide
+
+-- Gain 8 / denominator preserves a nominal sum of eight unit inputs
+-- exactly when the denominator is the actual number of sources.
+-- Cross multiplication says nothing about currents or firing rates.
+theorem nominal_sum (core denominator : Nat) :
+    rgbSources core * 8 = 8 * denominator ↔ denominator = rgbSources core := by
+  omega
+
+example : rgbSources 256 * 8 < 8 * 36 := by decide
+
 end Research.GuiRouting.Readout
 
 namespace Research.GuiNavigation
