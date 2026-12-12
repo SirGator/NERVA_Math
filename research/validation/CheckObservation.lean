@@ -53,4 +53,32 @@ theorem same_count :
     ∃ a b : List Nat, a.length = b.length ∧ a.sum ≠ b.sum :=
   ⟨[1], [2], rfl, by decide⟩
 
+-- Comparing two images per environment. A strict integer gap certifies a
+-- unique nearest partner in the opposite half, including the reversed split.
+theorem nearest {Label : Type} (distance : Label → Label → Nat) (i : Label)
+    (margin : ∀ j, i ≠ j → distance i i < distance i j) :
+    ∃! k, ∀ j, distance i k ≤ distance i j := by
+  refine ⟨i, ?_, ?_⟩
+  · intro j
+    by_cases h : i = j
+    · rw [h]
+    · exact Nat.le_of_lt (margin j h)
+  · intro k best
+    by_contra h
+    exact (margin k (Ne.symm h)).not_ge (best i)
+
+theorem robust (withinClass betweenClass observedWithin observedBetween ε : Nat)
+    (gap : withinClass + 2 * ε < betweenClass)
+    (driftWithin : observedWithin ≤ withinClass + ε)
+    (driftBetween : betweenClass ≤ observedBetween + ε) :
+    observedWithin < observedBetween := by omega
+
+-- A bounded number of distinguishable cases is a ceiling on improvement.
+-- An initially perfect split cannot detect a strict gain from exposure.
+theorem ceiling (before after bound : Nat)
+    (saturated : before = bound) (bounded : after ≤ bound) : ¬before < after := by omega
+
+-- Equal responses to all images cannot meet either strict-pair criterion.
+theorem collapsed (d : Nat) : ¬d < d := Nat.lt_irrefl _
+
 end Research.Observation.Probe
