@@ -51,6 +51,7 @@ lake env lean -DwarningAsError=true research/validation/CheckAffineDepth.lean
 lake env lean -DwarningAsError=true research/validation/CheckMotorWidth.lean
 lake env lean -DwarningAsError=true research/validation/CheckTerminalKeys.lean
 lake env lean -DwarningAsError=true research/validation/CheckTerminalScale.lean
+lake env lean -DwarningAsError=true research/validation/CheckTerminalBalance.lean
 lake env lean -DwarningAsError=true research/validation/CheckGrowthChoice.lean
 lake env lean -DwarningAsError=true research/validation/CheckSensoryCorrection.lean
 lake env lean research/validation/CheckPairedMotor.lean
