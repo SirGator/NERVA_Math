@@ -228,3 +228,10 @@ Der [Versuch in NERVA_Modell](https://github.com/SirGator/NERVA_Modell/tree/main
 prüft den ausführbaren Python-Code zusätzlich in einem neuen Prozess.
 [CheckMotor](research/validation/CheckMotor.lean) beschreibt die
 Voraussetzungen für die Auswahl der Tests über den ersten Motorimpuls.
+
+Der zweite Reparaturversuch betrifft einen Pegelsensor. In
+`gauge_correct` wird jeder Messwert mit allen bis dahin vorliegenden
+Werten verglichen. Der Beweis zeigt, dass das wiederverwendete
+Listenprogramm zusammen mit zwei Zustandsvariablen denselben größten
+Abfall ermittelt. Ein vertauschtes Vorzeichen muss im Mutationstest
+scheitern.

@@ -35,4 +35,12 @@ def patch : List Int → Option Int
   | [] => none
   | first :: xs => solve2 ((first :: xs).map fun item => (item - first))
 
+-- SHA-256 of gauge repair manifest 7bba31e45c216ed7a0a0c581dc9b7a8f1d7eaf89bb10505343874679d6a5e8b0
+def levelStep (state item : Int) : Int := (if state < item then item else state)
+def gap (state item : Int) : Int := (state - item)
+def gauge : List Int → Option Int
+  | [] => none
+  | first :: xs => reduce levelStep (List.zipWith gap
+      (trace levelStep first (first :: xs)) (first :: xs))
+
 end Research.Generated

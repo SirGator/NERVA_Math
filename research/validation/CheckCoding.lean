@@ -179,4 +179,77 @@ theorem installed_patch (first : Int) (xs : List Int) :
 example : patch [] = none := rfl
 example : patch [5, 8, 7, 1, 6] = some 5 := by decide
 
+-- Compare every earlier reading (including the current one for the
+-- no-drop case) to the current reading. Retain all ordered differences.
+def collect (p : List Int × List Int) (x : Int) : List Int × List Int :=
+  (p.1 ++ [x], p.2 ++ (p.1 ++ [x]).map (fun v => v - x))
+
+def differences (xs : List Int) := (xs.foldl collect ([], [])).2
+
+theorem differences_append (xs : List Int) (x : Int) :
+    differences (xs ++ [x]) =
+      differences xs ++ (xs ++ [x]).map (fun v => v - x) := by
+  have seen : (xs.foldl collect ([], [])).1 = xs := by
+    induction xs using List.reverseRecOn with
+    | nil => rfl
+    | append_singleton ys y ih => simp [List.foldl_append, collect, ih]
+  simp [differences, List.foldl_append, collect, seen]
+
+def Peak (xs : List Int) (y : Int) := y ∈ xs ∧ ∀ v ∈ xs, v ≤ y
+
+theorem peak_append {xs ys : List Int} {a b : Int} (ha : Peak xs a) (hb : Peak ys b) :
+    Peak (xs ++ ys) (levelStep a b) := by
+  constructor
+  · unfold levelStep
+    split
+    · exact List.mem_append_right _ hb.1
+    · exact List.mem_append_left _ ha.1
+  · intro z hz
+    unfold levelStep
+    rcases List.mem_append.mp hz with h | h
+    · have := ha.2 z h
+      split <;> omega
+    · have := hb.2 z h
+      split <;> omega
+
+theorem trace_length (s : Int) (xs : List Int) :
+    (trace levelStep s xs).length = xs.length := by
+  induction xs generalizing s with
+  | nil => rfl
+  | cons x xs ih => simp [trace, ih]
+
+theorem gauge_correct (first : Int) (xs : List Int) :
+    Peak (first :: xs) ((first :: xs).foldl levelStep first) ∧
+    ∃ loss, gauge (first :: xs) = some loss ∧ Peak (differences (first :: xs)) loss := by
+  induction xs using List.reverseRecOn with
+  | nil =>
+    refine ⟨?_, 0, ?_, ?_⟩
+    · simp [Peak, levelStep]
+    · simp [gauge, trace, reduce, levelStep, gap]
+    · simp [Peak, differences, collect]
+  | append_singleton ys x ih =>
+    obtain ⟨prev, loss, run, best⟩ := ih
+    let history := first :: ys
+    let high := (history ++ [x]).foldl levelStep first
+    have peak : Peak (history ++ [x]) high := by
+      simpa only [high, history, List.foldl_append, List.foldl_cons, List.foldl_nil]
+        using peak_append prev (show Peak [x] x by simp [Peak])
+    have falling : Peak ((history ++ [x]).map (fun v => v - x)) (high - x) := by
+      refine ⟨List.mem_map.mpr ⟨high, peak.1, rfl⟩, ?_⟩
+      intro z hz
+      obtain ⟨v, hv, rfl⟩ := List.mem_map.mp hz
+      have := peak.2 v hv
+      omega
+    refine ⟨peak, levelStep loss (high - x), ?_, ?_⟩
+    · change reduce levelStep (List.zipWith gap (trace levelStep first (history ++ [x]))
+          (history ++ [x])) = _
+      rw [trace_append, List.zipWith_append (trace_length first history)]
+      exact reduce_append levelStep _ (high - x) loss run
+    · change Peak (differences (history ++ [x])) _
+      rw [differences_append]
+      exact peak_append best falling
+
+example : gauge [] = none := rfl
+example : gauge [1, -3, 0, 3, 0, 2] = some 4 := by decide
+
 end Research.Generated

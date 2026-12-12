@@ -46,6 +46,7 @@ def main():
                      "if 0 < state then 0 else state"),
                     ("wrong spread", "pure (a - b)", "pure (a + b)"),
                     ("wrong patch", "item - first", "first - item"),
+                    ("wrong gauge", "Int := (state - item)", "Int := (item - state)"),
                 ])
 
 
