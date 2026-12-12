@@ -85,4 +85,55 @@ theorem beispiel_w (θ : ℤ) :
     1 ≤ fehler (-5460125408) (-5749159136) θ + fehler (-539372000) (-2451696608) θ :=
   kreuz _ _ _ _ _ (by decide) (by decide) (by decide)
 
+def treffer (p q : I → ℤ) (θ : ℤ) :=
+  univ.filter (fun i => q i < θ ∧ θ ≤ p i)
+
+/-- Der kleinste rechte Rand der getroffenen Intervalle erhält sämtliche
+Treffer. Bei leerer Treffermenge genügt jeder beliebige rechte Rand.
+Damit erfasst die Auswertung aller p auch ein globales Maximum. -/
+theorem endpunkt [Nonempty I] (p q : I → ℤ) (θ : ℤ) :
+    ∃ i, treffer p q θ ⊆ treffer p q (p i) ∧
+      (treffer p q θ).card ≤ (treffer p q (p i)).card := by
+  suffices h : ∃ i, treffer p q θ ⊆ treffer p q (p i) by
+    obtain ⟨i, hi⟩ := h
+    exact ⟨i, hi, card_le_card hi⟩
+  by_cases h : (treffer p q θ).Nonempty
+  · obtain ⟨i, hi, klein⟩ := exists_min_image _ p h
+    refine ⟨i, fun j hj => ?_⟩
+    have unten := (mem_filter.mp hj).2.1
+    have oben := (mem_filter.mp hi).2.2
+    exact mem_filter.mpr ⟨mem_univ _, unten.trans_le oben, klein j hj⟩
+  · obtain ⟨i⟩ := ‹Nonempty I›
+    exact ⟨i, fun j hj => (h ⟨j,hj⟩).elim⟩
+
+/-- Zwei Konflikte ohne gemeinsame Ansicht erzwingen mindestens zwei
+verschiedene verfehlte Paare. Dies gilt auch bei leeren Intervallen. -/
+theorem zwei_konflikte (p q : I → ℤ) (θ : ℤ) (a b c d : I)
+    (ab : p a ≤ q b) (cd : p c ≤ q d)
+    (getrennt : a ≠ c ∧ a ≠ d ∧ b ≠ c ∧ b ≠ d) :
+    (treffer p q θ).card + 2 ≤ Fintype.card I := by
+  classical
+  let T := treffer p q θ
+  have fehlt (i j : I) (h : p i ≤ q j) : ∃ u, (u = i ∨ u = j) ∧ u ∉ T := by
+    by_cases hi : i ∈ T
+    · refine ⟨j, Or.inr rfl, fun hj => ?_⟩
+      exact (not_lt_of_ge ((mem_filter.mp hi).2.2.trans h)) (mem_filter.mp hj).2.1
+    · exact ⟨i, Or.inl rfl, hi⟩
+  obtain ⟨u, hu, fu⟩ := fehlt a b ab
+  obtain ⟨v, hv, fv⟩ := fehlt c d cd
+  have ne : u ≠ v := by
+    rcases hu with rfl | rfl <;> rcases hv with rfl | rfl <;> tauto
+  have zwei : 1 < Tᶜ.card := one_lt_card.mpr
+    ⟨u, mem_compl.mpr fu, v, mem_compl.mpr fv, ne⟩
+  exact (Nat.add_le_add_left (show 2 ≤ Tᶜ.card from zwei) T.card).trans_eq
+    (card_add_card_compl T)
+
+theorem sieben (p q : Fin 7 → ℤ) (θ : ℤ) (a b c d : Fin 7)
+    (ab : p a ≤ q b) (cd : p c ≤ q d)
+    (getrennt : a ≠ c ∧ a ≠ d ∧ b ≠ c ∧ b ≠ d) :
+    (treffer p q θ).card ≤ 5 := by
+  have h := zwei_konflikte p q θ a b c d ab cd getrennt
+  rw [Fintype.card_fin] at h
+  omega
+
 end Research.ContextThreshold
