@@ -9,7 +9,7 @@ choice is fed back. The planned sequence, training pairs, and margins
 are external audit data. The proof makes no assumption about how the
 one-step responses were acquired.
 
-Rationals admit exact representations of finite binary measurements.
+Rationals represent finite binary measurements exactly.
 For a finite replay, check one vector per actual step and compare against
 the row for the actual preceding output, never a teacher-forced prefix.
 Unobserved steps and new contexts need their own error bounds.
