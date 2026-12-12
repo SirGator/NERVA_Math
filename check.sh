@@ -45,6 +45,7 @@ lake env lean -DwarningAsError=true research/validation/CheckIntrinsicMotivation
 lake env lean -DwarningAsError=true research/validation/CheckHabituationContrast.lean
 lake env lean -DwarningAsError=true research/validation/CheckHundredMillion.lean
 lake env lean -DwarningAsError=true research/validation/CheckScaleTransfer.lean
+lake env lean -DwarningAsError=true research/validation/CheckPackedClocks.lean
 lake env lean -DwarningAsError=true research/validation/CheckSensoryCorrection.lean
 lake env lean research/validation/CheckPairedMotor.lean
 lake env lean research/validation/CheckEchoMargin.lean
