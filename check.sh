@@ -47,6 +47,7 @@ lake env lean -DwarningAsError=true research/validation/CheckContextScale.lean
 lake env lean -DwarningAsError=true research/validation/CheckPromptedSequence.lean
 lake env lean -DwarningAsError=true research/validation/CheckCommandEffects.lean
 lake env lean -DwarningAsError=true research/validation/CheckEchoFeedback.lean
+lake env lean -DwarningAsError=true research/validation/CheckEchoOrder.lean
 lake env lean research/validation/CheckDelayedObservation.lean
 lake env lean research/validation/CheckLab.lean
 python3 research/validation/check_discovery.py
