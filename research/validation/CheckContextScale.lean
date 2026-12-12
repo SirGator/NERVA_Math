@@ -1,3 +1,5 @@
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Finset.Powerset
 import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Data.Rat.Cast.Order
@@ -213,5 +215,70 @@ theorem count_missing_side (n : ℕ) (ab : a ≠ b) (ax : a ≠ x) (bx : b ≠ x
     count_exclusive ab ax bx, count_exclusive (Ne.symm ab) bx ax] at total
   rw [two_mul]
   exact total
+
+/-! E6c. One motor at one sample, conditional on the actual input history.
+Only the added cells' outgoing weights are scaled. The term base includes
+direct inputs and residual charge at this sample. Its value can vary with
+the preceding choices. Numerical and integration errors need a separate
+bound. The following calculations do not couple different trajectories. -/
+
+def gain (width : ℕ) : ℚ :=
+  if width ≤ 256 then 1 else 256 / (width : ℚ)
+
+def drive (base : ℚ) (cells : Finset (Fin n)) (w : Fin n → ℚ) : ℚ :=
+  base + ∑ i ∈ cells, gain n * w i
+
+theorem unchanged (small : n ≤ 256) (base : ℚ) (cells : Finset (Fin n)) (w : Fin n → ℚ) :
+    drive base cells w = base + ∑ i ∈ cells, w i := by
+  simp [drive, gain, small]
+
+private theorem cancel_width (wide : 256 ≤ n) : gain n * (n : ℚ) = 256 := by
+  rcases wide.eq_or_lt with rfl | lt
+  · simp [gain]
+  · rw [gain, ite_eq_right (not_le.mpr lt), div_mul_cancel₀]
+    exact Nat.cast_ne_zero.mpr (by omega)
+
+/-- Exact cancellation for a sum proportional to the population width.
+This hypothesis is about the incoming sum at the motor, not a cell count. -/
+theorem scaled_linear (wide : 256 ≤ n) (base rate : ℚ)
+    (cells : Finset (Fin n)) (w : Fin n → ℚ)
+    (linear : ∑ i ∈ cells, w i = n * rate) :
+    drive base cells w = base + 256 * rate := by
+  rw [drive, ← mul_sum, linear, ← mul_assoc, cancel_width wide]
+
+/-- A sufficient per-port bound for avoiding a false key. Equality at
+the actuator threshold is quiet. Apply to all ports to establish silence. -/
+theorem quiet (wide : 256 ≤ n) {base rate error measured : ℚ}
+    (cells : Finset (Fin n)) (w : Fin n → ℚ)
+    (cap : ∑ i ∈ cells, w i ≤ n * rate)
+    (upper : measured ≤ drive base cells w + error)
+    (budget : base + 256 * rate + error ≤ 1/4) : measured ≤ 1/4 := by
+  have pos : 0 ≤ gain n := by
+    unfold gain
+    split
+    · exact zero_le_one
+    · exact div_nonneg (by decide +kernel) (Nat.cast_nonneg _)
+  have limit := mul_le_mul_of_nonneg_left cap pos
+  rw [← mul_assoc, cancel_width wide] at limit
+  rw [drive, ← mul_sum] at upper
+  linarith
+
+/-- At width 16384, at most nine unit-bounded excitatory arrivals fit
+alongside the specified direct and error budgets. This is a sufficient
+test on a sample, without assumptions on how many cells usually fire. -/
+theorem nine_inputs {base measured : ℚ} (cells : Finset (Fin 16384)) (w : Fin 16384 → ℚ)
+    (few : #cells ≤ 9) (unit : ∀ i ∈ cells, w i ≤ 1)
+    (direct : base ≤ 13/128) (upper : measured ≤ drive base cells w + 1/128) :
+    measured ≤ 1/4 := by
+  apply quiet (rate := 9/16384) (by decide) cells w _ upper
+  · linarith
+  · have size : (#cells : ℚ) ≤ 9 := by exact_mod_cast few
+    have total := sum_le_sum unit
+    rw [sum_const, nsmul_eq_mul, mul_one] at total
+    exact total.trans (size.trans (by decide +kernel))
+
+-- Ten unit arrivals with the same direct drive can exceed the threshold
+-- even with zero measurement error.
+example : (1/4 : ℚ) < 13/128 + gain 16384 * 10 := by decide +kernel
 
 end Research.ContextScale
