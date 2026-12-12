@@ -1,4 +1,5 @@
 import Research.Model.Discovery
+import Research.Model.FrozenCode
 
 /-! Principles for reusing a synthesized loop on a stream of prefixes.
 No concrete program or benchmark solution is used here. -/
@@ -39,3 +40,129 @@ theorem repair (old new : X → Y) (evidence : List (X × Y)) (q : X) (observed 
   exact ⟨fun h => contradiction (h ▸ corrected), fun p hp => replay p (List.mem_cons_of_mem _ hp)⟩
 
 end Research.Coding
+
+namespace Research.Generated
+
+-- Reference instrument. Append a single-item window and extend every
+-- previous suffix. Collect those lists at every possible right endpoint.
+def extendAll (sums : List Int) (x : Int) := x :: sums.map (x + ·)
+def endings (xs : List Int) := xs.foldl extendAll []
+def windows (xs : List Int) := (Research.Coding.emit extendAll [] xs).flatten
+
+theorem endings_append (xs : List Int) (x : Int) :
+    endings (xs ++ [x]) = x :: (endings xs).map (x + ·) := by
+  simp [endings, List.foldl_append, extendAll]
+
+theorem windows_append (xs : List Int) (x : Int) :
+    windows (xs ++ [x]) = windows xs ++ endings (xs ++ [x]) := by
+  have aux (s : List Int) :
+      Research.Coding.emit extendAll s (xs ++ [x]) =
+      Research.Coding.emit extendAll s xs ++ [(xs ++ [x]).foldl extendAll s] := by
+    induction xs generalizing s with
+    | nil => rfl
+    | cons a xs ih => simp [Research.Coding.emit, ih]
+  simp [windows, aux, endings]
+
+theorem trace_append (step : Int → Int → Int) (s : Int) (xs : List Int) (x : Int) :
+    trace step s (xs ++ [x]) = trace step s xs ++ [(xs ++ [x]).foldl step s] := by
+  induction xs generalizing s with
+  | nil => rfl
+  | cons a xs ih => simp [trace, ih]
+
+theorem reduce_append (step : Int → Int → Int) (xs : List Int) (x y : Int)
+    (h : reduce step xs = some y) :
+    reduce step (xs ++ [x]) = some (step y x) := by
+  cases xs with
+  | nil => contradiction
+  | cons z zs =>
+    have eq := Option.some.inj h
+    simp [reduce, List.foldl_append, List.foldl_cons] at *
+    rw [eq]
+
+structure Bounds (xs : List Int) (lo hi : Int) : Prop where
+  lower : lo ∈ xs
+  upper : hi ∈ xs
+  between : ∀ z ∈ xs, lo ≤ z ∧ z ≤ hi
+
+theorem next_ends {xs : List Int} {lo hi : Int} (h : Bounds xs lo hi) (x : Int) :
+    Bounds (extendAll xs x) (step1 lo x) (step0 hi x) := by
+  constructor
+  · simp only [extendAll, step1, List.mem_cons, List.mem_map]
+    split
+    · exact Or.inl (by omega)
+    · exact Or.inr ⟨lo, h.lower, rfl⟩
+  · simp only [extendAll, step0, List.mem_cons, List.mem_map]
+    split
+    · exact Or.inr ⟨hi, h.upper, rfl⟩
+    · exact Or.inl (by omega)
+  · intro z hz
+    simp only [extendAll, List.mem_cons, List.mem_map] at hz
+    unfold step1 step0
+    rcases hz with rfl | ⟨v, hv, rfl⟩
+    · split <;> split <;> omega
+    · have := h.between v hv
+      split <;> split <;> omega
+
+theorem merge_bounds {xs ys : List Int} {a b c d : Int}
+    (h : Bounds xs a b) (k : Bounds ys c d) :
+    Bounds (xs ++ ys) (step3 a c) (step2 b d) := by
+  constructor
+  · unfold step3
+    split
+    · exact List.mem_append_left _ h.lower
+    · exact List.mem_append_right _ k.lower
+  · unfold step2
+    split
+    · exact List.mem_append_right _ k.upper
+    · exact List.mem_append_left _ h.upper
+  · intro z hz
+    unfold step3 step2
+    rcases List.mem_append.mp hz with hz | hz
+    · have := h.between z hz
+      split <;> split <;> omega
+    · have := k.between z hz
+      split <;> split <;> omega
+
+theorem register_bounds (xs : List Int) (ne : xs ≠ []) :
+    Bounds (endings xs) (xs.foldl step1 0) (xs.foldl step0 0) ∧
+    ∃ lo hi, solve3 xs = some lo ∧ solve2 xs = some hi ∧ Bounds (windows xs) lo hi := by
+  induction xs using List.reverseRecOn with
+  | nil => contradiction
+  | append_singleton ys x ih =>
+    by_cases empty : ys = []
+    · subst ys
+      have b : Bounds [x] x x := ⟨by simp, by simp, by simp⟩
+      refine ⟨?_, x, x, ?_, ?_, ?_⟩
+      · simpa [endings, extendAll, step1, step0] using b
+      · simp [solve3, trace, reduce, step1, step3]
+      · simp [solve2, trace, reduce, step0, step2]
+      · exact b
+    obtain ⟨old, lo, hi, low, high, both⟩ := ih empty
+    have h : Bounds (endings (ys ++ [x]))
+        ((ys ++ [x]).foldl step1 0) ((ys ++ [x]).foldl step0 0) := by
+      simpa [endings, List.foldl_append] using next_ends old x
+    refine ⟨h, step3 lo ((ys ++ [x]).foldl step1 0), step2 hi ((ys ++ [x]).foldl step0 0), ?_, ?_, ?_⟩
+    · unfold solve3
+      rw [trace_append]
+      exact reduce_append _ _ _ _ low
+    · unfold solve2
+      rw [trace_append]
+      exact reduce_append _ _ _ _ high
+    · rw [windows_append]
+      exact merge_bounds both h
+
+-- The two suffix programs, two window programs and combined spread
+-- implement the reference instrument on arbitrary lists of integers.
+theorem all_modules (xs : List Int) (ne : xs ≠ []) :
+    ∃ a b c d, solve0 xs = some b ∧ solve1 xs = some a ∧
+      solve2 xs = some d ∧ solve3 xs = some c ∧ solve4 xs = some (d - c) ∧
+      Bounds (endings xs) a b ∧ Bounds (windows xs) c d := by
+  obtain ⟨suffix, lo, hi, low, high, both⟩ := register_bounds xs ne
+  exact ⟨_, _, lo, hi, by simp [solve0, ne], by simp [solve1, ne], high, low,
+    by simp [solve4, high, low], suffix, both⟩
+
+theorem empty_modules :
+    solve0 [] = none ∧ solve1 [] = none ∧ solve2 [] = none ∧
+    solve3 [] = none ∧ solve4 [] = none := by decide
+
+end Research.Generated
