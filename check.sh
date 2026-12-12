@@ -86,6 +86,7 @@ lake env lean -DwarningAsError=true research/validation/CheckEchoContrast.lean
 lake env lean -DwarningAsError=true research/validation/CheckEchoWeave.lean
 lake env lean -DwarningAsError=true research/validation/CheckEchoGrid.lean
 lake env lean -DwarningAsError=true research/validation/CheckEchoSpan.lean
+lake env lean -DwarningAsError=true research/validation/CheckEchoFork.lean
 lake env lean research/validation/CheckDelayedObservation.lean
 lake env lean research/validation/CheckLab.lean
 python3 research/validation/check_discovery.py
