@@ -1,4 +1,7 @@
 import Research.Model.Grounding
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Data.Rat.Cast.Order
+import Mathlib.Tactic.Linarith
 
 /-! E7. Reproducing physical keys and identifying their visible effect.
 
@@ -134,4 +137,36 @@ theorem inverse (blank target : Frames) (distinct : blank ≠ target)
   rw [← card_image_of_injective dirs (Option.some_injective Dir)]
   exact (card_le_card sub).trans (card_insert_le _ _)
 
+/-! E7b. An external evaluator scores one forecast against every candidate
+sensor set. Nonnegative potentials are a special case of these bounds. -/
+namespace Prediction
+
+variable {N : ℕ}
+
+def score (v : Fin N → ℚ) (cells : Finset (Fin N)) := ∑ i ∈ cells, v i
+
+/-- In a block with each candidate correct once (four in E7b), a forecast
+depending only on the common Enter event wins at most once. Ties lose. -/
+theorem constant_limit {m : ℕ} (v : Fin N → ℚ) (target : Fin m → Finset (Fin N)) :
+    #(univ.filter fun i => ∀ j, j ≠ i → score v (target j) < score v (target i)) ≤ 1 := by
+  apply card_le_one.mpr
+  intro i hi j hj
+  by_contra ne
+  exact lt_asymm ((mem_filter.mp hi).2 j (Ne.symm ne)) ((mem_filter.mp hj).2 i ne)
+
+/-- For two sets of K cells, only K minus the overlap can contribute an
+error on either side. Both scores use the same measured forecast. -/
+theorem robust (v measured : Fin N → ℚ) (a b : Finset (Fin N)) (same : #a = #b) (ε : ℚ)
+    (error : ∀ i, v i - ε ≤ measured i ∧ measured i ≤ v i + ε)
+    (gap : 2 * (#(a \ b) : ℚ) * ε < score v (a \ b) - score v (b \ a)) :
+    score measured b < score measured a := by
+  have low := sum_le_sum (s := a \ b) (fun i _ => (error i).1)
+  have high := sum_le_sum (s := b \ a) (fun i _ => (error i).2)
+  rw [sum_sub_distrib, sum_const, nsmul_eq_mul] at low
+  rw [sum_add_distrib, sum_const, nsmul_eq_mul, ← card_sdiff_comm same] at high
+  unfold score at gap ⊢
+  rw [← sub_pos, ← sum_sdiff_sub_sum_sdiff]
+  linarith
+
+end Prediction
 end Research.CommandEffects
