@@ -10,7 +10,7 @@ AUDIT = HERE / "CheckDiscovery.lean"
 
 def main():
     subprocess.run(["lake", "build", "Research.Model.FrozenPrograms", "Research.Model.FrozenLab",
-                    "Research.Model.FrozenCycles"], cwd=REPO, check=True)
+                    "Research.Model.FrozenCycles", "Research.Model.FrozenMotor"], cwd=REPO, check=True)
     subprocess.run(["lake", "env", "lean", AUDIT], cwd=REPO, check=True)
     # Test the mutations in memory only. Compile the exact unmodified
     # concatenation first to exclude path and import errors.
@@ -23,11 +23,14 @@ def main():
         ("conjecture", "quantity a (b + c)", "quantity a (b + b)"),
     ])
     sessions = (MODEL / "FrozenLab.lean").read_text() + (MODEL / "FrozenCycles.lean").read_text()
+    sessions += (MODEL / "FrozenMotor.lean").read_text()
     # In the standalone module "stacks" is a normal identifier. In the
     # concatenated test Mathlib is already imported and reserves this token.
     sessions = sessions.replace("def stacks ", "def «stacks» ")
     verify(sessions, HERE / "CheckLab.lean", [
         ("lab reference", "", ""),
+        ("motor word", "([0, 4], [([0, 4], 9),", "([0, 4], [([0, 5], 9),"),
+        ("motor cost", "([0, 4], [([0, 4], 9),", "([0, 4], [([0, 4], 19),"),
         ("staircase", "state + (item + y)", "state + (item + 1)"),
         ("operation word", ", [5, 5, 0, 5, 3, 5], 8⟩", ", [5, 5, 1, 5, 3, 5], 8⟩"),
         ("probe result", "def observed : Nat := 2", "def observed : Nat := 3"),

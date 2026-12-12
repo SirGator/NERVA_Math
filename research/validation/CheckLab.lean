@@ -1,5 +1,6 @@
 import Research.Model.FrozenLab
 import Research.Model.FrozenCycles
+import Research.Model.FrozenMotor
 import Mathlib.Tactic.Ring
 
 /-! Audit of an immutable export. None of the following specifications are
@@ -154,3 +155,42 @@ theorem self_correction :
     getElem?_pos trials 24 bound, rfl, rfl⟩
 
 end Research.FrozenCycles
+
+namespace Research.FrozenMotor
+open Research.FrozenCycles
+
+def valid (width : Nat) (samples : List Row) : Prop :=
+  ∀ row ∈ samples, 2 ≤ row.1.length ∧ row.1.length ≤ 6 ∧ (∀ op ∈ row.1, op < 8) ∧
+    row.2.length = width ∧ ∀ output ∈ row.2,
+    output.1 = row.1 ∧ 0 < output.2 ∧ output.2 ≤ 144
+
+-- Verify the frozen records by kernel computation. Each row is one
+-- machine, repeated under two or twenty-one experimental conditions.
+set_option maxHeartbeats 1600000 in
+theorem records :
+    feedback.length = 60 ∧ valid 2 feedback ∧ sweep.length = 30 ∧ valid 21 sweep := by
+  unfold valid
+  decide
+
+theorem transfer (row : Row) (output : List Nat × Nat)
+    (member : row ∈ feedback ∨ row ∈ sweep) (emitted : output ∈ row.2)
+    (inputs : List Nat) : run recalled output.1 inputs = run station row.1 inputs := by
+  have eq : output.1 = row.1 := by
+    rcases member with h | h
+    · exact ((records.2.1 row h).2.2.2.2 output emitted).1
+    · exact ((records.2.2.2 row h).2.2.2.2 output emitted).1
+  rw [operators, eq]
+
+def within (samples : List Row) (col budget : Nat) : Nat :=
+  (samples.filter fun r => match r.2[col]? with
+    | some (_, n) => n ≤ budget
+    | none => false).length
+
+set_option maxHeartbeats 1600000 in
+theorem budget_effect :
+    within feedback 0 12 = 59 ∧ within feedback 1 12 = 4 ∧
+    (List.range 21).map (fun i => within sweep i 12) =
+      [3,12,26,30,30,30,30, 0,12,28,30,30,30,30, 1,13,27,30,30,30,30] ∧
+    (∀ i ∈ List.range 21, within sweep i 20 = 30) := by decide
+
+end Research.FrozenMotor
