@@ -7,10 +7,11 @@ import Mathlib.Tactic.Linarith
 
 /-! E6. Distinguishing A,X from B,X using additional coincidence cells.
 
-Each isolated pair starts at rest. The two input events have the same gain,
-there is no intermediate reset or other input, and d is the fraction of the
-first potential remaining at the second event. Only the threshold crossings
-at that event are read. All calculations concern this rational model.
+Each isolated pair starts at rest. Until section Directed, the two input
+events have the same gain. There is no intermediate reset or other input,
+and d is the fraction of the first potential remaining at the second event.
+Only the threshold crossings at that event are read. All calculations concern
+this rational model.
 The counts treat cells as labelled and allow repeated input triples.
 No assumptions about a sampler, synaptic learning or a particular run.
 -/
@@ -281,4 +282,84 @@ theorem nine_inputs {base measured : ℚ} (cells : Finset (Fin 16384)) (w : Fin 
 -- even with zero measurement error.
 example : (1/4 : ℚ) < 13/128 + gain 16384 * 10 := by decide +kernel
 
+/-! E6d. Each cell has one strong input and an unordered pair of weak
+inputs. Directionality concerns only the spikes at the second event.
+Either set of active cells, or both, can be empty. -/
+namespace Directed
+
+abbrev Wiring := Σ _ : Port, Finset Port
+
+def weakPairs (strong : Port) := (univ.erase strong).powersetCard 2
+def choices : Finset Wiring := univ.sigma weakPairs
+
+theorem mem_choices (w : Wiring) : w ∈ choices ↔ w.1 ∉ w.2 ∧ #w.2 = 2 := by
+  simp [choices, weakPairs, subset_erase]
+
+def pulse (w : Wiring) (p : Port) : ℚ :=
+  if p = w.1 then 92/100 else if p ∈ w.2 then 84/100 else 0
+
+def potential (w : Wiring) (a x : Port) (d : ℚ) := d * pulse w a + pulse w x
+
+theorem single (w : Wiring) (a : Port) : pulse w a < 1 := by
+  unfold pulse
+  split_ifs <;> decide +kernel
+
+theorem coincidence (w : Wiring) (diff : a ≠ x) (hd : adjacent d) :
+    1 ≤ potential w a x d ↔ w.1 = x ∧ a ∈ w.2 := by
+  obtain ⟨lo, hi⟩ := hd
+  by_cases hx : x = w.1
+  · have ha : a ≠ w.1 := by rwa [← hx]
+    by_cases weak : a ∈ w.2 <;> simp [potential, pulse, hx, ha, weak] <;> linarith
+  · simp only [potential, pulse, hx, Ne.symm hx, false_and, ite_false, iff_false, not_le]
+    split_ifs <;> linarith
+
+theorem strict_crossing (w : Wiring) (diff : a ≠ x) (hd : adjacent d)
+    (spike : 1 ≤ potential w a x d) : 1 < potential w a x d := by
+  obtain ⟨strong, weak⟩ := (coincidence w diff hd).mp spike
+  simp [potential, pulse, strong, weak, diff]
+  linarith [hd.1]
+
+theorem delayed (w : Wiring) (a x : Port) {r : ℚ} (upper : r ≤ 19/1000) :
+    potential w a x r < 1 := by
+  unfold potential pulse
+  split_ifs <;> linarith
+
+def active (w : Fin n → Wiring) (a x : Port) (d : ℚ) :=
+  univ.filter fun i => 1 ≤ potential (w i) a x d
+
+theorem delayed_empty (w : Fin n → Wiring) (a x : Port) {r : ℚ} (upper : r ≤ 19/1000) :
+    active w a x r = ∅ := by
+  ext i
+  simp [active, (delayed (w i) a x upper).not_ge]
+
+theorem swapped_disjoint (w : Fin n → Wiring) (diff : a ≠ x) (hd : adjacent d) :
+    Disjoint (active w a x d) (active w x a d) := by
+  apply disjoint_left.mpr
+  intro i forward backward
+  have hx := ((coincidence _ diff hd).mp (mem_filter.mp forward).2).1
+  have ha := ((coincidence _ diff.symm hd).mp (mem_filter.mp backward).2).1
+  exact diff (ha.symm.trans hx)
+
+theorem count_choices : #choices = 7800 := by
+  simp [choices, card_sigma, weakPairs, card_erase_of_mem, Port]
+  decide
+
+/-- For a fixed ordered pair, 24 of the 7800 wirings fire. The fraction
+is a probability only when the wiring is drawn uniformly. -/
+theorem coverage (diff : a ≠ x) (hd : adjacent d) :
+    (#(choices.filter fun w => 1 ≤ potential w a x d) : ℚ) / #choices = 1/325 := by
+  have eq : (choices.filter fun w => 1 ≤ potential w a x d) =
+      ({x} : Finset Port).sigma (fun y => (weakPairs y).filter ({a} ⊆ ·)) := by
+    ext w
+    simp only [mem_filter, choices, mem_sigma, mem_univ, true_and, mem_singleton,
+      singleton_subset_iff]
+    rw [coincidence w diff hd]
+    tauto
+  have sub : ({a} : Finset Port) ⊆ univ.erase x := by simp [diff]
+  rw [count_choices, eq, card_sigma, sum_singleton, weakPairs,
+    card_filter_powersetCard_subset _ _ _ sub (by simp), card_singleton,
+    card_erase_of_mem (mem_univ x), card_univ, Fintype.card_fin]
+  decide +kernel
+
+end Directed
 end Research.ContextScale
