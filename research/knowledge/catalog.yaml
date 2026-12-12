@@ -34,13 +34,13 @@
 
 meta:
   version: 1
-  theorem_total: 584          # 123 (Bibliothek) + 461 (Forschungsbereich)
-  research_theorems: 461
+  theorem_total: 596          # 123 (Bibliothek) + 473 (Forschungsbereich)
+  research_theorems: 473
   library_theorems: 123
   findings: 11
   note: >-
-    Von den 461 Sätzen des Forschungsbereichs sind 262 in der Wissenskarte
-    katalogisiert. Die übrigen 199 werden als Hilfssätze (LEM) gezählt.
+    Von den 473 Sätzen des Forschungsbereichs sind 269 in der Wissenskarte
+    katalogisiert. Die übrigen 204 werden als Hilfssätze (LEM) gezählt.
     Die Karte enthält 11 dokumentierte Forschungserkenntnisse (F-1 bis F-11)
     und 11 Mechanismen.
 
@@ -280,6 +280,10 @@ lemma_accounting:
     theorems: 0
     cited: 0
     helper: 0
+  - module: "Research.Model.Grounding"
+    theorems: 12
+    cited: 7
+    helper: 5
   - module: "Research.Model.Observation"
     theorems: 9
     cited: 0
@@ -338,6 +342,7 @@ levels:
       - "Research.Model.RecruitedNetwork"
       - "Research.Model.RecruitedEvaluation"
       - "Research.Model.RecruitedProtection"
+      - "Research.Model.Grounding"
     sources:
       - "research/lean/Research/Model/TwoAssociation.lean"
       - "research/lean/Research/Model/SoftLanding.lean"
@@ -349,6 +354,7 @@ levels:
       - "research/lean/Research/Model/RecruitedNetwork.lean"
       - "research/lean/Research/Model/RecruitedEvaluation.lean"
       - "research/lean/Research/Model/RecruitedProtection.lean"
+      - "research/lean/Research/Model/Grounding.lean"
   5:
     name: "Forschungserkenntnisse"
     question: "Was ist möglich, was ist unmöglich, was ist notwendig?"
@@ -4749,4 +4755,95 @@ entries:
     goals: [G4]
     depends_on: []
     nerva: "Zeigt die relative Laufzeit der beiden Wege in der Probe mit Vorhersage."
+    status: proved
+
+  - id: KM-363
+    level: 4
+    category: LAW
+    title: "Identifizierbarkeit aus einer Beobachtung"
+    claim: "Ein fehlerfreier Leser existiert genau dann, wenn gleiche Beobachtungen immer dasselbe Ziel erfordern."
+    lean: "Research.Grounding.identifiable_iff"
+    scope: "Beliebige deterministische Beobachtung mit mindestens einer möglichen Antwort."
+    assumptions: []
+    goals: [G1, G3]
+    depends_on: []
+    nerva: "Zeichen können über Schriftarten hinweg unterscheidbar bleiben. Die Existenz eines Lesers lässt den Lernweg offen."
+    status: proved
+
+  - id: KM-364
+    level: 4
+    category: LAW
+    title: "Obergrenze der Treffer bei Reizkollisionen"
+    claim: "Die Trefferzahl ist höchstens die Summe der häufigsten Zielhäufigkeiten je identischer Eingabe."
+    lean: "Research.Grounding.hits_le_ceiling"
+    scope: "Endlich viele indizierte Proben und eine feste Antwort je vollständiger Beobachtung."
+    assumptions: []
+    goals: [G1, G3, G4]
+    depends_on: []
+    nerva: "Macht Informationsverluste der Bildverarbeitung auch bei ungleich häufigen Zielen messbar."
+    status: proved
+
+  - id: KM-365
+    level: 4
+    category: SUF
+    title: "Schärfe der Trefferschranke"
+    claim: "Auf einer nichtleeren Stichprobe erreicht ein freier Leser die Summe der Gruppenmaxima exakt."
+    lean: "Research.Grounding.ceiling_attained"
+    scope: "Rückblickende Auswahl mit vollständigen Zielwerten."
+    assumptions: []
+    goals: [G1, G4]
+    depends_on: [KM-364]
+    nerva: "Sichert die Rechengrenze ab. Der Leser bleibt von Training und Steuerung getrennt."
+    status: proved
+
+  - id: KM-366
+    level: 4
+    category: IMP
+    title: "Verlust durch deterministische Verdichtung"
+    claim: "Eine weitere deterministische Abbildung der Beobachtungen kann die maximal erreichbare Trefferzahl nicht erhöhen."
+    lean: "Research.Grounding.projection_bound"
+    scope: "Feste nichtleere Stichprobe ohne zusätzliche Information."
+    assumptions: []
+    goals: [G1, G4]
+    depends_on: [KM-364, KM-365]
+    nerva: "Erlaubt den Vergleich von Rohpixeln, Sensorwerten und neuronalen Antworten bei gleichen Startbedingungen."
+    status: proved
+
+  - id: KM-367
+    level: 4
+    category: NEC
+    title: "Evidenz vor einer abweichenden Tastenfolge"
+    claim: "Verschiedene korrekt ausgegebene Folgen erfordern einen Unterschied in der Wahrnehmung an einem tatsächlich gemeinsam erreichten Präfix."
+    lean: "Research.Grounding.sequence_needs_evidence"
+    scope: "Gleicher Anfangszustand einschließlich Zufallszustand, Rückmeldung nach jedem Einzelereignis, fester Zeithorizont."
+    assumptions: []
+    goals: [G1, G2, G3]
+    depends_on: []
+    nerva: "Verlangt einen Vergleich der bereits verfügbaren Bilder vor jeder abweichenden Taste."
+    status: proved
+
+  - id: KM-368
+    level: 4
+    category: LAW
+    title: "Trennende Interventionen"
+    claim: "Eine feste Probenfolge genügt zur Bestimmung einer Eigenschaft genau dann, wenn jede Paarung widersprechender Welten mindestens eine andere Antwort liefert."
+    lean: "Research.Grounding.intervention_criterion"
+    scope: "Vorgegebene Klasse möglicher Welten und nichtleere Zielmenge."
+    assumptions: []
+    goals: [G1, G3, G4]
+    depends_on: [KM-363]
+    nerva: "Begründet den gekreuzten Vergleich von Tasteneffekt und Ausgangskontext."
+    status: proved
+
+  - id: KM-369
+    level: 4
+    category: IMP
+    title: "Fehlende Garantie für unbeobachtete Wirkungen"
+    claim: "Jeder Vorhersager scheitert in mindestens einer möglichen Welt an einer vorher ungetesteten Abfrage."
+    lean: "Research.Grounding.no_unrestricted_transfer"
+    scope: "Alle Wirkungsgesetze sind zulässig, mindestens zwei Ergebnisse sind möglich."
+    assumptions: []
+    goals: [G4, G6]
+    depends_on: []
+    nerva: "Verlangt unabhängige Tests der angenommenen Regel in neuen Verzeichnissen, Schriftarten und Tastenzuordnungen."
     status: proved

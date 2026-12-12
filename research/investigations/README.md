@@ -65,6 +65,7 @@ enthalten die formalen Aussagen und Beweise.
 | [`LR-0054`](LR-0054.md) | Mechanismen der Motorreduktion und populationsbegrenzte Homöostase | G4, G5 | `Research.Model.PaddlePlasticity` | Vollständiger Schaltvergleich und Wiedergewinn motorischer Ausgaben auf derselben Physik. |
 | [`LR-0055`](LR-0055.md) | Native Bildvorhersage und Abfangen im Schläger-Ball-Feld | G4, G5 | `Research.Model.PaddleForecast` | Unterscheidung der Richtung bei gleicher aktueller Ansicht und kausale Bewegung vor dem ersten Kontakt. |
 | [`LR-0056`](LR-0056.md) | Lokal gelernte Motorports beim Ballabfangen | G4, G5 | `Research.Model.PaddleMotor` | Normales und vertauschtes Layout sowie Umlernen im laufenden Netz. |
+| [`LR-0059`](LR-0059.md) | Identifizierbarkeit von Zeichen und Wirkungen | G1, G2, G3, G4, G6 | `Research.Model.Grounding` | Informationsgrenzen und synthetische Gegenbeispiele geprüft. Der empirische Transfer bleibt offen. |
 
 ## Vorlage
 
