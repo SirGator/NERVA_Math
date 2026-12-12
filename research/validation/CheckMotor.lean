@@ -69,4 +69,55 @@ theorem twelve {A : Type} (a b : Nat → A) (p q : Nat)
     (initial : ∀ i < 12, a i = b i) : ∀ i, a i = b i :=
   extend_agreement a b p q hp.1 hq.1 pa pb (fun i hi => initial i (by omega))
 
+-- In recurrent mode we remove the last two staircase pulses.
+theorem threshold (cap outcomes : Nat) (hc : 2 ≤ cap) :
+    cap - outcomes ≤ cap - 2 ↔ 2 ≤ outcomes := by omega
+
+variable {State Input : Type}
+
+def reachable (edge : Nat → State → Input → State → Prop) (start : State) :
+    Nat → State → Prop
+  | 0, s => s = start
+  | n+1, t => ∃ s, reachable edge start n s ∧ ∃ x, edge n s x t
+
+def execute (step : Nat → State → Input → State) (start : State)
+    (xs : List Input) : Nat × State :=
+  xs.foldl (fun (t, s) x => (t+1, step t s x)) (0, start)
+
+-- Until the first disagreement, every propagated activation has a concrete
+-- input witness. Conversely, no state reachable by an input is omitted.
+theorem propagation (edge : Nat → State → Input → State → Prop)
+    (step : Nat → State → Input → State) (start : State) (n : Nat)
+    (agreement : ∀ i < n, ∀ s, reachable edge start i s →
+      ∀ x t, edge i s x t ↔ step i s x = t) :
+    (∀ s, reachable edge start n s → ∃ xs, xs.length = n ∧ execute step start xs = (n, s)) ∧
+    (∀ xs : List Input, xs.length = n →
+      ∃ s, reachable edge start n s ∧ execute step start xs = (n, s)) := by
+  induction n with
+  | zero =>
+    constructor
+    · intro s hs
+      exact ⟨[], rfl, by rw [show s = start from hs]; rfl⟩
+    · intro xs hx
+      exact ⟨start, rfl, by rw [List.eq_nil_of_length_eq_zero hx]; rfl⟩
+  | succ n ih =>
+    obtain ⟨witness, complete⟩ := ih (fun i hi => agreement i (by omega))
+    have extend (xs : List Input) (s : State) (h : execute step start xs = (n, s))
+        (x : Input) : execute step start (xs ++ [x]) = (n + 1, step n s x) := by
+      unfold execute at *
+      rw [List.foldl_append, h]
+      rfl
+    constructor
+    · rintro t ⟨s, hs, x, ht⟩
+      obtain ⟨xs, len, run⟩ := witness s hs
+      exact ⟨xs ++ [x], by simp [len], by
+        rw [extend xs s run x, (agreement n (by omega) s hs x t).mp ht]⟩
+    · intro xs len
+      induction xs using List.reverseRecOn with
+      | nil => simp at len
+      | append_singleton ys x _ =>
+        obtain ⟨s, hs, run⟩ := complete ys (by simpa using len)
+        exact ⟨step n s x, ⟨s, hs, x, (agreement n (by omega) s hs x _).mpr rfl⟩,
+          extend ys s run x⟩
+
 end Research.Motor
