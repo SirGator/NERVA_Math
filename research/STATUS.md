@@ -9,11 +9,13 @@ Die neueren Versuchsberichte nennen die jeweils geprüften Versionen.
 > ohne `admit`, ohne zusätzliche Axiome. „Offen" bedeutet: als offenes
 > Beweisziel gekennzeichnet, nicht als widerlegt.
 
-> **Zur Wissenskarte.** Dieses Dokument zählt Beweise. Die Frage *was davon
-> eine Erkenntnis ist* beantwortet [`KNOWLEDGE_MAP.md`](KNOWLEDGE_MAP.md):
-> dort stehen 318 Katalogeinträge, darunter 262 der 415 Sätze des
-> Forschungsbereichs. Die Karte dokumentiert 11 Forschungserkenntnisse und
-> 11 Mechanismen und zählt 153 Hilfssätze.
+> **Zur Wissenskarte.** Die [aktuelle Zählung](KNOWLEDGE_MAP.md) unterscheidet
+> katalogisierte Aussagen, Hilfssätze, Forschungserkenntnisse und Mechanismen.
+
+## Informationsgrenzen beim Erwerb von Zeichen und Wirkungen
+
+- [LR-0059](investigations/LR-0059.md) leitet her, wie identische Eingaben die erreichbare Trefferzahl begrenzen und welche Eingriffe verschiedene Wirkungsgesetze trennen können.
+- [LR-0060](investigations/LR-0060.md) prüft den Zeitpunkt der ersten verfügbaren Unterscheidung im geschlossenen Kreis. Für die vollständige Bestimmung einer beliebigen Portpermutation müssen bei ausschließlicher Rückmeldung über die eigenen sichtbaren Wirkungen mindestens alle bis auf einen Port erprobt sein. Die gezielte Reproduktion eines einzelnen Zeichens ist eine eigene experimentelle Frage.
 
 ## Referenzgestützte Entwicklungsphase
 

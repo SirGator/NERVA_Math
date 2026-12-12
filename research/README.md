@@ -33,7 +33,7 @@ die fünf Fragen:
 
 | Frage | Beantwortet durch |
 |---|---|
-| Was wissen wir? | die 104 katalogisierten Aussagen mit ihrem Geltungsbereich |
+| Was wissen wir? | die katalogisierten Aussagen mit ihrem Geltungsbereich |
 | Woher wissen wir es? | der Lean-Verweis je Eintrag |
 | Unter welchen Bedingungen gilt es? | Geltungsbereich und Annahmen je Eintrag |
 | Was folgt daraus? | die Abhängigkeitsketten von Definition zu Mechanismus |
@@ -48,7 +48,7 @@ die fünf Fragen:
 | 3 | **Allgemeine Systemgesetze** | Welche Eigenschaften folgen unabhängig von einer konkreten Implementierung? | `Research.Necessary`, `Research.Dependencies`, `Research.Counterexamples` |
 | 4 | **Mathematische Systemmodelle** | Wie verhalten sich konkrete Kombinationen von Regeln? | `Research.Model.*` |
 | 5 | **Forschungserkenntnisse** | Was ist möglich, was ist unmöglich, was ist notwendig? | F-1 … F-11 |
-| 6 | **Neue Mechanismen** | Was müssen wir entwickeln, damit das System seine Ziele erreicht? | M-1 … M-9 |
+| 6 | **Neue Mechanismen** | Was müssen wir entwickeln, damit das System seine Ziele erreicht? | M-1 … M-11 |
 
 ### Die neun Kategorien
 
@@ -58,19 +58,12 @@ Bedingung · **IMP** Unmöglichkeitsnachweis · **HYP** Offene Hypothese ·
 **MEC** Mechanismus · **LEM** Hilfssatz.
 
 Ein Hilfssatz ist kein gleichwertiger Beitrag neben einer
-Unmöglichkeitsaussage — er ist ihr Träger. Deshalb werden die 132 Hilfssätze
-je Modul gezählt statt einzeln aufgeführt:
+Unmöglichkeitsaussage — er ist ihr Träger. Die [Wissenskarte](KNOWLEDGE_MAP.md) zählt
+Hilfssätze je Modul und weist die Zahl der katalogisierten Sätze gesondert aus.
 
-```text
- 306  bewiesene Sätze im Gesamtrepository
-      ├── 123  Bibliotheksverifikation (NERVA/)       → nicht Teil der Karte
-      └── 183  Forschungsbereich
-              ├──  51  in die Karte aufgenommen
-              └── 132  Hilfssätze (LEM)
- 104  katalogisierte Einträge
-  11  Forschungserkenntnisse (F-1 … F-11)
-   9  Mechanismen (M-1 … M-9)
-```
+Die Versuche zur Symbolbedeutung beginnen mit den
+[Informationsgrenzen bei Zeichen und Wirkungen](investigations/LR-0059.md)
+und der [Prüfung selbst erzeugter Einzeltasten bei veränderter Belegung](investigations/LR-0060.md).
 
 Die maschinenlesbare Fassung liegt in
 [`knowledge/catalog.yaml`](knowledge/catalog.yaml) und ist die Quelle der

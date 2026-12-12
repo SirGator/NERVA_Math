@@ -34,13 +34,13 @@
 
 meta:
   version: 1
-  theorem_total: 596          # 123 (Bibliothek) + 473 (Forschungsbereich)
-  research_theorems: 473
+  theorem_total: 608          # 123 (Bibliothek) + 485 (Forschungsbereich)
+  research_theorems: 485
   library_theorems: 123
   findings: 11
   note: >-
-    Von den 473 Sätzen des Forschungsbereichs sind 269 in der Wissenskarte
-    katalogisiert. Die übrigen 204 werden als Hilfssätze (LEM) gezählt.
+    Von den 485 Sätzen des Forschungsbereichs sind 278 in der Wissenskarte
+    katalogisiert. Die übrigen 207 werden als Hilfssätze (LEM) gezählt.
     Die Karte enthält 11 dokumentierte Forschungserkenntnisse (F-1 bis F-11)
     und 11 Mechanismen.
 
@@ -284,6 +284,10 @@ lemma_accounting:
     theorems: 12
     cited: 7
     helper: 5
+  - module: "Research.Model.PairedMotor"
+    theorems: 12
+    cited: 9
+    helper: 3
   - module: "Research.Model.Observation"
     theorems: 9
     cited: 0
@@ -343,6 +347,7 @@ levels:
       - "Research.Model.RecruitedEvaluation"
       - "Research.Model.RecruitedProtection"
       - "Research.Model.Grounding"
+      - "Research.Model.PairedMotor"
     sources:
       - "research/lean/Research/Model/TwoAssociation.lean"
       - "research/lean/Research/Model/SoftLanding.lean"
@@ -355,6 +360,7 @@ levels:
       - "research/lean/Research/Model/RecruitedEvaluation.lean"
       - "research/lean/Research/Model/RecruitedProtection.lean"
       - "research/lean/Research/Model/Grounding.lean"
+      - "research/lean/Research/Model/PairedMotor.lean"
   5:
     name: "Forschungserkenntnisse"
     question: "Was ist möglich, was ist unmöglich, was ist notwendig?"
@@ -4846,4 +4852,121 @@ entries:
     goals: [G4, G6]
     depends_on: []
     nerva: "Verlangt unabhängige Tests der angenommenen Regel in neuen Verzeichnissen, Schriftarten und Tastenzuordnungen."
+    status: proved
+
+  - id: KM-380
+    level: 4
+    category: LAW
+    title: "Identische Eingaben im geschlossenen Kreis"
+    claim: "Wenn die tatsächlich aufgenommenen Sensorfolgen bis zur Entscheidung gleich sind, stimmen vollständiger Zustand und bisherige Tastenfolge überein."
+    lean: "Research.PairedMotor.indistinguishable"
+    scope: "Paarweise gleicher Start, einschließlich Zufallszustand, und dieselbe Übergangsfunktion."
+    assumptions: []
+    goals: [G1, G2, G3]
+    depends_on: []
+    nerva: "Vergleicht die tatsächlich verfügbaren Sensorwerte vor einer Aktion einschließlich aller früheren Reaktionen."
+    status: proved
+
+  - id: KM-381
+    level: 4
+    category: IMP
+    title: "Grenze der Wiederholung ohne unterscheidbare Erfahrung"
+    claim: "Verdeckt der Sensor alle Unterschiede an den in einem Arm erreichten Aktionspräfixen, bleiben die beiden Endzustände und Aktionsfolgen gleich."
+    lean: "Research.PairedMotor.repetition"
+    scope: "Beliebig viele endliche Runden mit gleichem Start und anhaltender Kollision in jedem Fenster."
+    assumptions: []
+    goals: [G1, G2, G5]
+    depends_on: []
+    nerva: "Begründet die Suche nach unterscheidbaren Wirkungen vor einer längeren identischen Darbietung."
+    status: proved
+
+  - id: KM-382
+    level: 4
+    category: LAW
+    title: "Zusammensetzung selbst erzeugter Einzeltasten"
+    claim: "Die ausgegebene Folge stimmt genau dann mit dem Prüfwort überein, wenn jede nächste Taste nach den eigenen vorigen Entscheidungen stimmt."
+    lean: "Research.PairedMotor.sequence_iff"
+    scope: "Ein physisches Ereignis je Fenster, Ruheschritte als eigene Ereignisse."
+    assumptions: []
+    goals: [G3, G7]
+    depends_on: []
+    nerva: "Verlangt eine fortgesetzte Eigenhandlung für den Nachweis der Ausführung einer Folge."
+    status: proved
+
+  - id: KM-383
+    level: 4
+    category: NEC
+    title: "Kontext vor einer abweichenden Fortsetzung"
+    claim: "Bei gleicher aktueller Ansicht und richtig gewählten verschiedenen Fortsetzungen nach gleichem Präfix müssen sich der innere Zustand und mindestens eine frühere Eingabe unterscheiden."
+    lean: "Research.PairedMotor.branch_requires_context"
+    scope: "Zwei erfolgreiche Folgen ab identischem Start, beliebig lange und auch unterschiedlich lange Restfolgen."
+    assumptions: []
+    goals: [G1, G2, G3, G7]
+    depends_on: [KM-380, KM-382]
+    nerva: "Trennt frühe Kontextbindung von einer bloßen Reaktion auf die letzte Ansicht."
+    status: proved
+
+  - id: KM-384
+    level: 4
+    category: LAW
+    title: "Erster unterscheidbarer Zeitpunkt aus zwei Aufzeichnungen"
+    claim: "Ein Sensorunterschied vor der Grenze existiert genau dann, wenn ein erster Unterschied bei noch gleichem innerem Zustand und gleicher Aktionshistorie auftritt."
+    lean: "Research.PairedMotor.contrast_iff"
+    scope: "Synchron indizierte Modellfenster, entscheidbare Gleichheit der Eingaben und vollständige Kopplung am Start."
+    assumptions: []
+    goals: [G1, G2]
+    depends_on: []
+    nerva: "Erlaubt ein passives Zählen anhand der beiden tatsächlichen Verläufe."
+    status: proved
+
+  - id: KM-385
+    level: 4
+    category: IMP
+    title: "Treffergrenze bei widersprechenden Paarzielen"
+    claim: "Bei N Paaren mit unvereinbaren Erfolgskriterien und D Paaren mit sensorischem Unterschied bis zur Wahl gelingen höchstens N + D der 2N Einzelprüfungen."
+    lean: "Research.PairedMotor.paired_budget"
+    scope: "Gekoppelte Startzustände und Horizonte je Paar, beliebig adaptive Steuerung und externe Bewertung von Zustand und Aktionsfolge."
+    assumptions: []
+    goals: [G1, G3, G4, G6]
+    depends_on: [KM-384]
+    nerva: "Eine Überschreitung verlangt eine Prüfung auf zusätzliche Eingaben, abweichende Startzustände oder Fehler der Auswertung."
+    status: proved
+
+  - id: KM-386
+    level: 4
+    category: IMP
+    title: "Unbeobachteter Porttausch"
+    claim: "Eine Vertauschung zweier zuvor unbetätigter Ports lässt den Zustand und die nächste Aktion unverändert."
+    lean: "Research.PairedMotor.hidden_swap"
+    scope: "Die Ansicht hängt über die permutierte Wirkungsgeschichte von den Eingaben ab. Es gibt keine weiteren Hinweise auf die Belegung."
+    assumptions: []
+    goals: [G2, G3, G4]
+    depends_on: []
+    nerva: "Die Wirkung eines erstmals gedrückten Ports kann frühestens im Folgefenster zur Korrektur beitragen."
+    status: proved
+
+  - id: KM-387
+    level: 4
+    category: NEC
+    title: "Abdeckung bei vollständiger Identifikation"
+    claim: "Um jede unbekannte Permutation von K Ports vollständig zu bestimmen, müssen vor der letzten Beobachtung mindestens K−1 verschiedene Ports erprobt sein."
+    lean: "Research.PairedMotor.coverage"
+    scope: "Endlich viele Ports mit bijektiver Zuordnung, gleicher Anfangszustand und ausschließlich sichtbare Rückmeldung über die Wirkungsgeschichte."
+    assumptions: []
+    goals: [G1, G3, G6]
+    depends_on: [KM-386]
+    nerva: "Trennt die Vielfalt der eigenen Erfahrungen von der Zahl wiederholter Tastenimpulse."
+    status: proved
+
+  - id: KM-388
+    level: 4
+    category: SUF
+    title: "Exakte Abdeckungsschwelle bei eindeutigen Einzelwirkungen"
+    claim: "Bei injektiv sichtbaren Wirkungen erlaubt eine feste Folge die Bestimmung jeder Portpermutation genau dann, wenn höchstens ein Port fehlt."
+    lean: "Research.PairedMotor.ideal_layout_iff"
+    scope: "Feste Einzelproben mit sichtbarer Antwort je Port und freier externer Dekodierung."
+    assumptions: []
+    goals: [G1, G3, G6]
+    depends_on: [KM-363]
+    nerva: "Liefert eine ideale Positivkontrolle für die Informationsgrenze. Der neuronale Lernweg bleibt offen."
     status: proved

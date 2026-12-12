@@ -26,7 +26,7 @@ Diese Karte trennt deshalb streng:
 
 | Frage | Beantwortet durch |
 |---|---|
-| **Was wissen wir?** | §5 — alle 325 katalogisierten Aussagen mit Geltungsbereich |
+| **Was wissen wir?** | §5 — alle 334 katalogisierten Aussagen mit Geltungsbereich |
 | **Woher wissen wir es?** | §5 (*Lean:*-Feld) — jeder Eintrag nennt den bewiesenen Satz |
 | **Unter welchen Bedingungen gilt es?** | §5 (*Geltung:*- und *Annahmen:*-Feld) |
 | **Was folgt daraus?** | §6 — die Abhängigkeitsketten von Definition zu Mechanismus |
@@ -57,11 +57,11 @@ eine eigene Frage und stützt sich auf die darunterliegende.
 | 1 | **Mathematische Grundlagen** | Was ist ein System, ein Zustand, ein Übergang, eine lokale Regel? | `Research.Framework` | 9 |
 | 2 | **Funktionale Sollzustände** | Was bedeutet Gedächtnis, Lernen, Vorhersage, Generalisierung? | `Research.Goals` | 18 |
 | 3 | **Allgemeine Systemgesetze** | Welche Eigenschaften folgen unabhängig von einer konkreten Implementierung? | `Research.Necessary`, `Research.Dependencies`, `Research.Counterexamples` | 23 |
-| 4 | **Mathematische Systemmodelle** | Wie verhalten sich konkrete Kombinationen von Regeln? | `Research.Model.*` | 249 |
+| 4 | **Mathematische Systemmodelle** | Wie verhalten sich konkrete Kombinationen von Regeln? | `Research.Model.*` | 258 |
 | 5 | **Forschungserkenntnisse** | Was ist möglich, was ist unmöglich, was ist notwendig? | — (dokumentarisch) | 11 |
 | 6 | **Neue Mechanismen** | Was müssen wir entwickeln, damit das System seine Ziele erreicht? | — (dokumentarisch) | 15 |
 
-**Summe: 325 Einträge.**
+**Summe: 334 Einträge.**
 
 Die Ebenen 5 und 6 haben bewusst kein eigenes Lean-Modul: sie sind Verdichtungen
 der Ebenen 1–4 zu benannten, referenzierbaren Aussagen. Ebene 5 verdichtet zu
@@ -83,17 +83,17 @@ und umgekehrt das, was eine neue Implementation erfüllen *muss*.
 Die Zahlen des Forschungsbereichs dürfen nicht miteinander verwechselt werden:
 
 ```text
- 596  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
+ 608  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
       ├── 123  in der Bibliotheksverifikation (NERVA/)
-      └── 473  im Forschungsbereich (research/lean/)
-              ├── 269  in der Wissenskarte zitierte Lean-Sätze
-              └── 204  Hilfssätze (LEM)
- 325  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
+      └── 485  im Forschungsbereich (research/lean/)
+              ├── 278  in der Wissenskarte zitierte Lean-Sätze
+              └── 207  Hilfssätze (LEM)
+ 334  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
   11  Forschungserkenntnisse (F-1 … F-11)
   11  Mechanismen (M-1 … M-11)
 ```
 
-Die 204 Hilfssätze werden nicht einzeln im Katalog geführt. Die Prüfung
+Die 207 Hilfssätze werden nicht einzeln im Katalog geführt. Die Prüfung
 `check_catalog.py` zählt Deklarationen mit `theorem` oder `lemma` in den
 Lean-Quellen und gleicht sie mit dem Katalog ab.
 
@@ -160,13 +160,14 @@ Lean-Quellen und gleicht sie mit dem Katalog ab.
 | `Research.Model.FiniteLoop` | 5 | 0 | 5 |
 | `Research.Model.FrozenGraph` | 0 | 0 | 0 |
 | `Research.Model.Grounding` | 12 | 7 | 5 |
+| `Research.Model.PairedMotor` | 12 | 9 | 3 |
 | `Research.Model.Observation` | 9 | 0 | 9 |
 | `Research.Model.FrozenPrograms` | 0 | 0 | 0 |
 | `Research.Model.GuiNavigation` | 6 | 0 | 6 |
 | `Research.Model.GuiRouting` | 7 | 0 | 7 |
 | `Research.Model.GuiScaling` | 9 | 0 | 9 |
 | `Research.NERVALink` | 8 | 3 | 5 |
-| **Summe** | **473** | **269** | **204** |
+| **Summe** | **485** | **278** | **207** |
 
 ---
 
@@ -185,7 +186,7 @@ Frage, *was für eine Art von Aussage* das ist — nicht, in welcher Datei sie s
 | **IMP** | Unmöglichkeitsnachweis | Was kann *nicht* gelten? | Ist der Widerlegungsgegenstand präzise benannt? | `KM-078` TAM speichert A nicht dauerhaft |
 | **HYP** | Offene Hypothese | Was vermutet, aber unbewiesen ist? | Ist die Widerlegungsschwelle angebbar? | `KM-131` Kanalzuordnung kann emergieren |
 | **MEC** | Mechanismus | Welche konkrete lokale Regel erfüllt eine notwendige Bedingung? | Ist die notwendige Bedingung referenziert? | `KM-121` Spurenerhaltung |
-| **LEM** | Hilfssatz | Welcher Zwischenschritt trägt eine Aussage? | Wird er je einzeln geführt? **Nein** — je Modul gezählt. | 204 Stück |
+| **LEM** | Hilfssatz | Welcher Zwischenschritt trägt eine Aussage? | Wird er je einzeln geführt? **Nein** — je Modul gezählt. | 207 Stück |
 
 ### Die Nichtentartung der Kategorien
 
@@ -207,7 +208,7 @@ Damit die Karte keine neuen trivialen Aussagen aufnimmt, gilt je Kategorie:
 
 ## 5 Die Einträge Ebene für Ebene
 
-Die folgenden Abschnitte listen alle 325 Einträge. Die Reihenfolge innerhalb einer
+Die folgenden Abschnitte listen alle 334 Einträge. Die Reihenfolge innerhalb einer
 Ebene ist thematisch, nicht alphabetisch; die Ebene selbst ist die
 Gliederung, weil sie den Erkenntnisstand von unten nach oben abbildet.
 
@@ -651,9 +652,9 @@ Jeder Eintrag nennt:
 
 *Wie verhalten sich konkrete Kombinationen von Regeln?*
 
-**Lean-Module:** `Research.Model.TwoAssociation`, `Research.Model.SoftLanding`, `Research.Model.Sequential`, `Research.Model.Horizon`, `Research.Model.Coupling`, `Research.Model.PoolProjection`, `Research.Model.Combined`, `Research.Model.RecruitedNetwork`, `Research.Model.RecruitedEvaluation`, `Research.Model.RecruitedProtection`, `Research.Model.Grounding`
+**Lean-Module:** `Research.Model.TwoAssociation`, `Research.Model.SoftLanding`, `Research.Model.Sequential`, `Research.Model.Horizon`, `Research.Model.Coupling`, `Research.Model.PoolProjection`, `Research.Model.Combined`, `Research.Model.RecruitedNetwork`, `Research.Model.RecruitedEvaluation`, `Research.Model.RecruitedProtection`, `Research.Model.Grounding`, `Research.Model.PairedMotor`
 
-**Quellen:** `research/lean/Research/Model/TwoAssociation.lean`, `research/lean/Research/Model/SoftLanding.lean`, `research/lean/Research/Model/Sequential.lean`, `research/lean/Research/Model/Horizon.lean`, `research/lean/Research/Model/Coupling.lean`, `research/lean/Research/Model/PoolProjection.lean`, `research/lean/Research/Model/Combined.lean`, `research/lean/Research/Model/RecruitedNetwork.lean`, `research/lean/Research/Model/RecruitedEvaluation.lean`, `research/lean/Research/Model/RecruitedProtection.lean`, `research/lean/Research/Model/Grounding.lean`
+**Quellen:** `research/lean/Research/Model/TwoAssociation.lean`, `research/lean/Research/Model/SoftLanding.lean`, `research/lean/Research/Model/Sequential.lean`, `research/lean/Research/Model/Horizon.lean`, `research/lean/Research/Model/Coupling.lean`, `research/lean/Research/Model/PoolProjection.lean`, `research/lean/Research/Model/Combined.lean`, `research/lean/Research/Model/RecruitedNetwork.lean`, `research/lean/Research/Model/RecruitedEvaluation.lean`, `research/lean/Research/Model/RecruitedProtection.lean`, `research/lean/Research/Model/Grounding.lean`, `research/lean/Research/Model/PairedMotor.lean`
 
 **KM-060 · DEF · Das Zwei-Assoziations-Modell (TAM)**
 
@@ -2646,6 +2647,78 @@ Jeder Eintrag nennt:
 *Lean:* `Research.Grounding.no_unrestricted_transfer` · *Geltung:* Alle Wirkungsgesetze sind zulässig, mindestens zwei Ergebnisse sind möglich. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G6 Generalisierung · *Hängt ab von:* — · *Status:* bewiesen
 
 *NERVA:* Verlangt unabhängige Tests der angenommenen Regel in neuen Verzeichnissen, Schriftarten und Tastenzuordnungen.
+
+**KM-380 · LAW · Identische Eingaben im geschlossenen Kreis**
+
+> Wenn die tatsächlich aufgenommenen Sensorfolgen bis zur Entscheidung gleich sind, stimmen vollständiger Zustand und bisherige Tastenfolge überein.
+
+*Lean:* `Research.PairedMotor.indistinguishable` · *Geltung:* Paarweise gleicher Start, einschließlich Zufallszustand, und dieselbe Übergangsfunktion. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G2 Gedächtnis, G3 Assoziation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Vergleicht die tatsächlich verfügbaren Sensorwerte vor einer Aktion einschließlich aller früheren Reaktionen.
+
+**KM-381 · IMP · Grenze der Wiederholung ohne unterscheidbare Erfahrung**
+
+> Verdeckt der Sensor alle Unterschiede an den in einem Arm erreichten Aktionspräfixen, bleiben die beiden Endzustände und Aktionsfolgen gleich.
+
+*Lean:* `Research.PairedMotor.repetition` · *Geltung:* Beliebig viele endliche Runden mit gleichem Start und anhaltender Kollision in jedem Fenster. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Begründet die Suche nach unterscheidbaren Wirkungen vor einer längeren identischen Darbietung.
+
+**KM-382 · LAW · Zusammensetzung selbst erzeugter Einzeltasten**
+
+> Die ausgegebene Folge stimmt genau dann mit dem Prüfwort überein, wenn jede nächste Taste nach den eigenen vorigen Entscheidungen stimmt.
+
+*Lean:* `Research.PairedMotor.sequence_iff` · *Geltung:* Ein physisches Ereignis je Fenster, Ruheschritte als eigene Ereignisse. · *Annahmen:* — · *Ziele:* G3 Assoziation, G7 Rekombination · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Verlangt eine fortgesetzte Eigenhandlung für den Nachweis der Ausführung einer Folge.
+
+**KM-383 · NEC · Kontext vor einer abweichenden Fortsetzung**
+
+> Bei gleicher aktueller Ansicht und richtig gewählten verschiedenen Fortsetzungen nach gleichem Präfix müssen sich der innere Zustand und mindestens eine frühere Eingabe unterscheiden.
+
+*Lean:* `Research.PairedMotor.branch_requires_context` · *Geltung:* Zwei erfolgreiche Folgen ab identischem Start, beliebig lange und auch unterschiedlich lange Restfolgen. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G2 Gedächtnis, G3 Assoziation, G7 Rekombination · *Hängt ab von:* KM-380, KM-382 · *Status:* bewiesen
+
+*NERVA:* Trennt frühe Kontextbindung von einer bloßen Reaktion auf die letzte Ansicht.
+
+**KM-384 · LAW · Erster unterscheidbarer Zeitpunkt aus zwei Aufzeichnungen**
+
+> Ein Sensorunterschied vor der Grenze existiert genau dann, wenn ein erster Unterschied bei noch gleichem innerem Zustand und gleicher Aktionshistorie auftritt.
+
+*Lean:* `Research.PairedMotor.contrast_iff` · *Geltung:* Synchron indizierte Modellfenster, entscheidbare Gleichheit der Eingaben und vollständige Kopplung am Start. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G2 Gedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Erlaubt ein passives Zählen anhand der beiden tatsächlichen Verläufe.
+
+**KM-385 · IMP · Treffergrenze bei widersprechenden Paarzielen**
+
+> Bei N Paaren mit unvereinbaren Erfolgskriterien und D Paaren mit sensorischem Unterschied bis zur Wahl gelingen höchstens N + D der 2N Einzelprüfungen.
+
+*Lean:* `Research.PairedMotor.paired_budget` · *Geltung:* Gekoppelte Startzustände und Horizonte je Paar, beliebig adaptive Steuerung und externe Bewertung von Zustand und Aktionsfolge. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G3 Assoziation, G4 Vorhersage, G6 Generalisierung · *Hängt ab von:* KM-384 · *Status:* bewiesen
+
+*NERVA:* Eine Überschreitung verlangt eine Prüfung auf zusätzliche Eingaben, abweichende Startzustände oder Fehler der Auswertung.
+
+**KM-386 · IMP · Unbeobachteter Porttausch**
+
+> Eine Vertauschung zweier zuvor unbetätigter Ports lässt den Zustand und die nächste Aktion unverändert.
+
+*Lean:* `Research.PairedMotor.hidden_swap` · *Geltung:* Die Ansicht hängt über die permutierte Wirkungsgeschichte von den Eingaben ab. Es gibt keine weiteren Hinweise auf die Belegung. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G3 Assoziation, G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Wirkung eines erstmals gedrückten Ports kann frühestens im Folgefenster zur Korrektur beitragen.
+
+**KM-387 · NEC · Abdeckung bei vollständiger Identifikation**
+
+> Um jede unbekannte Permutation von K Ports vollständig zu bestimmen, müssen vor der letzten Beobachtung mindestens K−1 verschiedene Ports erprobt sein.
+
+*Lean:* `Research.PairedMotor.coverage` · *Geltung:* Endlich viele Ports mit bijektiver Zuordnung, gleicher Anfangszustand und ausschließlich sichtbare Rückmeldung über die Wirkungsgeschichte. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G3 Assoziation, G6 Generalisierung · *Hängt ab von:* KM-386 · *Status:* bewiesen
+
+*NERVA:* Trennt die Vielfalt der eigenen Erfahrungen von der Zahl wiederholter Tastenimpulse.
+
+**KM-388 · SUF · Exakte Abdeckungsschwelle bei eindeutigen Einzelwirkungen**
+
+> Bei injektiv sichtbaren Wirkungen erlaubt eine feste Folge die Bestimmung jeder Portpermutation genau dann, wenn höchstens ein Port fehlt.
+
+*Lean:* `Research.PairedMotor.ideal_layout_iff` · *Geltung:* Feste Einzelproben mit sichtbarer Antwort je Port und freier externer Dekodierung. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G3 Assoziation, G6 Generalisierung · *Hängt ab von:* KM-363 · *Status:* bewiesen
+
+*NERVA:* Liefert eine ideale Positivkontrolle für die Informationsgrenze. Der neuronale Lernweg bleibt offen.
 
 ### 5.5 Forschungserkenntnisse
 
