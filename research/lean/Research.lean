@@ -85,6 +85,7 @@ import Research.Model.GuiScaling
 import Research.Model.GuiRouting
 import Research.Model.Discovery
 import Research.Model.FiniteLoop
+import Research.Model.Observation
 import Research.Model.FrozenPrograms
 import Research.Model.FrozenLab
 import Research.Model.FrozenCycles

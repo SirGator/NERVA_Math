@@ -11,7 +11,7 @@ AUDIT = HERE / "CheckDiscovery.lean"
 def main():
     subprocess.run(["lake", "build", "Research.Model.FrozenPrograms", "Research.Model.FrozenLab",
                     "Research.Model.FrozenCycles", "Research.Model.FrozenMotor",
-                    "Research.Model.FrozenCode"], cwd=REPO, check=True)
+                    "Research.Model.FrozenCode", "Research.Model.FrozenGraph"], cwd=REPO, check=True)
     subprocess.run(["lake", "env", "lean", AUDIT], cwd=REPO, check=True)
     # Test the mutations in memory only. Compile the exact unmodified
     # concatenation first to exclude path and import errors.
@@ -48,6 +48,17 @@ def main():
                     ("wrong patch", "item - first", "first - item"),
                     ("wrong gauge", "Int := (state - item)", "Int := (item - state)"),
                 ])
+
+    graph = (HERE / "CheckGraph.lean").read_text().split("import Research.Model.FrozenGraph\n", 1)[1]
+    loop = "import Research.Model.FiniteLoop\n"
+    definitions = (MODEL / "FrozenGraph.lean").read_text().split(loop, 1)[1]
+    check_cases(loop, definitions, graph, [
+        ("graph reference", "", ""),
+        ("broken clause", "(m, p.2) ∈ b", "(p.2, m) ∈ b"),
+        ("wrong extension", "(clause0 e s)", "(clause0 e e)"),
+        ("wrong projection", "(p.2, p.1) ∈ a", "(p.1, p.2) ∈ a"),
+        ("excess builds", "∩ (task2_0 e l r)", "∪ (task2_0 e l r)"),
+    ])
 
 
 def verify(definitions, audit, cases):
