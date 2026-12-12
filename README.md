@@ -213,3 +213,18 @@ Lean erhält die exportierten Definitionen. Die Entstehung der Gewichte,
 die Übergabe von Python an Lean und der Gerätesimulator werden durch
 Wiederholung und Vergleich in NERVA_Modell getestet. Das Lernverfahren
 erhält keine Rückmeldung aus der Prüfung.
+
+## Vom Lerner geschriebenes Python
+
+[CheckCoding](research/validation/CheckCoding.lean) prüft den
+[Export der fünf gelernten Programme und der Reparatur](research/lean/Research/Model/FrozenCode.lean).
+Die Referenz sammelt alle nichtleeren Fenster einer Zahlenliste.
+Der Beweis zeigt für beliebige ganze Zahlen, dass die berechneten
+Extremwerte in diesen Fenstern vorkommen und alle anderen Werte
+begrenzen. Bei der reparierten Funktion wird zuvor der erste Messwert
+von allen Messwerten abgezogen. Leere Listen haben ein eigenes Ergebnis.
+
+Der [Versuch in NERVA_Modell](https://github.com/SirGator/NERVA_Modell/tree/main/research/discovery/coding)
+prüft den ausführbaren Python-Code zusätzlich in einem neuen Prozess.
+[CheckMotor](research/validation/CheckMotor.lean) beschreibt die
+Voraussetzungen für die Auswahl der Tests über den ersten Motorimpuls.

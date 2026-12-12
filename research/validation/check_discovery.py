@@ -10,7 +10,8 @@ AUDIT = HERE / "CheckDiscovery.lean"
 
 def main():
     subprocess.run(["lake", "build", "Research.Model.FrozenPrograms", "Research.Model.FrozenLab",
-                    "Research.Model.FrozenCycles", "Research.Model.FrozenMotor"], cwd=REPO, check=True)
+                    "Research.Model.FrozenCycles", "Research.Model.FrozenMotor",
+                    "Research.Model.FrozenCode"], cwd=REPO, check=True)
     subprocess.run(["lake", "env", "lean", AUDIT], cwd=REPO, check=True)
     # Test the mutations in memory only. Compile the exact unmodified
     # concatenation first to exclude path and import errors.
@@ -36,11 +37,26 @@ def main():
         ("probe result", "def observed : Nat := 2", "def observed : Nat := 3"),
     ])
 
+    coding = HERE / "CheckCoding.lean"
+    source = coding.read_text().split("import Research.Model.FrozenCode\n", 1)[1]
+    check_cases("import Research.Model.Discovery\n", (MODEL / "FrozenCode.lean").read_text(),
+                source, [
+                    ("coding reference", "", ""),
+                    ("wrong suffix", "if 0 < state then state else 0",
+                     "if 0 < state then 0 else state"),
+                    ("wrong spread", "pure (a - b)", "pure (a + b)"),
+                    ("wrong patch", "item - first", "first - item"),
+                ])
+
 
 def verify(definitions, audit, cases):
     ring = "import Mathlib.Tactic.Ring\n"
     suite = audit.read_text().split(ring, 1)[1]
-    source = ring + definitions + suite
+    check_cases(ring, definitions, suite, cases)
+
+
+def check_cases(imports, definitions, suite, cases):
+    source = imports + definitions + suite
     for name, old, new in cases:
         if old and definitions.count(old) != 1:
             raise ValueError(f"mutation target changed: {name}")
