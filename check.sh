@@ -34,6 +34,7 @@ lake env lean research/validation/CheckGrounding.lean
 lake env lean -DwarningAsError=true research/validation/CheckFileDisclosure.lean
 lake env lean -DwarningAsError=true research/validation/CheckDelayedReadout.lean
 lake env lean -DwarningAsError=true research/validation/CheckMotorMass.lean
+lake env lean -DwarningAsError=true research/validation/CheckVisualAffinity.lean
 lake env lean research/validation/CheckPairedMotor.lean
 lake env lean research/validation/CheckEchoMargin.lean
 lake env lean -DwarningAsError=true research/validation/CheckEchoRetention.lean
