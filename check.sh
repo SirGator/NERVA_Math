@@ -38,6 +38,7 @@ lake env lean research/validation/CheckPairedMotor.lean
 lake env lean research/validation/CheckEchoMargin.lean
 lake env lean -DwarningAsError=true research/validation/CheckEchoRetention.lean
 lake env lean -DwarningAsError=true research/validation/CheckMotorChain.lean
+lake env lean -DwarningAsError=true research/validation/CheckContextScale.lean
 lake env lean -DwarningAsError=true research/validation/CheckPromptedSequence.lean
 lake env lean research/validation/CheckDelayedObservation.lean
 lake env lean research/validation/CheckLab.lean
