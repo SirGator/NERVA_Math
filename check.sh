@@ -62,6 +62,7 @@ lake env lean -DwarningAsError=true research/validation/CheckTerminalPooling.lea
 lake env lean -DwarningAsError=true research/validation/CheckTerminalPreview.lean
 lake env lean -DwarningAsError=true research/validation/CheckTerminalCoverage.lean
 lake env lean -DwarningAsError=true research/validation/CheckTerminalCoincidence.lean
+lake env lean -DwarningAsError=true research/validation/CheckTerminalCopyBudget.lean
 lake env lean -DwarningAsError=true research/validation/CheckGrowthChoice.lean
 lake env lean -DwarningAsError=true research/validation/CheckSensoryCorrection.lean
 lake env lean research/validation/CheckPairedMotor.lean
