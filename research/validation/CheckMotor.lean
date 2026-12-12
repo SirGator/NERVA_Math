@@ -120,4 +120,30 @@ theorem propagation (edge : Nat → State → Input → State → Prop)
         exact ⟨step n s x, ⟨s, hs, x, (agreement n (by omega) s hs x _).mpr rfl⟩,
           extend ys s run x⟩
 
+-- Two of the eight operators select one of their arguments. The claim is
+-- independent of the other four operations and of the sensory encoding.
+theorem distinct_bound (sense : Nat → Nat) (a b c d e f : Nat)
+    (outputs : Finset Nat)
+    (possible : ∀ v ∈ outputs, v = sense a ∨ v = sense b ∨ v = sense c ∨ v = sense d ∨
+       v = sense e ∨ v = sense f ∨ v = sense (max a b) ∨ v = sense (min a b)) :
+    outputs.card ≤ 6 := by
+  let values := [sense a, sense b, sense c, sense d, sense e, sense f]
+  have sub : outputs ⊆ values.toFinset := by
+    intro v hv
+    have h := possible v hv
+    simp only [List.mem_toFinset, values, List.mem_cons, List.not_mem_nil, or_false]
+    rw [Nat.max_def, Nat.min_def] at h
+    split at h <;> tauto
+  exact (Finset.card_le_card sub).trans (List.toFinset_card_le values)
+
+theorem common_delay (cap k i : Nat) (hc : 6 ≤ cap) (hk : k ≤ 6) :
+    latency cap k i = latency 6 k i + 6 * (cap - 6) := by
+  unfold latency
+  omega
+
+theorem same_order (cap a b i j : Nat) (hc : 6 ≤ cap) (ha : a ≤ 6) (hb : b ≤ 6) :
+    latency cap a i ≤ latency cap b j ↔ latency 6 a i ≤ latency 6 b j := by
+  rw [common_delay _ _ _ hc ha, common_delay _ _ _ hc hb]
+  omega
+
 end Research.Motor
