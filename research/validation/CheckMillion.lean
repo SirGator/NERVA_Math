@@ -1,3 +1,4 @@
+import Research.Model.GuiNavigation
 import Research.Model.GuiScaling
 import Research.Model.GuiRouting
 
@@ -62,3 +63,48 @@ example : slots 256 7 = 36 ∧ 256 - 7 * slots 256 7 = 4 := by decide
 example : slots 256 2 = 128 := by decide
 
 end Research.GuiRouting.Readout
+
+namespace Research.GuiNavigation
+
+-- An inclusive 50,000 µs window has a span of 49,999 µs. A fixed
+-- conduction delay translates both endpoints without changing the span.
+theorem motor_ceiling (n : Nat) (t : Nat → Nat)
+    (refractory : ∀ i, i+1 < n → t i + 10000 ≤ t (i+1))
+    (span : ∀ i, i < n → t i < t 0 + 50000) : n ≤ 5 := by
+  by_contra h
+  have := span 5 (by omega)
+  have h0 := refractory 0 (by omega)
+  have h1 := refractory 1 (by omega)
+  have h2 := refractory 2 (by omega)
+  have h3 := refractory 3 (by omega)
+  have h4 := refractory 4 (by omega)
+  norm_num at h0 h1 h2 h3 h4
+  omega
+
+theorem two_at_ceiling (s : Action → Nat) (bound : ∀ k, s k ≤ 5)
+    (a b : Action) (different : a ≠ b) (ha : s a = 5) (hb : s b = 5) :
+    decode s 3 1 = none := by
+  cases h : decode s 3 1 with
+  | none => rfl
+  | some k =>
+    have wins := ((desktop_iff s k).mp h).2
+    have := bound k
+    by_cases same : a = k
+    · have h' := wins b (by subst k; exact Ne.symm different)
+      omega
+    · have h' := wins a same
+      omega
+
+-- Symmetric attenuation alone cannot separate perfectly equal counts.
+theorem uniform (f : Nat → Nat) (n : Nat) :
+    decode (fun _ => f n) 3 1 = none := by
+  cases h : decode (fun _ => f n) 3 1 with
+  | none => rfl
+  | some k =>
+    have wins := ((desktop_iff _ _).mp h).2
+    by_cases same : k = .left
+    · subst k
+      exact False.elim (Nat.lt_irrefl _ (wins .right (by decide)))
+    · exact False.elim (Nat.lt_irrefl _ (wins .left (Ne.symm same)))
+
+end Research.GuiNavigation
