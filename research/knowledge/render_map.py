@@ -36,6 +36,19 @@ GOALS = {
     "G5": "G5 kontinuierliches Lernen",
     "G6": "G6 Generalisierung",
     "G7": "G7 Rekombination",
+    "G8": "G8 Selektives Arbeitsgedächtnis",
+    "G9": "G9 Lernstabilität bei korrigierbarem Wissen",
+    "G10": "G10 Hierarchische Repräsentationen",
+    "G11": "G11 Abstraktion und Konzeptbildung",
+    "G12": "G12 Kausaler Wissenserwerb",
+    "G13": "G13 Selektive Aufmerksamkeit",
+    "G14": "G14 Intrinsische Exploration",
+    "G15": "G15 Zielbildung",
+    "G16": "G16 Mehrstufige Handlungsplanung",
+    "G17": "G17 Logische Rekombination",
+    "G18": "G18 Selbstständige Fehlerkorrektur",
+    "G19": "G19 Erkennen eigener Wissenslücken",
+    "G20": "G20 Funktionale Selbstorganisation",
 }
 
 ASSUMPTIONS = {

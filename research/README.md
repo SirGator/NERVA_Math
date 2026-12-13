@@ -13,10 +13,21 @@ maschinell nachprüfbar.
 
 > **Maßgebliche Dokumente**
 > * [`SPEC.md`](SPEC.md) — verbindliche Anforderungen und Rahmenbedingungen
-> * [`GOALS.md`](GOALS.md) — der Katalog der funktionalen Sollzustände G0–G7
+> * [`GOALS.md`](GOALS.md) — der Katalog der funktionalen Sollzustände G0–G20
 > * [`KNOWLEDGE_MAP.md`](KNOWLEDGE_MAP.md) — die mathematische Wissenskarte
 > * [`STATUS.md`](STATUS.md) — der aktuelle Forschungsstand
 > * [`ROADMAP.md`](ROADMAP.md) — priorisierte Aufgaben und Meilensteine
+
+## Gemeinsamer Erwerb und Erhalt
+
+[LR-0061](investigations/LR-0061.md) zeigt, wann sich endlich viele
+Zustandstests im selben System dauerhaft verbinden lassen. Im
+Zwei-Assoziations-Modell gelingt G5 genau bei Schwelle null. Dann
+scheitert die in G9 verlangte Korrektur. Ein Paar getrennt adressierter
+Kontakte mit vorübergehendem Schutz erfüllt beide Anforderungen.
+[LR-0007](investigations/LR-0007.md) untersucht die Trennung nach
+beliebigen Fortsetzungen. Die gemeinsame Realisierung von G0–G20
+im nativen Netz bleibt offen.
 
 ## Die mathematische Wissenskarte
 
@@ -82,7 +93,7 @@ nicht an eine konkrete Implementierung gebunden.
 | | Bibliotheksverifikation (`../NERVA/`) | Forschungsbereich (`research/`) |
 |---|---|---|
 | Fragestellung | Ist die implementierte Regel richtig? | Welche Fähigkeiten sind möglich und notwendig? |
-| Gegenstand | feste Regeln (STDP, Homöostase, Wettbewerb) | Sollzustände G0–G7, mechanismusunabhängig |
+| Gegenstand | feste Regeln (STDP, Homöostase, Wettbewerb) | Sollzustände G0–G20, mechanismusunabhängig |
 | Ergebnis | Sätze über die konkrete Regel | Notwendigkeits-, Unmöglichkeits- und Erreichbarkeitsaussagen |
 | Unabhängigkeit | — | eigene Bibliothek `Research`, eigene Quelldateien |
 
@@ -172,6 +183,10 @@ der Bericht. Alle in den Berichten genannten Namen lassen sich mit
 | Modul | Inhalt | Zustand |
 |---|---|---|
 | `Research.Framework` | der mechanismusunabhängige Rahmen: `System`, `run`, `System.Reachable`, `System.LocalRule` | abgeschlossen |
+| `Research.GoalsStrong` | G1 ab dem Start oder nach Training, stabiles G6 | geprüft |
+| `Research.Cognitive.*` | Prüfprotokolle G8–G20 und Modellfälle | teilweise realisiert |
+| `Research.Scaling.*` | Kapazitäts-, Reichweiten- und Ausdrucksgrenzen | geprüft |
+| `Research.Integration.*` | Gemeinsamer Erwerb, Regelvergleich und Abhängigkeitskarte | Kriterien geprüft |
 | `Research.Goals` | die Sollzustände G0–G7 und die Meilenstein-Prädikate | abgeschlossen |
 | `Research.Dependencies` | bewiesene Abhängigkeiten zwischen den Sollzuständen | abgeschlossen |
 | `Research.Necessary` | notwendige Bedingungen und Unmöglichkeitsaussagen | abgeschlossen |

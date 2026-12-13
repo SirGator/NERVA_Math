@@ -26,7 +26,7 @@ Diese Karte trennt deshalb streng:
 
 | Frage | Beantwortet durch |
 |---|---|
-| **Was wissen wir?** | §5 — alle 334 katalogisierten Aussagen mit Geltungsbereich |
+| **Was wissen wir?** | §5 — alle 998 katalogisierten Aussagen mit Geltungsbereich |
 | **Woher wissen wir es?** | §5 (*Lean:*-Feld) — jeder Eintrag nennt den bewiesenen Satz |
 | **Unter welchen Bedingungen gilt es?** | §5 (*Geltung:*- und *Annahmen:*-Feld) |
 | **Was folgt daraus?** | §6 — die Abhängigkeitsketten von Definition zu Mechanismus |
@@ -55,13 +55,13 @@ eine eigene Frage und stützt sich auf die darunterliegende.
 | # | Ebene | Frage | Lean | Einträge |
 |---|---|---|---|---|
 | 1 | **Mathematische Grundlagen** | Was ist ein System, ein Zustand, ein Übergang, eine lokale Regel? | `Research.Framework` | 9 |
-| 2 | **Funktionale Sollzustände** | Was bedeutet Gedächtnis, Lernen, Vorhersage, Generalisierung? | `Research.Goals` | 18 |
-| 3 | **Allgemeine Systemgesetze** | Welche Eigenschaften folgen unabhängig von einer konkreten Implementierung? | `Research.Necessary`, `Research.Dependencies`, `Research.Counterexamples` | 23 |
-| 4 | **Mathematische Systemmodelle** | Wie verhalten sich konkrete Kombinationen von Regeln? | `Research.Model.*` | 258 |
+| 2 | **Funktionale Sollzustände** | Was bedeutet Gedächtnis, Lernen, Vorhersage, Generalisierung? | `Research.Goals`, `Research.GoalsStrong`, `Research.Cognitive.*` | 37 |
+| 3 | **Allgemeine Systemgesetze** | Welche Eigenschaften folgen unabhängig von einer konkreten Implementierung? | `Research.Necessary`, `Research.Dependencies`, `Research.Counterexamples`, `Research.Scaling.*`, `Research.Integration.*` | 59 |
+| 4 | **Mathematische Systemmodelle** | Wie verhalten sich konkrete Kombinationen von Regeln? | `Research.Model.*`, `Research.Cognitive.*`, `Research.Integration.*` | 867 |
 | 5 | **Forschungserkenntnisse** | Was ist möglich, was ist unmöglich, was ist notwendig? | — (dokumentarisch) | 11 |
 | 6 | **Neue Mechanismen** | Was müssen wir entwickeln, damit das System seine Ziele erreicht? | — (dokumentarisch) | 15 |
 
-**Summe: 334 Einträge.**
+**Summe: 998 Einträge.**
 
 Die Ebenen 5 und 6 haben bewusst kein eigenes Lean-Modul: sie sind Verdichtungen
 der Ebenen 1–4 zu benannten, referenzierbaren Aussagen. Ebene 5 verdichtet zu
@@ -83,17 +83,17 @@ und umgekehrt das, was eine neue Implementation erfüllen *muss*.
 Die Zahlen des Forschungsbereichs dürfen nicht miteinander verwechselt werden:
 
 ```text
- 608  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
+ 1363  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
       ├── 123  in der Bibliotheksverifikation (NERVA/)
-      └── 485  im Forschungsbereich (research/lean/)
-              ├── 278  in der Wissenskarte zitierte Lean-Sätze
-              └── 207  Hilfssätze (LEM)
- 334  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
+      └── 1240  im Forschungsbereich (research/lean/)
+              ├── 923  in der Wissenskarte zitierte Lean-Sätze
+              └── 317  Hilfssätze (LEM)
+ 998  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
   11  Forschungserkenntnisse (F-1 … F-11)
   11  Mechanismen (M-1 … M-11)
 ```
 
-Die 207 Hilfssätze werden nicht einzeln im Katalog geführt. Die Prüfung
+Die 317 Hilfssätze werden nicht einzeln im Katalog geführt. Die Prüfung
 `check_catalog.py` zählt Deklarationen mit `theorem` oder `lemma` in den
 Lean-Quellen und gleicht sie mit dem Katalog ab.
 
@@ -161,13 +161,69 @@ Lean-Quellen und gleicht sie mit dem Katalog ab.
 | `Research.Model.FrozenGraph` | 0 | 0 | 0 |
 | `Research.Model.Grounding` | 12 | 7 | 5 |
 | `Research.Model.PairedMotor` | 12 | 9 | 3 |
+| `Research.Model.FastMemory` | 21 | 13 | 8 |
+| `Research.Model.SequenceMemory` | 15 | 10 | 5 |
+| `Research.Model.PassageMemory` | 14 | 7 | 7 |
+| `Research.Model.PlasticMemory` | 10 | 7 | 3 |
+| `Research.Model.DocumentMemory` | 16 | 10 | 6 |
+| `Research.Model.ContextMemory` | 14 | 9 | 5 |
+| `Research.Model.EditMemory` | 24 | 17 | 7 |
+| `Research.Model.WorkingMemory` | 14 | 10 | 4 |
+| `Research.Model.VisualReader` | 24 | 15 | 9 |
+| `Research.Model.BindingReader` | 27 | 23 | 4 |
+| `Research.Model.AnswerMemory` | 12 | 9 | 3 |
+| `Research.Model.CapabilityLab` | 10 | 8 | 2 |
+| `Research.Model.Corroboration` | 25 | 20 | 5 |
+| `Research.Model.Allocation` | 20 | 20 | 0 |
+| `Research.Model.Clarification` | 25 | 25 | 0 |
+| `Research.Model.RoleMemory` | 25 | 25 | 0 |
+| `Research.Model.RoleFeedback` | 25 | 25 | 0 |
+| `Research.Model.PathUpdate` | 10 | 10 | 0 |
+| `Research.Model.SegmentMemory` | 25 | 25 | 0 |
+| `Research.Model.TreeAssembly` | 10 | 10 | 0 |
+| `Research.Model.CategoryMemory` | 30 | 30 | 0 |
+| `Research.Model.ResponseMemory` | 30 | 30 | 0 |
+| `Research.Model.EventMemory` | 30 | 30 | 0 |
+| `Research.Model.RevisionMemory` | 36 | 36 | 0 |
+| `Research.Model.SupportMemory` | 33 | 32 | 1 |
+| `Research.Cognitive.ContextContact` | 13 | 3 | 10 |
+| `Research.Cognitive.ContextSupport` | 10 | 1 | 9 |
+| `Research.Cognitive.RelativeBinding` | 6 | 4 | 2 |
+| `Research.Cognitive.SpacingCollision` | 4 | 1 | 3 |
+| `Research.Integration.LearnedBinding` | 2 | 1 | 1 |
+| `Research.Integration.TemporalBinding` | 8 | 0 | 8 |
+| `Research.Model.QuantityMemory` | 33 | 32 | 1 |
+| `Research.Model.Regionalization` | 24 | 24 | 0 |
+| `Research.Model.RegionalRecall` | 31 | 31 | 0 |
+| `Research.Model.ContinualReader` | 30 | 30 | 0 |
 | `Research.Model.Observation` | 9 | 0 | 9 |
 | `Research.Model.FrozenPrograms` | 0 | 0 | 0 |
 | `Research.Model.GuiNavigation` | 6 | 0 | 6 |
 | `Research.Model.GuiRouting` | 7 | 0 | 7 |
 | `Research.Model.GuiScaling` | 9 | 0 | 9 |
 | `Research.NERVALink` | 8 | 3 | 5 |
-| **Summe** | **485** | **278** | **207** |
+| `Research.Cognitive.Abstraction` | 1 | 1 | 0 |
+| `Research.Cognitive.Attention` | 1 | 1 | 0 |
+| `Research.Cognitive.Causality` | 3 | 2 | 1 |
+| `Research.Cognitive.Composition` | 0 | 0 | 0 |
+| `Research.Cognitive.Curiosity` | 3 | 3 | 0 |
+| `Research.Cognitive.GoalFormation` | 1 | 1 | 0 |
+| `Research.Cognitive.Metacognition` | 2 | 2 | 0 |
+| `Research.Cognitive.Metaplasticity` | 2 | 2 | 0 |
+| `Research.Cognitive.Planning` | 1 | 1 | 0 |
+| `Research.Cognitive.PlasticPair` | 3 | 3 | 0 |
+| `Research.Cognitive.WorkingMemory` | 3 | 3 | 0 |
+| `Research.GoalsStrong` | 5 | 4 | 1 |
+| `Research.Integration.CognitiveDependencies` | 10 | 10 | 0 |
+| `Research.Integration.Counterexamples` | 7 | 7 | 0 |
+| `Research.Integration.JointReachability` | 4 | 2 | 2 |
+| `Research.Integration.MechanismNecessity` | 2 | 2 | 0 |
+| `Research.Integration.RuleInteraction` | 8 | 7 | 1 |
+| `Research.Scaling.Capacity` | 2 | 2 | 0 |
+| `Research.Scaling.Connectivity` | 3 | 1 | 2 |
+| `Research.Scaling.DevelopmentTime` | 5 | 5 | 0 |
+| `Research.Scaling.Expressivity` | 3 | 3 | 0 |
+| **Summe** | **1240** | **923** | **317** |
 
 ---
 
@@ -186,7 +242,7 @@ Frage, *was für eine Art von Aussage* das ist — nicht, in welcher Datei sie s
 | **IMP** | Unmöglichkeitsnachweis | Was kann *nicht* gelten? | Ist der Widerlegungsgegenstand präzise benannt? | `KM-078` TAM speichert A nicht dauerhaft |
 | **HYP** | Offene Hypothese | Was vermutet, aber unbewiesen ist? | Ist die Widerlegungsschwelle angebbar? | `KM-131` Kanalzuordnung kann emergieren |
 | **MEC** | Mechanismus | Welche konkrete lokale Regel erfüllt eine notwendige Bedingung? | Ist die notwendige Bedingung referenziert? | `KM-121` Spurenerhaltung |
-| **LEM** | Hilfssatz | Welcher Zwischenschritt trägt eine Aussage? | Wird er je einzeln geführt? **Nein** — je Modul gezählt. | 207 Stück |
+| **LEM** | Hilfssatz | Welcher Zwischenschritt trägt eine Aussage? | Wird er je einzeln geführt? **Nein** — je Modul gezählt. | 317 Stück |
 
 ### Die Nichtentartung der Kategorien
 
@@ -208,7 +264,7 @@ Damit die Karte keine neuen trivialen Aussagen aufnimmt, gilt je Kategorie:
 
 ## 5 Die Einträge Ebene für Ebene
 
-Die folgenden Abschnitte listen alle 334 Einträge. Die Reihenfolge innerhalb einer
+Die folgenden Abschnitte listen alle 998 Einträge. Die Reihenfolge innerhalb einer
 Ebene ist thematisch, nicht alphabetisch; die Ebene selbst ist die
 Gliederung, weil sie den Erkenntnisstand von unten nach oben abbildet.
 
@@ -308,17 +364,17 @@ Jeder Eintrag nennt:
 
 *Was bedeutet Gedächtnis, Lernen, Vorhersage, Generalisierung?*
 
-**Lean-Module:** `Research.Goals`
+**Lean-Module:** `Research.Goals`, `Research.GoalsStrong`, `Research.Cognitive.*`, `Research.Integration.JointReachability`
 
-**Quellen:** `research/lean/Research/Goals.lean`
+**Quellen:** `research/lean/Research/Goals.lean`, `research/lean/Research/GoalsStrong.lean`, `research/lean/Research/Cognitive/`
 
 **KM-010 · DEF · G0 — Stabilität**
 
-> Die Ausgabe des Systems ist über alle erreichbaren Zustände beschäftigt.
+> Ausgaben, Antworten und Gedächtniswerte bleiben in allen erreichbaren Zuständen betragsmäßig beschränkt.
 
 *Lean:* `Research.G0` · *Geltung:* Jedes `Research.System`; die Schranke `B` ist ein Parameter. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* KM-004 · *Status:* bewiesen
 
-*NERVA:* Ohne beschäftigte Dynamik ist das Netz nicht dauerhaft einsatzbereit.
+*NERVA:* Beschränktheit erlaubt auch ein vollständig inaktives System.
 
 **KM-011 · DEF · G1 — Repräsentation**
 
@@ -326,11 +382,11 @@ Jeder Eintrag nennt:
 
 *Lean:* `Research.G1` · *Geltung:* Jedes `Research.System`. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* KM-004 · *Status:* bewiesen
 
-*NERVA:* Voraussetzung für jede inhaltliche Fähigkeit.
+*NERVA:* Die geprüften Implikationen sind in KM-598 festgehalten.
 
 **KM-012 · DEF · G2 — Gedächtnis**
 
-> Der Gedächtnisinhalt des Kanals `k` ändert sich erfahrungsabhängig um mindestens `d` *und* die Änderung überdauert eine Fortsetzung (`persists`).
+> Der Gedächtnisinhalt des Kanals `k` ändert sich erfahrungsabhängig um mindestens `d`. Dieser Betragsabstand überdauert jede Fortsetzung (`persists`).
 
 *Lean:* `Research.G2` · *Geltung:* Jedes `Research.System`. · *Annahmen:* — · *Ziele:* G2 Gedächtnis · *Hängt ab von:* KM-004 · *Status:* bewiesen
 
@@ -338,7 +394,7 @@ Jeder Eintrag nennt:
 
 **KM-013 · DEF · G3 — Assoziation**
 
-> Zwei Reizumgebungen werden selektiv verknüpft: jede belastet genau einen Gedächtniskanal, und die Antwort auf einen Reiz enthält den Inhalt des passenden Kanals.
+> Nach zwei verschiedenen Erfahrungen unterscheiden sich jeweils die Antworten auf zwei Proben. Zwei verschiedene Kanäle weichen jeweils nach der zugehörigen Erfahrung vom Anfangswert ab.
 
 *Lean:* `Research.G3` · *Geltung:* Jedes `Research.System`. · *Annahmen:* — · *Ziele:* G3 Assoziation · *Hängt ab von:* KM-004 · *Status:* bewiesen
 
@@ -348,13 +404,13 @@ Jeder Eintrag nennt:
 
 > Die Antwort des Systems auf den *nächsten* Reiz weicht höchstens um `err` von der tatsächlichen Fortsetzung ab.
 
-*Lean:* `Research.G4` · *Geltung:* Jedes `Research.System`; setzt beschäftigte Reizmessung voraus. · *Annahmen:* A4 endliche Meßbarkeit · *Ziele:* G4 Vorhersage · *Hängt ab von:* KM-004 · *Status:* bewiesen
+*Lean:* `Research.G4` · *Geltung:* Eine nichtleere Folge, vorgegebene Fehlergrenze und positive Trennmarge. · *Annahmen:* A4 endliche Meßbarkeit · *Ziele:* G4 Vorhersage · *Hängt ab von:* KM-004 · *Status:* bewiesen
 
 *NERVA:* Die nötige Grundlage für antizipierendes Verhalten.
 
 **KM-015 · DEF · G5 — Kontinuierliches Lernen**
 
-> Neue Information wird erworben, ohne bestehende Information zu verlieren.
+> Zwei verschiedene Kanäle sind nach beiden Erfahrungen verändert. Der erste behält bei allen Fortsetzungen einen Mindestabstand zum Startwert.
 
 *Lean:* `Research.G5` · *Geltung:* Jedes `Research.System`. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen · *Hängt ab von:* KM-004 · *Status:* bewiesen
 
@@ -456,11 +512,163 @@ Jeder Eintrag nennt:
 
 *NERVA:* **Wichtig:** A5 trägt die *Unabhängigkeit der Lernprozesse* nicht (KM-082). Die inhaltliche Forderung ist `ChannelIndependence`.
 
+**KM-527 · DEF · G8 · Selektives Arbeitsgedächtnis**
+
+> Schreiben, Leeren, Halten und Abruf an k unabhängig beschreibbaren Plätzen.
+
+*Lean:* `Research.G8` · *Geltung:* k ≥ 1, feste Kanäle und Reizarten, leerer Start, Codes −1, 0 und +1. · *Annahmen:* — · *Ziele:* G8 Selektives Arbeitsgedächtnis · *Hängt ab von:* KM-001 · *Status:* bewiesen
+
+*NERVA:* Prüft die Kontrolle des Abrufs und die Unversehrtheit der anderen Plätze.
+
+**KM-528 · DEF · G9 · Lernstabilität bei korrigierbarem Wissen**
+
+> Ein alter Eintrag bleibt erhalten, ein zweiter ist nach jeder Protokollgeschichte in beide Richtungen revidierbar.
+
+*Lean:* `Research.G9` · *Geltung:* Zwei Kanäle, positive Marge, je n gleichgerichtete Reize und beliebige Haltezeit. · *Annahmen:* — · *Ziele:* G9 Lernstabilität bei korrigierbarem Wissen · *Hängt ab von:* KM-001 · *Status:* bewiesen
+
+*NERVA:* Die Korrekturrichtung wird an der Wirkung der Evidenz geprüft.
+
+**KM-529 · DEF · G10 · Hierarchische Repräsentationen**
+
+> Ein Grobcode trennt zwei Klassen invariant, ein Feincode trennt ihre Varianten.
+
+*Lean:* `Research.G10` · *Geltung:* Zwei binäre Merkmale, getrennte Abfragen, positiver Mindestabstand. · *Annahmen:* — · *Ziele:* G10 Hierarchische Repräsentationen · *Hängt ab von:* KM-001 · *Status:* bewiesen
+
+*NERVA:* Vermeidet den Verlust aller Details bei der Klassenbildung.
+
+**KM-530 · DEF · G11 · Abstraktion und Konzeptbildung**
+
+> Die zuerst fehlende Hierarchie entsteht nach Training und erhält beide Merkmale auch an der ausgelassenen Kombination.
+
+*Lean:* `Research.G11` · *Geltung:* Drei Ecken des Quadrats im Training, vierte Ecke in beiden Abfragen ungesehen. · *Annahmen:* — · *Ziele:* G11 Abstraktion und Konzeptbildung · *Hängt ab von:* KM-001 · *Status:* bewiesen
+
+*NERVA:* Verbindet Erwerb, Übertragung und Erhalt.
+
+**KM-531 · DEF · G12 · Kausaler Wissenserwerb**
+
+> Eine feste Eingriffsfolge trennt direkte Wirkung und gemeinsame Ursache für beide verborgenen Ausgangswerte.
+
+*Lean:* `Research.G12` · *Geltung:* Binäres Modell mit konstantem C je Versuch und positiver Entscheidungsmarge. · *Annahmen:* — · *Ziele:* G12 Kausaler Wissenserwerb · *Hängt ab von:* KM-001 · *Status:* bewiesen
+
+*NERVA:* Isoliert den Informationsgewinn einer Intervention.
+
+**KM-532 · DEF · G13 · Selektive Aufmerksamkeit**
+
+> Der Kontext wählt eine von zwei Komponenten unabhängig vom jeweiligen Ablenker.
+
+*Lean:* `Research.G13` · *Geltung:* Alle vier Eingabepaare und beide Kontextreize am selben Ausgangszustand. · *Annahmen:* — · *Ziele:* G13 Selektive Aufmerksamkeit · *Hängt ab von:* KM-001 · *Status:* bewiesen
+
+*NERVA:* Prüft einen wirksamen Wechsel des Lesers.
+
+**KM-533 · DEF · G14 · Intrinsische Exploration**
+
+> Ein lokal lernbarer Bereich erhält Vorrang vor Bekanntem und konstant hoher Abweichung. Nach Beherrschung sinkt sein Antrieb.
+
+*Lean:* `Research.G14` · *Geltung:* Vergleich lokaler Fensterwerte für drei Quellen nach beliebiger Vorgeschichte. · *Annahmen:* — · *Ziele:* G14 Intrinsische Exploration · *Hängt ab von:* KM-001 · *Status:* bewiesen
+
+*NERVA:* Die Rangfolge ist ein Test für internen Antrieb, die Motorentscheidung bleibt offen.
+
+**KM-534 · DEF · G15 · Zielbildung**
+
+> Nach zwei unterschiedlichen Erfahrungen entstehen aus Gleichstand gegensätzliche stabile Präferenzen.
+
+*Lean:* `Research.G15` · *Geltung:* Beide Optionen fehlen in den Episoden, beliebig viele neutrale Warteschritte. · *Annahmen:* — · *Ziele:* G15 Zielbildung · *Hängt ab von:* KM-001 · *Status:* bewiesen
+
+*NERVA:* Prüft einen intern ablesbaren Zielunterschied.
+
+**KM-535 · DEF · G16 · Mehrstufige Handlungsplanung**
+
+> Zwei Aktionen sind vorab ablesbar und werden in der geforderten Reihenfolge ausgeführt.
+
+*Lean:* `Research.G16` · *Geltung:* Zwei gegensätzliche Routen mit gleichen Auslösern und beliebiger Wartezeit. · *Annahmen:* — · *Ziele:* G16 Mehrstufige Handlungsplanung · *Hängt ab von:* KM-001 · *Status:* bewiesen
+
+*NERVA:* Prüft die minimale zeitliche Bindung eines Plans.
+
+**KM-536 · DEF · G17 · Logische Rekombination**
+
+> Zwei erworbene Beiträge werden bei allen vier ungesehenen Abfragen gemäß XOR kombiniert.
+
+*Lean:* `Research.G17` · *Geltung:* Positive Marge um null, beide Teile im Training, mindestens eine Antwort anfangs null. · *Annahmen:* — · *Ziele:* G17 Logische Rekombination · *Hängt ab von:* KM-001 · *Status:* bewiesen
+
+*NERVA:* Trennt exakte Addition von einer nichtadditiven Verknüpfung.
+
+**KM-537 · DEF · G18 · Selbstständige Fehlerkorrektur**
+
+> Nach Beobachtung einer Wirkung liegt der Fehler innerhalb der Toleranz. Eine richtige Prognose bleibt richtig.
+
+*Lean:* `Research.G18` · *Geltung:* Zwei verschiedene Reize und eine positive Lücke zur Fehlerschwelle. · *Annahmen:* — · *Ziele:* G18 Selbstständige Fehlerkorrektur · *Hängt ab von:* KM-001 · *Status:* bewiesen
+
+*NERVA:* Prüft die Selektivität der Korrektur.
+
+**KM-538 · DEF · G19 · Erkennen eigener Wissenslücken**
+
+> Eine interne Rückfrage trennt zutreffende und klar fehlerhafte Prognosen.
+
+*Lean:* `Research.G19` · *Geltung:* Beide Fälle im selben Zustand, Bereich und Fehlergrenzen vorgegeben. · *Annahmen:* — · *Ziele:* G19 Erkennen eigener Wissenslücken · *Hängt ab von:* KM-001 · *Status:* bewiesen
+
+*NERVA:* Prüft kalibrierte Unsicherheit vor der nächsten Beobachtung.
+
+**KM-539 · DEF · G20 · Funktionale Selbstorganisation**
+
+> Aus Gleichstand entsteht für jede Präsentationsreihenfolge eine stabile eindeutige Zuordnung zu verschiedenen Ausgängen.
+
+*Lean:* `Research.G20` · *Geltung:* Mindestens zwei Eingänge und Ausgänge, beliebige Wiederholungen der Trainingsreize. · *Annahmen:* — · *Ziele:* G20 Funktionale Selbstorganisation · *Hängt ab von:* KM-001 · *Status:* bewiesen
+
+*NERVA:* Der Test legt die siegreiche Permutation nicht fest.
+
+**KM-540 · DEF · Durchgehende Repräsentation**
+
+> Dasselbe Reizpaar erreicht in jedem erreichbaren Zustand dieselbe positive Mindestdistanz.
+
+*Lean:* `Research.G1strong` · *Geltung:* Einschließlich des Anfangszustands. · *Annahmen:* A3 Erreichbarkeit umfasst alle Reizfolgen · *Ziele:* G1 Repräsentation · *Hängt ab von:* KM-011 · *Status:* bewiesen
+
+*NERVA:* Erfasst auch die Startbedingung.
+
+**KM-541 · DEF · Repräsentation nach Einübung**
+
+> Die positive Distanz besteht nach einem festen Präfix bei jeder Fortsetzung.
+
+*Lean:* `Research.G1after` · *Geltung:* Festes Reizpaar und feste Marge. · *Annahmen:* A3 Erreichbarkeit umfasst alle Reizfolgen · *Ziele:* G1 Repräsentation · *Hängt ab von:* KM-011 · *Status:* bewiesen
+
+*NERVA:* Erlaubt späten Erwerb.
+
+**KM-542 · DEF · Beständige Übertragung**
+
+> Am Trainingsende und danach liegt der ausgelassene Reiz mit Marge näher am passenden Beispiel.
+
+*Lean:* `Research.G6stable` · *Geltung:* Ein gemeinsamer Prüfzustand für alle Abstände. · *Annahmen:* A3 Erreichbarkeit umfasst alle Reizfolgen · *Ziele:* G1 Repräsentation, G6 Generalisierung · *Hängt ab von:* KM-016 · *Status:* bewiesen
+
+*NERVA:* Schließt getrennte Glückstreffer aus.
+
+**KM-548 · DEF · Gemeinsamer Prüfzustand**
+
+> Eine Reizfolge erfüllt alle vorab festgelegten Zustandstests zugleich.
+
+*Lean:* `Research.JointReachable` · *Geltung:* Ein System, eine Geschichte. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen · *Hängt ab von:* KM-004, KM-020 · *Status:* bewiesen
+
+*NERVA:* Verhindert einen Netzwechsel zwischen Zielen.
+
+**KM-549 · DEF · Gemeinsame Persistenz**
+
+> Alle Ziele bestehen nach jedem weiteren endlichen Präfix.
+
+*Lean:* `Research.JointPersistent` · *Geltung:* Beliebige Reizfortsetzungen. · *Annahmen:* A3 Erreichbarkeit umfasst alle Reizfolgen · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* KM-548 · *Status:* bewiesen
+
+*NERVA:* Schließt unbemerkte zwischenzeitliche Ausfälle aus.
+
+**KM-550 · DEF · Gemeinsamer Neuerwerb**
+
+> Eine nichtleere Familie zunächst fehlender Fähigkeiten wird gemeinsam dauerhaft erreicht.
+
+*Lean:* `Research.JointLearning` · *Geltung:* Die Testfamilie steht vorab fest. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G9 Lernstabilität bei korrigierbarem Wissen · *Hängt ab von:* KM-549 · *Status:* bewiesen
+
+*NERVA:* Trennt erworbene Fähigkeiten von eingebauten Eigenschaften.
+
 ### 5.3 Allgemeine Systemgesetze
 
 *Welche Eigenschaften folgen unabhängig von einer konkreten Implementierung?*
 
-**Lean-Module:** `Research.Necessary`, `Research.Dependencies`, `Research.Counterexamples`
+**Lean-Module:** `Research.Necessary`, `Research.Dependencies`, `Research.Counterexamples`, `Research.Scaling.*`, `Research.Integration.CognitiveDependencies`, `Research.Integration.MechanismNecessity`
 
 **Quellen:** `research/lean/Research/Necessary.lean`, `research/lean/Research/Dependencies.lean`, `research/lean/Research/Counterexamples.lean`
 
@@ -528,13 +736,13 @@ Jeder Eintrag nennt:
 
 *NERVA:* Verknüpfung setzt unterscheidbare Bausteine voraus.
 
-**KM-038 · NEC · Assoziation setzt ein Gedächtnis voraus**
+**KM-038 · NEC · Assoziation setzt eine messbare Änderung voraus**
 
-> Aus `G3 s gap` folgt: es gibt eine erreichbare Umgebung, in der `G2` gilt.
+> G3 liefert einen nach einer Erfahrung um mindestens gap veränderten Kanal. Die Dauerhaftigkeit aus G2 folgt daraus nicht.
 
 *Lean:* `Research.G3_implies_G2_exists` · *Geltung:* Jedes `Research.System`. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G3 Assoziation · *Hängt ab von:* KM-012, KM-013 · *Status:* bewiesen
 
-*NERVA:* Assoziation ist eine *Änderung* von Gedächtnis, nicht dessen Ersatz.
+*NERVA:* Ein Leerschritt kann die Änderung wieder löschen.
 
 **KM-039 · NEC · Vorhersage setzt Repräsentation voraus**
 
@@ -594,9 +802,9 @@ Jeder Eintrag nennt:
 
 **KM-046 · LAW · Die Abhängigkeiten zwischen den Zielen sind azyklisch**
 
-> Die acht Abhängigkeiten zwischen G0-G7 bilden einen azyklischen Graphen; es gibt keine zyklische Begründung zwischen den Zielen.
+> Die vierzehn eingetragenen Kanten zwischen den Zielen G0–G20 bilden einen azyklischen Graphen.
 
-*Lean:* `Research.dependencyEdges_acyclic` · *Geltung:* Die Zielprädikate als abstrakte Implikationen. · *Annahmen:* — · *Ziele:* G0 Stabilität, G1 Repräsentation, G2 Gedächtnis, G3 Assoziation, G4 Vorhersage, G5 kontinuierliches Lernen, G6 Generalisierung, G7 Rekombination · *Hängt ab von:* KM-035, KM-036, KM-037, KM-038, KM-039, KM-040, KM-041 · *Status:* bewiesen
+*Lean:* `Research.dependencyEdges_acyclic` · *Geltung:* Die in dependencyEdges gespeicherten Paare. Die semantische Prüfung steht in KM-598. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G2 Gedächtnis, G3 Assoziation, G4 Vorhersage, G5 kontinuierliches Lernen, G6 Generalisierung, G7 Rekombination, G10 Hierarchische Repräsentationen, G11 Abstraktion und Konzeptbildung, G13 Selektive Aufmerksamkeit, G15 Zielbildung, G16 Mehrstufige Handlungsplanung, G19 Erkennen eigener Wissenslücken, G20 Funktionale Selbstorganisation · *Hängt ab von:* KM-035, KM-036, KM-037, KM-039, KM-040, KM-041 · *Status:* bewiesen
 
 *NERVA:* Erlaubt, die Ziele in einer Reihenfolge zu bearbeiten statt zyklisch.
 
@@ -648,13 +856,301 @@ Jeder Eintrag nennt:
 
 *NERVA:* Begründet die verschärfte Formulierung von `Selectivity` (X-4, F-5).
 
+**KM-543 · LAW · Starkes G1 impliziert G1**
+
+> Durchgehende Trennung liefert einen erreichbaren Trennzeugen.
+
+*Lean:* `Research.G1strong.implies_G1` · *Geltung:* Beliebiges System. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* KM-540, KM-541 · *Status:* bewiesen
+
+*NERVA:* Bestehende G1-Folgerungen bleiben nutzbar.
+
+**KM-544 · LAW · Abstand unter Messfehler**
+
+> Die gemessene Trennung beträgt mindestens die wahre Untergrenze minus 2ε.
+
+*Lean:* `Research.separation_under_error` · *Geltung:* Zwei reelle Werte, Einzelfehler höchstens ε. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* KM-540 · *Status:* bewiesen
+
+*NERVA:* Eine Marge über 2ε garantiert einen positiven Restabstand.
+
+**KM-545 · LAW · Übertragung erzwingt Trennung**
+
+> Beständige Übertragung liefert G6 und eine nach dem Training erhaltene Trennung.
+
+*Lean:* `Research.G6stable.transfer` · *Geltung:* Gleiche Marge, Dreiecksungleichung. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G6 Generalisierung · *Hängt ab von:* KM-541, KM-542 · *Status:* bewiesen
+
+*NERVA:* Das Reizpaar bleibt auch bei neuen Eingaben trennbar.
+
+**KM-551 · LAW · Exakte Zerlegung des Wiedererwerbs**
+
+> Gemeinsamer dauerhafter Erwerb nach jeder Vorgeschichte ist äquivalent zu einzelnem dauerhaftem Erwerb nach jeder Vorgeschichte.
+
+*Lean:* `Research.recoverable_iff_each` · *Geltung:* Endliche Zielmenge, ein System, alle Fortsetzungen. · *Annahmen:* A3 Erreichbarkeit umfasst alle Reizfolgen · *Ziele:* G5 kontinuierliches Lernen, G9 Lernstabilität bei korrigierbarem Wissen · *Hängt ab von:* KM-549 · *Status:* bewiesen
+
+*NERVA:* Erlaubt modulare Nachweise trotz gemeinsamem Zustand.
+
+**KM-552 · SUF · Lokales Kriterium für gemeinsamen Erhalt**
+
+> Nachlernbarkeit jedes fehlenden Ziels und Erhaltung bei jedem Einzelschritt reichen aus.
+
+*Lean:* `Research.joint_of_progress` · *Geltung:* Endlich viele Ziele, alle erreichbaren Zustände. · *Annahmen:* A3 Erreichbarkeit umfasst alle Reizfolgen · *Ziele:* G5 kontinuierliches Lernen, G9 Lernstabilität bei korrigierbarem Wissen · *Hängt ab von:* KM-551 · *Status:* bewiesen
+
+*NERVA:* Ersetzt die Suche nach einer einzigen vorgegebenen Reihenfolge.
+
+**KM-554 · NEC · Korrektur verlangt Absenkung**
+
+> Im veränderlichen Kanal existiert ein erreichbarer Schritt mit echter Abnahme.
+
+*Lean:* `Research.G9.requires_decrease` · *Geltung:* G9 mit positiver Marge. · *Annahmen:* — · *Ziele:* G9 Lernstabilität bei korrigierbarem Wissen · *Hängt ab von:* KM-528 · *Status:* bewiesen
+
+*NERVA:* Schließt rein verstärkende und eingefrorene Kanäle aus.
+
+**KM-555 · NEC · Unterschiedliche Evidenz**
+
+> Die beiden Reizarten einer wirksamen Revision müssen verschieden sein.
+
+*Lean:* `Research.G9.distinct_evidence` · *Geltung:* Deterministische Übergänge und gleiche Wiederholungszahl. · *Annahmen:* — · *Ziele:* G9 Lernstabilität bei korrigierbarem Wissen · *Hängt ab von:* KM-528 · *Status:* bewiesen
+
+*NERVA:* Eine verdeckte Wahrheitsänderung genügt nicht.
+
+**KM-567 · SUF · Alle Platzbelegungen erreichbar**
+
+> Jede Belegung ist aus jeder Vorgeschichte mit einer gemeinsamen Schreibfolge erreichbar.
+
+*Lean:* `Research.G8.load` · *Geltung:* G8 mit k Plätzen und drei unterscheidbaren Werten. · *Annahmen:* — · *Ziele:* G8 Selektives Arbeitsgedächtnis · *Hängt ab von:* KM-527 · *Status:* bewiesen
+
+*NERVA:* Beweist simultane Belegbarkeit.
+
+**KM-568 · LAW · Selektiver Erhalt**
+
+> Beliebige Folgen von Abrufen und den beiden Ablenkreizen lassen den abgerufenen Inhalt unverändert.
+
+*Lean:* `Research.G8.after_probes` · *Geltung:* Zugelassene G8-Proben. · *Annahmen:* — · *Ziele:* G8 Selektives Arbeitsgedächtnis · *Hängt ab von:* KM-527 · *Status:* bewiesen
+
+*NERVA:* Erfasst nichtdestruktiven Abruf über beliebig viele Schritte.
+
+**KM-570 · NEC · Mindestens drei hoch k Codes**
+
+> Jeder endliche Code, aus dem alle Abrufe möglich sind, benötigt mindestens 3^k Werte.
+
+*Lean:* `Research.Scaling.capacity_G8` · *Geltung:* Alle erreichbaren Zustände, gezielt leere Plätze sind beobachtbar. · *Annahmen:* — · *Ziele:* G8 Selektives Arbeitsgedächtnis · *Hängt ab von:* KM-567 · *Status:* bewiesen
+
+*NERVA:* Zählt unterscheidbare Codes, unabhängig von der Speicherung.
+
+**KM-571 · NEC · Kapazität diskreter Zellen**
+
+> Bei n Zellen mit je q Zuständen gilt 3^k ≤ q^n.
+
+*Lean:* `Research.Scaling.finite_cells` · *Geltung:* Der Abruf hat nur den Zellcode als Zustandsinformation. · *Annahmen:* — · *Ziele:* G8 Selektives Arbeitsgedächtnis · *Hängt ab von:* KM-570 · *Status:* bewiesen
+
+*NERVA:* Keine direkte Bitgrenze für unbegrenzt genaue reelle Werte.
+
+**KM-572 · NEC · Reichweite einer einzelnen Antwort**
+
+> Bei höchstens d direkten Vorgängern sind nach t synchronen Schritten höchstens d^t Quellen einzeln wirksam.
+
+*Lean:* `Research.Scaling.necessary_sources` · *Geltung:* Feste Topologie, sämtliche Abhängigkeiten einschließlich Eigenzustand zählen. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G8 Selektives Arbeitsgedächtnis · *Hängt ab von:* KM-002 · *Status:* bewiesen
+
+*NERVA:* Bei vier Vorgängern und zwei Schritten sind 17 wesentliche Quellen unmöglich.
+
+**KM-573 · IMP · Dauerhafte Blockade**
+
+> Ein bei jedem erreichbaren Schritt erhaltener Startbereich verhindert alle außerhalb liegenden Ziele.
+
+*Lean:* `Research.Scaling.invariant_blocks` · *Geltung:* Deterministisches System mit nachgewiesener Invariante. · *Annahmen:* A3 Erreichbarkeit umfasst alle Reizfolgen · *Ziele:* G5 kontinuierliches Lernen · *Hängt ab von:* KM-004 · *Status:* bewiesen
+
+*NERVA:* Mehr Zeit allein beseitigt die Blockade nicht.
+
+**KM-574 · LAW · Restanteil alter Information**
+
+> Der Rest nach n Schritten beträgt (1−η)^n mal den Anfangswert.
+
+*Lean:* `Research.Scaling.geometric_residue` · *Geltung:* Konstante multiplikative Rekursion ohne Auffrischung. · *Annahmen:* — · *Ziele:* G2 Gedächtnis · *Hängt ab von:* KM-002 · *Status:* bewiesen
+
+*NERVA:* Liefert die genaue Abhängigkeit von der Lernrate.
+
+**KM-575 · LAW · Langfristiges Abklingen**
+
+> Der Restanteil konvergiert gegen null.
+
+*Lean:* `Research.Scaling.residue_tends_to_zero` · *Geltung:* Reelle Rechnung, 0 < η < 1. · *Annahmen:* — · *Ziele:* G2 Gedächtnis · *Hängt ab von:* KM-574 · *Status:* bewiesen
+
+*NERVA:* Keine Aussage über exakte Null nach endlich vielen Schritten.
+
+**KM-576 · IMP · Kontraktion schließt G2 aus**
+
+> Ein wiederholbarer kontrahierender Reiz je Kanal widerlegt G2 bei jeder Systemgröße.
+
+*Lean:* `Research.Scaling.contraction_no_G2` · *Geltung:* Abstand zum Startwert, pro Kanal ein Faktor in [0,1) auf allen erreichbaren Zuständen. · *Annahmen:* A3 Erreichbarkeit umfasst alle Reizfolgen · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* KM-012 · *Status:* bewiesen
+
+*NERVA:* Gilt nur solange jede zusätzliche Speicherstelle dieselbe Art von Schranke erfüllt.
+
+**KM-577 · LAW · Endlicher Verlust bei gekappter Abnahme**
+
+> Eine obere Schranke und eine feste positive Mindestabnahme bis null liefern eine einheitliche Löschzeit.
+
+*Lean:* `Research.Scaling.clipped_extinction` · *Geltung:* Nichtnegative Folge, einheitliche Anlaufzeit und Kappung bei null. · *Annahmen:* — · *Ziele:* G2 Gedächtnis · *Hängt ab von:* KM-002 · *Status:* bewiesen
+
+*NERVA:* Bindet den Horizont an die Dynamik.
+
+**KM-579 · NEC · Beide Eingriffswerte notwendig**
+
+> Ein erfolgreicher fester Plan enthält beide Setzungen von A.
+
+*Lean:* `Research.G12.needs_both` · *Geltung:* Unbekanntes, innerhalb des Versuchs konstantes C. · *Annahmen:* — · *Ziele:* G12 Kausaler Wissenserwerb · *Hängt ab von:* KM-531 · *Status:* bewiesen
+
+*NERVA:* Schließt rein passive Beobachtung und einseitige feste Pläne aus.
+
+**KM-582 · NEC · Aufmerksamkeit verlangt Zustandswechsel**
+
+> Zwei Kontexte führen vom selben Ausgangszustand zu verschiedenen Folgezuständen.
+
+*Lean:* `Research.G13.context_change` · *Geltung:* G13 mit positiver Marge. · *Annahmen:* — · *Ziele:* G13 Selektive Aufmerksamkeit · *Hängt ab von:* KM-532 · *Status:* bewiesen
+
+*NERVA:* Schließt einen kontextblinden Leser aus.
+
+**KM-586 · NEC · Zielpräferenz benötigt Verlauf**
+
+> Nach jeder gleichen Wartezeit müssen die beiden Geschichten verschiedene Zustände erzeugen.
+
+*Lean:* `Research.G15.distinct_states` · *Geltung:* G15 bei positiver Marge. · *Annahmen:* — · *Ziele:* G15 Zielbildung · *Hängt ab von:* KM-534 · *Status:* bewiesen
+
+*NERVA:* Zeigt den minimalen Gedächtnisbedarf.
+
+**KM-587 · NEC · Planung braucht unterscheidbare Zwischenzustände**
+
+> Bei gleichem zweitem Auslöser muss der Zwischenzustand die beiden Routen trennen.
+
+*Lean:* `Research.G16.needs_state` · *Geltung:* Zweistufiger G16-Test. · *Annahmen:* — · *Ziele:* G16 Mehrstufige Handlungsplanung · *Hängt ab von:* KM-535 · *Status:* bewiesen
+
+*NERVA:* Ein gespeicherter Unterschied genügt als notwendige Bedingung.
+
+**KM-589 · NEC · Notwendige gemischte Differenz**
+
+> Die beiden positiven XOR-Felder übersteigen zusammen die negativen um mindestens vier Margen.
+
+*Lean:* `Research.Scaling.interaction_required` · *Geltung:* Gemeinsamer erreichbarer Zustand. · *Annahmen:* — · *Ziele:* G17 Logische Rekombination · *Hängt ab von:* KM-536 · *Status:* bewiesen
+
+*NERVA:* Gibt eine quantitative Schranke für nichtadditive Wechselwirkungen.
+
+**KM-590 · IMP · Additive Leser scheitern an XOR**
+
+> Eine Summe zweier beliebiger Einzelfunktionen kann G17 nicht erfüllen.
+
+*Lean:* `Research.Scaling.additive_no_G17` · *Geltung:* Additive Struktur an jedem erreichbaren Zustand. · *Annahmen:* — · *Ziele:* G17 Logische Rekombination · *Hängt ab von:* KM-589 · *Status:* bewiesen
+
+*NERVA:* Zusätzliche getrennte Beiträge genügen nicht.
+
+**KM-592 · NEC · Notwendige Korrekturgröße**
+
+> Der fehlerhafte Prognosewert muss sich um mindestens die Fehlermarge ändern.
+
+*Lean:* `Research.G18.must_change` · *Geltung:* Absolute Fehler relativ zum selben Messwert. · *Annahmen:* — · *Ziele:* G18 Selbstständige Fehlerkorrektur · *Hängt ab von:* KM-537 · *Status:* bewiesen
+
+*NERVA:* Erforderliche minimale Plastizität.
+
+**KM-593 · NEC · Erlernte Asymmetrie**
+
+> Mindestens ein erreichbarer Eingang hat verschiedene Ausgangsantworten.
+
+*Lean:* `Research.G20.needs_asymmetry` · *Geltung:* Mindestens zwei zunächst gleichwertige Ausgänge. · *Annahmen:* — · *Ziele:* G20 Funktionale Selbstorganisation · *Hängt ab von:* KM-539 · *Status:* bewiesen
+
+*NERVA:* Eine durchgehend symmetrische Dynamik genügt nicht.
+
+**KM-594 · SUF · Zwei Plätze genügen für G9**
+
+> Mit zwei verschiedenen G8-Plätzen ist G9 mit Marge eins und einem Schreibschritt möglich.
+
+*Lean:* `Research.G8.implies_G9` · *Geltung:* Ein Platz geschützt, der andere revidierbar. · *Annahmen:* — · *Ziele:* G8 Selektives Arbeitsgedächtnis, G9 Lernstabilität bei korrigierbarem Wissen · *Hängt ab von:* KM-527, KM-528 · *Status:* bewiesen
+
+*NERVA:* Bedingte Abhängigkeit mit expliziter Platzanforderung.
+
+**KM-595 · NEC · Abstraktion liefert beständige Übertragung**
+
+> G11 impliziert G10 und G6stable.
+
+*Lean:* `Research.G11.dependencies` · *Geltung:* Gleiche Proben und gleiche Marge. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G10 Hierarchische Repräsentationen, G11 Abstraktion und Konzeptbildung · *Hängt ab von:* KM-530, KM-542 · *Status:* bewiesen
+
+*NERVA:* Verknüpft Trennung und Generalisierung im selben System.
+
+**KM-598 · LAW · Semantisch geprüfte Kanten**
+
+> Jede gespeicherte Kante impliziert die zugehörige Voraussetzung im selben System.
+
+*Lean:* `Research.edge_sound` · *Geltung:* Gemeinsame Marge, weitere Testparameter existenziell. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G2 Gedächtnis, G3 Assoziation, G4 Vorhersage, G5 kontinuierliches Lernen, G6 Generalisierung, G7 Rekombination, G10 Hierarchische Repräsentationen, G11 Abstraktion und Konzeptbildung, G13 Selektive Aufmerksamkeit, G15 Zielbildung, G16 Mehrstufige Handlungsplanung, G19 Erkennen eigener Wissenslücken, G20 Funktionale Selbstorganisation · *Hängt ab von:* KM-046, KM-595, KM-601, KM-602, KM-603, KM-604, KM-605, KM-606 · *Status:* bewiesen
+
+*NERVA:* Ein neuer Pfeil muss durch einen Beweis gedeckt werden.
+
+**KM-599 · LAW · Gültigkeit aller Abhängigkeitspfade**
+
+> Jede Kette geprüfter Implikationen überträgt die Zielaussage auf die Voraussetzung.
+
+*Lean:* `Research.Depends.sound` · *Geltung:* Gleiche Marge auf dem ganzen Pfad. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G2 Gedächtnis, G3 Assoziation, G4 Vorhersage, G5 kontinuierliches Lernen, G6 Generalisierung, G7 Rekombination, G10 Hierarchische Repräsentationen, G11 Abstraktion und Konzeptbildung, G13 Selektive Aufmerksamkeit, G15 Zielbildung, G16 Mehrstufige Handlungsplanung, G19 Erkennen eigener Wissenslücken, G20 Funktionale Selbstorganisation · *Hängt ab von:* KM-598 · *Status:* bewiesen
+
+*NERVA:* Die Karte ist auch über mehrere Schritte auswertbar.
+
+**KM-600 · NEC · Trennung nach Einübung setzt Repräsentation voraus**
+
+> Aus G1after folgt G1 mit derselben Marge.
+
+*Lean:* `Research.G1after.implies_G1` · *Geltung:* Alle Systeme mit dem angegebenen Test und positiver Marge. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* KM-011, KM-541 · *Status:* bewiesen
+
+*NERVA:* Die leere Fortsetzung liefert den erreichbaren Prüfzustand.
+
+**KM-601 · NEC · Hierarchie setzt Repräsentation voraus**
+
+> Aus G10 folgt G1 mit derselben Marge.
+
+*Lean:* `Research.G10.implies_G1` · *Geltung:* Alle Systeme mit dem angegebenen Test und positiver Marge. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G10 Hierarchische Repräsentationen · *Hängt ab von:* KM-011, KM-529 · *Status:* bewiesen
+
+*NERVA:* Zwei Varianten mit gleicher Form und unterschiedlicher Klasse liefern die nötige Distanz.
+
+**KM-602 · NEC · Selektive Aufmerksamkeit setzt Repräsentation voraus**
+
+> Aus G13 folgt G1 mit derselben Marge.
+
+*Lean:* `Research.G13.implies_G1` · *Geltung:* Alle Systeme mit dem angegebenen Test und positiver Marge. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G13 Selektive Aufmerksamkeit · *Hängt ab von:* KM-011, KM-532 · *Status:* bewiesen
+
+*NERVA:* Bei festem Kontext wird die ausgewählte Komponente variiert.
+
+**KM-603 · NEC · Zielpräferenz setzt Repräsentation voraus**
+
+> Aus G15 folgt G1 mit derselben Marge.
+
+*Lean:* `Research.G15.implies_G1` · *Geltung:* Alle Systeme mit dem angegebenen Test und positiver Marge. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G15 Zielbildung · *Hängt ab von:* KM-011, KM-534 · *Status:* bewiesen
+
+*NERVA:* Die beiden Optionen trennen sich nach der vorbereitenden Erfahrung.
+
+**KM-604 · NEC · Zweischrittplanung setzt Repräsentation voraus**
+
+> Aus G16 folgt G1 mit derselben Marge.
+
+*Lean:* `Research.G16.implies_G1` · *Geltung:* Alle Systeme mit dem angegebenen Test und positiver Marge. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G16 Mehrstufige Handlungsplanung · *Hängt ab von:* KM-011, KM-535 · *Status:* bewiesen
+
+*NERVA:* Die beiden geplanten Aktionen liefern gegensätzliche Antworten.
+
+**KM-605 · NEC · Kalibrierte Rückfrage setzt Repräsentation voraus**
+
+> Aus G19 folgt G1 mit derselben Marge.
+
+*Lean:* `Research.G19.implies_G1` · *Geltung:* Alle Systeme mit dem angegebenen Test und positiver Marge. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* KM-011, KM-538 · *Status:* bewiesen
+
+*NERVA:* Die Rückfragen zum sicheren und unsicheren Fall haben mindestens den geforderten Abstand.
+
+**KM-606 · NEC · Funktionale Spezialisierung setzt Repräsentation voraus**
+
+> Aus G20 folgt G1 mit derselben Marge.
+
+*Lean:* `Research.G20.implies_G1` · *Geltung:* Alle Systeme mit dem angegebenen Test und positiver Marge. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G20 Funktionale Selbstorganisation · *Hängt ab von:* KM-011, KM-539 · *Status:* bewiesen
+
+*NERVA:* Der zugeordnete Ausgang hat einen Vorsprung vor einem anderen Ausgang.
+
 ### 5.4 Mathematische Systemmodelle
 
 *Wie verhalten sich konkrete Kombinationen von Regeln?*
 
-**Lean-Module:** `Research.Model.TwoAssociation`, `Research.Model.SoftLanding`, `Research.Model.Sequential`, `Research.Model.Horizon`, `Research.Model.Coupling`, `Research.Model.PoolProjection`, `Research.Model.Combined`, `Research.Model.RecruitedNetwork`, `Research.Model.RecruitedEvaluation`, `Research.Model.RecruitedProtection`, `Research.Model.Grounding`, `Research.Model.PairedMotor`
+**Lean-Module:** `Research.Integration.RuleInteraction`, `Research.Integration.Counterexamples`, `Research.Cognitive.PlasticPair`, `Research.Cognitive.ContextContact`, `Research.Cognitive.ContextSupport`, `Research.Cognitive.RelativeBinding`, `Research.Cognitive.SpacingCollision`, `Research.Integration.LearnedBinding`, `Research.Model.TwoAssociation`, `Research.Model.SoftLanding`, `Research.Model.Sequential`, `Research.Model.Horizon`, `Research.Model.Coupling`, `Research.Model.PoolProjection`, `Research.Model.Combined`, `Research.Model.RecruitedNetwork`, `Research.Model.RecruitedEvaluation`, `Research.Model.RecruitedProtection`, `Research.Model.Grounding`, `Research.Model.PairedMotor`, `Research.Model.FastMemory`, `Research.Model.SequenceMemory`, `Research.Model.PassageMemory`, `Research.Model.PlasticMemory`, `Research.Model.DocumentMemory`, `Research.Model.ContextMemory`, `Research.Model.EditMemory`, `Research.Model.WorkingMemory`, `Research.Model.VisualReader`, `Research.Model.BindingReader`, `Research.Model.AnswerMemory`, `Research.Model.CapabilityLab`, `Research.Model.Corroboration`, `Research.Model.Allocation`, `Research.Model.Clarification`, `Research.Model.RoleMemory`, `Research.Model.RoleFeedback`, `Research.Model.PathUpdate`, `Research.Model.SegmentMemory`, `Research.Model.QuantityMemory`, `Research.Model.Regionalization`, `Research.Model.RegionalRecall`
 
-**Quellen:** `research/lean/Research/Model/TwoAssociation.lean`, `research/lean/Research/Model/SoftLanding.lean`, `research/lean/Research/Model/Sequential.lean`, `research/lean/Research/Model/Horizon.lean`, `research/lean/Research/Model/Coupling.lean`, `research/lean/Research/Model/PoolProjection.lean`, `research/lean/Research/Model/Combined.lean`, `research/lean/Research/Model/RecruitedNetwork.lean`, `research/lean/Research/Model/RecruitedEvaluation.lean`, `research/lean/Research/Model/RecruitedProtection.lean`, `research/lean/Research/Model/Grounding.lean`, `research/lean/Research/Model/PairedMotor.lean`
+**Quellen:** `research/lean/Research/Model/QuantityMemory.lean`, `research/lean/Research/Model/Regionalization.lean`, `research/lean/Research/Model/RegionalRecall.lean`, `research/lean/Research/Model/TwoAssociation.lean`, `research/lean/Research/Model/SoftLanding.lean`, `research/lean/Research/Model/Sequential.lean`, `research/lean/Research/Model/Horizon.lean`, `research/lean/Research/Model/Coupling.lean`, `research/lean/Research/Model/PoolProjection.lean`, `research/lean/Research/Model/Combined.lean`, `research/lean/Research/Model/RecruitedNetwork.lean`, `research/lean/Research/Model/RecruitedEvaluation.lean`, `research/lean/Research/Model/RecruitedProtection.lean`, `research/lean/Research/Model/Grounding.lean`, `research/lean/Research/Model/PairedMotor.lean`, `research/lean/Research/Model/FastMemory.lean`, `research/lean/Research/Model/SequenceMemory.lean`, `research/lean/Research/Model/PassageMemory.lean`, `research/lean/Research/Model/PlasticMemory.lean`, `research/lean/Research/Model/DocumentMemory.lean`, `research/lean/Research/Model/ContextMemory.lean`, `research/lean/Research/Model/EditMemory.lean`, `research/lean/Research/Model/WorkingMemory.lean`, `research/lean/Research/Model/VisualReader.lean`, `research/lean/Research/Model/BindingReader.lean`, `research/lean/Research/Model/AnswerMemory.lean`, `research/lean/Research/Model/CapabilityLab.lean`, `research/lean/Research/Model/Corroboration.lean`, `research/lean/Research/Model/Allocation.lean`, `research/lean/Research/Model/Clarification.lean`, `research/lean/Research/Model/RoleMemory.lean`, `research/lean/Research/Model/RoleFeedback.lean`, `research/lean/Research/Model/PathUpdate.lean`, `research/lean/Research/Model/SegmentMemory.lean`
 
 **KM-060 · DEF · Das Zwei-Assoziations-Modell (TAM)**
 
@@ -2720,6 +3216,4878 @@ Jeder Eintrag nennt:
 
 *NERVA:* Liefert eine ideale Positivkontrolle für die Informationsgrenze. Der neuronale Lernweg bleibt offen.
 
+**KM-389 · LAW · Änderung eines zweiten Abrufs**
+
+> Eine normierte Korrektur verändert den zweiten Abruf um den Fehler des ersten, multipliziert mit dem Anteil der bei beiden Abrufen aktiven Eingänge am ersten Muster.
+
+*Lean:* `Research.FastMemory.interference` · *Geltung:* Binäre Eingänge, rationale Gewichte, lineare Auslese ohne Sättigung. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Macht die Störung eines alten Abrufs vor dem Schreiben berechenbar.
+
+**KM-390 · SUF · Einmaliges Überschreiben des aktuellen Musters**
+
+> Eine normierte Korrektur stellt den Zielwert für denselben nichtleeren Eingang unabhängig vom alten Wert her.
+
+*Lean:* `Research.FastMemory.overwrite` · *Geltung:* Isolierte Aktivierung bei exakter Rechnung. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* KM-389 · *Status:* bewiesen
+
+*NERVA:* Gibt einen Sollwert für die Kontrolle des numerischen Modells nach jedem Lernschritt an.
+
+**KM-391 · SUF · Erhalt getrennter Eingänge**
+
+> Ein Schreibvorgang verändert den Abruf auf jeder disjunkten Eingangsmenge um genau null.
+
+*Lean:* `Research.FastMemory.untouched` · *Geltung:* Kanalweise getrennte aktive Teilmengen. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* KM-389 · *Status:* bewiesen
+
+*NERVA:* Begründet die getrennten Kanäle für gemeinsam auftretende Merkmale.
+
+**KM-392 · LAW · Fehler nach zwei abwechselnden Korrekturen**
+
+> War der zweite Abruf korrekt, skaliert das erneute Schreiben beider Zuordnungen den Fehler des ersten Abrufs mit dem Produkt der beiden Überlappungsanteile.
+
+*Lean:* `Research.FastMemory.alternating` · *Geltung:* Zwei nichtleere Eingänge mit festen Zielwerten. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* KM-389, KM-390 · *Status:* bewiesen
+
+*NERVA:* Erlaubt eine quantitative Prüfung wiederholter Vorführungen.
+
+**KM-393 · SUF · Fehlertoleranz des korrigierten Ausgangs**
+
+> Bei Zielwerten eins und null bleibt die Rangfolge erhalten, wenn beide Messfehler betragsmäßig kleiner als ein Halb sind.
+
+*Lean:* `Research.FastMemory.replay_margin` · *Geltung:* Zwei Ausgangskanäle mit gemeinsamem nichtleerem Eingang, vor einer zusätzlichen Gleichstandstoleranz. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G3 Assoziation · *Hängt ab von:* KM-390 · *Status:* bewiesen
+
+*NERVA:* Trennt die mathematische Korrektur von der Prüfung der Gleitkommarechnung.
+
+**KM-394 · IMP · Grenze linearer Summation ohne konstanten Eingang**
+
+> Haben zwei disjunkte Eingangsmuster jeweils eine positive lineare Differenz der Ausgänge, ist auch die Differenz für ihre Vereinigung positiv.
+
+*Lean:* `Research.FastMemory.superposition_limit` · *Geltung:* Linearer Abruf ohne konstanten Eingang. · *Annahmen:* — · *Ziele:* G3 Assoziation, G7 Rekombination · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Erklärt ein Scheitern an verschiedenen Antworten auf einzelne und gemeinsame Reize.
+
+**KM-395 · SUF · Gegensätzliche Auswahl mit Koinzidenz**
+
+> Ein zusätzlicher Kanal für die Koinzidenz zweier Eingänge ermöglicht eine positive Differenz für jeden einzelnen und eine negative für beide zusammen.
+
+*Lean:* `Research.FastMemory.pair_expressivity` · *Geltung:* Zwei binäre Eingänge und ein zusätzlicher Koinzidenzkanal. · *Annahmen:* — · *Ziele:* G3 Assoziation, G7 Rekombination · *Hängt ab von:* KM-394 · *Status:* bewiesen
+
+*NERVA:* Rechtfertigt den Versuch mit einer zusätzlichen Zellschicht, ohne Lernerfolg vorauszusetzen.
+
+**KM-396 · IMP · Ununterscheidbare Aufgaben bei gleicher Kodierung**
+
+> Bei gleicher Kodierung kann keine feste deterministische Auslese zwei verschiedene Zielwerte für die beiden Aufgaben erreichen.
+
+*Lean:* `Research.FastMemory.collision` · *Geltung:* Gleicher Zustand bei beiden Abrufen. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G3 Assoziation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Macht einen separaten Test auf verlorene Forminformation erforderlich.
+
+**KM-397 · SUF · Abruf nach beliebig vielen Korrekturen und Rückkopplungen**
+
+> Bei einem eigenen Kanal pro Zustand und Operation liefert die Delta-Regel nach jeder Folge von Demonstrationen exakt den Pfad der zuletzt gespeicherten Übergänge und stoppt am ersten unbekannten Übergang.
+
+*Lean:* `Research.FastMemory.feedback_exact` · *Geltung:* Anfangs leere Gewichte, einzelne aktive Bindung, eindeutige Einheitsziele, exakte Rechnung, Rückführung des Gewinners. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G7 Rekombination · *Hängt ab von:* KM-390, KM-391 · *Status:* bewiesen
+
+*NERVA:* Begründet den Vergleich mit einer überschreibbaren Tabelle und trennt Speicherung vom Erlernen der Bindungen.
+
+**KM-398 · LAW · Positive Vorhersage für unbekannte Zeichen**
+
+> Mischt man eine normierte nichtnegative Verteilung mit einer strikt positiven normierten Verteilung und bleibt deren Anteil positiv, dann ist die Mischung normiert und überall positiv.
+
+*Lean:* `Research.FastMemory.smoothed_distribution` · *Geltung:* Endliches Alphabet, rationale Werte und Mischanteil im halboffenen Intervall von null bis eins. · *Annahmen:* — · *Ziele:* G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ermöglicht die Auswertung mit logarithmischem Verlust auch bei bisher unbekannten Zeichen.
+
+**KM-399 · LAW · Auswirkung einer lokalen Änderung des Mischgewichts**
+
+> Bewegt sich bei festen Teilvorhersagen der positive Glättungsfaktor zugunsten der besseren Teilvorhersage, sinkt die Wahrscheinlichkeit des beobachteten Zeichens nicht.
+
+*Lean:* `Research.FastMemory.local_gain` · *Geltung:* Ein einzelnes Zeichen, eine Stufe, positive Beobachtungszahl und Artenzahl, rationale Faktoren. · *Annahmen:* — · *Ziele:* G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Begründet die Richtung der Korrektur. Der erwartete Verlust im Test bleibt eine empirische Frage.
+
+**KM-400 · LAW · Verteilung der Beiträge auf aktive Synapsen**
+
+> Die Zuteilung der verbleibenden Masse vom längsten zum kürzesten Kontext ergibt genau die rekursive Mischung in umgekehrter Reihenfolge, multipliziert mit der anfänglichen Masse.
+
+*Lean:* `Research.FastMemory.allocation_exact` · *Geltung:* Endliche Liste von Gewichten und Vorhersagewerten, rationale Arithmetik. · *Annahmen:* — · *Ziele:* G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Erlaubt eine unabhängige Kontrolle der lokalen Auslese gegen die statistische Rekursion.
+
+**KM-401 · LAW · Vorkommen von Folgezeichen im umgekehrten Text**
+
+> Die Fundstellen eines Kontextes mit festem Folgezeichen stehen in Bijektion zu den Fundstellen des vorangestellten Zeichens mit umgekehrtem Kontext im umgekehrten Text.
+
+*Lean:* `Research.FastMemory.continuation_bijection` · *Geltung:* Endliche Listen, getrennte Fundstellen auch bei Überlappungen. · *Annahmen:* — · *Ziele:* G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Begründet die Zählrichtung des kompakten Textindex. Seine technische Umsetzung wird separat geprüft.
+
+**KM-402 · LAW · Erhalt der Masse beim Folgen eines Verweises**
+
+> Wenn jede Zeile eine nichtnegative Masse bis eins trägt, bleibt bei der Weiterleitung mit Rückbehalt des ungebundenen Anteils die ursprüngliche Gesamtmasse erhalten.
+
+*Lean:* `Research.SequenceMemory.follow_preserves` · *Geltung:* Endliche Menge von Adressen, nichtnegative Ausgangsverteilung und rationale Zahlen. · *Annahmen:* — · *Ziele:* G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Beim nächsten Schritt kann ein bereits erreichter Endwert erhalten bleiben.
+
+**KM-403 · LAW · Erhalt der Zeilengrenzen beim Schreiben**
+
+> Die Mischung eines neuen und eines weitergeleiteten Inhalts mit der bisherigen Zeile bewahrt Nichtnegativität und die Obergrenze eins für jede Zeilensumme.
+
+*Lean:* `Research.SequenceMemory.gated_write_valid` · *Geltung:* Normierter neuer Inhalt und beide Mischgewichte im abgeschlossenen Einheitsintervall. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* KM-402 · *Status:* bewiesen
+
+*NERVA:* Der Speicher bleibt auch nach einer Folge unterschiedlich starker Änderungen lesbar.
+
+**KM-404 · SUF · Normierte Auslese nach zwei Zugriffen**
+
+> Ein zweiter Zugriff mit Rückbehalt und eine normierte Ersatzverteilung für die fehlende Masse ergeben eine nichtnegative normierte Ausgabe.
+
+*Lean:* `Research.SequenceMemory.second_read_complete` · *Geltung:* Gültige Speicherzeilen, normierte nichtnegative Anfrage und Ersatzverteilung. · *Annahmen:* — · *Ziele:* G4 Vorhersage · *Hängt ab von:* KM-402 · *Status:* bewiesen
+
+*NERVA:* Die Ausgabewahrscheinlichkeiten bleiben auch bei fehlender Bindung interpretierbar.
+
+**KM-405 · IMP · Diskrete Auswahl kann den Gewinner ändern**
+
+> Bei zwei aufeinanderfolgenden Schreibstärken von drei Fünfteln und zwei Fünfteln ist der zweite Inhalt stärker. Bei einer Schwelle von einer Hälfte gilt die umgekehrte Reihenfolge.
+
+*Lean:* `Research.SequenceMemory.threshold_reversal` · *Geltung:* Zwei verschiedene Einheitsziele, anfänglich leere Zeile. · *Annahmen:* — · *Ziele:* G3 Assoziation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Erfordert die separate Messung der diskreten Ausführung nach kontinuierlichem Training.
+
+**KM-406 · SUF · Erhalt bisheriger Antworten nach einer Wortschatzerweiterung**
+
+> Ein neuer Wortvektor für außerhalb der Eingabe liegende Wörter lässt die gesamte deterministische Ausgabe auf dieser Eingabe unverändert.
+
+*Lean:* `Research.SequenceMemory.lexical_retention` · *Geltung:* Feste Wortzerlegung und Adressen, unveränderter Leser, kein zusätzlich belegtes Wort in der Eingabe. · *Annahmen:* — · *Ziele:* G2 Gedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Erlaubt ein gezieltes Lernen neuer Wörter mit überprüfbarer Eingrenzung der betroffenen Texte.
+
+**KM-407 · IMP · Gleiche Vektoren können verschiedene Handlungen verdecken**
+
+> Wenn zwei Wörter am selben Platz mit gleicher Adresse und gleichem Eingangsvektor gelesen werden, kann der Leser bei sonst identischer Vorgeschichte keine zwei verschiedenen Adressentscheidungen treffen.
+
+*Lean:* `Research.SequenceMemory.indistinguishable_roles` · *Geltung:* Die Entscheidung verwendet nur die Folge aus Vektoren und Adressen. Die spätere Ersetzung durch Wortformen ist separat zu betrachten. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* KM-396 · *Status:* bewiesen
+
+*NERVA:* Begründet den Vergleich mit zwei Verben, die unterschiedliche Ortsangaben erfordern.
+
+**KM-408 · LAW · Normierte Auswahl eines früheren Wortes**
+
+> Die Auswahl einer früheren Wortadresse mit Rückfall auf die aktuelle Wahl ist nichtnegativ und hat Gesamtmasse eins.
+
+*Lean:* `Research.SequenceMemory.refer_valid` · *Geltung:* Endlich viele Adressen, nichtnegative frühere Masse bis eins, normierte aktuelle Auswahl, Tor zwischen null und eins. · *Annahmen:* — · *Ziele:* G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ein leerer Verweis lässt den aktuellen Satz vollständig zum Zug kommen.
+
+**KM-409 · LAW · Gültige Speicherung eines Satzbezugs**
+
+> Eine graduelle Übernahme einer neuen Wortwahl erhält Nichtnegativität und die Obergrenze eins für die bisherige Bezugsmasse.
+
+*Lean:* `Research.SequenceMemory.save_valid` · *Geltung:* Bisherige Masse zwischen null und eins, normierte Wahl und Mischgewicht im Einheitsintervall. · *Annahmen:* — · *Ziele:* G2 Gedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Erlaubt wiederholte Übernahme einer Wortadresse in den nächsten Satz.
+
+**KM-410 · IMP · Keine direkte Änderung ohne angesprochenen Schlüssel**
+
+> Kommt eine Adresse bei keinem aktivierten Schreibvorgang als Schlüssel vor, ist ihre direkte Bindung nach der gesamten Folge unverändert.
+
+*Lean:* `Research.SequenceMemory.absent_key_unchanged` · *Geltung:* Diskrete Ersetzungen einzelner Ziele. Indirekte Pfade können sich ändern. · *Annahmen:* — · *Ziele:* G2 Gedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Begrenzt den direkten Schreibzugriff bei Sätzen, in denen eine Person nur durch ein Pronomen vertreten ist.
+
+**KM-411 · SUF · Gezielte Änderung einer übernommenen Adresse**
+
+> Ein einzelner Schreibvorgang mit der übernommenen Adresse setzt ihr direktes Ziel und lässt alle anderen direkten Einträge gleich.
+
+*Lean:* `Research.SequenceMemory.reference_changes_only_key` · *Geltung:* Diskreter Einzelschritt, Adresse und Ziel vorab gewählt. · *Annahmen:* — · *Ziele:* G2 Gedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Motiviert die Kontrolle mit der Frage nach einer dritten Person.
+
+**KM-412 · LAW · Fortschreiben des besten offenen Anfangs**
+
+> Für einen gemeinsamen nichtnegativen Abklingfaktor und denselben additiven Strom bleibt ein stärkster offener Anfang unter den fortgesetzten Anfängen maximal.
+
+*Lean:* `Research.PassageMemory.preserve_step` · *Geltung:* Rationale Ladungen und ein Puls mit getrennten Werten für Beginn, Fortsetzung, Abschluss und Einzelwort. · *Annahmen:* — · *Ziele:* G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Beim Lesen genügt ein Vergleich zwischen einem neuen und dem stärksten bisherigen Anfang.
+
+**KM-413 · SUF · Vollständiger Höchstwert in einem Durchgang**
+
+> Zwei fortlaufende Werte liefern die Maxima der offenen und aller abgeschlossenen Textstellen einschließlich der Einwortantworten.
+
+*Lean:* `Research.PassageMemory.streaming_exact` · *Geltung:* Nichtleerer Strom, gemeinsame nichtnegative Abklingrate, keine Schwellenüberschreitung und exakte rationale Arithmetik. · *Annahmen:* — · *Ziele:* G4 Vorhersage · *Hängt ab von:* KM-412 · *Status:* bewiesen
+
+*NERVA:* Der Entscheidungsteil braucht keine Tabelle sämtlicher Textstellen.
+
+**KM-414 · LAW · Anzahl der möglichen Textstellen je Schritt**
+
+> Ein zusätzlicher Impuls vergrößert die Zahl offener Anfänge um eins und die Zahl der fertigen Kandidaten um die neue Zahl offener Anfänge.
+
+*Lean:* `Research.PassageMemory.candidate_counts` · *Geltung:* Alle Textstellen mit mindestens einem Wort werden gezählt, auch bei gleichen Potenzialen. · *Annahmen:* — · *Ziele:* G2 Gedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Erklärt den Größenunterschied zwischen vollständiger Tabelle und fortlaufender Auswahl.
+
+**KM-415 · IMP · Negativer Faktor kehrt die Reihenfolge um**
+
+> Ein negativer Faktor lässt den vormals schwächeren Anfang mit Wert null den stärkeren mit Wert eins überholen.
+
+*Lean:* `Research.PassageMemory.negative_decay_reverses` · *Geltung:* Zwei mögliche alte Ladungen und derselbe additive Eingang. · *Annahmen:* — · *Ziele:* G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Begrenzt die Übertragbarkeit der Reduktion auf andere Zellregeln.
+
+**KM-416 · IMP · Eine Einzelwortwertung darf nicht weiterwirken**
+
+> Eine auf das nächste Wort übertragene Einzelwortwertung kann einen zu hohen Antwortwert ergeben. Im Beispiel steigt der Wert von 21 auf 25.
+
+*Lean:* `Research.PassageMemory.singleton_leak` · *Geltung:* Konkrete Folge aus zwei Impulsen mit Abklingfaktor eins. · *Annahmen:* — · *Ziele:* G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Der Abschluss wird an einer Kopie des Zellzustands geprüft.
+
+**KM-417 · SUF · Erhalt zweier konkurrierender Textstellen**
+
+> Stimmen die bis zwei gekappten Anzahlen oberhalb jeder monotonen binären Prüfung überein, bleibt dies nach dem nächsten gemeinsamen Impuls für offene und fertige Kandidaten erhalten.
+
+*Lean:* `Research.PassageMemory.two_step` · *Geltung:* Gemeinsame nichtnegative Abklingrate. Beide Listen zählen auch gleiche Werte mehrfach. · *Annahmen:* — · *Ziele:* G2 Gedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Erlaubt eine zweite Antwort mit gleichem Ende und anderem Anfang im Vergleich.
+
+**KM-418 · SUF · Stabilität bei bekannter Fehlergrenze**
+
+> Ein Vorsprung über dem Doppelten einer gegebenen Fehlergrenze erhält den strengen Vergleich zweier Werte bei entsprechenden einseitigen Störungen.
+
+*Lean:* `Research.PassageMemory.margin_preserves` · *Geltung:* Rationale Größen und separat nachgewiesene Schranken der Störungen. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die gemessene Differenz allein liefert keine Garantie für Rundung oder Inhalt.
+
+**KM-419 · LAW · Begrenzte lokale Verstärkung**
+
+> Liegt ein Gewichtsangebot im selben Intervall wie das alte Gewicht, bleibt der gedämpfte Schritt darin.
+
+*Lean:* `Research.PlasticMemory.preserves_interval` · *Geltung:* Rationale Gewichte nach der Begrenzung des nativen Schritts. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Dämpfung bewahrt den zulässigen Bereich.
+
+**KM-420 · LAW · Ende des vorübergehenden Schutzes**
+
+> Ab der dritten von null verschiedenen Änderung derselben Richtung gilt bei jedem zulässigen Ausgangszähler wieder der volle Faktor.
+
+*Lean:* `Research.PlasticMemory.full_after_two` · *Geltung:* Ganzzahliger Zähler zwischen −3 und 3, durchgehend gleiches Vorzeichen. · *Annahmen:* — · *Ziele:* G2 Gedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Der lokale Schutz kann einen andauernden Gegenimpuls nur vorübergehend abschwächen.
+
+**KM-421 · LAW · Zwei tatsächlich gedämpfte Änderungen**
+
+> Am positiven Anschlag wirken zwei negative Vorschläge mit Faktor ein Viertel, der dritte mit Faktor eins.
+
+*Lean:* `Research.PlasticMemory.tight_release` · *Geltung:* Anfangszähler drei, drei entgegengesetzte Schritte. · *Annahmen:* — · *Ziele:* G2 Gedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Schranke von zwei kann erreicht werden.
+
+**KM-422 · SUF · Vorübergehend erhaltene Schwelle**
+
+> Ein hinreichend großer anfänglicher Abstand bewahrt ein Gewicht bei zwei negativen Vorschlägen oberhalb der Schwelle.
+
+*Lean:* `Research.PlasticMemory.first_two_preserve` · *Geltung:* Zähler drei, beide Verringerungen zusammen kleiner als das Vierfache des anfänglichen Abstands. · *Annahmen:* — · *Ziele:* G2 Gedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Schranke betrifft einen Kontakt. Die Gesamtentscheidung hängt von allen aktiven Kontakten ab.
+
+**KM-423 · IMP · Kein Umlernen bei endgültiger Sperre**
+
+> Ein positiv gesperrtes Gewicht bleibt bei jeder endlichen Folge von Angeboten positiv.
+
+*Lean:* `Research.PlasticMemory.sealed_never_reverses` · *Geltung:* Dauerhafte Sperre bei Zähler drei, positives Ausgangsgewicht. · *Annahmen:* — · *Ziele:* G2 Gedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ein endgültig eingefrorener Kontakt kann selbst keine Umkehr leisten.
+
+**KM-424 · IMP · Ununterscheidbare Störung und Umkehr**
+
+> Identische innere Zustände können bei derselben deterministischen Abfrage keine entgegengesetzten Anforderungen zugleich erfüllen.
+
+*Lean:* `Research.PlasticMemory.incompatible_targets` · *Geltung:* Gleicher Zustand und gleiche binäre Abfrage vor weiterer Information. · *Annahmen:* — · *Ziele:* G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Weitere Beobachtungen oder Kontext können die Mehrdeutigkeit auflösen.
+
+**KM-425 · LAW · Anteil geteilter Reizkanäle**
+
+> Bei partieller Überlappung sinkt der Anteil gemeinsam aktiver Kanäle durch Ergänzung aller ungeordneten Paare.
+
+*Lean:* `Research.PlasticMemory.overlap_fraction` · *Geltung:* Gleich große Mengen mit positivem, echtem Schnitt. Die Anzahl zusätzlicher Kanäle ist die Zahl der Zweierkombinationen. · *Annahmen:* — · *Ziele:* G2 Gedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Weniger relative Überlappung kann Interferenz mindern. Eine höhere Leistung folgt daraus allein noch nicht.
+
+**KM-426 · LAW · Obergrenze beim Lesen**
+
+> Der fertige Wert eines Absatzes überschreitet seinen Suchwert nie.
+
+*Lean:* `Research.DocumentMemory.upper_bound` · *Geltung:* Ganzzahlige Werte und nichtnegativer Abzug. · *Annahmen:* — · *Ziele:* G2 Gedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Auch bei negativen Endwerten lässt sich eine Obergrenze verwenden.
+
+**KM-427 · SUF · Sicherer Abschluss der Quellensuche**
+
+> Erreicht der bisher beste Wert den nächsten Suchwert, ändert die restliche Liste den gewählten Absatz nicht mehr.
+
+*Lean:* `Research.DocumentMemory.certified` · *Geltung:* Absteigende Suchwerte und Vorrang des früheren Treffers bei Gleichstand. · *Annahmen:* — · *Ziele:* G2 Gedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Prüfung kann exakt an der Grenze anhalten.
+
+**KM-428 · LAW · Gleichheit der ausgewählten Quelle**
+
+> Selektives Lesen bis zum sicheren Abschluss und vollständiges Lesen wählen denselben Datensatz.
+
+*Lean:* `Research.DocumentMemory.selective_exact` · *Geltung:* Endliche sortierte Restliste, unveränderliche Bewertungen und keine weitere Lesegrenze. · *Annahmen:* — · *Ziele:* G2 Gedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Identität des Gewinners bleibt erhalten.
+
+**KM-429 · NEC · Schärfe der Leseschranke**
+
+> Übersteigt der nächste Suchwert das bisherige Maximum, lässt ein Abzug von null einen streng besseren Endwert zu.
+
+*Lean:* `Research.DocumentMemory.sharp` · *Geltung:* Es wird ausschließlich die Nichtnegativität des Abzugs vorausgesetzt. · *Annahmen:* — · *Ziele:* G2 Gedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Stärkere Garantien benötigen zusätzliche Information über die ungelesenen Absätze.
+
+**KM-430 · LAW · Fortsetzung mit einem einzelnen Treffer**
+
+> Nach einem gelesenen Anfang genügt dessen Sieger als Startwert für die restliche Suche.
+
+*Lean:* `Research.DocumentMemory.after_prefix` · *Geltung:* Absteigend geordneter Rest und feste Bewertungen. · *Annahmen:* — · *Ziele:* G2 Gedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Fortsetzung muss die gelesenen Texte nicht erneut betrachten.
+
+**KM-431 · LAW · Restunsicherheit bei begrenztem Lesen**
+
+> Der noch mögliche Gewinn an Modellwert ist höchstens der positive Teil der Differenz zwischen nächstem Suchwert und jetzigem Gewinnerwert.
+
+*Lean:* `Research.DocumentMemory.residual` · *Geltung:* Geordnete Restliste mit mindestens einem ungelesenen Kandidaten. · *Annahmen:* — · *Ziele:* G2 Gedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Schranke quantifiziert einen Wertabstand. Der Wortlaut bleibt eine gesonderte empirische Frage.
+
+**KM-432 · IMP · Eine feste Lesezahl kann den Sieger verfehlen**
+
+> Zu jeder Zahl weiterer gelesener Absätze existiert nach dem Starttreffer eine sortierte Liste, auf der genau der nächste Absatz einen strikt höheren Endwert besitzt.
+
+*Lean:* `Research.DocumentMemory.cap_can_fail` · *Geltung:* Beliebige Listenlänge mit zulässigen ganzzahligen Suchwerten und Abzügen. · *Annahmen:* — · *Ziele:* G2 Gedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ein erzwungener Abbruch muss getrennt vom nachgewiesenen Abschluss erfasst werden.
+
+**KM-433 · LAW · Obere Schranke aus geordneten Schwellen**
+
+> Bei drei Schwellen je unbekannter Eingabe begrenzt die Summe der jeweils günstigsten Anfangssummen mit festem Anteil und Fehlerspielraum den gesamten Antrieb.
+
+*Lean:* `Research.DocumentMemory.drive_bound` · *Geltung:* Ganzzahlige Beiträge mit gemeinsamem Maßstab und einseitiger Fehlergrenze. · *Annahmen:* — · *Ziele:* G2 Gedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ein Teil des Prüfsignals lässt sich abschätzen, bevor die genaue Textstelle bekannt ist.
+
+**KM-434 · LAW · Richtung des abgerundeten Abzugs**
+
+> Ein höherer Antrieb kann den begrenzten und ganzzahlig abgerundeten Abzug nicht erhöhen.
+
+*Lean:* `Research.DocumentMemory.deduction_antitone` · *Geltung:* Positiver gemeinsamer Nenner und nichtnegative Stärke des Abzugs. · *Annahmen:* — · *Ziele:* G2 Gedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Eine Obergrenze für den Antrieb liefert eine Untergrenze für den Abzug.
+
+**KM-435 · SUF · Einzelne Quelle ohne endgültiges Lesen auslassen**
+
+> Schlägt eine Quelle selbst mit der günstigen Schätzung den bisherigen Treffer nicht, bleibt der spätere Gesamtsieger bei ihrem Weglassen unverändert.
+
+*Lean:* `Research.DocumentMemory.omit_one` · *Geltung:* Geordnete Schwellen, feste Bewertungen, überdeckter Rechenfehler und Vorrang des früheren Treffers. · *Annahmen:* — · *Ziele:* G2 Gedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Einzelprüfung benötigt keine Umsortierung der verbleibenden Texte.
+
+**KM-436 · LAW · Begrenzte Übereinstimmung von Fundstellen**
+
+> Die doppelte Schnittgröße geteilt durch die Summe der beiden Größen liegt im geschlossenen Einheitsintervall.
+
+*Lean:* `Research.ContextMemory.dice_range` · *Geltung:* Endliche Mengen von Textpositionen mit der Lean-Konvention für Division durch null. · *Annahmen:* — · *Ziele:* G2 Gedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die gewichtete Stimme kann höchstens ihre zugewiesene Masse beitragen.
+
+**KM-437 · LAW · Halbierte Fehlerschranke bei erhaltener Masse**
+
+> Weichen zwei gleich große Gesamtmassen in jedem Einzelgewicht um höchstens e ab, beträgt der Zuwachs des gewichteten Nutzens höchstens die halbe Anzahl der Gewichte mal e.
+
+*Lean:* `Research.ContextMemory.mass_error` · *Geltung:* Endlich viele gleich indizierte Stimmen und Nutzen zwischen null und eins. · *Annahmen:* — · *Ziele:* G2 Gedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Der Ausgleich der ganzzahligen Stimmen verbessert die garantierte Schranke.
+
+**KM-438 · LAW · Wertverlust der gewählten Antwort**
+
+> Eine nach Rundung bevorzugte Antwort liegt im ursprünglichen erwarteten Nutzen höchstens um die Summe der Einzelgewichtsgrenzen und einen Abrundungsschritt zurück.
+
+*Lean:* `Research.ContextMemory.regret` · *Geltung:* Dieselbe Kandidatenmenge, normierte Stimmen und Abrundung der Überlappungen auf ein gemeinsames Raster. · *Annahmen:* — · *Ziele:* G2 Gedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Änderung des internen Nutzens lässt sich vor der Auswertung begrenzen.
+
+**KM-439 · SUF · Konkrete Rundungsgrenze der Leseschaltung**
+
+> Bei höchstens 64 Stimmen mit Gewichtsfehler bis 1/8192 und Abrundungsschritt 1/2048 beträgt der Ausdruck für den Wertverlust höchstens 17/2048.
+
+*Lean:* `Research.ContextMemory.circuit_budget` · *Geltung:* Rationale Berechnung der Schranke für die vorgegebenen beiden Raster. · *Annahmen:* — · *Ziele:* G2 Gedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Schwelle beschreibt die Rundung bei festgehaltenen Kandidaten.
+
+**KM-440 · LAW · Vorteil neu kombinierter Intervallgrenzen**
+
+> Bei zwei gleich gewichteten Dreierintervallen mit einem gemeinsamen Randwort erzielt ihre Vereinigung 3/4 und jede einzelne Stelle 2/3 mittlere Überlappung.
+
+*Lean:* `Research.ContextMemory.recombination` · *Geltung:* Die beiden Intervalle umfassen die Positionen null bis zwei und zwei bis vier. · *Annahmen:* — · *Ziele:* G2 Gedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die gemeinsame Wahl kann einen neuen wörtlichen Ausschnitt hervorbringen.
+
+**KM-441 · IMP · Eine längere Antwort ist nicht immer vorzuziehen**
+
+> Bei denselben überlappenden Dreierintervallen und Gewichten drei zu eins schlägt die erste Stelle deren Vereinigung.
+
+*Lean:* `Research.ContextMemory.weighted_counterexample` · *Geltung:* Zwei konkrete Dreierintervalle und rationale Gewichte. · *Annahmen:* — · *Ziele:* G2 Gedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Eine automatische Ausweitung auf die äußersten Grenzen wäre unbegründet.
+
+**KM-442 · SUF · Rang erhaltender gemeinsamer Schritt**
+
+> Mindestens k strikt stärkere Öffnungen bleiben nach derselben positiv affinen Umrechnung strikt stärker als die verworfene Öffnung.
+
+*Lean:* `Research.ContextMemory.keep_ahead` · *Geltung:* Rationale Werte, positiver gemeinsamer Faktor, gleiche additive Eingabe. · *Annahmen:* — · *Ziele:* G2 Gedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Das Behalten der stärksten offenen Stellen ist bei gemeinsamen Folgeeingängen begründbar.
+
+**KM-443 · SUF · Wirkung ausgelassener Vorschläge begrenzen**
+
+> Übertrifft der mit der behaltenen Masse gewichtete Vorsprung die ausgelassene Masse, kann der verbleibende Anteil den Sieger nicht ändern.
+
+*Lean:* `Research.ContextMemory.omitted_mass` · *Geltung:* Vergleich zweier fester Antworten mit unbekannten Restnutzen zwischen null und eins. · *Annahmen:* — · *Ziele:* G2 Gedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Der Ausschluss schwächerer Vorschläge ist eine eigene Fehlerquelle.
+
+**KM-444 · IMP · Wenig Restmasse kann die Wahl ändern**
+
+> Bereits ein ausgelassener Anteil von einem Zehntel kann einen ursprünglichen Vorsprung von einem Zehntel umkehren.
+
+*Lean:* `Research.ContextMemory.excluded_can_flip` · *Geltung:* Existenzbeispiel mit rationalen Nutzenwerten. · *Annahmen:* — · *Ziele:* G2 Gedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Rundungsgrenze allein sagt nichts über die Güte der Vorauswahl.
+
+**KM-445 · LAW · Zeitpunkt des Umschaltens**
+
+> Eine durchgehende Folge für denselben Gegenkandidaten wechselt nach genau so vielen Beobachtungen wie die aktuelle Schutzstärke.
+
+*Lean:* `Research.EditMemory.run_length` · *Geltung:* Feste positive Schwelle, anfangs kein anderer Vorschlag. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Wartezeit lässt sich in Beobachtungen angeben.
+
+**KM-446 · IMP · Echte Änderung und Ausreißer**
+
+> Eine einzige Entscheidung kann zwei verschiedene Zielantworten nicht zugleich treffen.
+
+*Lean:* `Research.EditMemory.ambiguous` · *Geltung:* Identischer Informationsstand für beide möglichen Erklärungen. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Für sofortige Korrekturen ist die ausdrückliche Anweisung informativ.
+
+**KM-447 · LAW · Abnahme des alten Vorsprungs**
+
+> Die Vorhersage eines symmetrischen Wechsels multipliziert die Differenz der Massen mit eins minus zweimal die Wechselrate.
+
+*Lean:* `Research.EditMemory.contrast` · *Geltung:* Zwei Zustände und rationale Gewichte. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Bei häufigem Wechsel hat die Vorgeschichte geringeren Einfluss.
+
+**KM-448 · LAW · Entscheidung nach einer Gegenmeldung**
+
+> Nach einer Meldung für B liegt dessen Masse mindestens gleichauf genau dann, wenn vor der Meldung seine prognostizierte Masse mindestens die Fehlerrate mal die Gesamtmasse erreicht.
+
+*Lean:* `Research.EditMemory.flip_criterion` · *Geltung:* Zwei Zustände und symmetrischer Beobachtungsfehler. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Schutz kann mit der bisherigen Verlässlichkeit variieren.
+
+**KM-449 · SUF · Eine Meldung reicht aus**
+
+> Ist die Fehlerrate höchstens die Wechselrate und diese höchstens ein Halb, liegt der gemeldete Zustand nach der Aktualisierung mindestens gleichauf.
+
+*Lean:* `Research.EditMemory.sufficient_switch` · *Geltung:* Nichtnegative Ausgangsmassen im symmetrischen Zweizustandsmodell. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Unter diesen Bedingungen ist sofortige Übernahme eine optimale Wahl.
+
+**KM-450 · LAW · Erwartete richtige Masse**
+
+> Die jeweils wahrscheinlichere Antwort nach der Meldung erzielt mindestens die erwartete richtige Masse der ungeprüften Übernahme.
+
+*Lean:* `Research.EditMemory.copy_bound` · *Geltung:* Korrekte Vorhersagemassen und symmetrischer Beobachtungskanal. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Der Vergleich betrifft den Erwartungswert beim richtigen Modell.
+
+**KM-451 · SUF · Vorteil durch Zurückhalten**
+
+> Liegt die vorhergesagte Masse von B unter der Fehlerrate mal Gesamtmasse, ist die erwartete richtige Masse bei optimaler Wahl strikt größer als beim Kopieren der Meldung.
+
+*Lean:* `Research.EditMemory.strict_gain` · *Geltung:* Rationale Vorhersage im symmetrischen Modell mit bekannten Parametern. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Bei stabiler Lage und unzuverlässiger Beobachtung kann Zurückhaltung helfen.
+
+**KM-452 · SUF · Endliche Auflösung einer Entscheidung**
+
+> Bei zwanzig Beiträgen mit je höchstens 1/2097152 Fehler kostet eine Entscheidung nach dem gerundeten Vorzeichen höchstens 10/1048576 richtige Masse.
+
+*Lean:* `Research.EditMemory.finite_choice` · *Geltung:* Festgehaltene wahre Massendifferenz, beliebige Entscheidung bei Gleichstand. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die abschließende Rundung ist getrennt von Schätzfehlern begrenzt.
+
+**KM-453 · IMP · Eine Wechselhäufigkeit genügt nicht**
+
+> Wechselrate drei Achtel ohne Beobachtungsfehler und Wechselrate null bei einem Viertel Fehler liefern dieselbe Wahrscheinlichkeit verschiedener aufeinanderfolgender Meldungen.
+
+*Lean:* `Research.EditMemory.one_lag_ambiguous` · *Geltung:* Unabhängige symmetrische Fehler im binären Modell. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Eine reine Zählung der Änderungen kann beide Fälle verwechseln.
+
+**KM-454 · SUF · Zwei exakte zeitliche Zusammenhänge**
+
+> Sind die angenommenen Gleichungen der beiden Korrelationen erfüllt und die erste von null verschieden, ergibt das Verhältnis die Wechselrate.
+
+*Lean:* `Research.EditMemory.two_lags` · *Geltung:* Exakte Modellmomente bei zeitlich festen Raten. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Zusätzliche zeitliche Information kann die beiden Ursachen trennen.
+
+**KM-455 · LAW · Umverteilung ohne Änderung der Antwortmassen**
+
+> Wird für eine Antwort derselbe Anteil jeder Hypothese gleichmäßig unter zwanzig Hypothesen verteilt, bleibt die Summe für diese Antwort erhalten.
+
+*Lean:* `Research.EditMemory.marginal` · *Geltung:* Exakte rationale Rechnung vor der nächsten Beobachtung. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Einschätzung der Quelle lässt sich ändern, ohne direkt die bevorzugte Antwort zu ändern.
+
+**KM-456 · LAW · Abbau der Unterschiede zwischen Hypothesen**
+
+> Die Differenz zweier Massen derselben Antwort wird beim Umverteilen mit eins minus dem verteilten Anteil multipliziert.
+
+*Lean:* `Research.EditMemory.contraction` · *Geltung:* Ein Umverteilungsschritt vor der nächsten Beobachtung. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Umlernrate bestimmt, wie stark die Verteilung die Vergangenheit bewahrt.
+
+**KM-457 · SUF · Erholung einer verdrängten Hypothese**
+
+> Bei Masse ab 1/1280, Übergangswahrscheinlichkeit zwischen 1/128 und 1/2 und zulässiger Beobachtung bleibt der Anteil nach Normierung mindestens 1/163840.
+
+*Lean:* `Research.EditMemory.recover_posterior` · *Geltung:* Nichtnegative Zustandsmassen, Fehlerquote im Einheitsintervall, positive Normierung höchstens eins. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Bei Umverteilung von 1/64 der Gesamtmasse kann eine Hypothese wieder Einfluss gewinnen.
+
+**KM-458 · LAW · Wahrscheinlichkeit einer ganzen Folge unter drei Lerngeschwindigkeiten**
+
+> Die gemeinsame Vorhersage mit anfangs gleichen Gewichten gibt jeder beobachteten Folge mindestens ein Drittel der Wahrscheinlichkeit der besten einzelnen Bank.
+
+*Lean:* `Research.EditMemory.sequence_bound` · *Geltung:* Positive bedingte Wahrscheinlichkeiten für jedes beobachtete Symbol und jede der drei Banken, exakte rationale Arithmetik. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Schranke betrifft die Meldungen und liefert keine Garantie für die verdeckten richtigen Antworten.
+
+**KM-459 · SUF · Aktualisieren der Normalgleichung**
+
+> Die rekursive Gewichtskorrektur erfüllt die um ein Lernbeispiel erweiterte Normalgleichung, wenn die bisherigen Gleichungen und die angenommene inverse Wirkung gelten.
+
+*Lean:* `Research.EditMemory.online_normal` · *Geltung:* Komponentenweise Identität mit positivem Nenner in rationaler Arithmetik. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Adressfreigabe kann Korrekturen fortlaufend einbeziehen.
+
+**KM-460 · SUF · Aktualisieren der inversen Matrix**
+
+> Die Korrektur der inversen Matrix um ein äußeres Produkt bewahrt das vorausgesetzte Produkt mit der Einheitsmatrix nach Erweiterung der Eingabestatistik.
+
+*Lean:* `Research.EditMemory.online_inverse` · *Geltung:* Komponentenweise Identität bei bisher inverser Matrix und positivem Nenner. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Für die fortlaufende Regression genügt die gemeinsame Eingabestatistik.
+
+**KM-461 · SUF · Robuste Freigabe mit 34 Eingängen**
+
+> Bei absolutem Beitragsfehler höchstens ein halb bleibt die Entscheidung an derselben Schwelle erhalten, wenn der wahre Wert mehr als 17 darunter oder mindestens 17 darüber liegt.
+
+*Lean:* `Research.EditMemory.online_readout` · *Geltung:* Skalierte Werte für 34 Eingänge bei unveränderter Schwelle. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Aussage trennt Rundungsfehler von der Wahl einer neuen Freigabeschwelle.
+
+**KM-462 · LAW · Schreiben in acht Plätze**
+
+> Bis zur Gesamtlänge acht hängen aufeinanderfolgende Schreibvorgänge ihre Einträge in der ursprünglichen Reihenfolge an.
+
+*Lean:* `Research.WorkingMemory.write_order` · *Geltung:* Liste ohne zwischenzeitlichen Abruf. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Wiederholte Buchstaben bleiben getrennte Einträge.
+
+**KM-463 · LAW · Überlauf des Arbeitsspeichers**
+
+> Beim neunten Eintrag entfällt genau der älteste der acht bisherigen Einträge.
+
+*Lean:* `Research.WorkingMemory.overflow` · *Geltung:* Voll belegte Warteschlange. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Folgen ab neun Zeichen benötigen eine zusätzliche Strategie.
+
+**KM-464 · LAW · Präfix des Abrufs**
+
+> Nach t Schritten entspricht die Ausgabe dem Präfix der Länge t in der gewählten Richtung oder der leeren Folge bei Verwerfen.
+
+*Lean:* `Research.WorkingMemory.read_order` · *Geltung:* Gültige Richtungswahl, ein Abruf pro Schritt bis zur Leerung. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Reihenfolge des Abrufs kann unabhängig von der Wahrnehmung geprüft werden.
+
+**KM-465 · SUF · Vollständiger verzögerter Abruf**
+
+> Acht oder mehr Abrufschritte genügen nach dem Schreiben von bis zu acht Symbolen für die durch den Hinweis bestimmte Ausgabe.
+
+*Lean:* `Research.WorkingMemory.complete` · *Geltung:* Fehlerfreie Symbole, anfangs leer und keine weiteren Schreibvorgänge. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Der Beweis beschreibt die diskrete Auftragsausführung.
+
+**KM-466 · IMP · Information über die Richtung**
+
+> Bei einem Wort, das von seiner Umkehrung abweicht, verfehlt jede feste Antwort mindestens einen der beiden Leserichtungsaufträge.
+
+*Lean:* `Research.WorkingMemory.need_cue` · *Geltung:* Derselbe Antwortwert in beiden Fällen. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Der spätere Hinweis muss für mindestens einen Auftrag eine Entscheidung ändern.
+
+**KM-467 · IMP · Zustände für exakte Wiedergabe**
+
+> Die exakte Wiedergabe aller Folgen aus acht Zeichen über einem Alphabet mit 26 Zeichen erfordert mindestens 208827064576 verschiedene zugängliche Zustände.
+
+*Lean:* `Research.WorkingMemory.capacity` · *Geltung:* Deterministischer Abruf ohne weitere wortabhängige Eingaben bei endlichem Gesamtzustand. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Schranke umfasst alle für die Ausgabe nutzbaren Teilsysteme.
+
+**KM-468 · IMP · Untergrenze der Bitzahl**
+
+> Für 208827064576 mögliche Zustände sind bei einer Darstellung mit fester Bitzahl mindestens 38 Bit erforderlich.
+
+*Lean:* `Research.WorkingMemory.bits` · *Geltung:* Binäre Kodierung ohne Fehler und ohne Nebeninformation. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ein Test an zwölf Wörtern kann diese allgemeine Speicherkapazität nicht nachweisen.
+
+**KM-469 · SUF · Erhalt eines ganzzahligen Abstands**
+
+> Bis zu 32 Schritte erhalten eine strenge Rangfolge, wenn der anfängliche Abstand mindestens eins plus viermal der Schrittzahl beträgt.
+
+*Lean:* `Research.WorkingMemory.horizon` · *Geltung:* Pro Schritt Multiplikation mit 63/64 und Runden gegen null. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Bei hinreichendem Abstand bleibt der Konkurrent trotz Abklingen zurück.
+
+**KM-470 · SUF · Stabile Wahl unter 26 Motoren**
+
+> Ein Vorsprung von mindestens 129 ganzzahligen Einheiten gegen jeden anderen Buchstaben erhält den eindeutigen Sieger für bis zu 32 Schritte.
+
+*Lean:* `Research.WorkingMemory.preserve` · *Geltung:* Nur Abklingen und Rundung, ohne neue Eingänge in diesen Platz. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Diese Schranke ist direkt an den gemessenen Projektionswerten prüfbar.
+
+**KM-471 · LAW · Längste belegte Spur**
+
+> Bei höchstens sieben späteren Einträgen, sechzehn Warteschritten, einem Hinweis und bis zu acht Ausgabeschritten dauert die Speicherung höchstens 32 Schritte.
+
+*Lean:* `Research.WorkingMemory.window` · *Geltung:* Zeitplan der verzögerten Buchstabenaufgabe. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Altersgrenze verbindet den Zeitplan mit der Stabilitätsaussage.
+
+**KM-472 · LAW · Schwellen der visuellen Eingabe**
+
+> Bei Schwellen 16, 48, 80 und weiter in Schritten von 32 ist die Zahl erreichter Stufen der kleinere Wert aus Stufenzahl und abgerundetem Quotienten (x+16)/32.
+
+*Lean:* `Research.VisualReader.level_count` · *Geltung:* Ganzzahlige Dunkelwerte ab null. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Das Vergleichsmodell kann die Impulsstufen direkt berechnen.
+
+**KM-473 · SUF · Genauigkeit eines Dunkelwerts**
+
+> Bei acht Stufen liegt der mit 32 multiplizierte Stand höchstens 16 über und höchstens 15 unter dem ursprünglichen Wert.
+
+*Lean:* `Research.VisualReader.pixel_error` · *Geltung:* Ein Eingabewert von 0 bis 255. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Bildquantisierung lässt sich von Fehlern der Zeichenausgabe trennen.
+
+**KM-474 · LAW · Bilanz eines Helligkeitswechsels**
+
+> Die Summe der positiven und negativen Schwellenübertritte ist gleich der Differenz beider Stufenstände.
+
+*Lean:* `Research.VisualReader.net_count` · *Geltung:* Beliebige Zahl von Schwellen und zwei benachbarte Spalten. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Der Übergang lässt sich auf zwei unabhängige Arten prüfen.
+
+**KM-475 · LAW · Rekonstruktion einer Zeile**
+
+> Die fortlaufende Integration aller vorzeichenbehafteten Helligkeitswechsel reproduziert die diskrete Stufe jeder Spalte der Zeile.
+
+*Lean:* `Research.VisualReader.raster` · *Geltung:* Acht Stufen, anfangs null und alle Eingaben im Bytebereich. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Verarbeitung kann ausschließlich aus den positiven und negativen Impulsen gespeist werden.
+
+**KM-476 · IMP · Verlust von Helligkeitsinformation**
+
+> Die verschiedenen Werte 16 und 47 lösen aus jedem gleichen Vorgänger dieselbe Nettobilanz aus.
+
+*Lean:* `Research.VisualReader.lost_information` · *Geltung:* Acht feste Helligkeitsstufen. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die ursprüngliche Intensität ist aus der Impulszahl allein nicht immer rekonstruierbar.
+
+**KM-477 · LAW · Gleiche Zeichen und Leertakt**
+
+> Zwei unmittelbar gleiche Klassen ergeben ein Zeichen. Durch eine Leerstelle im Klassenpfad getrennt ergeben sie zwei.
+
+*Lean:* `Research.VisualReader.repeated` · *Geltung:* Anfangs leere Klasse, ohne Änderung der beiden sichtbaren Zeichen. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ein einzelner Leertakt beeinflusst die Wiedergabe von Doppelbuchstaben.
+
+**KM-478 · IMP · Mindestzeit einer Zeichenfolge**
+
+> Jeder ausgegebene Buchstabe benötigt einen Platz im Klassenpfad und jedes identische Nachbarpaar einen zusätzlichen Platz.
+
+*Lean:* `Research.VisualReader.lower` · *Geltung:* Dekodierung mit Unterdrückung direkt aufeinanderfolgender gleicher Klassen. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Kurze Bildstreifen können bereits aus zeitlichen Gründen ungeeignet sein.
+
+**KM-479 · LAW · Exakt erreichbare Textlängen**
+
+> Ein Text ist bei vorgegebener Dauer genau dann durch einen Klassenpfad darstellbar, wenn die Dauer den Bedarf an Zeichen und Trennschritten deckt.
+
+*Lean:* `Research.VisualReader.feasible` · *Geltung:* Beliebiger vorheriger Klassenzustand und frei wählbare Pfade. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Das Kriterium ist notwendig und hinreichend für die Darstellbarkeit.
+
+**KM-480 · LAW · Breite bei Spaltenschritt drei**
+
+> Bei einem Ausgabefenster je drei Spalten ist ein Wort genau dann darstellbar, wenn die Spaltenzahl plus zwei mindestens dem Dreifachen des Taktbedarfs entspricht.
+
+*Lean:* `Research.VisualReader.width` · *Geltung:* Am Zeilenanfang leere Klasse, Spaltenzahl einschließlich Rand. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Zulässigkeitsprüfung des Unterrichts hat einen exakten Grenzwert.
+
+**KM-481 · SUF · Rundungsfehler der visuellen Projektion**
+
+> Bei Rundung beider Faktoren jedes Eingangs und des Offsets um höchstens ein halb ist der vierfache absolute Gesamtfehler höchstens zwei plus die Summe der lokalen Fehlerbudgets.
+
+*Lean:* `Research.VisualReader.projection_error` · *Geltung:* Rationale skalierte Ströme und endliche Zahl der Eingänge. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Schranke lässt sich aus den abgerundeten oder aufgerundeten Größen bestimmen.
+
+**KM-482 · SUF · Stabile Wahl einer Zeichenklasse**
+
+> Übersteigt der vierfache Vorsprung gegen jeden Konkurrenten die Summe beider Fehlerbudgets, bleibt der Sieger nach der Störung eindeutig.
+
+*Lean:* `Research.VisualReader.stable` · *Geltung:* Alle Klassen halten die jeweiligen Schranken des vierfachen Fehlers ein. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die tatsächlich gemessenen Zeichenentscheidungen können einzeln abgesichert werden.
+
+**KM-483 · SUF · Wertebereich der ganzzahligen Ausgabe**
+
+> Bei Zustandsbeträgen bis 16384 und ausreichend begrenzter absoluter Gewichtsmasse einschließlich Bias bleibt der Betrag der Projektion höchstens 2147483647.
+
+*Lean:* `Research.VisualReader.no_overflow` · *Geltung:* Die Bedingung an die Zeile wird vor der Auswertung geprüft. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Ausgaberechnung passt für diese Zeile in einen vorzeichenbehafteten 32-Bit-Wert.
+
+**KM-484 · LAW · Integration über ein beliebiges Fenster**
+
+> Die Stufe am rechten Fensterrand ergibt sich aus der Stufe links und der Summe der vorzeichenbehafteten Impulszahlen.
+
+*Lean:* `Research.VisualReader.recover` · *Geltung:* Ein unabhängiger Zeilenkanal mit acht Schwellen und lückenloser Übertragung. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ein einzelner Anfangswert genügt für die Rekonstruktion aus lokalen Änderungen.
+
+**KM-485 · IMP · Kleinster garantierter Fehler ohne Anfangswert**
+
+> Ein Schätzer aus einem Fenster von Änderungen kann für alle Bytefolgen genau dann einen absoluten Fehler von höchstens r Stufen garantieren, wenn r mindestens vier ist.
+
+*Lean:* `Research.VisualReader.window_bound` · *Geltung:* Beliebige feste Fensterlänge, unbekannter Eingangswert, ganzzahlige Schätzung der Endstufe. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Auch ein längeres lokales Fenster ohne Vorzustand kann die Mehrdeutigkeit flacher Verläufe nicht ausschließen.
+
+**KM-486 · LAW · Exakte Mindestzahl gespeicherter Stufen**
+
+> Die Endstufe lässt sich für alle Bytefolgen genau dann aus einer gespeicherten Information über den Eingangswert und den Änderungen gewinnen, wenn mindestens neun Speicherzustände zur Verfügung stehen.
+
+*Lean:* `Research.VisualReader.state_bound` · *Geltung:* Ein unabhängiger Zeilenkanal, beliebige feste Fensterlänge, deterministischer Speicher und Ausleser. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* KM-484 · *Status:* bewiesen
+
+*NERVA:* Die neun Stufen reichen aus und lassen sich ohne Zusatzinformation nicht weiter zusammenlegen.
+
+**KM-487 · LAW · Kriterium für unabhängige Grenzen**
+
+> Eine Tabelle lässt sich genau dann als Summe eines Anfangs- und eines Endwerts schreiben, wenn alle gemischten Differenzen zu einem fest gewählten Eckpunkt verschwinden.
+
+*Lean:* `Research.BindingReader.additive_iff` · *Geltung:* Rationale Bewertungen auf einem vollständigen Produkt von möglichen Anfängen und Enden. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Interaktion zwischen den beiden Wortpositionen lässt sich ohne Kenntnis der Encodergewichte prüfen.
+
+**KM-488 · IMP · Fehlergrenze additiver Leser**
+
+> Der Betrag jeder gemischten Differenz beträgt höchstens das Vierfache des maximalen Fehlers einer additiven Annäherung.
+
+*Lean:* `Research.BindingReader.uniform_error` · *Geltung:* Rationale Tabelle, gleichmäßige Fehlerschranke auf allen betrachteten Paaren. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Große gemischte Differenzen belegen, dass eine additive Darstellung die Werte nur mit entsprechendem Fehler übernehmen kann.
+
+**KM-489 · IMP · Feste Reihenfolge möglicher Anfänge**
+
+> Ist ein Anfang für ein Ende strikt besser, bleibt er es für alle gemeinsam zulässigen Enden im additiven Modell.
+
+*Lean:* `Research.BindingReader.no_switch` · *Geltung:* Unabhängige Randströme innerhalb desselben Fensters. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Eine Umkehr ist ein beobachtbares Unterscheidungsmerkmal der Ausleseregeln.
+
+**KM-490 · LAW · Bereich eines bedingten Anfangswechsels**
+
+> Bei zwei aufeinanderfolgenden Anfängen und zwei anschließenden Enden ergibt sich ein strikter Wechsel genau in einem offenen Intervall für die Differenz der Anfangsströme.
+
+*Lean:* `Research.BindingReader.switch_iff` · *Geltung:* Ein Kanal mit entgegengesetzten Antrieben und Endgewichten und konstanter rationaler Erhaltung pro Schritt. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Verstärkung und die Dauer der Erinnerung bestimmen den Bereich zulässiger Grundströme.
+
+**KM-491 · IMP · Gelöschte Anfangserinnerung**
+
+> Bei vollständigem Löschen zwischen den Wörtern ist der strikte Wechsel in der betrachteten Anordnung unmöglich.
+
+*Lean:* `Research.BindingReader.erased` · *Geltung:* Gleiche Anordnung mit Erhaltungsfaktor null. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* KM-490 · *Status:* bewiesen
+
+*NERVA:* Ein Test mit sofortiger Löschung trennt Bindung über die Zeit von der Bewertung einzelner Wörter.
+
+**KM-492 · SUF · Eine erhaltene Spur reicht für einen Wechsel**
+
+> Bei gleichen Grundströmen der Anfänge und positiver Verstärkung genügt jeder positive Erhaltungsfaktor für einen strikten Wechsel.
+
+*Lean:* `Research.BindingReader.positive_memory` · *Geltung:* Exakte rationale Bewertung des einzelnen Kanals vor Rundung. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* KM-490 · *Status:* bewiesen
+
+*NERVA:* Ein einzelner Kanal kann eine abhängige Wahl darstellen. Die Aussage garantiert keine gelernte Nutzung.
+
+**KM-493 · SUF · Beidseitige Schranke der zeitlichen Verbindung**
+
+> Der Betrag der Verbindung ist durch die kleinere der beiden absoluten Signalmassen multipliziert mit dem größten zulässigen Betrag pro Kanal beschränkt.
+
+*Lean:* `Research.BindingReader.bounded` · *Geltung:* Sechzehn ganzzahlige Eingänge, nicht wachsende Spuren und begrenzte Endgewichte. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die obere Schranke liegt vor dem Auslesen der verzögerten Zustände fest.
+
+**KM-494 · SUF · Sicheres Auslassen eines Kandidaten**
+
+> Unterschreitet die obere Schranke aus Grundströmen und Signalmassen den zweiten bereits erreichten Wert strikt, bleibt auch die tatsächliche Bewertung darunter.
+
+*Lean:* `Research.BindingReader.skip` · *Geltung:* Nicht wachsende Spuren, begrenzte Antriebe und Gewichte, bereits bewertete Konkurrenz. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* KM-493 · *Status:* bewiesen
+
+*NERVA:* Eine langsame Zustandsauswertung kann entfallen, ohne den ersten oder zweiten Rang zu verändern.
+
+**KM-495 · LAW · Maximaler Beitrag der sechzehn Kanäle**
+
+> Der Betrag des gemeinsamen Beitrags ist höchstens vier skalierte Einheiten.
+
+*Lean:* `Research.BindingReader.capacity` · *Geltung:* Normierung mit dem Vierfachen des Quadrats der Kanaleinheit und den vorgegebenen Betragsgrenzen. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* KM-493 · *Status:* bewiesen
+
+*NERVA:* Die Kopplung kann nur begrenzt gegen vorhandene Grundströme wirken.
+
+**KM-496 · SUF · Sichere Bewertung eines Antwortpaars**
+
+> Für Grundströme bis zu je 1024 und einen Zusatzstrom bis vier Einheiten beträgt der Gesamtbetrag höchstens 2052 Einheiten.
+
+*Lean:* `Research.BindingReader.safe_score` · *Geltung:* Ganzzahlige skalierte Randströme mit beiden Vorzeichen. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Schranke gilt auch für die leere Vergleichsalternative.
+
+**KM-497 · SUF · Darstellbarer Abstand zweier Zitate**
+
+> Die Differenz zweier beschränkter Paarwerte passt betragsmäßig in eine vorzeichenbehaftete 64-Bit-Zahl.
+
+*Lean:* `Research.BindingReader.safe_gap` · *Geltung:* Paarwerte bis 2052 Einheiten, Darstellung mit 42 Nachkommabits. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Abstandsberechnung hat genügend Reserve.
+
+**KM-498 · SUF · Stabile Wahl zwischen Fenstern**
+
+> Übersteigt der Vorsprung zweier um ihre Leerwerte bereinigter Kandidaten sechzehn Einheiten, bleibt die Reihenfolge auch nach vier begrenzten Zusatzströmen erhalten.
+
+*Lean:* `Research.BindingReader.across_windows` · *Geltung:* Rohwerte bis 2052 und Zusatzströme bis vier Einheiten für jedes der beiden Zitate und beide Leerwerte. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Prüfung berücksichtigt, dass auch das jeweilige leere Vergleichsangebot einen Zusatzstrom erhält.
+
+**KM-499 · LAW · Entscheidung durch den stärksten Konkurrenten**
+
+> Eine Quelle schlägt alle anderen um strikt mehr als die Schwelle genau dann, wenn ihr Vorsprung gegenüber dem stärksten Konkurrenten genügt.
+
+*Lean:* `Research.BindingReader.passes_iff` · *Geltung:* Ganzzahlige Quellenwerte mit ausgewiesenem Spitzenwert unter den Alternativen. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Für die Entscheidung reichen die zwei führenden Quellen.
+
+**KM-500 · SUF · Höchstens eine freigegebene Antwort**
+
+> Bei einer nichtnegativen Schwelle können keine zwei Quellen zugleich allen Konkurrenten um strikt mehr als die Schwelle überlegen sein.
+
+*Lean:* `Research.BindingReader.exclusive` · *Geltung:* Beliebige Indexmenge, ganzzahlige Quellenwerte und strikte Prüfung. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Auch bei Gleichstand ist die Auswahl eindeutig oder leer.
+
+**KM-501 · LAW · Gemeinsame Verschiebung der Quellenwerte**
+
+> Die Abstandsregel ist invariant unter einer beliebigen gemeinsamen additiven Verschiebung.
+
+*Lean:* `Research.BindingReader.common_shift` · *Geltung:* Alle Quellen zur selben Frage erhalten denselben Zuschlag. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Eine Verschiebung aller Antworten einer Frage kann den relativen Vergleich nicht beeinflussen.
+
+**KM-502 · SUF · Stabile Freigabe trotz Störung**
+
+> Ein Vorsprung über der Schwelle plus dem doppelten Fehlerbudget bleibt nach jeder zugelassenen Störung ausreichend.
+
+*Lean:* `Research.BindingReader.resistant` · *Geltung:* Ganzzahlige Quellenwerte und eine gemeinsame absolute Fehlerschranke je Quelle. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Dieser Abstand genügt für eine robuste Freigabe gegenüber allen Konkurrenten.
+
+**KM-503 · LAW · Neue Antwort nach Quellenentzug**
+
+> Die Entfernung einer Quelle gibt genau dann eine vorher blockierte Antwort frei, wenn der verbleibende Vorsprung die Schwelle übersteigt und die entfernte Quelle höchstens um diese Schwelle vom verbleibenden Spitzenwert abwich.
+
+*Lean:* `Research.BindingReader.release_iff` · *Geltung:* Ganzzahlige Werte einer entfernten Quelle und der beiden stärksten übrigen Quellen. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die gemessenen Fälle lassen sich anhand dreier Werte unabhängig kontrollieren.
+
+**KM-504 · SUF · Erhalt einer absoluten Ablehnung**
+
+> Wenn das Maximum aller Quellen die absolute Schwelle nicht übersteigt, gilt dies nach dem Entfernen einer Quelle weiterhin.
+
+*Lean:* `Research.BindingReader.absolute_deletion` · *Geltung:* Die Bewertungen aller verbleibenden Quellen bleiben unverändert. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Eine freigegebene Antwort nach Entfernen einer Quelle wäre eine Verletzung dieser Eigenschaft.
+
+**KM-505 · IMP · Konflikt zwischen Gleichstand und Entzug**
+
+> Wer jeden Gleichstand an der Spitze einer Vierergruppe ablehnt und bei jeder Entfernung die Ablehnung beibehält, muss auch jede geordnete Dreiergruppe ablehnen.
+
+*Lean:* `Research.BindingReader.tie_obstruction` · *Geltung:* Regeln auf ganzzahligen Werten. Jedem geordneten Tripel kann sein Spitzenwert nochmals vorangestellt werden. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ein nützlicher relativer Vergleich muss für manche Eingaben eine neue Antwort nach Quellenentzug zulassen.
+
+**KM-506 · LAW · Schwelle der nachwirkenden Hemmung**
+
+> Eine Zelle mit Schwelle eins und Anfrageimpuls 1,5 feuert bei vorangegangener Ablehnung genau dann auf eine neue Anfrage, wenn die verbleibende Hemmung höchstens 0,5 beträgt.
+
+*Lean:* `Research.BindingReader.inhibition_cutoff` · *Geltung:* Zwei binäre Entscheidungen, nichtnegative rationale Resthemmung nur nach Ablehnung. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Berechnung trennt den Einsatz der Hemmung vom späteren Schwellenvergleich.
+
+**KM-507 · NEC · Zwei unterscheidbare Vorgeschichten**
+
+> Jede exakte Realisierung der Ausgaberegel bei Resthemmung über 0,5 muss die beiden vorherigen Entscheidungen in verschiedenen Zuständen speichern.
+
+*Lean:* `Research.BindingReader.history_separation` · *Geltung:* Deterministische Ausgabe aus gespeichertem Zustand und neuer binärer Anfrage. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Bei identischer neuer Anfrage reicht der sichtbare Eingang allein nicht aus.
+
+**KM-508 · LAW · Zulässige Anregung unter Störung**
+
+> Bei Schwelle eins, Fehlerbudget ε und Resthemmung r trennt die Anregung beide Vorgeschichten unter jeder Störung genau im Intervall von 1 + ε einschließlich bis 1 + r − ε ausschließlich.
+
+*Lean:* `Research.BindingReader.gain_interval` · *Geltung:* Aktive zweite Anfrage, additive rationale Störung mit Betrag höchstens ε. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Der rechte Rand ist offen, weil die Zelle bereits bei Erreichen der Schwelle feuert.
+
+**KM-509 · LAW · Existenz einer störfesten Trennung**
+
+> Eine einheitliche Anregung trennt beide Vorgeschichten für jede zulässige Störung genau dann, wenn die Resthemmung größer als das Doppelte des Fehlerbudgets ist.
+
+*Lean:* `Research.BindingReader.robust_history_iff` · *Geltung:* Nichtnegatives Fehlerbudget und rationale Eingänge am Vergleichszeitpunkt. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Damit folgt eine Grenze für die verlässliche Verwendung des kurzfristigen Zustands.
+
+**KM-510 · LAW · Abfall bei ausbleibenden Impulsen**
+
+> Nach n stillen Schritten bleibt von der Spur der Anteil r hoch n übrig.
+
+*Lean:* `Research.AnswerMemory.silence` · *Geltung:* Endliche binäre Folge, rationale Rate und keine Rundung. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Verzögerung ist eine messbare Manipulation.
+
+**KM-511 · LAW · Einzelimpuls nach einer Pause**
+
+> Der Spurwert eines einzigen früheren Impulses beträgt nach n leeren Schritten r hoch n.
+
+*Lean:* `Research.AnswerMemory.isolated` · *Geltung:* Anfangswert null und Impulshöhe eins. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Das ergibt den Abstand zum leeren Verlauf.
+
+**KM-512 · LAW · Leseschwelle für ein verzögertes Ereignis**
+
+> Robustes Ablesen eines isolierten Impulses gegenüber Stille verlangt genau ε < k ≤ r hoch n − ε.
+
+*Lean:* `Research.AnswerMemory.delayed_iff` · *Geltung:* Rationale Schwelle k und nichtnegativer beidseitiger Lesefehler ε. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Der Schwellenbereich lässt sich vor der Messung prüfen.
+
+**KM-513 · LAW · Mindestabstand zweier Zustände**
+
+> Es gibt genau dann eine robuste Schwelle, wenn der verzögerte Wert größer als das doppelte Fehlerbudget ist.
+
+*Lean:* `Research.AnswerMemory.delayed_possible` · *Geltung:* Ein isoliertes Ereignis gegenüber Stille, rationales Modell. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Grenze gilt für frei wählbare Leseschwellen.
+
+**KM-514 · IMP · Gleiche Messung trotz verschiedener Geschichte**
+
+> Bei einem Abstand bis zum Doppelten des Fehlerbudgets kann kein deterministischer Leser alle zulässigen Messungen korrekt zuordnen.
+
+*Lean:* `Research.AnswerMemory.overlap` · *Geltung:* Nichtnegative Rate und additive rationale Störung am Messzeitpunkt. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Breitere nachgeschaltete Netze können die Mehrdeutigkeit am gemeinsamen Messwert nicht beseitigen.
+
+**KM-515 · SUF · Letztes Ereignis mit beliebiger Vorgeschichte**
+
+> Die Rate 1/4 und die Schwelle 2/3 unterscheiden den letzten Impuls bei Lesefehler bis 1/32.
+
+*Lean:* `Research.AnswerMemory.rapid` · *Geltung:* Jede endliche binäre Vorgeschichte und exakte Spurentwicklung. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Eine kurze Spur kann die vorige Wortentscheidung abgrenzen.
+
+**KM-516 · NEC · Interferenz durch zwei alte Impulse**
+
+> Jede robuste Schwelle für das jüngste Ereignis erfordert r + r² + 2ε < 1.
+
+*Lean:* `Research.AnswerMemory.recent_limit` · *Geltung:* Nichtnegatives Fehlerbudget und beliebige endliche Vorgeschichte. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Zwei frühere Impulse können eine zu langsame Spur überlasten.
+
+**KM-517 · IMP · Eine Rate für zwei Leseaufgaben**
+
+> Keine nichtnegative Rate erlaubt gleichzeitig robuste Schwellen für das jüngste Ereignis und für einen isolierten Impuls nach acht leeren Schritten.
+
+*Lean:* `Research.AnswerMemory.one_insufficient` · *Geltung:* Eine Spur, zwei Schwellen und maximal 1/32 additiver Fehler beim Lesen. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Grenze betrifft eine bestimmte Form der Zustandsauslese.
+
+**KM-518 · SUF · Zwei Raten für zwei Leseaufgaben**
+
+> Mit Rate 1/4 und einer zweiten Rate ab 15/16 gelingen beide Prüfungen an Schwellen 2/3 und 1/2.
+
+*Lean:* `Research.AnswerMemory.two_sufficient` · *Geltung:* Einheitsimpulse, acht leere Schritte und rationaler Lesefehler bis 1/32. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Dies begründet einen gezielten Vergleich zweier Zeitkonstanten.
+
+**KM-519 · LAW · Gleichheit nach der Kodierung**
+
+> Aus E(x) = E(y) folgt F(E(x)) = F(E(y)) für jede Funktion F.
+
+*Lean:* `Research.CapabilityLab.same_input` · *Geltung:* Beliebige deterministische Verarbeitung bei gleichem Zustand. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Mehr nachgelagerte Zellen lösen keine Kollision des Eingangscodes.
+
+**KM-520 · LAW · Gleicher Verlauf bei gleichem Anfangszustand**
+
+> Gleiche kodierte Beobachtungsfolgen erzeugen bei identischem Start dieselbe Ausgabe.
+
+*Lean:* `Research.CapabilityLab.same_history` · *Geltung:* Deterministischer Schritt mit beliebigem Zustand einschließlich der Gewichte. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Das Argument umfasst Lernprozesse und Gedächtnis.
+
+**KM-521 · NEC · Unterscheidbare Folgen für verschiedene Ziele**
+
+> Zwei korrekt erzeugte unterschiedliche Antworten erfordern unterscheidbare kodierte Eingangsfolgen.
+
+*Lean:* `Research.CapabilityLab.separated_or_wrong` · *Geltung:* Identischer Start und dieselbe deterministische Auslese. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Eine frühere Beobachtung kann die zur Trennung nötige Information liefern.
+
+**KM-522 · LAW · Darstellbarkeit über einen Sensorcode**
+
+> Ein deterministischer Leser existiert genau dann, wenn das Ziel für alle Reize mit gleichem Code gleich ist.
+
+*Lean:* `Research.CapabilityLab.factorization` · *Geltung:* Beliebige Funktionen und nichtleere Ausgabemenge, keine Lernbeschränkung. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Bedingung trennt Informationsverlust von mangelnder Lernbarkeit.
+
+**KM-523 · LAW · Exakte Trefferzahl bei ununterscheidbaren Paaren**
+
+> Bei jeweils gleicher Entscheidung für zwei gegensätzliche binäre Ziele gibt es insgesamt genau einen Treffer pro Paar.
+
+*Lean:* `Research.CapabilityLab.paired_total` · *Geltung:* Endliche Menge solcher Paare mit je einer binären Ausgabe. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Ausfallkontrolle hat eine feste Trefferquote von 50 Prozent.
+
+**KM-524 · IMP · Grenze getrennter Merkmalsbeiträge**
+
+> Eine Summe zweier beliebiger Einzelbeiträge erreicht auf vier Schachbrettfeldern höchstens drei Treffer.
+
+*Lean:* `Research.CapabilityLab.additive_bound` · *Geltung:* Zwei Werte je Reizkomponente, rationale Summen und Entscheidung eins genau bei positivem Abstand. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Beliebige Breite der beiden getrennten Teilnetze ändert die Schranke nicht.
+
+**KM-525 · SUF · Drei Schachbrettfelder sind erreichbar**
+
+> Die additiven Abstände 1, 0, 0 und −1 erzielen auf dem diagonal positiven Quadrat genau drei Treffer.
+
+*Lean:* `Research.CapabilityLab.tight` · *Geltung:* Bei Gleichstand gewinnt Ausgang null. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Obergrenze ist für die einzelne Vierergruppe erreichbar.
+
+**KM-526 · SUF · Getrennter Wert für jede Kombination**
+
+> Ein eigener Beitrag für jede Kombination zweier Bits reicht zur Darstellung jeder binären Zuordnung.
+
+*Lean:* `Research.CapabilityLab.lookup` · *Geltung:* Vier kombinierte Adressen, freie Wahl der Vorzeichen. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Existenz einer Lösung lässt ihre Entstehung aus einer lokalen Regel offen.
+
+**KM-546 · IMP · Der TAM-Start widerlegt die Umkehrung**
+
+> G1 gilt mit der Erwerbsmarge, starkes G1 scheitert am Start.
+
+*Lean:* `Research.Integration.weak_only` · *Geltung:* Alle gültigen TAM-Parameter. · *Annahmen:* A1 zulässige Parameter · *Ziele:* G1 Repräsentation · *Hängt ab von:* KM-540, KM-060 · *Status:* bewiesen
+
+*NERVA:* Eine Einübungsphase ist hier unverzichtbar.
+
+**KM-547 · IMP · Statische Trennung ohne Gedächtnis**
+
+> Ein festes Reizmerkmal trennt immer mit Abstand eins, obwohl kein Gedächtniswert wechselt.
+
+*Lean:* `Research.Integration.strong_without_memory` · *Geltung:* Binäre Reize, ein Zustand. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G2 Gedächtnis · *Hängt ab von:* KM-540, KM-012 · *Status:* bewiesen
+
+*NERVA:* Zuverlässigkeit allein belegt keinen Erwerb.
+
+**KM-553 · IMP · Unvereinbare Lerngeschichten**
+
+> Zwei einzeln dauerhaft erreichbare Ziele haben keinen gemeinsamen Prüfzeitpunkt.
+
+*Lean:* `Research.Integration.separate_not_joint` · *Geltung:* Der erste Reiz entscheidet unwiderruflich. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen · *Hängt ab von:* KM-548 · *Status:* bewiesen
+
+*NERVA:* Zeigt die Bedeutung der beliebigen Vorgeschichte.
+
+**KM-556 · LAW · Einheitlicher Gewichtsverlust im Leerlauf**
+
+> Eine feste Zahl leerer Schritte setzt nach jeder gemischten Vorgeschichte alle Gedächtniswerte auf null.
+
+*Lean:* `Research.Tam.idle_reset` · *Geltung:* Gültiges TAM mit positiver Depressionsschwelle. Die Spuren dürfen noch positiv sein. · *Annahmen:* A1 zulässige Parameter, A9 positive Depressionsschwelle, A3 Erreichbarkeit umfasst alle Reizfolgen · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* KM-063, KM-077, KM-577 · *Status:* bewiesen
+
+*NERVA:* Die Pausenlänge hängt nur von den Parametern ab.
+
+**KM-557 · IMP · Kein persistenter TAM-Kanal**
+
+> Bei positiver Schwelle scheitert G2 für jede Marge und jede Erwerbsfolge.
+
+*Lean:* `Research.Tam.positive_threshold_no_G2` · *Geltung:* Leerlauf ist als Fortsetzung zulässig. · *Annahmen:* A1 zulässige Parameter, A9 positive Depressionsschwelle, A3 Erreichbarkeit umfasst alle Reizfolgen · *Ziele:* G2 Gedächtnis · *Hängt ab von:* KM-556 · *Status:* bewiesen
+
+*NERVA:* Erweitert den bisherigen Befund für Kanal A.
+
+**KM-558 · LAW · Reine Verstärkung bei Schwelle null**
+
+> Kein erreichbarer Gewichtsschritt senkt einen Speicherwert.
+
+*Lean:* `Research.Tam.zero_threshold_monotone` · *Geltung:* Gültiges TAM mit Schwelle null. · *Annahmen:* A1 zulässige Parameter · *Ziele:* G2 Gedächtnis, G9 Lernstabilität bei korrigierbarem Wissen · *Hängt ab von:* KM-061, KM-063 · *Status:* bewiesen
+
+*NERVA:* Ein stabilisierter Betrag begrenzt die Revision.
+
+**KM-559 · LAW · Gemeinsamer dauerhafter TAM-Erwerb**
+
+> Beide Kanäle erreichen dauerhaft die Erwerbsschwelle genau bei Depressionsschwelle null.
+
+*Lean:* `Research.Tam.joint_iff_zero` · *Geltung:* Alle gültigen Parameter, beide Reize und beliebige Fortsetzungen. · *Annahmen:* A1 zulässige Parameter, A3 Erreichbarkeit umfasst alle Reizfolgen · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* KM-550, KM-556, KM-558 · *Status:* bewiesen
+
+*NERVA:* Grenzt den zweistufigen Meilenstein gegen dauerhaften Erwerb ab.
+
+**KM-560 · LAW · Genaue Grenze für G5**
+
+> Eine positive G5-Marge existiert genau bei Depressionsschwelle null.
+
+*Lean:* `Research.Tam.G5_iff_zero` · *Geltung:* Gültiges TAM einschließlich Leerlauf. · *Annahmen:* A1 zulässige Parameter, A3 Erreichbarkeit umfasst alle Reizfolgen · *Ziele:* G5 kontinuierliches Lernen · *Hängt ab von:* KM-035, KM-557, KM-558 · *Status:* bewiesen
+
+*NERVA:* Liefert eine vollständige Parameterentscheidung über G5.
+
+**KM-561 · IMP · G5 und G9 im TAM unvereinbar**
+
+> Kein gültiger fester Parametersatz erfüllt beide Ziele.
+
+*Lean:* `Research.Tam.no_G5_and_G9` · *Geltung:* Beliebiges G9-Protokoll, auch verschiedene Margen. · *Annahmen:* A1 zulässige Parameter · *Ziele:* G5 kontinuierliches Lernen, G9 Lernstabilität bei korrigierbarem Wissen · *Hängt ab von:* KM-554, KM-558, KM-560 · *Status:* bewiesen
+
+*NERVA:* Die Wahl einer anderen festen Schwelle allein reicht hier nicht.
+
+**KM-562 · LAW · Revision nach drei Vorschlägen**
+
+> Drei identische Vorschläge erreichen den vorgeschlagenen Wert exakt.
+
+*Lean:* `Research.Cognitive.three_confirmations` · *Geltung:* Rationale lokale Regel, Historie von −3 bis 3. · *Annahmen:* — · *Ziele:* G9 Lernstabilität bei korrigierbarem Wissen · *Hängt ab von:* KM-420 · *Status:* bewiesen
+
+*NERVA:* Eine endliche Schutzdauer erlaubt vollständige Revision.
+
+**KM-563 · LAW · Vorzeichenwechsel nach Schutz**
+
+> Bei Startwert eins und Historie drei lauten die Werte nach Gegenimpulsen 1/2, 1/8 und −1.
+
+*Lean:* `Research.Cognitive.protected_reversal` · *Geltung:* Konstanter Vorschlag −1. · *Annahmen:* — · *Ziele:* G9 Lernstabilität bei korrigierbarem Wissen · *Hängt ab von:* KM-421, KM-562 · *Status:* bewiesen
+
+*NERVA:* Die beiden ersten Gegenimpulse lassen das Vorzeichen intakt.
+
+**KM-564 · SUF · Beide Kontakte bleiben revidierbar**
+
+> Nach einem gemeinsamen Präfix bleiben beide Beträge mindestens 1/8. Drei gleiche Vorschläge ändern gezielt einen Kontakt auf den gewünschten Wert.
+
+*Lean:* `Research.Cognitive.Pair.joint_revision` · *Geltung:* Getrennte Kontakte, Vorschläge ±1 oder Pause. Auch der Schutzstatus des anderen bleibt gleich. · *Annahmen:* A3 Erreichbarkeit umfasst alle Reizfolgen · *Ziele:* G5 kontinuierliches Lernen, G9 Lernstabilität bei korrigierbarem Wissen · *Hängt ab von:* KM-550, KM-562 · *Status:* bewiesen
+
+*NERVA:* Erhält die Korrekturfähigkeit bei beliebiger weiterer Erfahrung.
+
+**KM-565 · SUF · G5 am Kontaktpaar**
+
+> Das Kontaktpaar erfüllt G5 mit Marge 1/8.
+
+*Lean:* `Research.Cognitive.Pair.continual` · *Geltung:* Betragsabstand zum Startwert null. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen · *Hängt ab von:* KM-015, KM-564 · *Status:* bewiesen
+
+*NERVA:* Ein Vorzeichenwechsel ist mit dieser Form von G5 verträglich.
+
+**KM-566 · SUF · G9 am Kontaktpaar**
+
+> Bei allen Änderungen des zweiten Kontakts bleibt der erste bei eins. Drei Bestätigungen stellen den zweiten ein.
+
+*Lean:* `Research.Cognitive.Pair.revisable` · *Geltung:* Marge eins, getrennte lokale Eingänge und beliebige Haltezeiten. · *Annahmen:* — · *Ziele:* G9 Lernstabilität bei korrigierbarem Wissen · *Hängt ab von:* KM-528, KM-562 · *Status:* bewiesen
+
+*NERVA:* Dasselbe Modell erlaubt Neuaufnahme und Korrektur.
+
+**KM-569 · SUF · Adressierter Referenzspeicher**
+
+> Eine Bank mit k Plätzen erfüllt G8 für jedes positive k.
+
+*Lean:* `Research.Cognitive.Bank.selective` · *Geltung:* Direkte Adressierung und expliziter Abrufreiz. · *Annahmen:* — · *Ziele:* G8 Selektives Arbeitsgedächtnis · *Hängt ab von:* KM-527 · *Status:* bewiesen
+
+*NERVA:* Eine Vergleichsarchitektur für die benötigte Steuerung.
+
+**KM-578 · SUF · Projektionen aus drei Kombinationen**
+
+> Drei belegte Ecken schalten zwei feste Leser frei. Die vierte Kombination wird mit beiden Merkmalen richtig repräsentiert.
+
+*Lean:* `Research.Cognitive.Facets.learned_grid` · *Geltung:* Binäre getrennte Eingangsachsen und monotone lokale Belegung. · *Annahmen:* — · *Ziele:* G10 Hierarchische Repräsentationen, G11 Abstraktion und Konzeptbildung · *Hängt ab von:* KM-530 · *Status:* bewiesen
+
+*NERVA:* Der Erwerb der sensorischen Zerlegung bleibt offen.
+
+**KM-580 · SUF · Zwei Eingriffe genügen**
+
+> Die Setzungen null und eins sowie ein Ungleichheitsbit trennen beide Welten.
+
+*Lean:* `Research.Causal.two_actions` · *Geltung:* Die Wirkung wird jeweils beobachtet. · *Annahmen:* — · *Ziele:* G12 Kausaler Wissenserwerb · *Hängt ab von:* KM-531, KM-579 · *Status:* bewiesen
+
+*NERVA:* Zeigt die Schärfe für feste Pläne.
+
+**KM-581 · IMP · Kausaltest ohne exakte G4-Prognose**
+
+> Der Detektor erfüllt G12 und verfehlt G4 bei Fehler null und Marge eins.
+
+*Lean:* `Research.Integration.causal_without_prediction` · *Geltung:* Binärer Interventionstest mit festem Messwert. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G12 Kausaler Wissenserwerb · *Hängt ab von:* KM-580 · *Status:* bewiesen
+
+*NERVA:* Diese Form der Vorhersage ist für den Test entbehrlich.
+
+**KM-583 · SUF · Vorrang bei sinkender Abweichung**
+
+> Die positive Abnahme lokaler Fensterwerte erfüllt G14.
+
+*Lean:* `Research.Exploration.progress_selects` · *Geltung:* Vorgegebene Fensterwerte ohne Schätzfehler. · *Annahmen:* — · *Ziele:* G14 Intrinsische Exploration · *Hängt ab von:* KM-533 · *Status:* bewiesen
+
+*NERVA:* Ein Kontrollbeispiel für das interne Signal.
+
+**KM-584 · IMP · Falle der reinen Neuheit**
+
+> Bei beliebig vielen Wiederholungen gewinnt immer die Quelle mit hoher konstanter Abweichung.
+
+*Lean:* `Research.Exploration.novelty_trap` · *Geltung:* Fenster (0,0), (2,1) und (3,3), maximaler aktueller Wert gewinnt. · *Annahmen:* — · *Ziele:* G14 Intrinsische Exploration · *Hängt ab von:* KM-533 · *Status:* bewiesen
+
+*NERVA:* Der Gewinner erzielt keinen Fortschritt.
+
+**KM-585 · LAW · Rauschpfad mit wechselndem Symbol**
+
+> Jeder Pfad ohne Selbstübergang bei Sprungstärke zwei dominiert den Einheitswechsel des Zweiertakts.
+
+*Lean:* `Research.Exploration.noise_dominates` · *Geltung:* Drei Symbole, die Wahl zwischen beiden Nachfolgern darf zufällig sein. · *Annahmen:* — · *Ziele:* G14 Intrinsische Exploration · *Hängt ab von:* KM-584 · *Status:* bewiesen
+
+*NERVA:* Die Sprungstärke allein kann den Vorrang festlegen.
+
+**KM-588 · IMP · Zwei Aktionen ohne G8**
+
+> Ein endlicher Automat erfüllt G16, aber kein G8.
+
+*Lean:* `Research.Integration.Script.two_steps_without_G8` · *Geltung:* Zwei feste Routen, binäre Ausgabe ohne Leerwert. · *Annahmen:* — · *Ziele:* G8 Selektives Arbeitsgedächtnis, G16 Mehrstufige Handlungsplanung · *Hängt ab von:* KM-527, KM-535 · *Status:* bewiesen
+
+*NERVA:* Ein fertiger Ablaufplan setzt keine frei adressierbaren Plätze voraus.
+
+**KM-591 · IMP · Exakte Superposition ohne XOR**
+
+> Ein Leser erfüllt G7 mit Fehler null und scheitert für dieselben Teile am XOR-Test.
+
+*Lean:* `Research.Scaling.SumReader.sum_without_xor` · *Geltung:* Zwei unabhängig beschreibbare Einträge und feste Paarproben. · *Annahmen:* — · *Ziele:* G7 Rekombination, G17 Logische Rekombination · *Hängt ab von:* KM-017, KM-590 · *Status:* bewiesen
+
+*NERVA:* Begrenzt die logische Aussagekraft von G7.
+
+**KM-596 · IMP · Gedächtnis ohne Reiztrennung**
+
+> Ein dauerhaft gesetztes Bit erfüllt G2, obwohl die Antwort konstant ist.
+
+*Lean:* `Research.Integration.memory_without_separation` · *Geltung:* Binäre Eingaben und Marge eins. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G2 Gedächtnis · *Hängt ab von:* KM-011, KM-012 · *Status:* bewiesen
+
+*NERVA:* Widerlegt eine frühere Kante im Zielgraphen.
+
+**KM-597 · IMP · Assoziation ohne Persistenz**
+
+> Ein Speicher des letzten Reizes erfüllt G3 mit Marge eins und kein G2.
+
+*Lean:* `Research.Integration.association_without_persistence` · *Geltung:* Ein Leerreiz löscht beide Kanäle. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G3 Assoziation · *Hängt ab von:* KM-038 · *Status:* bewiesen
+
+*NERVA:* Präzisiert die Grenze der existenziellen Änderung.
+
+**KM-607 · LAW · Exakte Grenze beim regelmäßigen Auffrischen**
+
+> Beim strikten Wechsel A, B, A, B, … erreichen beide Gewichte ab dem zweiten Reiz durchgehend mindestens die Erwerbsmarge genau dann, wenn θ ≤ ρ · peak.
+
+*Lean:* `Research.Tam.rehearsal_iff` · *Geltung:* Gültiges TAM ab dem leeren Anfangszustand. Jeder Schritt ab dem ersten Paar wird geprüft. · *Annahmen:* A1 zulässige Parameter · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* KM-066, KM-067 · *Status:* bewiesen
+
+*NERVA:* Ein fester Wiederholungsplan kann bei positiver Schwelle die Gewichte erhalten. Eine hinreichend lange Pause löscht sie dennoch.
+
+**KM-610 · NEC · Informationsgrenze bei Rückfragen**
+
+> Bei n gegensätzlich bewerteten Paaren sind höchstens n plus die Zahl der Paare mit verschiedenen Beobachtungen richtig.
+
+*Lean:* `Research.Corroboration.information_budget` · *Geltung:* Endliche Paare, deterministische binäre Antworten, dieselbe Auswertung je Paar. · *Annahmen:* — · *Ziele:* G9 Lernstabilität bei korrigierbarem Wissen, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* KM-521 · *Status:* bewiesen
+
+*NERVA:* Die geänderte Beobachtung bestimmt den maximalen Zusatznutzen einer Rückfrage.
+
+**KM-611 · SUF · Erreichbarkeit der Informationsgrenze**
+
+> Bei frei adressierbaren Paaren erreicht eine passende Tabelle die Grenze auf jedem Paar zugleich.
+
+*Lean:* `Research.Corroboration.table_tight` · *Geltung:* Die Auswertung kennt den Paarindex und die zuzuordnenden Zielwerte. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* KM-610 · *Status:* bewiesen
+
+*NERVA:* Die Existenz einer Tabelle lässt offen, wie sie zu lernen ist.
+
+**KM-612 · LAW · Bekannte Herkunft bleibt einmal gezählt**
+
+> Ein weiterer Eintrag eines bereits enthaltenen Werts ändert die Ausgabe auf einer Menge nicht.
+
+*Lean:* `Research.Corroboration.duplicate` · *Geltung:* Gleiche Herkunft und gleicher Inhalt sind als identischer Eintrag kodiert. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G9 Lernstabilität bei korrigierbarem Wissen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Das schützt gegen bekannte Wiederholungen im selben Fenster. Kopien mit anderem Namen bleiben offen.
+
+**KM-613 · LAW · Normierung zweier zeitlicher Richtungen**
+
+> Die gegensätzlichen Kontaktstärken w(a,b) und w(b,a) mit je einer Pseudozählung summieren sich zu eins.
+
+*Lean:* `Research.Corroboration.normalized` · *Geltung:* Natürliche Kontaktzählungen und rationale Gewichte. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G9 Lernstabilität bei korrigierbarem Wissen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Zwei gegensätzliche Ausgänge können die Evidenz eines Kanals tragen.
+
+**KM-614 · LAW · Schrittweite der lokalen Bestätigung**
+
+> Die Verstärkung bei einer weiteren positiven Beobachtung ist der Rest bis eins geteilt durch a+b+3.
+
+*Lean:* `Research.Corroboration.positive_step` · *Geltung:* Kontakt mit a positiven und b negativen Beobachtungen, exakte Rechnung. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G9 Lernstabilität bei korrigierbarem Wissen · *Hängt ab von:* KM-613 · *Status:* bewiesen
+
+*NERVA:* Mit der Zahl der Erlebnisse sinkt die Änderbarkeit.
+
+**KM-615 · LAW · Schwelle für eine spätere Korrektur**
+
+> Nach k weiteren positiven Beobachtungen gewinnt die positive Richtung genau bei a+k>b.
+
+*Lean:* `Research.Corroboration.inertia` · *Geltung:* Zwei Kontaktzählungen ohne Zeitverlust und ohne Rücksetzung. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G9 Lernstabilität bei korrigierbarem Wissen · *Hängt ab von:* KM-613 · *Status:* bewiesen
+
+*NERVA:* Die Schwelle wächst mit dem Vorsprung früherer gegenteiliger Erlebnisse.
+
+**KM-616 · SUF · Drei Gegenimpulse genügen im Zählmodell**
+
+> Nach drei aufeinanderfolgenden Vorschlägen in dieselbe Richtung ist deren Gewicht größer als das der Gegenrichtung.
+
+*Lean:* `Research.Corroboration.third_switch` · *Geltung:* Bei mindestens zwei vorangegangenen gleichen Vorschlägen und gegnerischem Vorsprung setzt der nächste Schritt die Zähler auf drei und null. · *Annahmen:* — · *Ziele:* G9 Lernstabilität bei korrigierbarem Wissen, G18 Selbstständige Fehlerkorrektur · *Hängt ab von:* KM-615 · *Status:* bewiesen
+
+*NERVA:* Die Wirkung ist lokal. Drei Impulse können dieselbe falsche Meldung wiederholen.
+
+**KM-617 · LAW · Symmetrie durch invertierte Wiederholung**
+
+> Nach jeder ursprünglichen und invertierten Darbietung ergänzen sich die Gewichte der beiden Meldungsrichtungen zu eins.
+
+*Lean:* `Research.Corroboration.reflected` · *Geltung:* Beliebige vier Anzahlen einer binären Kreuztabelle, beide Bits werden gemeinsam umgekehrt, reine Zählregel. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G9 Lernstabilität bei korrigierbarem Wissen · *Hängt ab von:* KM-613 · *Status:* bewiesen
+
+*NERVA:* Die künstliche Wiederholung setzt eine bestimmte Form der Symmetrie durch.
+
+**KM-618 · IMP · Inversion kann eine bevorzugte Zuordnung zerstören**
+
+> Bei den Häufigkeiten (2,1) und (7,0) wird aus zwei positiven Präferenzen nach der Spiegelung eine negative Präferenz für den ersten Eingang.
+
+*Lean:* `Research.Corroboration.asymmetry_cost` · *Geltung:* Zwei binäre Meldungen mit asymmetrischen Häufigkeiten. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G9 Lernstabilität bei korrigierbarem Wissen · *Hängt ab von:* KM-617 · *Status:* bewiesen
+
+*NERVA:* Eine invertierte Darbietung ist nicht allgemein zieltreu.
+
+**KM-619 · LAW · Grenze zweier symmetrischer Beobachter**
+
+> Für jede binäre Entscheidung aus zwei Berichten übersteigt der Erwartungswert nicht die Trefferrate des zuverlässigeren Kanals.
+
+*Lean:* `Research.Corroboration.best_pair` · *Geltung:* Gleich wahrscheinliche Ziele und bedingt unabhängige symmetrische Fehler, 1/2 ≤ q ≤ p ≤ 1. · *Annahmen:* — · *Ziele:* G13 Selektive Aufmerksamkeit, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Eine zweite Beobachtung allein muss die binäre Trefferquote nicht erhöhen.
+
+**KM-620 · SUF · Dritte Stimme nur bei Widerspruch**
+
+> Nur bei unterschiedlichen ersten Stimmen die dritte Stimme zu lesen liefert immer die Dreiermehrheit.
+
+*Lean:* `Research.Corroboration.consult_majority` · *Geltung:* Drei binäre Stimmen, unabhängig von deren Herkunft und Verteilung. · *Annahmen:* — · *Ziele:* G13 Selektive Aufmerksamkeit, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die zusätzliche Beobachtung kann von einem lokalen Widerspruchssignal abhängen.
+
+**KM-621 · LAW · Erwartete Kosten der dritten Abfrage**
+
+> Für zwei unabhängige symmetrische Beobachter mit mindestens halber Trefferrate liegt die erwartete Zahl der Antworten bis zur Dreiermehrheit bei höchstens 5/2.
+
+*Lean:* `Research.Corroboration.saves_half` · *Geltung:* Die Wahrscheinlichkeit einer Abweichung ist p(1−q)+(1−p)q. · *Annahmen:* — · *Ziele:* G13 Selektive Aufmerksamkeit, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* KM-620 · *Status:* bewiesen
+
+*NERVA:* Die geschlossene Auswertung verlangt im Mittel weniger als drei Rückmeldungen.
+
+**KM-622 · LAW · Wann sich ein dritter Beobachter lohnt**
+
+> Die Mehrheit übertrifft die erste Stimme genau dann, wenn (1−p)qr größer als p(1−q)(1−r) ist.
+
+*Lean:* `Research.Corroboration.gain_iff` · *Geltung:* Drei unabhängige Richtigkeitsereignisse mit Wahrscheinlichkeiten p, q und r. · *Annahmen:* — · *Ziele:* G13 Selektive Aufmerksamkeit, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* KM-619, KM-620 · *Status:* bewiesen
+
+*NERVA:* Unter dieser Annahme hängt der Gewinn von Verbesserungen und Verschlechterungen im Konfliktfall ab.
+
+**KM-623 · LAW · Grenze einer wiederholten Aussage**
+
+> Zwei identische erste Antworten legen die Dreiermehrheit unabhängig von der letzten Stimme fest.
+
+*Lean:* `Research.Corroboration.copy_majority` · *Geltung:* Binäre Antworten, kein Rückschluss von Übereinstimmung auf Unabhängigkeit. · *Annahmen:* — · *Ziele:* G9 Lernstabilität bei korrigierbarem Wissen, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* KM-620 · *Status:* bewiesen
+
+*NERVA:* Eine kopierte Behauptung kann die Nachfrage ausschalten.
+
+**KM-624 · LAW · Exakte Wirkung in beliebigen endlichen Daten**
+
+> Die Treffer nach Rückfrage plus neu entstandene Fehler entsprechen den bisherigen Treffern plus Berichtigungen.
+
+*Lean:* `Research.Corroboration.net_batch` · *Geltung:* Endliche binäre Beobachtungsreihen, beliebige Abhängigkeit der drei Beobachter. · *Annahmen:* — · *Ziele:* G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* KM-620 · *Status:* bewiesen
+
+*NERVA:* Die Identität ist auch bei korrelierten Urteilen ohne Wahrscheinlichkeitsmodell auswertbar.
+
+**KM-625 · NEC · Anfragen begrenzen den Umfang der Änderungen**
+
+> Die Summe aus Berichtigungen und Rückschritten übersteigt die Zahl der Widersprüche zwischen den ersten beiden Antworten nicht.
+
+*Lean:* `Research.Corroboration.revisions_bounded` · *Geltung:* Drei binäre Beobachtungen mit dritter Abfrage nur bei Uneinigkeit. · *Annahmen:* — · *Ziele:* G13 Selektive Aufmerksamkeit, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* KM-624 · *Status:* bewiesen
+
+*NERVA:* Die Kosten der Rückfrage und die geänderten Entscheidungen lassen sich zusammen prüfen.
+
+**KM-626 · NEC · Vier richtige Antworten benötigen genügend Kontrast**
+
+> Bei abwechselnd positiven und negativen Zielen und Mindestmarge t sind höchstens drei Antworten richtig, falls die alternierende Summe der vier Messwerte kleiner als 4t ist.
+
+*Lean:* `Research.Corroboration.four_margin` · *Geltung:* Vier rationale Messwerte. Auf der Diagonale gilt das positive Ziel. · *Annahmen:* — · *Ziele:* G7 Rekombination, G10 Hierarchische Repräsentationen · *Hängt ab von:* KM-610 · *Status:* bewiesen
+
+*NERVA:* Auch bei Rundung der Ströme lässt sich die Bedingung an den aufgezeichneten Werten prüfen.
+
+**KM-627 · IMP · Grenze einer additiven Auswertung**
+
+> Zwei addierte Merkmale können ein Schachbrett von vier Zielen mit positiver Mindestmarge höchstens dreimal treffen.
+
+*Lean:* `Research.Corroboration.additive_limit` · *Geltung:* Beliebige rationale Zeilen- und Spaltenwerte mit positiver Schwelle. · *Annahmen:* — · *Ziele:* G7 Rekombination, G10 Hierarchische Repräsentationen · *Hängt ab von:* KM-626 · *Status:* bewiesen
+
+*NERVA:* Eine größere Zahl von Kontakten mit derselben additiven Ablesung beseitigt das Hindernis nicht.
+
+**KM-628 · SUF · Eine eigene Adresse kann die vierte Antwort retten**
+
+> Es gibt additive Beiträge mit drei Treffern, die mit einer einzigen abweichenden Antwort vier Treffer erreichen.
+
+*Lean:* `Research.Corroboration.one_override` · *Geltung:* Explizites rationales Beispiel, feste Schwelle eins. Die Adresse wird vorausgesetzt. · *Annahmen:* — · *Ziele:* G7 Rekombination, G10 Hierarchische Repräsentationen · *Hängt ab von:* KM-627 · *Status:* bewiesen
+
+*NERVA:* Eine spezialisierte Zelle kann in diesem Fall genügen. Ihr Lernerfolg bleibt zu prüfen.
+
+**KM-629 · NEC · Treffergrenze für mehrere Vierergruppen**
+
+> Pro Gruppe sind höchstens drei Treffer plus ein weiterer Treffer bei Beteiligung der Zusatzstufe möglich, wenn alle übrigen Gruppen die Kontrastbedingung erfüllen.
+
+*Lean:* `Research.Corroboration.rectangle_budget` · *Geltung:* Endliche Familie, bei Überschneidungen zählen Fälle mehrfach. · *Annahmen:* — · *Ziele:* G7 Rekombination, G10 Hierarchische Repräsentationen · *Hängt ab von:* KM-626 · *Status:* bewiesen
+
+*NERVA:* Disjunkte Gruppen liefern eine Untergrenze der unvermeidbaren Fehler bei beschränkter Belegung.
+
+**KM-630 · LAW · Korrekturschritt am stärksten Rivalen**
+
+> Die neue Differenz zum gewählten Rivalen ist das Maximum aus eins und der alten Differenz.
+
+*Lean:* `Research.Allocation.own_gap` · *Geltung:* Positive Zahl aktiver Eingänge und rationale Summen. · *Annahmen:* — · *Ziele:* G3 Assoziation, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Lernregel lässt sich für ein festes Ausgangspaar überprüfen.
+
+**KM-631 · IMP · Ein dritter Ausgang kann gewinnen**
+
+> Bei Anfangswerten null, vier und drei liegt das Ziel nach der Paaränderung um eins vor dem Rivalen und immer noch unter dem dritten Ausgang.
+
+*Lean:* `Research.Allocation.third_winner` · *Geltung:* Drei Ausgangswerte, ein Eingang. · *Annahmen:* — · *Ziele:* G3 Assoziation, G5 kontinuierliches Lernen · *Hängt ab von:* KM-630 · *Status:* bewiesen
+
+*NERVA:* Eine Lektion garantiert keine richtige Mehrklassenwahl.
+
+**KM-632 · LAW · Überlappende Eingänge**
+
+> Bei k gemeinsamen Eingängen verschiebt ein entgegengesetzter Schritt δ die Differenz um 2kδ.
+
+*Lean:* `Research.Allocation.interference` · *Geltung:* Konstante Änderung je gemeinsamem Eingang. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Überschneidungen erklären mögliche Nebenwirkungen auf frühere Zuordnungen.
+
+**KM-633 · SUF · Geschützter Vorsprung**
+
+> Übersteigt der Vorsprung die doppelte gesamte Änderung einer Seite, bleibt die paarweise Rangfolge erhalten.
+
+*Lean:* `Research.Allocation.protected_winner` · *Geltung:* Ein festes Paar bei additiver Übertragung. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G9 Lernstabilität bei korrigierbarem Wissen · *Hängt ab von:* KM-632 · *Status:* bewiesen
+
+*NERVA:* Für mehrere Rivalen ist die Prüfung pro betroffenem Paar nötig.
+
+**KM-634 · LAW · Gleiche Summenänderung**
+
+> Bei gleichem Ausgangszustand liefert die mittlere Lernbereitschaft dieselbe gesamte Änderung auf dem unterrichteten Beispiel wie die individuellen Faktoren.
+
+*Lean:* `Research.Allocation.matched_gain` · *Geltung:* Endlich viele aktive Eingänge, Anzahl ungleich null. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Kontrolle trennt die Größe vom Verteilungsmuster eines Lernschritts.
+
+**KM-635 · LAW · Verschiedene Teiländerungen**
+
+> Die Faktoren eins und ein Halb stimmen in der Summe mit zwei Mittelwerten überein, liegen aber einzeln darüber und darunter.
+
+*Lean:* `Research.Allocation.redistribution` · *Geltung:* Zwei aktive Kontakte. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G6 Generalisierung · *Hängt ab von:* KM-634 · *Status:* bewiesen
+
+*NERVA:* Eine spätere Teilaktivierung kann die beiden Regeln unterscheiden.
+
+**KM-636 · LAW · Exakte Übereinstimmung von Eingangsmengen**
+
+> Die doppelte Schnittgröße ist genau dann gleich der Summe der Größen, wenn beide Mengen gleich sind.
+
+*Lean:* `Research.Allocation.full_match` · *Geltung:* Endliche Mengen, für einen Quotienten wird ein positiver Nenner vorausgesetzt. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G8 Selektives Arbeitsgedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Gleiche Wortmengen und Wortpaare können verschiedene ursprüngliche Texte darstellen.
+
+**KM-637 · LAW · Abruf ohne Ausnahme**
+
+> Bei fehlender Ausnahme bleibt die allgemeine Antwort erhalten.
+
+*Lean:* `Research.Allocation.absent` · *Geltung:* Vorrang für einen vorhandenen exakten Eintrag. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G8 Selektives Arbeitsgedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ein unbelegter Schlüssel erhält keinen Transfer aus anderen Ausnahmen.
+
+**KM-638 · IMP · Widerspruch bei gleichem Schlüssel**
+
+> Ein deterministischer Leser kann zwei verschiedene Ziele bei derselben Kodierung nicht beide treffen.
+
+*Lean:* `Research.Allocation.collision` · *Geltung:* Gleiche zusätzliche Eingaben und gleicher Zustand im Leser. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G6 Generalisierung · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Eine größere nachgeschaltete Stufe schafft keine fehlende Information.
+
+**KM-639 · SUF · Aufnahme einer Korrektur**
+
+> Nach einer unbeschränkten gezielten Aktualisierung gibt der betreffende Schlüssel den Lehrwert zurück.
+
+*Lean:* `Research.Allocation.teach` · *Geltung:* Feste allgemeine Antwortfunktion und kein Verdrängen. · *Annahmen:* — · *Ziele:* G8 Selektives Arbeitsgedächtnis, G9 Lernstabilität bei korrigierbarem Wissen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Zielantwort ist auch nach Freigabe bei Übereinstimmung korrekt.
+
+**KM-640 · SUF · Schutz anderer Schlüssel**
+
+> Eine gezielte Aktualisierung lässt die Antwort an jedem anderen Schlüssel unverändert.
+
+*Lean:* `Research.Allocation.preserve` · *Geltung:* Feste allgemeine Antwortfunktion, kein Überlauf und exakter Abruf. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G9 Lernstabilität bei korrigierbarem Wissen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Eine Garantie endet bei Verdrängung, unscharfer Wahl oder Drift der ersten Stufe.
+
+**KM-641 · LAW · Freigabe bei Übereinstimmung**
+
+> Nach dem Schreiben ist der aktualisierte Schlüssel genau dann frei, wenn die Basis das Lehrziel trifft.
+
+*Lean:* `Research.Allocation.admission` · *Geltung:* Ein exakter Schlüssel pro Ausnahme. · *Annahmen:* — · *Ziele:* G8 Selektives Arbeitsgedächtnis, G9 Lernstabilität bei korrigierbarem Wissen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Rückkehr zur allgemeinen Regel spart einen belegten Platz.
+
+**KM-642 · NEC · Fehlerschranke für belegte Plätze**
+
+> Die Anzahl der Abweichungen der Basis vom Ziel ist höchstens die Zahl der Belegungen plus der verbleibenden Fehler.
+
+*Lean:* `Research.Allocation.faults` · *Geltung:* Endliche Menge verschiedener Schlüssel, unveränderte Basis. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G8 Selektives Arbeitsgedächtnis · *Hängt ab von:* KM-637 · *Status:* bewiesen
+
+*NERVA:* Jede zusätzliche genaue Zelle kann höchstens einen weiteren abweichenden Schlüssel berichtigen.
+
+**KM-643 · LAW · Minimale Belegung**
+
+> Perfekter Abruf mit einem gegebenen Budget ist genau dann darstellbar, wenn die Anzahl der abweichenden Schlüssel in das Budget passt.
+
+*Lean:* `Research.Allocation.capacity` · *Geltung:* Ein frei wählbarer Eintrag pro Schlüssel auf endlichem Gebiet. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G9 Lernstabilität bei korrigierbarem Wissen · *Hängt ab von:* KM-642 · *Status:* bewiesen
+
+*NERVA:* Die erreichbare Endbelegung unterscheidet sich vom Platzbedarf während des Unterrichts.
+
+**KM-644 · LAW · Maximale Belegung entlang einer Folge**
+
+> Der rekursive Höchstwert liegt genau dann im Budget, wenn nach jedem Anfangsstück der Folge die nötige Belegung im Budget liegt.
+
+*Lean:* `Research.Allocation.peak_iff` · *Geltung:* Endlicher Verlauf von Aufnahmen und Freigaben einschließlich des Anfangszustands. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G8 Selektives Arbeitsgedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Zwischenstände innerhalb einer Phase gehen in die benötigte Reserve ein.
+
+**KM-645 · LAW · Freigabe vor Aufnahme**
+
+> Erst freigeben, dann neu aufnehmen benötigt die Anfangsgröße als Höchstwert. Bei vertauschter Reihenfolge ist ein Platz mehr nötig.
+
+*Lean:* `Research.Allocation.release_first` · *Geltung:* Ein vorhandener und ein abwesender Schlüssel. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G9 Lernstabilität bei korrigierbarem Wissen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Unterrichtsreihenfolge kann Überlauf verursachen.
+
+**KM-646 · LAW · Gleiche endgültige Ausnahmen**
+
+> Die beiden Reihenfolgen von Aufnahme und Freigabe führen ohne Verdrängung auf dieselbe Ausnahmemenge.
+
+*Lean:* `Research.Allocation.same_final` · *Geltung:* Ein vorhandener und ein abwesender Schlüssel. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G9 Lernstabilität bei korrigierbarem Wissen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Endmenge allein bestimmt die Belegungsspitze nicht.
+
+**KM-647 · NEC · Fehlender Wiedererwerb**
+
+> Ein fehlender Schlüssel bleibt nach einer Folge ohne erneute Ansprache abwesend.
+
+*Lean:* `Research.Allocation.lost_until_relearned` · *Geltung:* Aktualisierung jeweils nur am angesprochenen Schlüssel. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G9 Lernstabilität bei korrigierbarem Wissen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ein erst später frei werdender Platz stellt eine verlorene Ausnahme nicht von allein wieder her.
+
+**KM-648 · LAW · Exaktes Budget für jeden Zeitpunkt**
+
+> Der Belegungshöchstwert passt genau dann ins Budget, wenn für jedes Anfangsstück ein vollständig richtiges Ausnahmengedächtnis im Budget existiert.
+
+*Lean:* `Research.Allocation.stream_budget` · *Geltung:* Konstante falsche Basis als Binärcode, alle benötigten Schlüssel innerhalb eines festen endlichen Gebiets. Die Zeugen dürfen wechseln. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G9 Lernstabilität bei korrigierbarem Wissen · *Hängt ab von:* KM-643, KM-644 · *Status:* bewiesen
+
+*NERVA:* Die Aussage beschreibt Darstellbarkeit an allen Zeitpunkten und lässt die Wahl einer Ersetzungspolitik offen.
+
+**KM-649 · IMP · Grenze der Priorisierung**
+
+> Bei zwei verschiedenen Schlüsseln und höchstens einem behaltenen Schlüssel fehlt mindestens einer von beiden.
+
+*Lean:* `Research.Allocation.eviction_dilemma` · *Geltung:* Ein einziger verfügbarer Platz. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G9 Lernstabilität bei korrigierbarem Wissen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Häufigkeit gibt keine Garantie für jede mögliche nächste Anfrage.
+
+**KM-650 · LAW · Binäre Diagnose der Wissenslücke**
+
+> Im binären Prüfmodell gilt G19 genau dann, wenn der frühe Meldekanal für jeden Reiz mit dem Fehlerbit übereinstimmt.
+
+*Lean:* `Research.Clarification.exact_flag` · *Geltung:* Fehler null oder eins, beide Fälle vorhanden, feste Beobachtungsfunktion. · *Annahmen:* — · *Ziele:* G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Anforderung ist schärfer als eine hohe mittlere Erfolgsrate.
+
+**KM-651 · LAW · Erkennbarkeit am frühen Signal**
+
+> Eine perfekte Rückfragefunktion existiert genau dann, wenn der Fehlerstatus auf jeder Menge gleicher früher Codes konstant ist.
+
+*Lean:* `Research.Clarification.observable` · *Geltung:* Binäres Prüfmodell mit beiden Fehlerzuständen und beliebig wählbarem Leser. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* KM-650 · *Status:* bewiesen
+
+*NERVA:* Diese Bedingung trennt Informationsmangel von einer schlecht gewählten Lesefunktion.
+
+**KM-652 · IMP · Unvereinbare Meldepflichten**
+
+> Bei gleichem Code für einen richtigen und einen falschen Fall scheitert jeder darauf beschränkte G19-Leser.
+
+*Lean:* `Research.Clarification.identical_code` · *Geltung:* Zwei Beobachtungen mit verschiedenem Fehlerbit. · *Annahmen:* — · *Ziele:* G19 Erkennen eigener Wissenslücken · *Hängt ab von:* KM-651 · *Status:* bewiesen
+
+*NERVA:* Zusätzliche Merkmale können die Unterscheidbarkeit ändern.
+
+**KM-653 · NEC · Wirklicher Bedarf bei perfekter Trennung**
+
+> Auf jeder endlichen Teilmenge stimmt bei G19 die Menge der markierten Fälle mit der Fehlermenge überein.
+
+*Lean:* `Research.Clarification.perfect_still_asks` · *Geltung:* Beide Fehlerzustände im binären Gesamtgebiet. · *Annahmen:* — · *Ziele:* G19 Erkennen eigener Wissenslücken · *Hängt ab von:* KM-650 · *Status:* bewiesen
+
+*NERVA:* Wird jede Markierung in eine Rückfrage umgesetzt, sind genau so viele Fragen wie Fehler nötig.
+
+**KM-654 · LAW · Zwei Arten von Wechseln**
+
+> Der Trefferunterschied eines Eingriffs ist die Berichtigung abzüglich des neu erzeugten Fehlers.
+
+*Lean:* `Research.Clarification.events` · *Geltung:* Binäre Richtigkeit vor und nach dem Hinweis. · *Annahmen:* — · *Ziele:* G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Beide Richtungen einer Änderung sind zu zählen.
+
+**KM-655 · NEC · Fehlerrisiko begrenzt den Ertrag**
+
+> Die mögliche Verbesserung ist höchstens der Indikator eines anfänglichen Fehlers.
+
+*Lean:* `Research.Clarification.risk_bound` · *Geltung:* Je Fall höchstens ein Treffer. · *Annahmen:* — · *Ziele:* G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Eine bereits richtige Wahl kann höchstens erhalten bleiben.
+
+**KM-656 · IMP · Risikoreihenfolge kann täuschen**
+
+> Zwei Gruppen gleicher Größe können so beschaffen sein, dass die Gruppe mit mehr frühen Fehlern weniger durch Rückfragen gewinnt.
+
+*Lean:* `Research.Clarification.risk_insufficient` · *Geltung:* Je zwei Entscheidungen, beliebige Wirkung des Hinweises. · *Annahmen:* — · *Ziele:* G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Reihenfolge des Fehlerrisikos garantiert keine optimale Wahl des Hinweises.
+
+**KM-657 · LAW · Vorzeichen einer lokalen Evidenz**
+
+> Die Differenz zweier durch denselben positiven Nenner geteilter Zähler ist genau dann positiv, wenn der erste Zähler größer ist.
+
+*Lean:* `Research.Clarification.normalized_sign` · *Geltung:* Rationale Zähler und positive gemeinsame Normierung. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Das Vorzeichen eines einzelnen Kontakts entspricht der Bilanz seiner Erfahrungen.
+
+**KM-658 · LAW · Wann ein Hinweis nützt**
+
+> Ein positiver Trefferunterschied liegt genau beim Wechsel von falsch zu richtig vor.
+
+*Lean:* `Research.Clarification.useful_only_after` · *Geltung:* Ein einzelner Versuch. · *Annahmen:* — · *Ziele:* G18 Selbstständige Fehlerkorrektur · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ein bloßer Wechsel der Antwort genügt nicht.
+
+**KM-659 · LAW · Grenze für die Zuverlässigkeit**
+
+> Wenn echte Hinweise höheren Ertrag haben als falsch zugeordnete, ist ihre gewichtete Bilanz genau oberhalb der berechneten Mischungsschwelle positiv.
+
+*Lean:* `Research.Clarification.reliability_threshold` · *Geltung:* Zwei rationale Erträge. Als Wahrscheinlichkeit wird der Mischanteil auf null bis eins eingeschränkt. · *Annahmen:* — · *Ziele:* G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Formel trennt den Nutzen eines Hinweises von der Zuverlässigkeit des Dialogkanals.
+
+**KM-660 · LAW · Ertrag einer Auswahl**
+
+> Die Trefferzahl nach den Rückfragen ist die Anfangszahl plus die Summe der lokalen Änderungen auf der gewählten Teilmenge.
+
+*Lean:* `Research.Clarification.net` · *Geltung:* Feste Anfangs- und Folgewahl je Fall im endlichen Gebiet. · *Annahmen:* — · *Ziele:* G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* KM-654 · *Status:* bewiesen
+
+*NERVA:* Die Auswertung kann alle Varianten mit identischen Fällen vergleichen.
+
+**KM-661 · NEC · Höchstens ein Gewinn je erfasstem Fehler**
+
+> Die Trefferzahl nach dem Eingriff ist höchstens die Anfangszahl plus die Zahl der abgefragten frühen Fehler.
+
+*Lean:* `Research.Clarification.repair_limit` · *Geltung:* Endliche Auswahl im Prüfgebiet. · *Annahmen:* — · *Ziele:* G19 Erkennen eigener Wissenslücken · *Hängt ab von:* KM-655, KM-660 · *Status:* bewiesen
+
+*NERVA:* Auch unter perfekter Bearbeitung begrenzen die nicht erfassten Fehler den Endstand.
+
+**KM-662 · LAW · Wirkungslose Bestätigung**
+
+> Bleibt die Richtigkeit jedes Ausgangs gleich, erhält jede Frageauswahl die Trefferzahl.
+
+*Lean:* `Research.Clarification.repeated` · *Geltung:* Die Folgewahl hat denselben Richtigkeitsstatus. · *Annahmen:* — · *Ziele:* G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Kopierte Hinweise bilden eine Kontrolle ohne Informationszuwachs.
+
+**KM-663 · LAW · Ertrag der nächsten Rückfrage**
+
+> Eine zusätzliche Frage verändert den Endstand genau um den lokalen Ertrag des neu gewählten Falls.
+
+*Lean:* `Research.Clarification.one_more` · *Geltung:* Der neue Fall gehört zum Gebiet und wurde bisher nicht gewählt. · *Annahmen:* — · *Ziele:* G19 Erkennen eigener Wissenslücken · *Hängt ab von:* KM-660 · *Status:* bewiesen
+
+*NERVA:* Ein größeres Budget kann bei ungünstiger Zuordnung schaden.
+
+**KM-664 · LAW · Wirkung des Zurückweisens**
+
+> Der Unterschied zwischen allen eingeholten und nur den angenommenen Hinweisen ist die Summe der Erträge der verworfenen Hinweise.
+
+*Lean:* `Research.Clarification.guarding` · *Geltung:* Feste Entscheidungen bei Annahme oder Verzicht, angenommene Fälle sind eine Teilmenge. · *Annahmen:* — · *Ziele:* G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* KM-660 · *Status:* bewiesen
+
+*NERVA:* Auch eine verworfene Antwort hat Aufwand verursacht.
+
+**KM-665 · SUF · Optimalität einer oberen Auswahl**
+
+> Wenn jeder nur in der gewählten Menge enthaltene Wert mindestens eine Schwelle erreicht und jeder nur in der Vergleichsmenge enthaltene Wert darunter oder darauf liegt, ist die gewählte Summe mindestens so groß.
+
+*Lean:* `Research.Clarification.same_cost` · *Geltung:* Zwei endliche Auswahlen gleicher Größe und rationale Werte. · *Annahmen:* — · *Ziele:* G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Rangfolge muss den tatsächlich relevanten Wert trennen.
+
+**KM-666 · SUF · Verlust bei ungenauer Schätzung**
+
+> Eine nach Schätzwerten getrennte Auswahl verliert gegenüber einer gleich großen Alternative höchstens das Doppelte der Auswahlgröße mal Fehlerschranke.
+
+*Lean:* `Research.Clarification.proxy_regret` · *Geltung:* Einseitige Schranken der Schätzfehler auf beiden Mengen und eine trennende Schwelle. · *Annahmen:* — · *Ziele:* G19 Erkennen eigener Wissenslücken · *Hängt ab von:* KM-665 · *Status:* bewiesen
+
+*NERVA:* Die Fehlerschranken müssen separat nachgewiesen werden. Eine gute Durchschnittsgenauigkeit reicht nicht aus.
+
+**KM-667 · IMP · Eine erkannte Lücke kann offen bleiben**
+
+> Es gibt eine richtige und eine falsche Anfangswahl, bei denen nur die falsche abzufragen die Trefferzahl erhält und die richtige abzufragen sie verschlechtert.
+
+*Lean:* `Research.Clarification.perfect_can_waste` · *Geltung:* Zwei Fälle mit jeweils unzutreffendem Folgesignal. · *Annahmen:* — · *Ziele:* G19 Erkennen eigener Wissenslücken, G18 Selbstständige Fehlerkorrektur · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Perfekte Erkennung und wirksame Korrektur sind verschiedene Fähigkeiten.
+
+**KM-668 · LAW · Ständige Wortaktivität**
+
+> Ein durchgehend aktiver erster Eingang liefert nach Abzug der gemeinsamen Grundhäufigkeit keinen positiven Beitrag.
+
+*Lean:* `Research.Clarification.no_contrast` · *Geltung:* Positive Paarzahl und gemeinsame Anzahl gleich der zweiten Einzelanzahl. · *Annahmen:* — · *Ziele:* G3 Assoziation, G6 Generalisierung · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Eine ständig aktive Wortzelle unterscheidet keine Hinweise.
+
+**KM-669 · LAW · Bedingung für eine neue Wortverbindung**
+
+> Nach Zentrierung bleibt genau dann ein positiver Beitrag, wenn die gemeinsame Anzahl mal Paarzahl größer als das Produkt der Einzelzahlen ist.
+
+*Lean:* `Research.Clarification.above_chance` · *Geltung:* Rationale Häufigkeiten und positive Paarzahl vor der Wurzelnormierung. · *Annahmen:* — · *Ziele:* G3 Assoziation, G6 Generalisierung · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Bedingung beschreibt eine Koinzidenz oberhalb der rechnerischen Grundrate.
+
+**KM-670 · LAW · Treffer nach beobachteter Eingabe**
+
+> Die Zahl richtiger Abrufe ist die Summe der Häufigkeiten der zugewiesenen Zielklasse über die belegten Eingaben.
+
+*Lean:* `Research.Clarification.group_recall` · *Geltung:* Endliche Beobachtungsmenge, ein Ziel pro belegter Eingabe. Fehlender Eintrag zählt als Enthaltung. · *Annahmen:* — · *Ziele:* G3 Assoziation, G6 Generalisierung · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Mehrfach auftretende Beispiele bestimmen den Nutzen eines belegten Platzes.
+
+**KM-671 · SUF · Häufigste Antwort je Eingabe**
+
+> Es gibt eine Wahl, die für jeden Eingabecode die Häufigkeit der zugeordneten Antwort maximiert.
+
+*Lean:* `Research.Clarification.modal_exists` · *Geltung:* Endliche nichtleere Zielmenge. Gleiche Häufigkeiten sind erlaubt. · *Annahmen:* — · *Ziele:* G3 Assoziation, G6 Generalisierung · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Liefert eine theoretische Referenz, die alle Zielklassen kennen darf.
+
+**KM-672 · LAW · Beste Belegung bei vorgegebener Platzzahl**
+
+> Liegen die Häufigkeiten der gewählten Mehrheiten oberhalb und die der ausgelassenen unterhalb einer gemeinsamen Schwelle, jeweils einschließlich Gleichheit, ist die Wahl optimal.
+
+*Lean:* `Research.Clarification.optimal_keys` · *Geltung:* Vergleich gleich großer Mengen. Pro belegtem Code ist die häufigste Antwort abrufbar. Die Rangbedingung genügt auf den beiden Differenzmengen. · *Annahmen:* — · *Ziele:* G3 Assoziation, G6 Generalisierung · *Hängt ab von:* KM-670, KM-665 · *Status:* bewiesen
+
+*NERVA:* Die Abweichung vom erreichbaren Wert lässt sich getrennt vom Informationsverlust messen.
+
+**KM-673 · LAW · Verdopplung eines Reizes**
+
+> Die gemeinsame Häufigkeit eines Codes und einer Klasse bleibt beim Ersetzen des Codes durch zwei identische Kopien erhalten.
+
+*Lean:* `Research.Clarification.duplicate_frequency` · *Geltung:* Gleiche Daten und deterministisches Kopieren ohne zusätzliche Information. · *Annahmen:* — · *Ziele:* G3 Assoziation, G6 Generalisierung · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ein zweiter Eingang mit derselben Information löst widersprüchliche Beobachtungen nicht auf.
+
+**KM-674 · LAW · Perfekter Abruf und Platzbedarf**
+
+> Vollständiger korrekter Abruf ist genau dann möglich, wenn alle beobachteten Codes Platz finden und jede Klasse auf jedem Code eindeutig festliegt.
+
+*Lean:* `Research.Clarification.exact_recall_iff` · *Geltung:* Endliche Beobachtungsmenge, nichtleere Zielmenge und eine feste Klasse pro belegtem Code. Ohne Eintrag keine Antwort. · *Annahmen:* — · *Ziele:* G3 Assoziation, G6 Generalisierung · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Trennt die notwendige Speicherkapazität von der notwendigen Unterscheidbarkeit durch die Sensorik.
+
+**KM-675 · LAW · Identische Wiederholungen**
+
+> Beliebig viele gleiche Beobachtungen im neuen Kontext erzeugen in beiden Welten dieselbe Liste.
+
+*Lean:* `Research.RoleMemory.identical_new` · *Geltung:* Zwei Kontexte, gemeinsame Vorgeschichte, zwei mögliche Welten mit wahrer Antwort im neuen Kontext. · *Annahmen:* — · *Ziele:* G9 Lernstabilität bei korrigierbarem Wissen, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Anzahl und Skalierung ersetzen den fehlenden Hinweis auf die frühere Verwendung nicht.
+
+**KM-676 · IMP · Unentscheidbarkeit aus der neuen Verwendung**
+
+> Kein Leser der neuen Beobachtungen allein gibt für die frühere Verwendung in beiden Welten die richtige Antwort.
+
+*Lean:* `Research.RoleMemory.impossible` · *Geltung:* Zwei Kontexte, gemeinsame Vorgeschichte, zwei mögliche Welten mit wahrer Antwort im neuen Kontext. · *Annahmen:* — · *Ziele:* G9 Lernstabilität bei korrigierbarem Wissen, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ein beliebig großer deterministischer Speicher sieht denselben Verlauf.
+
+**KM-677 · LAW · Welche Rückfrage entscheidet**
+
+> Eine Beobachtung genügt zur sicheren Rekonstruktion des früheren Werts genau dann, wenn ihr Kontext der frühere ist.
+
+*Lean:* `Research.RoleMemory.informative_iff` · *Geltung:* Zwei Kontexte, gemeinsame Vorgeschichte, zwei mögliche Welten mit wahrer Antwort im neuen Kontext. · *Annahmen:* — · *Ziele:* G9 Lernstabilität bei korrigierbarem Wissen, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Gibt das Ziel einer informativen Rückfrage an.
+
+**KM-678 · LAW · Drei Viertel im ausgewogenen Paar**
+
+> Bei p + q ≤ 1 ist der mittlere Trefferanteil aus zwei sicheren neuen und den alten Treffern p und q höchstens drei Viertel.
+
+*Lean:* `Research.RoleMemory.balanced_ceiling` · *Geltung:* Gleichgewichtete Welten und Kontexte, gleiche Antwortverteilung auf den ununterscheidbaren alten Anfragen. · *Annahmen:* — · *Ziele:* G9 Lernstabilität bei korrigierbarem Wissen, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Erlaubt auch randomisierte Entscheidungen und Enthaltungen.
+
+**KM-679 · LAW · Sofortiger Abruf**
+
+> Unmittelbar nach einer Lektion liefert deren Kontext den unterrichteten Wert.
+
+*Lean:* `Research.RoleMemory.latest` · *Geltung:* Binäre Rollen und zwei Kontexte, deterministischer Speicher ohne Platzmangel. Korrekte Lektionen, keine spontane Änderung. · *Annahmen:* — · *Ziele:* G9 Lernstabilität bei korrigierbarem Wissen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Prüft die jüngste Korrektur für alle Zustände.
+
+**KM-680 · LAW · Halten bei Pause**
+
+> Beliebig viele leere Schritte erhalten den ganzen Zustand.
+
+*Lean:* `Research.RoleMemory.delay` · *Geltung:* Binäre Rollen und zwei Kontexte, deterministischer Speicher ohne Platzmangel. Korrekte Lektionen, keine spontane Änderung. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G9 Lernstabilität bei korrigierbarem Wissen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Eine Pause löst einen offenen Konflikt nicht auf.
+
+**KM-681 · LAW · Revision am Ursprung**
+
+> Der ursprünglich gelernte Kontext kann eine gemeinsame Antwort unmittelbar ersetzen.
+
+*Lean:* `Research.RoleMemory.same_source` · *Geltung:* Binäre Rollen und zwei Kontexte, deterministischer Speicher ohne Platzmangel. Korrekte Lektionen, keine spontane Änderung. · *Annahmen:* — · *Ziele:* G9 Lernstabilität bei korrigierbarem Wissen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ein anderer Wert in derselben Verwendung ist eine Revision.
+
+**KM-682 · LAW · Erster Konflikt**
+
+> Die Folge links falsch und rechts wahr führt aus dem leeren Speicher zur offenen Prüfung links.
+
+*Lean:* `Research.RoleMemory.one_ambiguity` · *Geltung:* Binäre Rollen und zwei Kontexte, deterministischer Speicher ohne Platzmangel. Korrekte Lektionen, keine spontane Änderung. · *Annahmen:* — · *Ziele:* G9 Lernstabilität bei korrigierbarem Wissen, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Trennung beginnt nach zwei Beobachtungen.
+
+**KM-683 · LAW · Wiederholung ist keine Bestätigung**
+
+> Beliebig viele Wiederholungen des neuen Werts rechts lassen die Prüfung links offen.
+
+*Lean:* `Research.RoleMemory.no_confirmation` · *Geltung:* Binäre Rollen und zwei Kontexte, deterministischer Speicher ohne Platzmangel. Korrekte Lektionen, keine spontane Änderung. · *Annahmen:* — · *Ziele:* G9 Lernstabilität bei korrigierbarem Wissen, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Eine weitere Kopie beseitigt die Unsicherheit nicht.
+
+**KM-684 · SUF · Frühere Verwendung nochmals beobachten**
+
+> Die richtige Beobachtung links stellt beide Antworten für beide möglichen Welten her.
+
+*Lean:* `Research.RoleMemory.recheck` · *Geltung:* Binäre Rollen und zwei Kontexte, deterministischer Speicher ohne Platzmangel. Korrekte Lektionen, keine spontane Änderung. · *Annahmen:* — · *Ziele:* G9 Lernstabilität bei korrigierbarem Wissen, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Zeigt, wann die Rückfrage im Modell ausreicht.
+
+**KM-685 · LAW · Freigabe nach Bestätigung**
+
+> Bei einem gemeinsamen Wechsel genügt nach der Prüfung ein Platz, bei fortbestehendem Unterschied bleiben zwei belegt.
+
+*Lean:* `Research.RoleMemory.release` · *Geltung:* Binäre Rollen und zwei Kontexte, deterministischer Speicher ohne Platzmangel. Korrekte Lektionen, keine spontane Änderung. · *Annahmen:* — · *Ziele:* G9 Lernstabilität bei korrigierbarem Wissen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Der Konflikt beeinflusst die verfügbare Kapazität.
+
+**KM-686 · LAW · Lokale Änderung am Paar**
+
+> Nach der Trennung lässt eine Lektion rechts den linken Wert unverändert.
+
+*Lean:* `Research.RoleMemory.write_local` · *Geltung:* Binäre Rollen und zwei Kontexte, deterministischer Speicher ohne Platzmangel. Korrekte Lektionen, keine spontane Änderung. · *Annahmen:* — · *Ziele:* G9 Lernstabilität bei korrigierbarem Wissen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Schützt bereits getrennte Verwendungen.
+
+**KM-687 · LAW · Trennung aus leerem Speicher**
+
+> Drei vorgegebene Beobachtungen bilden ein getrenntes Paar mit linkem Wert wahr und rechtem Wert falsch.
+
+*Lean:* `Research.RoleMemory.formed` · *Geltung:* Binäre Rollen und zwei Kontexte, deterministischer Speicher ohne Platzmangel. Korrekte Lektionen, keine spontane Änderung. · *Annahmen:* — · *Ziele:* G9 Lernstabilität bei korrigierbarem Wissen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Der benötigte Zustand ist erreichbar.
+
+**KM-688 · LAW · Erhalt über ganze Unterrichtsfolgen**
+
+> Nach der Trennung bleibt ein Paar mit linkem Wert wahr erhalten, sofern nur rechts gelehrt oder pausiert wird.
+
+*Lean:* `Research.RoleMemory.retained` · *Geltung:* Binäre Rollen und zwei Kontexte, deterministischer Speicher ohne Platzmangel. Korrekte Lektionen, keine spontane Änderung. · *Annahmen:* — · *Ziele:* G9 Lernstabilität bei korrigierbarem Wissen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Sichert den alten Eintrag für jede zulässige Vorgeschichte.
+
+**KM-689 · SUF · Revidierbares Wissen nach Trennung**
+
+> Das binäre System erfüllt G9 mit Abstand eins und einem Schritt zur Korrektur bei beliebiger anschließender Pause.
+
+*Lean:* `Research.RoleMemory.revisable` · *Geltung:* Binäre Rollen und zwei Kontexte, deterministischer Speicher ohne Platzmangel. Korrekte Lektionen, keine spontane Änderung. · *Annahmen:* — · *Ziele:* G9 Lernstabilität bei korrigierbarem Wissen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Verbindet die Konfliktregel mit dem projektweiten Kriterium für Lernstabilität.
+
+**KM-690 · LAW · Exakte Platzbedingung**
+
+> Alle vorläufigen Einträge passen genau dann, wenn die freien Plätze mindestens der rekursiven Spitzenbelegung entsprechen.
+
+*Lean:* `Research.RoleMemory.fits_iff` · *Geltung:* Ein Grundplatz je Wort. Nacheinander geprüfte Konflikte mit je einem vorläufigen Zusatzplatz und sofortiger Freigabe bei Einigung. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G9 Lernstabilität bei korrigierbarem Wissen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Bemisst die Reserve vor dem ersten Konflikt.
+
+**KM-691 · LAW · Endbelegung und Reserve**
+
+> Die zusätzliche Spitzenbelegung liegt zwischen der dauerhaften Zusatzbelegung und dieser Zahl plus eins.
+
+*Lean:* `Research.RoleMemory.occupancy` · *Geltung:* Ein Grundplatz je Wort. Nacheinander geprüfte Konflikte mit je einem vorläufigen Zusatzplatz und sofortiger Freigabe bei Einigung. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G9 Lernstabilität bei korrigierbarem Wissen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Begrenzt den Platzbedarf für offene Rückfragen.
+
+**KM-692 · LAW · Spitze bei der letzten Aufnahme**
+
+> Für eine nichtleere Folge entspricht der Bedarf der dauerhaften Zusatzbelegung vor dem letzten Element plus eins.
+
+*Lean:* `Research.RoleMemory.final_item` · *Geltung:* Ein Grundplatz je Wort. Nacheinander geprüfte Konflikte mit je einem vorläufigen Zusatzplatz und sofortiger Freigabe bei Einigung. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G9 Lernstabilität bei korrigierbarem Wissen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Der spätere Ausgang der letzten Frage ist für die Aufnahme unerheblich.
+
+**KM-693 · IMP · Die Endbelegung reicht als Kriterium nicht aus**
+
+> Zwei Reihenfolgen mit gleichem Endbedarf unterscheiden sich in der Durchführbarkeit mit nur einem freien Platz.
+
+*Lean:* `Research.RoleMemory.same_end_different_peak` · *Geltung:* Ein Grundplatz je Wort. Nacheinander geprüfte Konflikte mit je einem vorläufigen Zusatzplatz und sofortiger Freigabe bei Einigung. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G9 Lernstabilität bei korrigierbarem Wissen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Eine Warteschlange kann einen Engpass verdecken.
+
+**KM-694 · SUF · Schutz durch getrennte Adressen**
+
+> Ein einzelner Schreibzugriff lässt den Abruf an einer anderen Adresse unverändert.
+
+*Lean:* `Research.RoleMemory.safe_elsewhere` · *Geltung:* Deterministischer Abruf und ein punktuelles Überschreiben ohne andere Änderungen. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G9 Lernstabilität bei korrigierbarem Wissen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Das gilt für die Adressen selbst, auch bei mehreren Abbildungen derselben Eingabe.
+
+**KM-695 · LAW · Nebenwirkung bei gleicher Adresse**
+
+> Ein vom bisherigen Wert abweichender Eintrag verändert den Abruf jeder zweiten Verwendung mit derselben Adresse.
+
+*Lean:* `Research.RoleMemory.shared_damage` · *Geltung:* Deterministischer Abruf und ein punktuelles Überschreiben ohne andere Änderungen. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G9 Lernstabilität bei korrigierbarem Wissen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Eine Wortkorrektur kann viele vorher korrekte Sätze treffen.
+
+**KM-696 · LAW · Grenze vollständiger Anfragen**
+
+> Der Treffer für die ganze Anfrage liegt höchstens beim Treffer jeder einzelnen Teilaufgabe.
+
+*Lean:* `Research.RoleMemory.frame_ceiling` · *Geltung:* Binäre Exaktheit der Absicht und der vollständigen Menge markierter Spannen. · *Annahmen:* — · *Ziele:* G3 Assoziation, G6 Generalisierung · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Begrenzt die gemeinsame Güte durch Absicht und Argumente.
+
+**KM-697 · LAW · Wann eine Rollenkorrektur hilft**
+
+> Eine reine Änderung der Argumente erhöht den Gesamttreffer genau bei richtiger Absicht und Wechsel von falschen zu richtigen Argumenten.
+
+*Lean:* `Research.RoleMemory.correction_needs_intent` · *Geltung:* Binäre Exaktheit der Absicht und der vollständigen Menge markierter Spannen. · *Annahmen:* — · *Ziele:* G3 Assoziation, G6 Generalisierung · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Eine falsche Absicht begrenzt den Nutzen der zweiten Stufe.
+
+**KM-698 · SUF · Übereinstimmende Rangfolgen**
+
+> Eine Option, die beide Leser mindestens so hoch wie eine andere bewerten, behält diesen Vergleich bei jeder konvexen Mischung.
+
+*Lean:* `Research.RoleMemory.agreement` · *Geltung:* Rationale Werte für dieselben zwei Kandidaten. Der erste Leser hat das Gewicht eins minus p, der zweite p. · *Annahmen:* — · *Ziele:* G3 Assoziation, G6 Generalisierung · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Gilt für gemeinsame Kandidaten und vergleichbare Gesamtwerte.
+
+**KM-699 · LAW · Umschlagpunkt der Mischung**
+
+> Bei entgegengesetzten strikten Rangfolgen gewinnt die erste Option genau unterhalb des Anteils ihres ersten Vorsprungs an der Summe beider Vorsprünge.
+
+*Lean:* `Research.RoleMemory.role_switch` · *Geltung:* Rationale Werte für dieselben zwei Kandidaten. Der erste Leser hat das Gewicht eins minus p, der zweite p. · *Annahmen:* — · *Ziele:* G3 Assoziation, G6 Generalisierung · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ein Übergang zwischen Lesern kann die gewählte Rollenfolge wechseln.
+
+**KM-700 · LAW · Grenze des Rücksignals**
+
+> Genau bei g·b > 8·a + h wählt das Relais die zweite Absicht.
+
+*Lean:* `Research.RoleFeedback.crossing` · *Geltung:* Ganzzahlige Lücke a, gerichtete Rückdifferenz b, Verstärkung g und Reserve h des Zwei-Kandidaten-Relais. · *Annahmen:* — · *Ziele:* G3 Assoziation, G6 Generalisierung · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Verbindet die quantisierten Differenzen mit der gemessenen Entscheidung.
+
+**KM-701 · LAW · Gleichstand am Relais**
+
+> Bei gleicher Anregung und Hemmung bleibt die erste Entscheidung bestehen.
+
+*Lean:* `Research.RoleFeedback.tie` · *Geltung:* Ganzzahlige Lücke a, gerichtete Rückdifferenz b, Verstärkung g und Reserve h des Zwei-Kandidaten-Relais. · *Annahmen:* — · *Ziele:* G3 Assoziation, G6 Generalisierung · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Grenzfälle dürfen keine zusätzlichen Korrekturen erzeugen.
+
+**KM-702 · SUF · Abgestellter Rückweg**
+
+> Bei ausgeschalteter Rückleitung und nichtnegativer Reserve und Ausgangsdifferenz bleibt die erste Wahl unverändert.
+
+*Lean:* `Research.RoleFeedback.silence` · *Geltung:* Ganzzahlige Lücke a, gerichtete Rückdifferenz b, Verstärkung g und Reserve h des Zwei-Kandidaten-Relais. · *Annahmen:* — · *Ziele:* G3 Assoziation, G6 Generalisierung · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Legt die Kontrollbedingung bei unveränderter Verschaltung fest.
+
+**KM-703 · NEC · Notwendige Unterstützung**
+
+> Ein Wechsel bei nichtnegativen g, h und a benötigt einen positiven Vorsprung der zweiten Absicht im Rückweg.
+
+*Lean:* `Research.RoleFeedback.positive` · *Geltung:* Ganzzahlige Lücke a, gerichtete Rückdifferenz b, Verstärkung g und Reserve h des Zwei-Kandidaten-Relais. · *Annahmen:* — · *Ziele:* G3 Assoziation, G6 Generalisierung · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ein unpassendes Rücksignal lässt sich durch bloße Verstärkung nicht retten.
+
+**KM-704 · LAW · Stärkere Rückleitung**
+
+> Wenn das Relais bereits feuert, bleibt es bei gleichem Eingang und höherer nichtnegativer Verstärkung aktiv.
+
+*Lean:* `Research.RoleFeedback.raise_gain` · *Geltung:* Ganzzahlige Lücke a, gerichtete Rückdifferenz b, Verstärkung g und Reserve h des Zwei-Kandidaten-Relais. · *Annahmen:* — · *Ziele:* G3 Assoziation, G6 Generalisierung · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Begrenzt die mögliche Reihenfolge der Wechsel im Versuch.
+
+**KM-705 · LAW · Weniger Hemmung**
+
+> Ein Wechsel bleibt bei Verringerung der Reserve bestehen.
+
+*Lean:* `Research.RoleFeedback.lower_hold` · *Geltung:* Ganzzahlige Lücke a, gerichtete Rückdifferenz b, Verstärkung g und Reserve h des Zwei-Kandidaten-Relais. · *Annahmen:* — · *Ziele:* G3 Assoziation, G6 Generalisierung · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ein niedrigerer Schwellenwert kann auch schädliche Wechsel erhalten.
+
+**KM-706 · LAW · Gemeinsame Zustimmung**
+
+> Unter nichtnegativer Verstärkung entspricht die Entscheidung beim kleineren Rücksignal genau der Konjunktion beider Einzelentscheidungen.
+
+*Lean:* `Research.RoleFeedback.minimum` · *Geltung:* Ganzzahlige Lücke a, gerichtete Rückdifferenz b, Verstärkung g und Reserve h des Zwei-Kandidaten-Relais. · *Annahmen:* — · *Ziele:* G3 Assoziation, G6 Generalisierung · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Lässt sich zur Absicherung gegen Umkehr durch erneute Rollenwahl verwenden.
+
+**KM-707 · LAW · Rundungsfehler der Rückleitung**
+
+> Höchstens eine halbe Einheit Fehler pro Abstand bewirkt höchstens (g + 8) / 2 Einheiten Fehler der Nettowirkung.
+
+*Lean:* `Research.RoleFeedback.round_error` · *Geltung:* Rationale Werte, g nichtnegativ und höchstens eine halbe Einheit Fehler pro Abstand vor einer möglichen Begrenzung. · *Annahmen:* — · *Ziele:* G0 Stabilität, G3 Assoziation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Gibt der numerischen Prüfung einen Abstand von der Schaltgrenze.
+
+**KM-708 · SUF · Stabiler Wechsel bei Rundung**
+
+> Eine positive Überschreitung um mehr als (g + 8) / 2 hält die gerundete Wirkung über der Schwelle.
+
+*Lean:* `Research.RoleFeedback.robust_on` · *Geltung:* Rationale Werte, g nichtnegativ und höchstens eine halbe Einheit Fehler pro Abstand vor einer möglichen Begrenzung. · *Annahmen:* — · *Ziele:* G0 Stabilität, G3 Assoziation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Trennt sichere Wechsel von kritischen Fällen.
+
+**KM-709 · SUF · Stabiler Erhalt bei Rundung**
+
+> Eine Unterschreitung um mindestens (g + 8) / 2 schützt die ursprüngliche Wahl auch nach Rundung.
+
+*Lean:* `Research.RoleFeedback.robust_off` · *Geltung:* Rationale Werte, g nichtnegativ und höchstens eine halbe Einheit Fehler pro Abstand vor einer möglichen Begrenzung. · *Annahmen:* — · *Ziele:* G0 Stabilität, G3 Assoziation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die nichtstrikte Seite folgt aus dem Erhalt bei Gleichstand.
+
+**KM-710 · LAW · Zwei stabile Deutungen**
+
+> Genau dann bleiben beide Anfangszustände erhalten, wenn die erste Sicht zur ersten und die zweite Sicht zur zweiten Antwort führt.
+
+*Lean:* `Research.RoleFeedback.stationary` · *Geltung:* Deterministische Abbildung zweier Zustände bei unverändertem ersten Angebot und festen Rücksignalen. · *Annahmen:* — · *Ziele:* G0 Stabilität, G3 Assoziation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Auch zwei lokal stabile Antworten garantieren keine eindeutige Deutung.
+
+**KM-711 · LAW · Fehlender Fixpunkt**
+
+> Genau dann fehlt ein Fixpunkt, wenn die erste Sicht die zweite Wahl auslöst und die zweite Sicht zur ersten zurückführt.
+
+*Lean:* `Research.RoleFeedback.oscillation` · *Geltung:* Deterministische Abbildung zweier Zustände bei unverändertem ersten Angebot und festen Rücksignalen. · *Annahmen:* — · *Ziele:* G0 Stabilität, G3 Assoziation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Erkennt einen möglichen Wechselzyklus aus nur zwei Auswertungen.
+
+**KM-712 · LAW · Wechsel in jedem Schritt**
+
+> Für die Umkehrabbildung aus dem ersten Zustand liegen alle geraden Schritte beim ersten und alle ungeraden beim zweiten Zustand.
+
+*Lean:* `Research.RoleFeedback.alternates` · *Geltung:* Deterministische Abbildung zweier Zustände bei unverändertem ersten Angebot und festen Rücksignalen. · *Annahmen:* — · *Ziele:* G0 Stabilität, G3 Assoziation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Eine zusätzliche Runde kann das Ergebnis systematisch umkehren.
+
+**KM-713 · LAW · Dauerhafter Wechsel**
+
+> Die zweite Antwort besteht von Schritt eins an dauerhaft genau dann, wenn beide Sichten die zweite Antwort tragen.
+
+*Lean:* `Research.RoleFeedback.stable_switch` · *Geltung:* Deterministische Abbildung zweier Zustände bei unverändertem ersten Angebot und festen Rücksignalen. · *Annahmen:* — · *Ziele:* G0 Stabilität, G3 Assoziation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Begründet die konservative Zusatzkontrolle unabhängig von ihrem Testergebnis.
+
+**KM-714 · IMP · Ein Schritt reicht als Stabilitätsbeleg nicht aus**
+
+> Eine konkrete Rückleitung wechselt im ersten Schritt und kehrt im zweiten zurück.
+
+*Lean:* `Research.RoleFeedback.one_shot_risk` · *Geltung:* Deterministische Abbildung zweier Zustände bei unverändertem ersten Angebot und festen Rücksignalen. · *Annahmen:* — · *Ziele:* G0 Stabilität, G3 Assoziation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Zeigt, warum der einmalige Wechsel keine Stabilität bescheinigt.
+
+**KM-715 · NEC · Grenze der beiden Angebote**
+
+> Ein richtiges Ergebnis durch Auswahl verlangt mindestens eine richtige angebotene Antwort.
+
+*Lean:* `Research.RoleFeedback.ceiling` · *Geltung:* Zwei vollständige Vorschläge, Wechsel bei ganzzahliger Stärke strikt über der Schwelle. · *Annahmen:* — · *Ziele:* G3 Assoziation, G6 Generalisierung · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Begrenzt die mögliche Verbesserung unabhängig von der Anzahl weiterer Auswahlzellen.
+
+**KM-716 · LAW · Trefferbedingung pro Anfrage**
+
+> Der erreichbare Treffer wird genau bei Schutz der ersten und Annahme der zweiten jeweils allein richtigen Antwort erreicht.
+
+*Lean:* `Research.RoleFeedback.exact_at` · *Geltung:* Zwei vollständige Vorschläge, Wechsel bei ganzzahliger Stärke strikt über der Schwelle. · *Annahmen:* — · *Ziele:* G3 Assoziation, G6 Generalisierung · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Auch paarweise falsche Angebote gehen in die Bilanz ein.
+
+**KM-717 · LAW · Exakte Schutzschwelle**
+
+> Eine Schwelle liegt genau dann mindestens beim berechneten Schutzwert, wenn sie nichtnegativ ist und alle schädlichen Wechsel blockiert.
+
+*Lean:* `Research.RoleFeedback.protect_le` · *Geltung:* Endliche Liste fester Angebote und ihrer Treffer, Schwellen ab null. Der Schutzwert verwendet die richtigen Antworten. · *Annahmen:* — · *Ziele:* G3 Assoziation, G6 Generalisierung · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Gibt das kleinste sichere Hindernis auf den beobachteten Fällen an.
+
+**KM-718 · LAW · Vollständig ausgenutzte Angebote**
+
+> Die Obergrenze ist bei einer Schwelle genau dann erreicht, wenn diese mindestens beim Schutzwert und unter jeder nützlichen Wechselstärke liegt.
+
+*Lean:* `Research.RoleFeedback.best_iff` · *Geltung:* Endliche Liste fester Angebote und ihrer Treffer, Schwellen ab null. Der Schutzwert verwendet die richtigen Antworten. · *Annahmen:* — · *Ziele:* G3 Assoziation, G6 Generalisierung · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Markiert das gesamte zulässige Intervall für die perfekte Auswahl.
+
+**KM-719 · LAW · Existenz einer fehlerfreien Auswahl**
+
+> Eine geeignete nichtnegative Schwelle existiert genau dann, wenn jeder nützliche Wechsel den Schutzwert übertrifft.
+
+*Lean:* `Research.RoleFeedback.separable` · *Geltung:* Endliche Liste fester Angebote und ihrer Treffer, Schwellen ab null. Der Schutzwert verwendet die richtigen Antworten. · *Annahmen:* — · *Ziele:* G3 Assoziation, G6 Generalisierung · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Trennt ungeeignete Einstellungen von einer unzureichenden Ordnung des Rücksignals.
+
+**KM-720 · IMP · Konflikt der Signalreihenfolge**
+
+> Ein nützlicher Wechsel mit höchstens derselben Stärke wie ein schädlicher schließt perfekte Auswahl per Schwelle aus.
+
+*Lean:* `Research.RoleFeedback.blocked` · *Geltung:* Endliche Liste fester Angebote und ihrer Treffer, Schwellen ab null. Der Schutzwert verwendet die richtigen Antworten. · *Annahmen:* — · *Ziele:* G3 Assoziation, G6 Generalisierung · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ein einziges Gegenbeispiel kann die Unmöglichkeit für diese Verstärkung zeigen.
+
+**KM-721 · LAW · Bilanz nach Rückmeldung**
+
+> Treffer nach Rückmeldung plus Verluste sind gleich ursprünglichen Treffern plus Gewinnen.
+
+*Lean:* `Research.RoleFeedback.balance` · *Geltung:* Endliche Liste fester Angebote und ihrer Treffer. Die Schutzschwelle wird rückblickend aus diesen Daten bestimmt. · *Annahmen:* — · *Ziele:* G3 Assoziation, G6 Generalisierung · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Prüft die Zählung ohne Differenzen natürlicher Zahlen.
+
+**KM-722 · LAW · Exakter Vorteil der Rückmeldung**
+
+> Die Gesamtzahl richtiger Antworten steigt genau dann, wenn die Gewinne die Verluste übersteigen.
+
+*Lean:* `Research.RoleFeedback.improves_iff` · *Geltung:* Endliche Liste fester Angebote und ihrer Treffer. Die Schutzschwelle wird rückblickend aus diesen Daten bestimmt. · *Annahmen:* — · *Ziele:* G3 Assoziation, G6 Generalisierung · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Zahl der Wechsel allein reicht als Leistungsmaß nicht aus.
+
+**KM-723 · SUF · Keine Verluste beim Schutzwert**
+
+> Die aus der Liste bestimmte Schutzschwelle erzeugt auf dieser Liste null Verluste.
+
+*Lean:* `Research.RoleFeedback.zero_loss` · *Geltung:* Endliche Liste fester Angebote und ihrer Treffer. Die Schutzschwelle wird rückblickend aus diesen Daten bestimmt. · *Annahmen:* — · *Ziele:* G3 Assoziation, G6 Generalisierung · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Eine Diagnose mit Zielzugang gibt keine Garantie für unbekannte Fragen.
+
+**KM-724 · IMP · Richtiges zweites Angebot ohne nutzbaren Vorsprung**
+
+> Bei einer konkreten Beobachtung ist allein die zweite Antwort richtig und jede nichtnegative Schwelle verfehlt sie.
+
+*Lean:* `Research.RoleFeedback.first_never_suffices` · *Geltung:* Ein konstruiertes Angebot mit Stärke null und nichtnegativer Schwelle. · *Annahmen:* — · *Ziele:* G3 Assoziation, G6 Generalisierung · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Verfügbares Wissen kann dem Rückweg unzugänglich bleiben.
+
+**KM-725 · LAW · Wert zweier Rollenfolgen**
+
+> Der Abstand der Pfadwerte ist das Skalarprodukt des Gewichtsvektors mit der Differenz der Kontaktzählungen.
+
+*Lean:* `Research.PathUpdate.score_difference` · *Geltung:* Endlich viele Kontakte mit rationaler Wirksamkeit und unveränderter Kodierung. Ein einzelner Vergleich vor der zeitlichen Mittelung. · *Annahmen:* — · *Ziele:* G3 Assoziation, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Mehrfach genutzte Kontakte werden vor Festlegung der Schrittgröße zusammengefasst.
+
+**KM-726 · LAW · Wirkung einer Korrektur**
+
+> Eine Änderung entlang d um den Faktor s verändert den Wert jedes Abfragevektors v um s mal das Skalarprodukt von d und v.
+
+*Lean:* `Research.PathUpdate.response` · *Geltung:* Endlich viele Kontakte mit rationaler Wirksamkeit und unveränderter Kodierung. Ein einzelner Vergleich vor der zeitlichen Mittelung. · *Annahmen:* — · *Ziele:* G3 Assoziation, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Bestimmt gleichzeitig die Wirkung auf den geübten und auf fremde Pfade.
+
+**KM-727 · LAW · Nichtnegative Größe des Schrittnenners**
+
+> Die Summe der quadrierten Kontaktdifferenzen ist nichtnegativ.
+
+*Lean:* `Research.PathUpdate.nonnegative` · *Geltung:* Endlich viele Kontakte mit rationaler Wirksamkeit und unveränderter Kodierung. Ein einzelner Vergleich vor der zeitlichen Mittelung. · *Annahmen:* — · *Ziele:* G3 Assoziation, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Legt den Nenner für die Normalisierung fest.
+
+**KM-728 · LAW · Ununterscheidbare Kontaktzahlen**
+
+> Die Summe der Quadrate verschwindet genau dann, wenn sämtliche Kontaktdifferenzen null sind.
+
+*Lean:* `Research.PathUpdate.cancelled` · *Geltung:* Endlich viele Kontakte mit rationaler Wirksamkeit und unveränderter Kodierung. Ein einzelner Vergleich vor der zeitlichen Mittelung. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G3 Assoziation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Bei identischer Kontaktbelegung fehlt eine Richtung zum Trennen der Pfade.
+
+**KM-729 · LAW · Begrenzte Schrittweite**
+
+> Bei nichtnegativem Fehlbetrag liegt der Schritt zwischen null und eins.
+
+*Lean:* `Research.PathUpdate.bounded` · *Geltung:* Endlich viele Kontakte mit rationaler Wirksamkeit und unveränderter Kodierung. Ein einzelner Vergleich vor der zeitlichen Mittelung. · *Annahmen:* — · *Ziele:* G0 Stabilität, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Schützt die Schrittabstimmung gegen sehr große Fehlbeträge.
+
+**KM-730 · LAW · Erzielter Vorsprung**
+
+> Der eigene Abstand wächst genau um das Minimum aus Fehlbetrag und Summe der quadrierten Kontaktdifferenzen.
+
+*Lean:* `Research.PathUpdate.achieved` · *Geltung:* Endlich viele Kontakte mit rationaler Wirksamkeit und unveränderter Kodierung. Ein einzelner Vergleich vor der zeitlichen Mittelung. · *Annahmen:* — · *Ziele:* G3 Assoziation, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Quantifiziert die tatsächlich erreichte Änderung für diesen Konkurrenten.
+
+**KM-731 · LAW · Vollständiger Ausgleich des Fehlbetrags**
+
+> Die gewünschte Änderung gelingt genau dann in einem Schritt, wenn der Fehlbetrag die Summe der quadrierten Kontaktdifferenzen nicht übersteigt.
+
+*Lean:* `Research.PathUpdate.closes_iff` · *Geltung:* Endlich viele Kontakte mit rationaler Wirksamkeit und unveränderter Kodierung. Ein einzelner Vergleich vor der zeitlichen Mittelung. · *Annahmen:* — · *Ziele:* G3 Assoziation, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Eine einzelne Korrektur garantiert keinen Vorsprung gegenüber weiteren Konkurrenten.
+
+**KM-732 · SUF · Schutz durch Orthogonalität**
+
+> Ist die Kontaktdifferenz zur Abfrage orthogonal, bleibt deren Wert für jede Schrittgröße erhalten.
+
+*Lean:* `Research.PathUpdate.untouched` · *Geltung:* Endlich viele Kontakte mit rationaler Wirksamkeit und unveränderter Kodierung. Ein einzelner Vergleich vor der zeitlichen Mittelung. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G9 Lernstabilität bei korrigierbarem Wissen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Der Schutz kann auch bei teilweise gemeinsamen Kontakten gelten.
+
+**KM-733 · LAW · Richtung der Nebenwirkung**
+
+> Bei positivem Schritt sinkt ein anderer Pfadwert genau dann, wenn sein Abfragevektor ein negatives Skalarprodukt mit der Kontaktdifferenz hat.
+
+*Lean:* `Research.PathUpdate.interference` · *Geltung:* Endlich viele Kontakte mit rationaler Wirksamkeit und unveränderter Kodierung. Ein einzelner Vergleich vor der zeitlichen Mittelung. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G9 Lernstabilität bei korrigierbarem Wissen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Zeigt, wann Umlernen eine frühere Antwort schwächt.
+
+**KM-734 · SUF · Kleinste quadratische Anpassung**
+
+> Bei erreichbarem nichtnegativem Fehlbetrag hat der gewählte Schritt höchstens die quadratische Größe jeder anderen ausreichenden Änderung.
+
+*Lean:* `Research.PathUpdate.closest` · *Geltung:* Endliche rationale Kontaktvektoren, fester Konkurrent, erreichbarer Fehlbetrag und Vergleich mit jeder hinreichenden Änderung. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G9 Lernstabilität bei korrigierbarem Wissen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Minimiert die quadratische Änderung für genau ein festes Pfadpaar.
+
+**KM-735 · LAW · Zweimalige Spiegelung**
+
+> Zweimaliges Spiegeln eines Wortbereichs um das Satzende liefert den ursprünglichen Bereich.
+
+*Lean:* `Research.SegmentMemory.mirror_twice` · *Geltung:* Nichtleere halboffene Wortbereiche innerhalb derselben endlichen Folge. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G7 Rekombination · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Erlaubt den Rückweg zu den Originalpositionen.
+
+**KM-736 · LAW · Länge beim Rückwärtslesen**
+
+> Die Länge eines Wortbereichs bleibt unter der Spiegelung erhalten.
+
+*Lean:* `Research.SegmentMemory.same_length` · *Geltung:* Nichtleere halboffene Wortbereiche innerhalb derselben endlichen Folge. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G7 Rekombination · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Verhindert ein zusätzliches Wort am Rand.
+
+**KM-737 · LAW · Umgekehrte Reihenfolge**
+
+> Zwei Bereiche folgen genau dann ohne Überlappung aufeinander, wenn ihre Spiegelbilder in umgekehrter Folge ohne Überlappung liegen.
+
+*Lean:* `Research.SegmentMemory.reversed_order` · *Geltung:* Nichtleere halboffene Wortbereiche innerhalb derselben endlichen Folge. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G7 Rekombination · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Auch aneinander grenzende Angaben bleiben getrennt.
+
+**KM-738 · LAW · Erhalt der Einschließung**
+
+> Die Spiegelung erhält und reflektiert die Einschließung zweier Bereiche.
+
+*Lean:* `Research.SegmentMemory.same_containment` · *Geltung:* Nichtleere halboffene Wortbereiche innerhalb derselben endlichen Folge. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G7 Rekombination · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Unterbereiche bleiben innerhalb der übergeordneten Angabe.
+
+**KM-739 · SUF · Identifikation durch beide Richtungen**
+
+> Gleiche Vorwärts- und Rückwärtsmarkierungen erzwingen dieselbe beidseitige Markierung des Wortes.
+
+*Lean:* `Research.SegmentMemory.pair_identifies` · *Geltung:* Endliche Markierungsfolgen mit einer möglichen offenen Rolle je Seite. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G7 Rekombination · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Anfang und Ende eines einzelnen Wortes können beide erkannt werden.
+
+**KM-740 · IMP · Lokaler Anfang ohne Endsignal**
+
+> Für jede Rolle haben ein Einzelwort und der erste Teil einer längeren Angabe dieselbe lokale Anfangsmarkierung.
+
+*Lean:* `Research.SegmentMemory.single_ambiguous` · *Geltung:* Endliche Markierungsfolgen mit einer möglichen offenen Rolle je Seite. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G7 Rekombination · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ein einzelnes Anfangssignal genügt lokal nicht zur Bestimmung des Endes.
+
+**KM-741 · LAW · Verknüpfung von Teilfolgen**
+
+> Eine Folge ist an einer Trennstelle genau dann zulässig, wenn beide Teile mit demselben Zwischenzustand zulässig sind.
+
+*Lean:* `Research.SegmentMemory.split` · *Geltung:* Endliche Markierungsfolgen mit einer möglichen offenen Rolle je Seite. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G7 Rekombination · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Erlaubt ein gemeinsames Gedächtnis der offenen Rolle.
+
+**KM-742 · LAW · Doppelte Richtungsumkehr**
+
+> Zweimaliges Umdrehen der Reihenfolge samt Vertauschen der Fortsetzungsseiten lässt die Folge unverändert.
+
+*Lean:* `Research.SegmentMemory.reversed_twice` · *Geltung:* Endliche Markierungsfolgen mit einer möglichen offenen Rolle je Seite. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G7 Rekombination · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Beide Leser verwenden denselben Raum möglicher Markierungen.
+
+**KM-743 · LAW · Zulässigkeit in beiden Richtungen**
+
+> Eine Markierungsfolge ist zwischen zwei Randzuständen genau dann zulässig, wenn ihre Umkehr zwischen den vertauschten Zuständen zulässig ist.
+
+*Lean:* `Research.SegmentMemory.fits_reverse` · *Geltung:* Endliche Markierungsfolgen mit einer möglichen offenen Rolle je Seite. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G7 Rekombination · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Kombination verlangt keine zusätzlichen erlaubten Folgen.
+
+**KM-744 · SUF · Gemeinsamer bester Vorschlag**
+
+> Ist derselbe Vorschlag in beiden Richtungen maximal, bleibt er für jede konvexe Mischung maximal.
+
+*Lean:* `Research.SegmentMemory.common_winner` · *Geltung:* Exakte rationale Bewertungen auf derselben Kandidatenmenge mit den im Satz genannten Anteilen. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G7 Rekombination · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Kontrolliert den Fall übereinstimmender Leser. Gleichstände bleiben möglich.
+
+**KM-745 · LAW · Ausgleich der beiden Vorsprünge**
+
+> Ein anderer Vorschlag überholt genau dann, wenn sein gewichteter Rückwärtsvorteil den gewichteten Vorwärtsnachteil übersteigt.
+
+*Lean:* `Research.SegmentMemory.exchange` · *Geltung:* Exakte rationale Bewertungen auf derselben Kandidatenmenge mit den im Satz genannten Anteilen. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G7 Rekombination · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Erklärt einen Wechsel ohne Vergleich mit den Zielmarkierungen.
+
+**KM-746 · SUF · Stabilität zwischen zwei Mischungen**
+
+> Ist ein Vorschlag bei zwei Anteilen maximal, so ist er es für alle Anteile dazwischen.
+
+*Lean:* `Research.SegmentMemory.interior` · *Geltung:* Exakte rationale Bewertungen auf derselben Kandidatenmenge mit den im Satz genannten Anteilen. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G7 Rekombination · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Grenzt den Bereich sinnvoller neuer Gewichtungen ein.
+
+**KM-747 · LAW · Dritte Lösung aus zwei Lesern**
+
+> Bei drei Vorschlägen können beide Einzelbewertungen und ihr Mittel jeweils einen anderen eindeutigen Sieger haben.
+
+*Lean:* `Research.SegmentMemory.new_solution` · *Geltung:* Exakte rationale Bewertungen auf derselben Kandidatenmenge mit den im Satz genannten Anteilen. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G7 Rekombination · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ein bloßer Schalter zwischen zwei Ausgaben kann diese Lösung verfehlen.
+
+**KM-748 · SUF · Realisierbarer Optimalwert**
+
+> Die rekursiv berechnete maximale Punktzahl wird von einer zulässigen Folge erreicht.
+
+*Lean:* `Research.SegmentMemory.attainable` · *Geltung:* Endliche Folge von Schichten, jeweils nichtleere endliche Menge erlaubter Nachfolger und rationale Kanten- und Endwerte. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G7 Rekombination · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Verhindert einen unerreichbaren rechnerischen Bestwert.
+
+**KM-749 · NEC · Obere Grenze der zulässigen Folgen**
+
+> Jede zulässige Folge hat höchstens den rückwärts berechneten Wert.
+
+*Lean:* `Research.SegmentMemory.upper` · *Geltung:* Endliche Folge von Schichten, jeweils nichtleere endliche Menge erlaubter Nachfolger und rationale Kanten- und Endwerte. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G7 Rekombination · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Keine erlaubte Alternative wird im exakten Rekursionsmodell übergangen.
+
+**KM-750 · LAW · Exakte gemeinsame Suche**
+
+> Ein Wert ist genau dann das Rekursionsergebnis, wenn er erreichbar ist und alle erreichbaren Werte nach oben beschränkt.
+
+*Lean:* `Research.SegmentMemory.exact_value` · *Geltung:* Endliche Folge von Schichten, jeweils nichtleere endliche Menge erlaubter Nachfolger und rationale Kanten- und Endwerte. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G7 Rekombination · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Gibt das Prüfkriterium für die Suche nach der gemeinsamen Folge an.
+
+**KM-751 · SUF · Unbenutzter Anfang**
+
+> Zusätzliche Wörter am Anfang der Quelle erlauben weiterhin dieselbe Kopie mit gleich vielen Stücken.
+
+*Lean:* `Research.SegmentMemory.extend` · *Geltung:* Endliche Wortlisten mit geordneten disjunkten nichtleeren Kopierstücken je Wert, ohne zusätzliche Grammatik. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G7 Rekombination · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Eine vorangestellte Anrede stört die Darstellbarkeit nicht.
+
+**KM-752 · NEC · Reihenfolge der kopierten Wörter**
+
+> Aus geordneten disjunkten Bereichen zusammengesetzte Werte bilden eine Teilfolge der Eingabe.
+
+*Lean:* `Research.SegmentMemory.ordered` · *Geltung:* Endliche Wortlisten mit geordneten disjunkten nichtleeren Kopierstücken je Wert, ohne zusätzliche Grammatik. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G7 Rekombination · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Macht die Begrenzung auf Kopien empirisch überprüfbar.
+
+**KM-753 · SUF · Darstellung jeder Teilfolge**
+
+> Jede Teilfolge lässt sich mit einem Stück pro übernommenem Wort bilden.
+
+*Lean:* `Research.SegmentMemory.construct` · *Geltung:* Endliche Wortlisten mit geordneten disjunkten nichtleeren Kopierstücken je Wert, ohne zusätzliche Grammatik. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G7 Rekombination · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Auch weit auseinanderliegende Wörter können einen Wert ergeben.
+
+**KM-754 · LAW · Vollständiges Kriterium für Stücke**
+
+> Eine Darstellung durch endlich viele geordnete Stücke existiert genau für Teilfolgen der Eingabe.
+
+*Lean:* `Research.SegmentMemory.fragments_iff` · *Geltung:* Endliche Wortlisten mit geordneten disjunkten nichtleeren Kopierstücken je Wert, ohne zusätzliche Grammatik. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G7 Rekombination · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Bestimmt die Grenze unabhängig von der Anzahl der auswählenden Neuronen.
+
+**KM-755 · NEC · Anzahl der benötigten Wörter**
+
+> Bei einer geordneten Kopie ist die Stückzahl höchstens die Ausgabelänge und diese höchstens die Eingabelänge.
+
+*Lean:* `Research.SegmentMemory.bounded` · *Geltung:* Endliche Wortlisten mit geordneten disjunkten nichtleeren Kopierstücken je Wert, ohne zusätzliche Grammatik. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G7 Rekombination · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Nichtleere Stücke können kein Wort innerhalb des Werts zweimal verwenden.
+
+**KM-756 · LAW · Genau ein zusammenhängender Bereich**
+
+> Ein nichtleerer Wert kann genau dann mit einem Stück kopiert werden, wenn er zusammenhängend in der Eingabe vorkommt.
+
+*Lean:* `Research.SegmentMemory.one_iff` · *Geltung:* Endliche Wortlisten mit geordneten disjunkten nichtleeren Kopierstücken je Wert, ohne zusätzliche Grammatik. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G7 Rekombination · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Beschreibt die engere Ausgabemöglichkeit vor dem Verbinden.
+
+**KM-757 · IMP · Lücke zwischen zwei Wörtern**
+
+> Die Folge aus erstem und drittem verschiedenem Symbol ist im konkreten Dreierbeispiel mit zwei Stücken darstellbar und mit einem unmöglich.
+
+*Lean:* `Research.SegmentMemory.gap_witness` · *Geltung:* Endliche Wortlisten mit geordneten disjunkten nichtleeren Kopierstücken je Wert, ohne zusätzliche Grammatik. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G7 Rekombination · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Zeigt einen echten Zugewinn an darstellbaren Werten.
+
+**KM-758 · NEC · Kopie aus einer Kopie**
+
+> Ein aus kopierten Wörtern erneut kopierter Blattwert bleibt durch geordnete Stücke der ursprünglichen Quelle darstellbar.
+
+*Lean:* `Research.SegmentMemory.nested_copy` · *Geltung:* Endliche Wortlisten mit geordneten disjunkten nichtleeren Kopierstücken je Wert, ohne zusätzliche Grammatik. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G7 Rekombination · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Auch mehrfach eingebettete Aufträge unterliegen derselben Wortgrenze.
+
+**KM-759 · LAW · Ausführbare Prüfung der Blätter**
+
+> Die Prüfung ist genau dann erfolgreich, wenn sich jeder Zielwert einzeln aus geordneten Textstücken gewinnen lässt.
+
+*Lean:* `Research.SegmentMemory.accepts_iff` · *Geltung:* Endliche Wortlisten mit geordneten disjunkten nichtleeren Kopierstücken je Wert, ohne zusätzliche Grammatik. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G7 Rekombination · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Prüfung lässt gemeinsame Nutzung von Wörtern zwischen verschiedenen Blättern zu.
+
+**KM-760 · LAW · Gemeinsame Tiefe der Kinder**
+
+> Ein Knoten passt genau dann ins Budget, wenn seine Regel erlaubt ist und jedes Kind mit einer Ebene weniger auskommt.
+
+*Lean:* `Research.TreeAssembly.branch` · *Geltung:* Endliche, bereits typisierte Kandidaten mit lokalen Regelnummern und einer Tiefengrenze für die Absichten. · *Annahmen:* — · *Ziele:* G7 Rekombination, G10 Hierarchische Repräsentationen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Geschwister teilen sich die Regeln und verbrauchen keine gegenseitige Tiefe.
+
+**KM-761 · LAW · Vollständiges Kriterium für Baumaufbau**
+
+> Für einen vorliegenden Baum genügen und erfordern die lokalen Schritte ausreichend Tiefe und die Verfügbarkeit jeder benötigten Regel.
+
+*Lean:* `Research.TreeAssembly.build_iff` · *Geltung:* Endliche, bereits typisierte Kandidaten mit lokalen Regelnummern und einer Tiefengrenze für die Absichten. · *Annahmen:* — · *Ziele:* G7 Rekombination, G10 Hierarchische Repräsentationen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Trennt die Tiefe von der Abdeckung der Regeln.
+
+**KM-762 · LAW · Ausführbarer Test des Baumaufbaus**
+
+> Der rekursive Prüfer akzeptiert genau die innerhalb des Budgets aus erlaubten Regeln aufbaubaren Bäume.
+
+*Lean:* `Research.TreeAssembly.accepts_iff` · *Geltung:* Endliche, bereits typisierte Kandidaten mit lokalen Regelnummern und einer Tiefengrenze für die Absichten. · *Annahmen:* — · *Ziele:* G7 Rekombination, G10 Hierarchische Repräsentationen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Prüft die abstrakte Kombination ab den Regelnummern.
+
+**KM-763 · LAW · Monotonie des Tiefenbudgets**
+
+> Ein aufbaubarer Baum bleibt bei zusätzlicher Tiefe aufbaubar.
+
+*Lean:* `Research.TreeAssembly.more_levels` · *Geltung:* Endliche, bereits typisierte Kandidaten mit lokalen Regelnummern und einer Tiefengrenze für die Absichten. · *Annahmen:* — · *Ziele:* G7 Rekombination, G10 Hierarchische Repräsentationen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Auswahl einer gelernten Ausgabe kann sich dennoch verschlechtern.
+
+**KM-764 · LAW · Monotonie der erlaubten Regeln**
+
+> Jede Erweiterung der erlaubten Regeln erhält die Aufbaubarkeit bereits möglicher Bäume.
+
+*Lean:* `Research.TreeAssembly.more_rules` · *Geltung:* Endliche, bereits typisierte Kandidaten mit lokalen Regelnummern und einer Tiefengrenze für die Absichten. · *Annahmen:* — · *Ziele:* G7 Rekombination, G10 Hierarchische Repräsentationen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Aussage betrifft die Menge möglicher Ausgaben.
+
+**KM-765 · IMP · Fehlende Regel bei beliebiger Tiefe**
+
+> Fehlt eine benötigte lokale Regel im erlaubten Vorrat, scheitert der Aufbau bei jeder Tiefe.
+
+*Lean:* `Research.TreeAssembly.untrained` · *Geltung:* Endliche, bereits typisierte Kandidaten mit lokalen Regelnummern und einer Tiefengrenze für die Absichten. · *Annahmen:* — · *Ziele:* G7 Rekombination, G10 Hierarchische Repräsentationen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Gilt ausschließlich bei festem Regelvorrat. Freie Vorhersage von Rollen kann diesen überschreiten.
+
+**KM-766 · NEC · Wertebereich des Teilbaumspeichers**
+
+> Wenn der Abruf nur bekannte Teilbäume liefert, enthält auch jede Folge von Abrufen ausschließlich bekannte Kinder.
+
+*Lean:* `Research.TreeAssembly.lookup_range` · *Geltung:* Schlüssel mit optionalem Abruf eines vollständigen Kindes. Wiederholte Schlüssel und beliebige endliche Abfragen sind zugelassen. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G6 Generalisierung · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Der Leser darf beliebig viele Schlüssel wählen.
+
+**KM-767 · IMP · Neuer Teilbaum als Grenze des Abrufs**
+
+> Fehlt ein benötigtes direktes Kind im Vorrat, kann kein Abruf ganzer gespeicherter Kinder die Zielfolge ausgeben.
+
+*Lean:* `Research.TreeAssembly.missing_child` · *Geltung:* Schlüssel mit optionalem Abruf eines vollständigen Kindes. Wiederholte Schlüssel und beliebige endliche Abfragen sind zugelassen. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G6 Generalisierung · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Schließt vollständige Treffer eines reinen Nachschlagespeichers in der Teilmenge aus.
+
+**KM-768 · LAW · Vollständigkeit bei freier Schlüsselwahl**
+
+> Eine Liste von Kindern ist genau dann abrufbar, wenn jedes benötigte Kind unter mindestens einem Schlüssel liegt.
+
+*Lean:* `Research.TreeAssembly.cover_iff` · *Geltung:* Schlüssel mit optionalem Abruf eines vollständigen Kindes. Wiederholte Schlüssel und beliebige endliche Abfragen sind zugelassen. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G6 Generalisierung · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Über reale Eingaben und deren tatsächlich erreichbare Schlüssel ist zusätzlich zu entscheiden.
+
+**KM-769 · LAW · Neue Kombination zweier gelernter Bäume**
+
+> Es gibt zwei Beispiele, aus deren lokalen Regeln ein weiterer Baum mit zwei Ebenen entsteht, der mit nur einer Ebene unerreichbar bleibt.
+
+*Lean:* `Research.TreeAssembly.recombination` · *Geltung:* Endliche, bereits typisierte Kandidaten mit lokalen Regelnummern und einer Tiefengrenze für die Absichten. · *Annahmen:* — · *Ziele:* G7 Rekombination, G10 Hierarchische Repräsentationen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Das Beispiel zeigt eine Möglichkeit der Darstellung. Ein Lernverfahren muss sie zusätzlich auswählen.
+
+**KM-770 · LAW · Beschränkter Kontaktvektor**
+
+> Die normierte Summe hat Länge höchstens eins, auch bei leerer Gruppe.
+
+*Lean:* `Research.CategoryMemory.unit_bound` · *Geltung:* Reelle Skalarprodukträume, endliche Summen über Wörter und Kategorien. Der Nullvektor erhält Richtung null. · *Annahmen:* — · *Ziele:* G0 Stabilität, G11 Abstraktion und Konzeptbildung · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Erlaubt unbesetzte Zellen.
+
+**KM-771 · LAW · Ausrichtung am Gruppenprofil**
+
+> Die Projektion der Summe auf ihre eigene normierte Richtung erreicht ihre Länge.
+
+*Lean:* `Research.CategoryMemory.exact_direction` · *Geltung:* Reelle Skalarprodukträume, endliche Summen über Wörter und Kategorien. Der Nullvektor erhält Richtung null. · *Annahmen:* — · *Ziele:* G0 Stabilität, G11 Abstraktion und Konzeptbildung · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Bestimmt den Beitrag einer Zelle zum Gruppierungswert.
+
+**KM-772 · LAW · Schranke für eine beliebige Richtung**
+
+> Die Projektion auf jede Richtung der Länge höchstens eins ist durch die Länge des Gruppenprofils beschränkt.
+
+*Lean:* `Research.CategoryMemory.projection` · *Geltung:* Reelle Skalarprodukträume, endliche Summen über Wörter und Kategorien. Der Nullvektor erhält Richtung null. · *Annahmen:* — · *Ziele:* G0 Stabilität, G11 Abstraktion und Konzeptbildung · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Begrenzt den möglichen Summenstrom.
+
+**KM-773 · LAW · Gleichheit von Wort- und Gruppenrechnung**
+
+> Die Summe der projizierten Wortprofile ist gleich der Summe über die zugehörigen Gruppenprofile.
+
+*Lean:* `Research.CategoryMemory.regroup` · *Geltung:* Reelle Skalarprodukträume, endliche Summen über Wörter und Kategorien. Der Nullvektor erhält Richtung null. · *Annahmen:* — · *Ziele:* G0 Stabilität, G11 Abstraktion und Konzeptbildung · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Verbindet einzelne Entscheidungen mit dem Zielwert.
+
+**KM-774 · LAW · Wert nach neuer Ausrichtung**
+
+> Bei unveränderter Zuteilung erreicht die Ausrichtung an den Gruppensummen genau die Summe ihrer Längen.
+
+*Lean:* `Research.CategoryMemory.optimum` · *Geltung:* Reelle Skalarprodukträume, endliche Summen über Wörter und Kategorien. Der Nullvektor erhält Richtung null. · *Annahmen:* — · *Ziele:* G0 Stabilität, G11 Abstraktion und Konzeptbildung · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Das Neuberechnen der Zellkontakte realisiert diesen Wert.
+
+**KM-775 · LAW · Obergrenze bei fester Zuordnung**
+
+> Keine andere Wahl von Richtungen der Länge höchstens eins erzielt bei fester Zuteilung einen größeren Wert.
+
+*Lean:* `Research.CategoryMemory.majorant` · *Geltung:* Reelle Skalarprodukträume, endliche Summen über Wörter und Kategorien. Der Nullvektor erhält Richtung null. · *Annahmen:* — · *Ziele:* G0 Stabilität, G11 Abstraktion und Konzeptbildung · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Begründet den zweiten Teilschritt des Lernens.
+
+**KM-776 · SUF · Strenger Gewinn durch Wechsel**
+
+> Ändert sich die Zuteilung und verbessert jeder Wechsler seine Projektion strikt, steigt der Gruppierungswert nach Neuausrichtung.
+
+*Lean:* `Research.CategoryMemory.strict_gain` · *Geltung:* Reelle Skalarprodukträume, endliche Summen über Wörter und Kategorien. Der Nullvektor erhält Richtung null. · *Annahmen:* — · *Ziele:* G0 Stabilität, G11 Abstraktion und Konzeptbildung · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Erlaubt gleichzeitige Wechsel mehrerer Wörter.
+
+**KM-777 · LAW · Monotonie ohne erzwungenen Wechsel**
+
+> Die Regel mit strengem Vorteil für jeden Wechsel vermindert den Gruppierungswert nie.
+
+*Lean:* `Research.CategoryMemory.nondecreasing` · *Geltung:* Reelle Skalarprodukträume, endliche Summen über Wörter und Kategorien. Der Nullvektor erhält Richtung null. · *Annahmen:* — · *Ziele:* G0 Stabilität, G11 Abstraktion und Konzeptbildung · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Umfasst auch eine bereits stabile Zuteilung.
+
+**KM-778 · LAW · Kein Wechsel bei bester Zuordnung**
+
+> Unter Wahl einer besten Antwort und Wechsel nur bei striktem Vorteil bleibt die Belegung genau dann gleich, wenn jedes Wort bereits eine beste Zelle verwendet.
+
+*Lean:* `Research.CategoryMemory.stationary` · *Geltung:* Reelle Skalarprodukträume, endliche Summen über Wörter und Kategorien. Der Nullvektor erhält Richtung null. · *Annahmen:* — · *Ziele:* G0 Stabilität, G11 Abstraktion und Konzeptbildung · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Erfasst Gleichstände.
+
+**KM-779 · SUF · Endliche Zeit bis zum ersten Stillstand**
+
+> Bei endlich vielen Wörtern und Zellen gibt es spätestens nach so vielen Übergängen wie möglichen Zuteilungen einen unveränderten Schritt.
+
+*Lean:* `Research.CategoryMemory.finite_stage` · *Geltung:* Reelle Skalarprodukträume, endliche Summen über Wörter und Kategorien. Der Nullvektor erhält Richtung null. · *Annahmen:* — · *Ziele:* G0 Stabilität, G11 Abstraktion und Konzeptbildung · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Schranke ist keine praktische Laufzeitprognose.
+
+**KM-780 · LAW · Positive Vergleichsgröße**
+
+> Die zur Normalisierung verwendete ganze Zahl ist für jede Ladung mindestens eins.
+
+*Lean:* `Research.CategoryMemory.size_positive` · *Geltung:* Nichtnegative ganzzahlige Ströme und Normquadrate, Nenner mindestens eins. Der alte Sieger hat bei Gleichstand Vorrang. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G11 Abstraktion und Konzeptbildung · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Leere Klassen verursachen keine Division durch null.
+
+**KM-781 · LAW · Stille Antwort**
+
+> Bei Strom null ist die normalisierte Aktivierung unabhängig von der Kontaktlänge null.
+
+*Lean:* `Research.CategoryMemory.zero_current_activation` · *Geltung:* Nichtnegative ganzzahlige Ströme und Normquadrate, Nenner mindestens eins. Der alte Sieger hat bei Gleichstand Vorrang. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G11 Abstraktion und Konzeptbildung · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ein unbesetzter Kanal erzeugt keinen positiven Vorschlag.
+
+**KM-782 · LAW · Quadrat der Antwort**
+
+> Die quadrierte normierte Antwort entspricht dem Quadrat des Stroms geteilt durch die Vergleichsgröße.
+
+*Lean:* `Research.CategoryMemory.squared_response` · *Geltung:* Nichtnegative ganzzahlige Ströme und Normquadrate, Nenner mindestens eins. Der alte Sieger hat bei Gleichstand Vorrang. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G11 Abstraktion und Konzeptbildung · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Vermeidet Wurzeln bei der Auswahl.
+
+**KM-783 · LAW · Ganzzahliger Wettbewerb**
+
+> Die strikte Ordnung nichtnegativer normalisierter Antworten stimmt mit dem Vergleich der ganzzahligen Kreuzprodukte überein.
+
+*Lean:* `Research.CategoryMemory.wins_iff` · *Geltung:* Nichtnegative ganzzahlige Ströme und Normquadrate, Nenner mindestens eins. Der alte Sieger hat bei Gleichstand Vorrang. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G11 Abstraktion und Konzeptbildung · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Vermeidet Rundung bei knappen Wechseln.
+
+**KM-784 · LAW · Vergleich zweier Ausgänge**
+
+> Der Gewinner eines Vergleichs hat die größere der beiden normierten Aktivierungen oder deren gemeinsamen Wert.
+
+*Lean:* `Research.CategoryMemory.pick_max` · *Geltung:* Nichtnegative ganzzahlige Ströme und Normquadrate, Nenner mindestens eins. Der alte Sieger hat bei Gleichstand Vorrang. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G11 Abstraktion und Konzeptbildung · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Beschreibt die einzelne Konkurrenz.
+
+**KM-785 · LAW · Bisherige Antwort bleibt erreichbar**
+
+> Die vollständige Suche liefert mindestens die ursprüngliche Aktivierung.
+
+*Lean:* `Research.CategoryMemory.scan_bound` · *Geltung:* Nichtnegative ganzzahlige Ströme und Normquadrate, Nenner mindestens eins. Der alte Sieger hat bei Gleichstand Vorrang. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G11 Abstraktion und Konzeptbildung · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Der bisherige Gewinner nimmt von Beginn an teil.
+
+**KM-786 · LAW · Alle Angebote berücksichtigt**
+
+> Jeder durchlaufene Kanal erreicht höchstens die Aktivierung des letztlich ausgewählten Kanals.
+
+*Lean:* `Research.CategoryMemory.scan_covers` · *Geltung:* Nichtnegative ganzzahlige Ströme und Normquadrate, Nenner mindestens eins. Der alte Sieger hat bei Gleichstand Vorrang. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G11 Abstraktion und Konzeptbildung · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Begründet die vollständige Suche.
+
+**KM-787 · NEC · Wechsel braucht strikten Vorsprung**
+
+> Wenn sich die gewählte Zelle ändert, ist ihre Aktivierung strikt größer als die ursprüngliche.
+
+*Lean:* `Research.CategoryMemory.strict_change` · *Geltung:* Nichtnegative ganzzahlige Ströme und Normquadrate, Nenner mindestens eins. Der alte Sieger hat bei Gleichstand Vorrang. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G11 Abstraktion und Konzeptbildung · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Gleichstand allein kann keinen Wechsel auslösen.
+
+**KM-788 · LAW · Exaktes Behaltekriterium**
+
+> Die Ausgangszelle bleibt genau dann gewählt, wenn kein Angebot in der Liste sie übertrifft.
+
+*Lean:* `Research.CategoryMemory.retained` · *Geltung:* Nichtnegative ganzzahlige Ströme und Normquadrate, Nenner mindestens eins. Der alte Sieger hat bei Gleichstand Vorrang. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G11 Abstraktion und Konzeptbildung · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Erlaubt eine direkte Prüfung der Endlage.
+
+**KM-789 · LAW · Verbindung zum geometrischen Modell**
+
+> Bei korrektem Strom und Normquadrat stimmt die Projektion mit der nach Wortmasse gewichteten Aktivierung überein.
+
+*Lean:* `Research.CategoryMemory.calibrated` · *Geltung:* Nichtnegative ganzzahlige Ströme mit passender Projektion im reellen Skalarproduktraum und positiven Wortmassen. · *Annahmen:* — · *Ziele:* G0 Stabilität, G11 Abstraktion und Konzeptbildung · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Kalibrierung ist Voraussetzung des Übergangs zu gemessenen Strömen.
+
+**KM-790 · SUF · Zulässige Änderungen durch den Suchlauf**
+
+> Bei positiver Wortmasse und passender Kalibrierung verbessert jeder tatsächliche Wechsel die Projektion strikt.
+
+*Lean:* `Research.CategoryMemory.improves_scan` · *Geltung:* Nichtnegative ganzzahlige Ströme mit passender Projektion im reellen Skalarproduktraum und positiven Wortmassen. · *Annahmen:* — · *Ziele:* G0 Stabilität, G11 Abstraktion und Konzeptbildung · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Gilt auch bei einer Teilmenge der Angebote.
+
+**KM-791 · SUF · Beste Projektion durch vollständige Suche**
+
+> Eine vollständige Kandidatenliste liefert bei passender Kalibrierung die beste Projektion für jedes Wort.
+
+*Lean:* `Research.CategoryMemory.best_scan` · *Geltung:* Nichtnegative ganzzahlige Ströme mit passender Projektion im reellen Skalarproduktraum und positiven Wortmassen. · *Annahmen:* — · *Ziele:* G0 Stabilität, G11 Abstraktion und Konzeptbildung · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Liste muss alle Zellen enthalten.
+
+**KM-792 · SUF · Wertgewinn des konkreten Vergleichs**
+
+> Bei passender Kalibrierung steigt der Gruppierungswert bei jeder geänderten Belegung aus der ganzzahligen Suche.
+
+*Lean:* `Research.CategoryMemory.scan_gain` · *Geltung:* Nichtnegative ganzzahlige Ströme mit passender Projektion im reellen Skalarproduktraum und positiven Wortmassen. · *Annahmen:* — · *Ziele:* G0 Stabilität, G11 Abstraktion und Konzeptbildung · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Überträgt das geometrische Kriterium auf den ausführbaren Vergleich.
+
+**KM-793 · SUF · Dauerhafter Stillstand**
+
+> Eine feste deterministische Übergangsfunktion belässt eine einmal unveränderte Belegung auch in allen weiteren Schritten.
+
+*Lean:* `Research.CategoryMemory.permanent` · *Geltung:* Deterministische, zeitlich unveränderte Fortschreibung eines Zustands. · *Annahmen:* — · *Ziele:* G0 Stabilität, G11 Abstraktion und Konzeptbildung · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Gilt bei unveränderten Eingängen und Regeln.
+
+**KM-794 · NEC · Trennbarkeit durch den Gruppencode**
+
+> Eine fehlerfreie Ausgabe allein aus der Gruppennummer erfordert gleiche Ziele für Wörter derselben Gruppe.
+
+*Lean:* `Research.CategoryMemory.necessary` · *Geltung:* Deterministische Abbildung aus einem Gruppencode auf ein vorgegebenes Ziel. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G11 Abstraktion und Konzeptbildung · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Betrifft eine reine Gruppenausgabe.
+
+**KM-795 · LAW · Existenz eines Lesers für Gruppen**
+
+> Bei nichtleerer Zielmenge existiert ein fehlerfreier Leser genau dann, wenn die Ziele innerhalb jeder Gruppe übereinstimmen.
+
+*Lean:* `Research.CategoryMemory.recoverable` · *Geltung:* Deterministische Abbildung aus einem Gruppencode auf ein vorgegebenes Ziel. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G11 Abstraktion und Konzeptbildung · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Liefert eine prüfbare Grenze der Verdichtung.
+
+**KM-796 · LAW · Zusatzmerkmale erhalten die Darstellbarkeit**
+
+> Jeder korrekte Gruppenleser lässt sich auch auf dem Paar aus Gruppe und zusätzlichem Merkmal realisieren.
+
+*Lean:* `Research.CategoryMemory.refinement` · *Geltung:* Deterministische Abbildung aus einem Gruppencode auf ein vorgegebenes Ziel. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G11 Abstraktion und Konzeptbildung · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die erreichbare Genauigkeit und ein konkreter Lernerfolg sind verschiedene Größen.
+
+**KM-797 · LAW · Kontrolle gleicher Häufigkeiten**
+
+> Eine Permutation zwischen Wörtern gleicher Häufigkeit erhält jede Summe über Gruppencode und Häufigkeit.
+
+*Lean:* `Research.CategoryMemory.matched_shuffle` · *Geltung:* Endliche Wortmenge und eine Permutation innerhalb der Häufigkeitsklassen. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G11 Abstraktion und Konzeptbildung · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Erklärt den Erhalt der Gruppenbesetzung und der Zahl der Wortvorkommen.
+
+**KM-798 · LAW · Grenze der Gruppierung**
+
+> Die Summe der Längen aller Gruppenprofile ist höchstens die Summe der Längen der einzelnen Wortprofile.
+
+*Lean:* `Research.CategoryMemory.ceiling` · *Geltung:* Reelle Skalarprodukträume, endliche Summen über Wörter und Kategorien. Der Nullvektor erhält Richtung null. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G11 Abstraktion und Konzeptbildung · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Diese Obergrenze hängt allein von den Eingängen ab.
+
+**KM-799 · IMP · Optimale Gruppierung kann ein Ziel zerstören**
+
+> Zwei gleiche Profile können in derselben Gruppe den größtmöglichen Wert erreichen, obwohl ihr unterschiedliches Ziel daraus nicht lesbar ist.
+
+*Lean:* `Research.CategoryMemory.maximal_collision` · *Geltung:* Deterministische Abbildung aus einem Gruppencode auf ein vorgegebenes Ziel. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G11 Abstraktion und Konzeptbildung · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Der interne Zielwert allein belegt keine aufgabenrelevante Abstraktion.
+
+**KM-800 · LAW · Lernstärke aus früherer Nutzung**
+
+> Jede endliche Zahl früherer Nutzungen ergibt eine positive Lernstärke von höchstens eins.
+
+*Lean:* `Research.ContinualReader.gain_bounds` · *Geltung:* Endlich viele Kontakte, rationale Arithmetik und eine feste Differenz zwischen Ziel und Konkurrent. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G9 Lernstabilität bei korrigierbarem Wissen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Häufige Eingänge bleiben korrigierbar.
+
+**KM-801 · LAW · Nutzung und Lernstärke**
+
+> Bei höherem Zähler ist der lokale Faktor strikt kleiner.
+
+*Lean:* `Research.ContinualReader.gain_order` · *Geltung:* Endlich viele Kontakte, rationale Arithmetik und eine feste Differenz zwischen Ziel und Konkurrent. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G9 Lernstabilität bei korrigierbarem Wissen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Zählregel führt eine Ordnung der Änderbarkeit ein.
+
+**KM-802 · LAW · Vorzeichen der gewichteten Quadratsumme**
+
+> Nichtnegative Faktoren ergeben eine nichtnegative gewichtete Quadratsumme der Differenz.
+
+*Lean:* `Research.ContinualReader.room_nonneg` · *Geltung:* Endlich viele Kontakte, rationale Arithmetik und eine feste Differenz zwischen Ziel und Konkurrent. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G9 Lernstabilität bei korrigierbarem Wissen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Der Nenner der lokalen Regel kann null werden.
+
+**KM-803 · LAW · Vergleich mit der direkten Korrektur**
+
+> Bei Faktoren bis eins übersteigt die gewichtete Quadratsumme die ungewichtete nicht.
+
+*Lean:* `Research.ContinualReader.room_limit` · *Geltung:* Endlich viele Kontakte, rationale Arithmetik und eine feste Differenz zwischen Ziel und Konkurrent. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G9 Lernstabilität bei korrigierbarem Wissen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Kappung kann früher wirksam werden.
+
+**KM-804 · LAW · Vollständig blockierte Differenz**
+
+> Bei nichtnegativen Faktoren verschwindet die gewichtete Quadratsumme genau dann, wenn jede von null verschiedene Differenzkomponente gesperrt ist.
+
+*Lean:* `Research.ContinualReader.blocked_iff` · *Geltung:* Endlich viele Kontakte, rationale Arithmetik und eine feste Differenz zwischen Ziel und Konkurrent. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G9 Lernstabilität bei korrigierbarem Wissen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Kennzeichnet unauflösbare Konflikte der starren Kontrolle.
+
+**KM-805 · LAW · Begrenzte Schrittweite**
+
+> Bei nichtnegativen Faktoren und nichtnegativer Lücke liegt der gemeinsame Multiplikator zwischen null und eins.
+
+*Lean:* `Research.ContinualReader.local_bounded` · *Geltung:* Endlich viele Kontakte, rationale Arithmetik und eine feste Differenz zwischen Ziel und Konkurrent. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G9 Lernstabilität bei korrigierbarem Wissen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Schließt auch die vollständige Sperre ein.
+
+**KM-806 · LAW · Erreichbarer Abstand**
+
+> Bei nichtnegativer Lücke und Kapazität ergibt der gekappte Faktor mal Kapazität das Minimum beider Größen.
+
+*Lean:* `Research.ContinualReader.capped_distance` · *Geltung:* Endlich viele Kontakte, rationale Arithmetik und eine feste Differenz zwischen Ziel und Konkurrent. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G9 Lernstabilität bei korrigierbarem Wissen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Bestimmt den Fortschritt einschließlich des Nullfalls.
+
+**KM-807 · LAW · Lokale Änderung des Abstands**
+
+> Bei nichtnegativen Faktoren und nichtnegativer Lücke steigt der Abstand um das Minimum aus Lücke und gewichteter Quadratsumme.
+
+*Lean:* `Research.ContinualReader.local_distance` · *Geltung:* Endlich viele Kontakte, rationale Arithmetik und eine feste Differenz zwischen Ziel und Konkurrent. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G9 Lernstabilität bei korrigierbarem Wissen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Der Lerner kann einen Teil der Korrektur offenlassen.
+
+**KM-808 · LAW · Schließen der Lücke**
+
+> Bei nichtnegativen Faktoren und nichtnegativer Lücke wird die volle Lücke genau dann geschlossen, wenn sie die gewichtete Quadratsumme nicht übersteigt.
+
+*Lean:* `Research.ContinualReader.sufficient_room` · *Geltung:* Endlich viele Kontakte, rationale Arithmetik und eine feste Differenz zwischen Ziel und Konkurrent. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G9 Lernstabilität bei korrigierbarem Wissen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Diese Aussage betrifft den aktuellen Konkurrenten.
+
+**KM-809 · LAW · Ausbleibender Schritt**
+
+> Bei verschwindender gewichteter Quadratsumme bleibt der Zustand unverändert.
+
+*Lean:* `Research.ContinualReader.no_direction` · *Geltung:* Endlich viele Kontakte, rationale Arithmetik und eine feste Differenz zwischen Ziel und Konkurrent. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G9 Lernstabilität bei korrigierbarem Wissen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Bestimmt den Grenzfall der Sperre.
+
+**KM-810 · LAW · Gleichförmige Kontrolle**
+
+> Die gleichförmige Regel erhöht den Abstand bei nichtnegativer Lücke um das Minimum aus Lücke und gewichteter Quadratsumme.
+
+*Lean:* `Research.ContinualReader.flat_distance` · *Geltung:* Endlich viele Kontakte, rationale Arithmetik und eine feste Differenz zwischen Ziel und Konkurrent. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G9 Lernstabilität bei korrigierbarem Wissen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Legt den Vergleichsschritt fest.
+
+**KM-811 · LAW · Gleicher Fortschritt auf der neuen Aufgabe**
+
+> Bei nichtnegativen Faktoren und nichtnegativer Lücke liefern lokale und gleichförmige Regel aus demselben Zustand denselben neuen Abstand.
+
+*Lean:* `Research.ContinualReader.equal_progress` · *Geltung:* Endlich viele Kontakte, rationale Arithmetik und eine feste Differenz zwischen Ziel und Konkurrent. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G9 Lernstabilität bei korrigierbarem Wissen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Trennt die Verteilung der Änderung von ihrem unmittelbaren Erfolg.
+
+**KM-812 · LAW · Einfluss auf eine frühere Antwort**
+
+> Die Änderung einer linearen Messung ist das Produkt aus Schrittweite und Projektion der gewichteten Differenz auf die Messung.
+
+*Lean:* `Research.ContinualReader.old_reading` · *Geltung:* Endlich viele Kontakte, rationale Arithmetik und eine feste Differenz zwischen Ziel und Konkurrent. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G9 Lernstabilität bei korrigierbarem Wissen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Liefert eine prüfbare Größe für Interferenz.
+
+**KM-813 · LAW · Vorzeichen des Übertrags**
+
+> Bei positiver Schrittweite sinkt eine alte Messung genau bei negativer Projektion der gewichteten Differenz.
+
+*Lean:* `Research.ContinualReader.cross_effect` · *Geltung:* Endlich viele Kontakte, rationale Arithmetik und eine feste Differenz zwischen Ziel und Konkurrent. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G9 Lernstabilität bei korrigierbarem Wissen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Auch lokale Plastik kann altes Wissen beschädigen.
+
+**KM-814 · LAW · Kosten der Vornutzung**
+
+> Bei k früheren Nutzungen kostet die gleiche quadratische Änderung das k+1-Fache.
+
+*Lean:* `Research.ContinualReader.count_price` · *Geltung:* Endliche rationale Vektoren mit quadratischen Kosten je Kontakt, geteilt durch den lokalen Faktor. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G9 Lernstabilität bei korrigierbarem Wissen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Zählregel bestimmt eine konkrete Gewichtung.
+
+**KM-815 · LAW · Vorzeichen der Kosten**
+
+> Bei positiven Faktoren sind die gewichteten quadratischen Kosten nichtnegativ.
+
+*Lean:* `Research.ContinualReader.cost_nonneg` · *Geltung:* Endliche rationale Vektoren mit quadratischen Kosten je Kontakt, geteilt durch den lokalen Faktor. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G9 Lernstabilität bei korrigierbarem Wissen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Grundlage des Vergleichs zulässiger Änderungen.
+
+**KM-816 · LAW · Kostenlose Änderung**
+
+> Bei positiven Faktoren sind die Kosten genau dann null, wenn jede Komponente verschwindet.
+
+*Lean:* `Research.ContinualReader.cost_zero_iff` · *Geltung:* Endliche rationale Vektoren mit quadratischen Kosten je Kontakt, geteilt durch den lokalen Faktor. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G9 Lernstabilität bei korrigierbarem Wissen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Unterscheidet strikte und schwache Minimalität.
+
+**KM-817 · LAW · Zerlegung der Kosten**
+
+> Bei positiven Faktoren lassen sich Kosten in Restkosten, Projektion und quadratischen Anteil des lokalen Schritts zerlegen.
+
+*Lean:* `Research.ContinualReader.weighted_identity` · *Geltung:* Endliche rationale Vektoren mit quadratischen Kosten je Kontakt, geteilt durch den lokalen Faktor. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G9 Lernstabilität bei korrigierbarem Wissen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ermöglicht den Vergleich mit beliebigen anderen Änderungen.
+
+**KM-818 · LAW · Kosten eines gerichteten Schritts**
+
+> Bei positiven Faktoren betragen die Kosten eines gerichteten Schritts das Quadrat der Schrittweite mal gewichteter Quadratsumme.
+
+*Lean:* `Research.ContinualReader.cost_move` · *Geltung:* Endliche rationale Vektoren mit quadratischen Kosten je Kontakt, geteilt durch den lokalen Faktor. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G9 Lernstabilität bei korrigierbarem Wissen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Bestimmt die Kosten der gewählten Richtung.
+
+**KM-819 · LAW · Günstigste Korrektur bei vorgegebenem Fortschritt**
+
+> Bei positiven Faktoren und nichtnegativer Lücke kostet jede mindestens ebenso wirksame Änderung mindestens die Kosten des lokalen Schritts zuzüglich der Kosten ihrer Differenz.
+
+*Lean:* `Research.ContinualReader.least_cost` · *Geltung:* Endliche rationale Vektoren mit quadratischen Kosten je Kontakt, geteilt durch den lokalen Faktor. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G9 Lernstabilität bei korrigierbarem Wissen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Begründet die Regel für dieses Kostenmaß.
+
+**KM-820 · LAW · Eindeutigkeit der günstigsten Korrektur**
+
+> Bei positiven Faktoren und nichtnegativer Lücke muss jede mindestens ebenso wirksame und höchstens gleich teure Änderung der lokalen Korrektur entsprechen.
+
+*Lean:* `Research.ContinualReader.unique_move` · *Geltung:* Endliche rationale Vektoren mit quadratischen Kosten je Kontakt, geteilt durch den lokalen Faktor. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G9 Lernstabilität bei korrigierbarem Wissen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Optimierung gilt für einen einzelnen Abstand.
+
+**KM-821 · SUF · Verschwindende Projektion auf geschützte Eingänge**
+
+> Ist jede aktive Komponente einer Messung gesperrt, ist ihre Projektion auf jede gewichtete Differenz null.
+
+*Lean:* `Research.ContinualReader.guarded_projection` · *Geltung:* Rationale Kontakte mit festen Eingängen und Faktoren über einen Lernabschnitt. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G9 Lernstabilität bei korrigierbarem Wissen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Verbindet Adressschutz und Antwortschutz.
+
+**KM-822 · SUF · Schutz eines einzelnen Abrufs**
+
+> Sind alle aktiven Komponenten gesperrt, bleibt die lineare Messung bei einem Schritt erhalten.
+
+*Lean:* `Research.ContinualReader.guarded_step` · *Geltung:* Rationale Kontakte mit festen Eingängen und Faktoren über einen Lernabschnitt. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G9 Lernstabilität bei korrigierbarem Wissen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Prüft die Wirkung der Sperre.
+
+**KM-823 · LAW · Notwendigkeit des vollständigen Schutzes**
+
+> Bei nichtnegativen Faktoren ist eine Messung genau dann unter allen Differenzen und nichtnegativen Lücken invariant, wenn alle aktiven Komponenten gesperrt sind.
+
+*Lean:* `Research.ContinualReader.universal_guard` · *Geltung:* Rationale Kontakte mit festen Eingängen und Faktoren über einen Lernabschnitt. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G9 Lernstabilität bei korrigierbarem Wissen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Notwendigkeit gilt für freie Differenzen im Modell.
+
+**KM-824 · SUF · Schutz über eine Lernfolge**
+
+> Eine auf gesperrte Komponenten beschränkte Messung bleibt entlang jeder endlichen Korrekturfolge erhalten.
+
+*Lean:* `Research.ContinualReader.guarded_stream` · *Geltung:* Rationale Kontakte mit festen Eingängen und Faktoren über einen Lernabschnitt. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G9 Lernstabilität bei korrigierbarem Wissen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Schließt mehrere Durchgänge ein.
+
+**KM-825 · SUF · Schutz beim Mitteln**
+
+> Eine geschützte Messung bleibt bei beliebigen Mischungen von Lernständen mit Koeffizientensumme eins erhalten.
+
+*Lean:* `Research.ContinualReader.guarded_mixture` · *Geltung:* Rationale Kontakte mit festen Eingängen und Faktoren über einen Lernabschnitt. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G9 Lernstabilität bei korrigierbarem Wissen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Erfasst die Veröffentlichung eines zeitlichen Mittels.
+
+**KM-826 · SUF · Schutz der vollständigen Antwort**
+
+> Sind alle Messungen der ersten Stufe und die Pfadmessungen zur gewählten Absicht geschützt, bleibt die deterministisch gelesene Antwort nach beiden Lernfolgen erhalten.
+
+*Lean:* `Research.ContinualReader.two_stage_reading` · *Geltung:* Rationale Kontakte mit festen Eingängen und Faktoren über einen Lernabschnitt. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G9 Lernstabilität bei korrigierbarem Wissen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Der Eingang beider Stufen muss fest bleiben.
+
+**KM-827 · IMP · Unvereinbare Richtungen**
+
+> Bei positiver Lücke, nichtnegativen Faktoren und positiver gewichteter Quadratsumme sinkt der Abstand in exakt entgegengesetzter Richtung.
+
+*Lean:* `Research.ContinualReader.competing_directions` · *Geltung:* Rationales Modell einer einzelnen Korrektur. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G9 Lernstabilität bei korrigierbarem Wissen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Widersprüchliche Erfahrungen können sich beeinträchtigen.
+
+**KM-828 · IMP · Verschiedene Folgen gleichen Fortschritts**
+
+> Schon in zwei Dimensionen können lokale und gleichförmige Regel bei gleichem neuen Abstand auf zwei früheren Messungen in entgegengesetzter Reihenfolge liegen.
+
+*Lean:* `Research.ContinualReader.unequal_old_effect` · *Geltung:* Rationales Modell einer einzelnen Korrektur. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G9 Lernstabilität bei korrigierbarem Wissen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Gleiche Fortschritte garantieren keinen gleich guten Erhalt.
+
+**KM-829 · IMP · Grenze des Schutzes bei geänderter Kodierung**
+
+> Zwei Eingänge können zunächst gleich gelesen werden und nach einer Korrektur auseinanderfallen, obwohl der erste vollständig geschützt ist.
+
+*Lean:* `Research.ContinualReader.changed_input_counterexample` · *Geltung:* Rationales Modell einer einzelnen Korrektur. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G9 Lernstabilität bei korrigierbarem Wissen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Neue Merkmale können die Sperre alter Adressen umgehen.
+
+**KM-830 · LAW · Nichtnegative Hemmspur**
+
+> Nichtnegative Dämpfung erhält nichtnegative Spuren.
+
+*Lean:* `Research.ResponseMemory.trace_nonneg` · *Geltung:* Rationales Auswahlmodell mit begrenzten Antrieben und einer Hemmspur je Adresse. · *Annahmen:* — · *Ziele:* G7 Rekombination, G8 Selektives Arbeitsgedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Eine belegte Adresse erhält durch die Hemmung keinen Bonus.
+
+**KM-831 · LAW · Ruhende Adresse**
+
+> Eine noch nicht ausgewählte Adresse hat Spur null.
+
+*Lean:* `Research.ResponseMemory.trace_fresh` · *Geltung:* Rationales Auswahlmodell mit begrenzten Antrieben und einer Hemmspur je Adresse. · *Annahmen:* — · *Ziele:* G7 Rekombination, G8 Selektives Arbeitsgedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Unbenutzte Stellen bleiben frei.
+
+**KM-832 · LAW · Untergrenze nach einer Wahl**
+
+> Für r zwischen null und eins ist jede belegte Spur mindestens r hoch Verlaufslänge.
+
+*Lean:* `Research.ResponseMemory.trace_visit` · *Geltung:* Rationales Auswahlmodell mit begrenzten Antrieben und einer Hemmspur je Adresse. · *Annahmen:* — · *Ziele:* G7 Rekombination, G8 Selektives Arbeitsgedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die älteste Wahl bestimmt die schwächste garantierte Hemmung.
+
+**KM-833 · LAW · Spur als Belegungszeichen**
+
+> Für positives r bis eins erkennt eine positive Spur exakt die schon benutzten Adressen.
+
+*Lean:* `Research.ResponseMemory.trace_pos_iff` · *Geltung:* Rationales Auswahlmodell mit begrenzten Antrieben und einer Hemmspur je Adresse. · *Annahmen:* — · *Ziele:* G7 Rekombination, G8 Selektives Arbeitsgedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* In exakter Rechnung kann die Spur ein Belegungsbit ersetzen.
+
+**KM-834 · LAW · Älteste einmalige Wahl**
+
+> Steht eine Adresse genau einmal am ältesten Platz, ist die Potenzschranke exakt.
+
+*Lean:* `Research.ResponseMemory.trace_oldest` · *Geltung:* Rationales Auswahlmodell mit begrenzten Antrieben und einer Hemmspur je Adresse. · *Annahmen:* — · *Ziele:* G7 Rekombination, G8 Selektives Arbeitsgedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Schranke lässt sich durch einen Verlauf erreichen.
+
+**KM-835 · LAW · Unveränderte freie Auswahl**
+
+> Auf einer freien Adresse stimmt der gehemmte Wert mit dem Antrieb überein.
+
+*Lean:* `Research.ResponseMemory.fresh_score` · *Geltung:* Rationales Auswahlmodell mit begrenzten Antrieben und einer Hemmspur je Adresse. · *Annahmen:* — · *Ziele:* G7 Rekombination, G8 Selektives Arbeitsgedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Hemmung erhält die Ordnung der übrigen Adressen.
+
+**KM-836 · LAW · Obergrenze alter Kandidaten**
+
+> Nach höchstens n Schritten liegt der Wert einer früheren Wahl höchstens bei 1+e−g·rⁿ für nichtnegative Verstärkung g und 0≤r≤1.
+
+*Lean:* `Research.ResponseMemory.visited_score_le` · *Geltung:* Rationales Auswahlmodell mit begrenzten Antrieben und einer Hemmspur je Adresse. · *Annahmen:* — · *Ziele:* G7 Rekombination, G8 Selektives Arbeitsgedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Der Vergleich funktioniert bei neu berechneten Antrieben.
+
+**KM-837 · SUF · Strikte Trennung der Kandidaten**
+
+> Übersteigt die Mindesthemmung die gesamte Antriebsspanne, schlägt jede freie Adresse jede belegte.
+
+*Lean:* `Research.ResponseMemory.separation` · *Geltung:* Rationales Auswahlmodell mit begrenzten Antrieben und einer Hemmspur je Adresse. · *Annahmen:* — · *Ziele:* G7 Rekombination, G8 Selektives Arbeitsgedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Eine gemeinsame Skala reicht zur sicheren Hemmung.
+
+**KM-838 · LAW · Übereinstimmung mit Ausschluss**
+
+> Bei strikter Trennung und mindestens einer freien Adresse sind genau die freien Maxima Gewinner.
+
+*Lean:* `Research.ResponseMemory.winner_iff` · *Geltung:* Rationales Auswahlmodell mit begrenzten Antrieben und einer Hemmspur je Adresse. · *Annahmen:* — · *Ziele:* G7 Rekombination, G8 Selektives Arbeitsgedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Wirkung der langen Spur lässt sich mit einer Ausschlussliste vergleichen.
+
+**KM-839 · SUF · Sichere Hemmung**
+
+> Bei 0≤r≤1 und g≥0 verhindert g·rⁿ>1+2e bis zur Verlaufslänge n jede Wiederwahl.
+
+*Lean:* `Research.ResponseMemory.safe_of_gap` · *Geltung:* Rationales Auswahlmodell mit begrenzten Antrieben und einer Hemmspur je Adresse. · *Annahmen:* — · *Ziele:* G7 Rekombination, G8 Selektives Arbeitsgedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Eine zeitlich begrenzte Sperre genügt.
+
+**KM-840 · LAW · Zulässige Spitzenlast**
+
+> Ein oberer Extremwert an einer Adresse und untere Extremwerte sonst sind für e≥0 zulässig.
+
+*Lean:* `Research.ResponseMemory.peak_bounded` · *Geltung:* Rationales Auswahlmodell mit begrenzten Antrieben und einer Hemmspur je Adresse. · *Annahmen:* — · *Ziele:* G7 Rekombination, G8 Selektives Arbeitsgedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Gegenprobe bleibt innerhalb des Antriebsbereichs.
+
+**KM-841 · LAW · Rückkehr zur ältesten Adresse**
+
+> Liegt die Hemmung nach m+1 Schritten höchstens bei der Antriebsspanne, kann die älteste Adresse wieder gewinnen.
+
+*Lean:* `Research.ResponseMemory.peak_winner` · *Geltung:* Rationales Auswahlmodell mit begrenzten Antrieben und einer Hemmspur je Adresse. · *Annahmen:* — · *Ziele:* G7 Rekombination, G8 Selektives Arbeitsgedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Schwache Hemmung kann Werte wiederholen.
+
+**KM-842 · NEC · Notwendige Mindesthemmung**
+
+> Bei n>0 und nichtnegativen Parametern verlangt universelle Sicherheit eine strikt größere Hemmung als die Antriebsspanne.
+
+*Lean:* `Research.ResponseMemory.gap_necessary` · *Geltung:* Rationales Auswahlmodell mit begrenzten Antrieben und einer Hemmspur je Adresse. · *Annahmen:* — · *Ziele:* G7 Rekombination, G8 Selektives Arbeitsgedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Für beliebige Antriebe ist die Reserve erforderlich.
+
+**KM-843 · LAW · Scharfe Bedingung für die Wahl**
+
+> Bei n>0, 0≤r≤1 und g,e≥0 ist Sicherheit für alle zulässigen Antriebe und Gleichstände äquivalent zu g·rⁿ>1+2e.
+
+*Lean:* `Research.ResponseMemory.safe_iff` · *Geltung:* Rationales Auswahlmodell mit begrenzten Antrieben und einer Hemmspur je Adresse. · *Annahmen:* — · *Ziele:* G7 Rekombination, G8 Selektives Arbeitsgedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Weglaufen der Spur ist von der Zahl der vorgeschalteten Kontakte zu trennen.
+
+**KM-844 · IMP · Gleichstand am Rand**
+
+> Bei exakter Gleichheit von Hemmung und Antriebsspanne ist eine Wiederwahl für n>0 und nichtnegative Parameter möglich.
+
+*Lean:* `Research.ResponseMemory.tie_unsafe` · *Geltung:* Rationales Auswahlmodell mit begrenzten Antrieben und einer Hemmspur je Adresse. · *Annahmen:* — · *Ziele:* G7 Rekombination, G8 Selektives Arbeitsgedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Auflösung gleicher Werte kann an der Grenze entscheiden.
+
+**KM-845 · LAW · Verkürzung einer sicheren Ausgabe**
+
+> Sicherheit bis n schließt jeden kürzeren Verlauf ein.
+
+*Lean:* `Research.ResponseMemory.safe_shorter` · *Geltung:* Rationales Auswahlmodell mit begrenzten Antrieben und einer Hemmspur je Adresse. · *Annahmen:* — · *Ziele:* G7 Rekombination, G8 Selektives Arbeitsgedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Kurze Antworten erben die Garantie.
+
+**KM-846 · LAW · Erste Wahl**
+
+> Bei leerem Verlauf ist jede Wahl frei.
+
+*Lean:* `Research.ResponseMemory.safe_zero` · *Geltung:* Rationales Auswahlmodell mit begrenzten Antrieben und einer Hemmspur je Adresse. · *Annahmen:* — · *Ziele:* G7 Rekombination, G8 Selektives Arbeitsgedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die erste Angabe erfordert keine Hemmung.
+
+**KM-847 · SUF · Monotonie der Sicherheit**
+
+> Bei nichtnegativen Ausgangsparametern erhält stärkerer Rückhalt bis eins mit größerer Verstärkung und kleinerem Fehler die Sicherheit.
+
+*Lean:* `Research.ResponseMemory.safe_stronger` · *Geltung:* Rationales Auswahlmodell mit begrenzten Antrieben und einer Hemmspur je Adresse. · *Annahmen:* — · *Ziele:* G7 Rekombination, G8 Selektives Arbeitsgedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Reserve lässt sich auf andere Parameter übertragen.
+
+**KM-848 · LAW · Neun Angaben mit Spielraum**
+
+> Für r≥15/16 übertrifft 2·r⁸ die Spanne 1,18.
+
+*Lean:* `Research.ResponseMemory.long_gap` · *Geltung:* Rationales Auswahlmodell mit begrenzten Antrieben und einer Hemmspur je Adresse. · *Annahmen:* — · *Ziele:* G7 Rekombination, G8 Selektives Arbeitsgedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die gemessenen Antriebe können kleine Abweichungen enthalten.
+
+**KM-849 · LAW · Grenze des Referenzwerts**
+
+> Bei r=15/16, g=2 und e=0 sind zehn frühere Wahlen sicher und elf nicht universell sicher.
+
+*Lean:* `Research.ResponseMemory.ideal_boundary` · *Geltung:* Rationales Auswahlmodell mit begrenzten Antrieben und einer Hemmspur je Adresse. · *Annahmen:* — · *Ziele:* G7 Rekombination, G8 Selektives Arbeitsgedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Selbst ohne Rundung ist der Horizont endlich.
+
+**KM-850 · IMP · Zu kurzer Rückhalt**
+
+> Bei 0≤r≤5/8, g=2 und e=0 ist nach zwei früheren Wahlen eine Wiederwahl möglich.
+
+*Lean:* `Research.ResponseMemory.short_unsafe` · *Geltung:* Rationales Auswahlmodell mit begrenzten Antrieben und einer Hemmspur je Adresse. · *Annahmen:* — · *Ziele:* G7 Rekombination, G8 Selektives Arbeitsgedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Eine kurze Spur garantiert keine dritte verschiedene Wahl.
+
+**KM-851 · SUF · Freie Stelle vor dem Ende**
+
+> In einem endlichen Vorrat existiert vor Erreichen seiner Größe eine freie Adresse.
+
+*Lean:* `Research.ResponseMemory.free_address` · *Geltung:* Rationales Auswahlmodell mit begrenzten Antrieben und einer Hemmspur je Adresse. · *Annahmen:* — · *Ziele:* G7 Rekombination, G8 Selektives Arbeitsgedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Jeder reguläre Schritt hat einen freien Konkurrenten.
+
+**KM-852 · SUF · Keine Wiederholung im Lauf**
+
+> Ein Lauf innerhalb der Kapazität und des sicheren Horizonts hat paarweise verschiedene Adressen.
+
+*Lean:* `Research.ResponseMemory.run_nodup` · *Geltung:* Rationales Auswahlmodell mit begrenzten Antrieben und einer Hemmspur je Adresse. · *Annahmen:* — · *Ziele:* G7 Rekombination, G8 Selektives Arbeitsgedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Einzelschrittgarantie trägt durch eine Folge wechselnder Antriebe.
+
+**KM-853 · SUF · Erschöpfung ohne Lücken**
+
+> Eine duplikatfreie Folge in Länge des Vorrats deckt alle Adressen ab.
+
+*Lean:* `Research.ResponseMemory.full_set` · *Geltung:* Rationales Auswahlmodell mit begrenzten Antrieben und einer Hemmspur je Adresse. · *Annahmen:* — · *Ziele:* G7 Rekombination, G8 Selektives Arbeitsgedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Zahl der Schritte genügt als Abbruchkriterium.
+
+**KM-854 · SUF · Vollständiger Lauf**
+
+> Ein voller Lauf innerhalb der Hemmgrenze besucht jede Adresse genau einmal.
+
+*Lean:* `Research.ResponseMemory.run_complete` · *Geltung:* Rationales Auswahlmodell mit begrenzten Antrieben und einer Hemmspur je Adresse. · *Annahmen:* — · *Ziele:* G7 Rekombination, G8 Selektives Arbeitsgedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Hemmung sichert Vollständigkeit bei vorgegebener Länge.
+
+**KM-855 · LAW · Vergleich aller vollständigen Anordnungen**
+
+> Der sichere volle Lauf ist eine Permutation jeder vollständigen duplikatfreien Adressliste.
+
+*Lean:* `Research.ResponseMemory.run_perm` · *Geltung:* Rationales Auswahlmodell mit begrenzten Antrieben und einer Hemmspur je Adresse. · *Annahmen:* — · *Ziele:* G7 Rekombination, G8 Selektives Arbeitsgedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Man kann die Reihenfolge unabhängig von der Abdeckung benoten.
+
+**KM-856 · LAW · Kopie mit Mehrfachwerten**
+
+> Abbildung des sicheren Laufs in Ausgabereihenfolge erhält die Multimenge der Werte, auch bei gleicher Beschriftung.
+
+*Lean:* `Research.ResponseMemory.copy_perm` · *Geltung:* Rationales Auswahlmodell mit begrenzten Antrieben und einer Hemmspur je Adresse. · *Annahmen:* — · *Ziele:* G7 Rekombination, G8 Selektives Arbeitsgedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Gleiche Zeichenfolgen an zwei Adressen bleiben zwei Vorkommen.
+
+**KM-857 · SUF · Vollständige Ausgabe bis neun**
+
+> Bei 15/16≤r≤1, g=2 und Antrieben in [−0,09,1,09] besucht ein voller Lauf bis neun Adressen jede genau einmal.
+
+*Lean:* `Research.ResponseMemory.response_nine` · *Geltung:* Rationales Auswahlmodell mit begrenzten Antrieben und einer Hemmspur je Adresse. · *Annahmen:* — · *Ziele:* G7 Rekombination, G8 Selektives Arbeitsgedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Hieran lassen sich die gemessenen Wahlen prüfen.
+
+**KM-858 · IMP · Zu viele Ausgabeschritte**
+
+> Bei mehr Schritten als Adressen ist eine Wiederholung unvermeidlich.
+
+*Lean:* `Research.ResponseMemory.past_capacity` · *Geltung:* Rationales Auswahlmodell mit begrenzten Antrieben und einer Hemmspur je Adresse. · *Annahmen:* — · *Ziele:* G7 Rekombination, G8 Selektives Arbeitsgedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Hemmung garantiert keinen autonomen Stopp.
+
+**KM-859 · IMP · Offene Zuordnung der Rollen**
+
+> Zwei Permutationen derselben Adressen können unterschiedliche Folgen zweier verschiedener Werte ergeben.
+
+*Lean:* `Research.ResponseMemory.role_ambiguity` · *Geltung:* Rationales Auswahlmodell mit begrenzten Antrieben und einer Hemmspur je Adresse. · *Annahmen:* — · *Ziele:* G7 Rekombination, G8 Selektives Arbeitsgedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Vollständiges Kopieren sichert keine richtige Zuordnung im Satz.
+
+**KM-860 · LAW · Wechsel der Präferenz**
+
+> Der Vorsprung einer Bindung vor der Vertauschung ist die Differenz der beiden zeilenweisen Wertdifferenzen.
+
+*Lean:* `Research.EventMemory.cross_diff` · *Geltung:* Rationale Bewertungen von Frage und Antwort, bei Permutationen endlich viele paarweise zugeordnete Indizes. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G7 Rekombination, G13 Selektive Aufmerksamkeit · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Wir messen, wie sich die Vorliebe für einen Ausschnitt mit der Frage ändert.
+
+**KM-861 · LAW · Umgekehrte Fragen**
+
+> Tauschen der beiden Fragen kehrt das Vorzeichen des Vorsprungs um.
+
+*Lean:* `Research.EventMemory.cross_flip` · *Geltung:* Rationale Bewertungen von Frage und Antwort, bei Permutationen endlich viele paarweise zugeordnete Indizes. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G7 Rekombination, G13 Selektive Aufmerksamkeit · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ein Test beider Richtungen enthält nur einen unabhängigen Vergleich.
+
+**KM-862 · LAW · Invarianz gegen Zeilen- und Spaltenwerte**
+
+> Additive Einzelbeiträge je Frage und je Antwort ändern den Vorsprung nicht.
+
+*Lean:* `Research.EventMemory.cross_offset` · *Geltung:* Rationale Bewertungen von Frage und Antwort, bei Permutationen endlich viele paarweise zugeordnete Indizes. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G7 Rekombination, G13 Selektive Aufmerksamkeit · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ein häufiges Wort kann allein keine Rollenbindung erklären.
+
+**KM-863 · LAW · Additive Beiträge**
+
+> Eine Summe aus Fragewert und Antwortwert gibt jeder Paarung denselben Wert.
+
+*Lean:* `Research.EventMemory.additive_zero` · *Geltung:* Rationale Bewertungen von Frage und Antwort, bei Permutationen endlich viele paarweise zugeordnete Indizes. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G7 Rekombination, G13 Selektive Aufmerksamkeit · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Getrennte Bewertungen genügen für die eindeutige Paarung nicht.
+
+**KM-864 · LAW · Erkennen additiver Tafeln**
+
+> Mit einer Referenzzeile und einer Referenzspalte ist Additivität äquivalent zum Verschwinden aller darauf bezogenen Vorsprünge.
+
+*Lean:* `Research.EventMemory.additive_iff` · *Geltung:* Rationale Bewertungen von Frage und Antwort, bei Permutationen endlich viele paarweise zugeordnete Indizes. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G7 Rekombination, G13 Selektive Aufmerksamkeit · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ein fester Bezugspunkt genügt zum Prüfen auf Wechselwirkung.
+
+**KM-865 · LAW · Gleicher Zugangsweg**
+
+> Bei identischer Weiterleitung und einem additiven Fragebeitrag ist der Vorsprung null.
+
+*Lean:* `Research.EventMemory.same_gate` · *Geltung:* Rationale Bewertungen von Frage und Antwort, bei Permutationen endlich viele paarweise zugeordnete Indizes. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G7 Rekombination, G13 Selektive Aufmerksamkeit · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Verlorene Information lässt sich an der Tafel erkennen.
+
+**KM-866 · NEC · Notwendige Unterscheidung beim Zugriff**
+
+> Ein positiver Vorsprung bei ausschließlicher Vermittlung durch den Zugang setzt zwei verschiedene Zugänge voraus.
+
+*Lean:* `Research.EventMemory.gate_necessary` · *Geltung:* Rationale Bewertungen von Frage und Antwort, bei Permutationen endlich viele paarweise zugeordnete Indizes. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G7 Rekombination, G13 Selektive Aufmerksamkeit · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Kontext muss bis zur Wahl wirksam bleiben.
+
+**KM-867 · IMP · Zusammenfallende Lesesignale**
+
+> Ein deterministischer Leser kann aus demselben Signal keine zwei verschiedenen Sollantworten zugleich gewinnen.
+
+*Lean:* `Research.EventMemory.fixed_readout` · *Geltung:* Rationale Bewertungen von Frage und Antwort, bei Permutationen endlich viele paarweise zugeordnete Indizes. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G7 Rekombination, G13 Selektive Aufmerksamkeit · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Mehr Speicher hinter einer unveränderten Engstelle löst den Konflikt nicht.
+
+**KM-868 · SUF · Zwei sichere Einzelwahlen**
+
+> Zwei strikte Einzelpräferenzen zugunsten der richtigen Antworten ergeben einen positiven Paarvorsprung.
+
+*Lean:* `Research.EventMemory.both_strict` · *Geltung:* Rationale Bewertungen von Frage und Antwort, bei Permutationen endlich viele paarweise zugeordnete Indizes. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G7 Rekombination, G13 Selektive Aufmerksamkeit · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Sichere Auswahl überträgt sich auf die Zuordnung.
+
+**KM-869 · IMP · Zuordnung ohne Einzelabruf**
+
+> Ein positiver Paarvorsprung ist mit derselben strikten Einzelpräferenz in beiden Fragen vereinbar.
+
+*Lean:* `Research.EventMemory.contrast_weaker` · *Geltung:* Rationale Bewertungen von Frage und Antwort, bei Permutationen endlich viele paarweise zugeordnete Indizes. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G7 Rekombination, G13 Selektive Aufmerksamkeit · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Zuordnungsprobe ersetzt keine freie Antwortsuche.
+
+**KM-870 · LAW · Empfindlichkeit des Paarvorsprungs**
+
+> Eine Änderung um höchstens e je Eintrag ändert den Vorsprung um höchstens 4e.
+
+*Lean:* `Research.EventMemory.cross_lipschitz` · *Geltung:* Rationale Bewertungen von Frage und Antwort, bei Permutationen endlich viele paarweise zugeordnete Indizes. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G7 Rekombination, G13 Selektive Aufmerksamkeit · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ein Fehlerspielraum muss vier Einträge abdecken.
+
+**KM-871 · SUF · Stabile Paarung**
+
+> Ein Vorsprung über 4e bleibt unter Änderungen bis e je Eintrag positiv.
+
+*Lean:* `Research.EventMemory.robust_pair` · *Geltung:* Rationale Bewertungen von Frage und Antwort, bei Permutationen endlich viele paarweise zugeordnete Indizes. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G7 Rekombination, G13 Selektive Aufmerksamkeit · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ein großer Abstand schützt die Zuordnung.
+
+**KM-872 · NEC · Entfernung von der Additivität**
+
+> Der maximale Fehler jeder additiven Näherung ist mindestens ein Viertel des Betrags jedes Paarvorsprungs.
+
+*Lean:* `Research.EventMemory.distance_lower` · *Geltung:* Rationale Bewertungen von Frage und Antwort, bei Permutationen endlich viele paarweise zugeordnete Indizes. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G7 Rekombination, G13 Selektive Aufmerksamkeit · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Schon ein Teil der Tafel kann eine additive Erklärung ausschließen.
+
+**KM-873 · LAW · Zulässige Gegenstörung**
+
+> Für nichtnegatives e bleiben die gleichzeitige Senkung der Diagonale und Anhebung der übrigen Einträge um e im Fehlerbudget.
+
+*Lean:* `Research.EventMemory.harder_near` · *Geltung:* Rationale Bewertungen von Frage und Antwort, bei Permutationen endlich viele paarweise zugeordnete Indizes. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G7 Rekombination, G13 Selektive Aufmerksamkeit · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Belastungsprobe ist zulässig.
+
+**KM-874 · LAW · Verlust beim Tausch**
+
+> Bei verschiedenen Indizes sinkt der Vorsprung unter der Gegenstörung um genau 4e.
+
+*Lean:* `Research.EventMemory.harder_cross` · *Geltung:* Rationale Bewertungen von Frage und Antwort, bei Permutationen endlich viele paarweise zugeordnete Indizes. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G7 Rekombination, G13 Selektive Aufmerksamkeit · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Der Faktor vier ist erreichbar.
+
+**KM-875 · LAW · Scharfe Paargrenze**
+
+> Für zwei verschiedene Indizes und e ab null ist die Bindung genau dann gegen alle Änderungen bis e strikt robust, wenn ihr Vorsprung 4e übersteigt.
+
+*Lean:* `Research.EventMemory.robust_pair_iff` · *Geltung:* Rationale Bewertungen von Frage und Antwort, bei Permutationen endlich viele paarweise zugeordnete Indizes. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G7 Rekombination, G13 Selektive Aufmerksamkeit · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ein Gleichstand ist bereits ein Verlust der Garantie.
+
+**KM-876 · LAW · Additive Projektion eines Viererblocks**
+
+> Verschieben der Diagonale und Gegendiagonale um je ein vorzeichenbehaftetes Viertel des Vorsprungs erzeugt eine additive Tafel.
+
+*Lean:* `Research.EventMemory.flat_additive` · *Geltung:* Rationale Bewertungen von Frage und Antwort, bei Permutationen endlich viele paarweise zugeordnete Indizes. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G7 Rekombination, G13 Selektive Aufmerksamkeit · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Der Wechselwirkungsanteil kann gezielt entfernt werden.
+
+**KM-877 · LAW · Fehler der Projektion**
+
+> Die Verschiebung der vier Werte ist durch ein Viertel des absoluten Vorsprungs beschränkt.
+
+*Lean:* `Research.EventMemory.flat_bound` · *Geltung:* Rationale Bewertungen von Frage und Antwort, bei Permutationen endlich viele paarweise zugeordnete Indizes. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G7 Rekombination, G13 Selektive Aufmerksamkeit · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Konstruktion erreicht das geforderte Fehlerbudget.
+
+**KM-878 · LAW · Beste additive Näherung**
+
+> Eine additive Näherung einer 2×2-Tafel mit maximalem Fehler e existiert genau ab einem Viertel des absoluten Vorsprungs.
+
+*Lean:* `Research.EventMemory.best_approximation` · *Geltung:* Rationale Bewertungen von Frage und Antwort, bei Permutationen endlich viele paarweise zugeordnete Indizes. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G7 Rekombination, G13 Selektive Aufmerksamkeit · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Der Abstand misst die kleinste nötige Änderung für eine additive Erklärung.
+
+**KM-879 · LAW · Überlagerte Einflüsse**
+
+> Die Paarvorsprünge zweier Tafeln addieren sich bei deren Addition.
+
+*Lean:* `Research.EventMemory.score_interaction` · *Geltung:* Rationale Bewertungen von Frage und Antwort, bei Permutationen endlich viele paarweise zugeordnete Indizes. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G7 Rekombination, G13 Selektive Aufmerksamkeit · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Gegenläufige Hinweise können einander aufheben.
+
+**KM-880 · LAW · Multiplikative Bindung**
+
+> Der Vorsprung beim Produkt aus Fragewert und Antwortwert ist das Produkt der jeweiligen Unterschiede.
+
+*Lean:* `Research.EventMemory.product_interaction` · *Geltung:* Rationale Bewertungen von Frage und Antwort, bei Permutationen endlich viele paarweise zugeordnete Indizes. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G7 Rekombination, G13 Selektive Aufmerksamkeit · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ein multiplikativer Zugang kann beide Signale verbinden.
+
+**KM-881 · LAW · Wirksame Faktoren**
+
+> Beim Produkt entsteht genau dann ein von null verschiedener Vorsprung, wenn beide Faktoren zwischen ihren beiden Werten unterscheiden.
+
+*Lean:* `Research.EventMemory.product_sensitive` · *Geltung:* Rationale Bewertungen von Frage und Antwort, bei Permutationen endlich viele paarweise zugeordnete Indizes. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G7 Rekombination, G13 Selektive Aufmerksamkeit · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ein konstanter Faktor genügt nicht.
+
+**KM-882 · LAW · Vergleich mit der Ausgangsordnung**
+
+> Der Abstand einer Zuordnung zu sich selbst ist null.
+
+*Lean:* `Research.EventMemory.margin_zero` · *Geltung:* Rationale Bewertungen von Frage und Antwort, bei Permutationen endlich viele paarweise zugeordnete Indizes. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G7 Rekombination, G13 Selektive Aufmerksamkeit · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Nur echte Umordnungen fordern eine strikte Trennung.
+
+**KM-883 · LAW · Gleichstand aller Zuordnungen**
+
+> Auf einer endlichen additiven Tafel erreichen sämtliche Permutationen dieselbe Summe.
+
+*Lean:* `Research.EventMemory.additive_tie` · *Geltung:* Rationale Bewertungen von Frage und Antwort, bei Permutationen endlich viele paarweise zugeordnete Indizes. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G7 Rekombination, G13 Selektive Aufmerksamkeit · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Grenze getrennter Beiträge gilt für beliebig viele Rollen.
+
+**KM-884 · LAW · Ungünstigste Zuordnungsmarge**
+
+> Der gleichzeitige Eingriff senkt den Abstand zu jeder Permutation um 2e je bewegter Zeile.
+
+*Lean:* `Research.EventMemory.worst_margin` · *Geltung:* Rationale Bewertungen von Frage und Antwort, bei Permutationen endlich viele paarweise zugeordnete Indizes. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G7 Rekombination, G13 Selektive Aufmerksamkeit · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ein gemeinsamer Eingriff prüft alle Konkurrenten.
+
+**KM-885 · LAW · Schranke je geänderter Zeile**
+
+> Bei Eintragsfehlern bis e sinkt der Abstand höchstens um 2e je bewegter Zeile.
+
+*Lean:* `Research.EventMemory.margin_bound` · *Geltung:* Rationale Bewertungen von Frage und Antwort, bei Permutationen endlich viele paarweise zugeordnete Indizes. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G7 Rekombination, G13 Selektive Aufmerksamkeit · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Gleich gebliebene Zuordnungen tragen keinen Fehler bei.
+
+**KM-886 · LAW · Robustheit aller Zuordnungen**
+
+> Für e ab null ist der strikte Sieg gegen jede echte Permutation unter allen zulässigen Änderungen äquivalent zum Überschreiten von 2e je bewegter Zeile bei jedem Vergleich.
+
+*Lean:* `Research.EventMemory.robust_matching` · *Geltung:* Rationale Bewertungen von Frage und Antwort, bei Permutationen endlich viele paarweise zugeordnete Indizes. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G7 Rekombination, G13 Selektive Aufmerksamkeit · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Der Nachweis kann auf der ursprünglichen Tafel geführt werden.
+
+**KM-887 · SUF · Strikte Einzelabrufe**
+
+> Eine strikt höchste Diagonale in jeder Zeile sichert den eindeutigen Sieg gegenüber jeder anderen Zuordnung.
+
+*Lean:* `Research.EventMemory.strict_rows` · *Geltung:* Rationale Bewertungen von Frage und Antwort, bei Permutationen endlich viele paarweise zugeordnete Indizes. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G7 Rekombination, G13 Selektive Aufmerksamkeit · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Einzelentscheidungen können den Gesamtvergleich absichern.
+
+**KM-888 · LAW · Erfolgreiche Einzeltausche im Dreierbeispiel**
+
+> Im konstruierten Dreierblock ist jeder paarweise Vorsprung positiv.
+
+*Lean:* `Research.EventMemory.pairs_positive` · *Geltung:* Rationale Bewertungen von Frage und Antwort, bei Permutationen endlich viele paarweise zugeordnete Indizes. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G7 Rekombination, G13 Selektive Aufmerksamkeit · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Konstruktion besteht alle Zweiertests.
+
+**KM-889 · IMP · Gewinn einer Dreierrotation**
+
+> Trotz aller positiven Paarvorsprünge gewinnt die Rotation im Dreierblock mit drei Punkten Abstand.
+
+*Lean:* `Research.EventMemory.cycle_better` · *Geltung:* Rationale Bewertungen von Frage und Antwort, bei Permutationen endlich viele paarweise zugeordnete Indizes. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G7 Rekombination, G13 Selektive Aufmerksamkeit · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Paarprüfungen reichen für drei Rollen nicht aus.
+
+**KM-890 · LAW · Weniger Wechsel bei höherer Grenze**
+
+> Eine höhere Schwelle kann die Menge geänderter Fälle nur verkleinern.
+
+*Lean:* `Research.RevisionMemory.moved_antitone` · *Geltung:* Rationale Werte einer festen Auswahl. Mengen von Beobachtungen und empirische Quoten sind endlich. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Mehr Zurückhaltung ermöglicht keine neuen Wechsel.
+
+**KM-891 · LAW · Endliches Prüfraster**
+
+> Jede nichtnegative Schwelle ergibt dieselben Änderungen wie null oder ein beobachteter nichtnegativer Vorsprung.
+
+*Lean:* `Research.RevisionMemory.finite_sweep` · *Geltung:* Rationale Werte einer festen Auswahl. Mengen von Beobachtungen und empirische Quoten sind endlich. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Suche über Messergebnisse deckt alle Wechselmengen ab.
+
+**KM-892 · LAW · Erreichbares Optimum**
+
+> Jeder ganzzahlige Nutzen einer Änderungsmenge erreicht sein Maximum im endlichen Prüfraster.
+
+*Lean:* `Research.RevisionMemory.best_sweep` · *Geltung:* Rationale Werte einer festen Auswahl. Mengen von Beobachtungen und empirische Quoten sind endlich. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die genaue Kalibrierung braucht keine gerundeten Rasterpunkte.
+
+**KM-893 · LAW · Untergrenze der Schutzschwelle**
+
+> Das Maximum aus null und den schädlichen Vorsprüngen ist nichtnegativ.
+
+*Lean:* `Research.RevisionMemory.guard_nonneg` · *Geltung:* Rationale Werte einer festen Auswahl. Mengen von Beobachtungen und empirische Quoten sind endlich. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Auch ohne Schäden ist die Schwelle definiert.
+
+**KM-894 · LAW · Charakterisierung der Schutzschwelle**
+
+> Die Schutzschwelle liegt genau dann unter oder auf t, wenn t nichtnegativ ist und jeden schädlichen Vorsprung abdeckt.
+
+*Lean:* `Research.RevisionMemory.guard_iff` · *Geltung:* Rationale Werte einer festen Auswahl. Mengen von Beobachtungen und empirische Quoten sind endlich. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Das größte Risiko setzt eine gemeinsame Grenze.
+
+**KM-895 · SUF · Erhalt der geschützten Antworten**
+
+> Bei der Schutzschwelle wechselt kein schädlicher Fall.
+
+*Lean:* `Research.RevisionMemory.guard_preserves` · *Geltung:* Rationale Werte einer festen Auswahl. Mengen von Beobachtungen und empirische Quoten sind endlich. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Bei bekannter Schädlichkeit genügt die schwache obere Schranke.
+
+**KM-896 · LAW · Maximale schadensfreie Änderung**
+
+> Jede nichtnegative Schwelle ohne Schäden ändert höchstens eine Teilmenge der Fälle der Schutzschwelle.
+
+*Lean:* `Research.RevisionMemory.maximal_safe_revision` · *Geltung:* Rationale Werte einer festen Auswahl. Mengen von Beobachtungen und empirische Quoten sind endlich. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die beste schadensfreie Reichweite ist für eine feste Liste bestimmbar.
+
+**KM-897 · LAW · Trennbarkeit der Korrekturen**
+
+> Alle hilfreichen und keine schädlichen Wechsel sind genau dann gemeinsam möglich, wenn jeder hilfreiche Vorsprung über der Schutzschwelle liegt.
+
+*Lean:* `Research.RevisionMemory.all_repairs_iff` · *Geltung:* Rationale Werte einer festen Auswahl. Mengen von Beobachtungen und empirische Quoten sind endlich. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Reihenfolge entscheidet, welche Fehler sich zugleich beheben lassen.
+
+**KM-898 · IMP · Schaden mit mindestens gleichem Vorsprung**
+
+> Eine Schwelle kann einen schwächeren oder gleich starken Gewinn nicht freigeben und den stärkeren Schaden verhindern.
+
+*Lean:* `Research.RevisionMemory.interference` · *Geltung:* Rationale Werte einer festen Auswahl. Mengen von Beobachtungen und empirische Quoten sind endlich. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Manche Konflikte verlangen bessere Eingangssignale.
+
+**KM-899 · LAW · Beibehalten bei Gleichstand**
+
+> Die erste Wahl bleibt genau dann maximal, wenn ihr kein anderer Wert um mehr als die Wechselkosten voraus ist.
+
+*Lean:* `Research.RevisionMemory.hold_iff` · *Geltung:* Rationale Werte einer festen Auswahl. Mengen von Beobachtungen und empirische Quoten sind endlich. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Erweiterung darf die erste Antwort bei Gleichstand erhalten.
+
+**KM-900 · LAW · Eindeutiger neuer Sieger**
+
+> Eine andere Stelle siegt strikt genau bei hinreichendem Vorsprung vor der ersten und striktem Sieg gegen alle weiteren Stellen.
+
+*Lean:* `Research.RevisionMemory.switch_iff` · *Geltung:* Rationale Werte einer festen Auswahl. Mengen von Beobachtungen und empirische Quoten sind endlich. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Nur der Vergleich mit der ersten Wahl erhält einen Zuschlag.
+
+**KM-901 · LAW · Kosten und Fehlerbudget**
+
+> Der feste Zuschlag zur ersten Stelle ändert ein gleichmäßiges Fehlerbudget nicht.
+
+*Lean:* `Research.RevisionMemory.toll_near` · *Geltung:* Rationale Werte einer festen Auswahl. Mengen von Beobachtungen und empirische Quoten sind endlich. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Störung kann vor dem Zuschlag gemessen werden.
+
+**KM-902 · LAW · Zulässige Gegenprobe**
+
+> Senkung eines Kandidaten und Erhöhung aller anderen um das nichtnegative Fehlerbudget sind zulässig.
+
+*Lean:* `Research.RevisionMemory.adverse_near` · *Geltung:* Rationale Werte einer festen Auswahl. Mengen von Beobachtungen und empirische Quoten sind endlich. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Eine gemeinsame Störung genügt als Belastungsprobe.
+
+**KM-903 · LAW · Erreichbarer Abstandsverlust**
+
+> Gegen jeden anderen Kandidaten sinkt der Abstand unter der Gegenprobe genau um das doppelte Fehlerbudget.
+
+*Lean:* `Research.RevisionMemory.worst_diff` · *Geltung:* Rationale Werte einer festen Auswahl. Mengen von Beobachtungen und empirische Quoten sind endlich. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Gegenprobe erreicht alle paarweisen Grenzen zugleich.
+
+**KM-904 · LAW · Beschränkter Abstandsverlust**
+
+> Eine Änderung bis e pro Kandidat verringert einen Unterschied um höchstens 2e.
+
+*Lean:* `Research.RevisionMemory.diff_lower` · *Geltung:* Rationale Werte einer festen Auswahl. Mengen von Beobachtungen und empirische Quoten sind endlich. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Das Budget ist pro Bewertung zu interpretieren.
+
+**KM-905 · LAW · Robuster strikter Wechsel**
+
+> Ein Kandidat gewinnt nach jeder zulässigen Störung strikt genau dann, wenn jeder angepasste Abstand größer als das doppelte Fehlerbudget ist.
+
+*Lean:* `Research.RevisionMemory.robust_switch` · *Geltung:* Rationale Werte einer festen Auswahl. Mengen von Beobachtungen und empirische Quoten sind endlich. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Garantie verlangt die Prüfung aller Alternativen.
+
+**KM-906 · LAW · Robustes Beibehalten**
+
+> Die alte Antwort bleibt unter jeder Störung maximal genau dann, wenn jeder Vorsprung zuzüglich des doppelten Fehlerbudgets höchstens die Schwelle erreicht.
+
+*Lean:* `Research.RevisionMemory.robust_keep` · *Geltung:* Rationale Werte einer festen Auswahl. Mengen von Beobachtungen und empirische Quoten sind endlich. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Bei der alten Antwort genügt Gleichheit.
+
+**KM-907 · IMP · Wechsel an der Grenze**
+
+> Ein Vorsprung genau in Höhe der Wechselkosten erlaubt keinen strikten Sieg der neuen Stelle.
+
+*Lean:* `Research.RevisionMemory.tied_old` · *Geltung:* Rationale Werte einer festen Auswahl. Mengen von Beobachtungen und empirische Quoten sind endlich. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Gleichstände brauchen eine festgelegte Auflösung.
+
+**KM-908 · IMP · Gleichstand zweier Alternativen**
+
+> Bei drei Werten kann die erste Wahl unterliegen, ohne dass eine der beiden anderen strikt gewinnt.
+
+*Lean:* `Research.RevisionMemory.tied_new` · *Geltung:* Rationale Werte einer festen Auswahl. Mengen von Beobachtungen und empirische Quoten sind endlich. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Eine gewählte Alternative muss nicht eindeutig sein.
+
+**KM-909 · LAW · Monotonie der Annahme**
+
+> Eine höhere Mindestbewertung verkleinert die Menge zugelassener Fälle oder lässt sie unverändert.
+
+*Lean:* `Research.RevisionMemory.accept_antitone` · *Geltung:* Rationale Werte einer festen Auswahl. Mengen von Beobachtungen und empirische Quoten sind endlich. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Höhere Mindestwerte senken die Ausgabezahl.
+
+**KM-910 · LAW · Kritischer Wert einer Quote**
+
+> Beim k-größten Wert sind genau die Schwellen bis einschließlich dieses Werts mit der Mindestzahl k vereinbar.
+
+*Lean:* `Research.RevisionMemory.quota_iff` · *Geltung:* Rationale Werte einer festen Auswahl. Mengen von Beobachtungen und empirische Quoten sind endlich. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Gleiche Werte werden zusammen angenommen.
+
+**KM-911 · LAW · Eindeutigkeit der Quotenschwelle**
+
+> Zwei Werte, die die kritische Zählbedingung derselben Quote erfüllen, sind gleich.
+
+*Lean:* `Research.RevisionMemory.critical_unique` · *Geltung:* Rationale Werte einer festen Auswahl. Mengen von Beobachtungen und empirische Quoten sind endlich. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Quote bestimmt den Grenzwert auch bei Gleichständen.
+
+**KM-912 · LAW · Minimale Zahl unbelegter Ausgaben**
+
+> Die kritische Quote lässt aus jedem weiteren Bestand nur eine Teilmenge der von jeder zulässigen Schwelle freigegebenen Fälle zu.
+
+*Lean:* `Research.RevisionMemory.fewest_unsupported` · *Geltung:* Rationale Werte einer festen Auswahl. Mengen von Beobachtungen und empirische Quoten sind endlich. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Bei fester Bewertung ist die beste Zurückweisung unter der Abdeckungsvorgabe erreichbar.
+
+**KM-913 · LAW · Ganzzahlige Dreiviertelquote**
+
+> Das Aufrunden von drei Vierteln von n ist äquivalent zur Prüfung von 4m mindestens 3n.
+
+*Lean:* `Research.RevisionMemory.ceiling_three_quarters` · *Geltung:* Rationale Werte einer festen Auswahl. Mengen von Beobachtungen und empirische Quoten sind endlich. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Anzahl lässt sich ohne Fließkommazahlen prüfen.
+
+**KM-914 · LAW · Ranggrenze der Ablehnung**
+
+> Hat jeder abgelehnte Fall mindestens k strikt bessere Fälle in einer endlichen Menge, bleiben mindestens k Fälle außerhalb der abgelehnten Teilmenge.
+
+*Lean:* `Research.RevisionMemory.rank_budget` · *Geltung:* Rationale Werte einer festen Auswahl. Mengen von Beobachtungen und empirische Quoten sind endlich. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ranggleichheiten benötigen keine Zufallsentscheidung.
+
+**KM-915 · LAW · Auslassen einer Beobachtung**
+
+> Werden nach jedem Auslassen mindestens k der übrigen Fälle zugelassen, werden unter allen ausgelassenen Fällen höchstens n minus k abgelehnt.
+
+*Lean:* `Research.RevisionMemory.leave_one_out` · *Geltung:* Rationale Werte einer festen Auswahl. Mengen von Beobachtungen und empirische Quoten sind endlich. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die gemeinsame Bewertungsfunktion muss unverändert bleiben.
+
+**KM-916 · SUF · Korrigierte Dreiviertelquote**
+
+> Sind bei jedem Auslassen dreimal die volle Anzahl höchstens viermal die zugelassene Restzahl, wird höchstens ein Viertel der ausgelassenen Fälle abgelehnt.
+
+*Lean:* `Research.RevisionMemory.adjusted_quota` · *Geltung:* Rationale Werte einer festen Auswahl. Mengen von Beobachtungen und empirische Quoten sind endlich. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Korrektur verwendet die Größe einschließlich des ausgelassenen Falls.
+
+**KM-917 · NEC · Beobachteter kritischer Wert**
+
+> Jeder kritische Wert ist der Wert mindestens eines beobachteten Falls.
+
+*Lean:* `Research.RevisionMemory.critical_attained` · *Geltung:* Rationale Werte einer festen Auswahl. Mengen von Beobachtungen und empirische Quoten sind endlich. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Eine freie Interpolation ist für die höchste zulässige Schwelle unnötig.
+
+**KM-918 · IMP · Wechsel der Verteilung**
+
+> Eine auf einem Fall vollständig erfüllte Quote kann auf einem anderen Fall bei derselben Schwelle vollständig verfehlt werden.
+
+*Lean:* `Research.RevisionMemory.distribution_shift` · *Geltung:* Rationale Werte einer festen Auswahl. Mengen von Beobachtungen und empirische Quoten sind endlich. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Abdeckung auf einem Bestand ist keine unbedingte Garantie für künftige Texte.
+
+**KM-919 · LAW · Endliche Annahmegrenzen**
+
+> Jede nichtleere Annahmemenge ist auch mit ihrem kleinsten beobachteten angenommenen Wert als Schwelle erreichbar.
+
+*Lean:* `Research.RevisionMemory.finite_acceptance` · *Geltung:* Rationale Werte einer festen Auswahl. Mengen von Beobachtungen und empirische Quoten sind endlich. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Zusammen mit vollständiger Ablehnung genügen endlich viele Vergleiche.
+
+**KM-920 · SUF · Gleichzeitige Antworten getrennt halten**
+
+> Der Ausschluss fremder alter und vorgeschlagener Stellen verhindert bei jeder Teilfreigabe neue Gleichheiten.
+
+*Lean:* `Research.RevisionMemory.separate_suffices` · *Geltung:* Paarvergleich bisher verschiedener Stellen mit symmetrischer Vergleichsrelation und festen Vorschlägen. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Prüfung kann alle unabhängigen Vorschläge gleichzeitig betrachten.
+
+**KM-921 · NEC · Einzelne Wechsel**
+
+> Jeder freigegebene Vorschlag muss sich von der bisher verschiedenen alten Stelle seines Gegenübers unterscheiden.
+
+*Lean:* `Research.RevisionMemory.vacant_necessary` · *Geltung:* Paarvergleich bisher verschiedener Stellen mit symmetrischer Vergleichsrelation und festen Vorschlägen. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Schon die alleinige Freigabe könnte zwei Antworten zusammenlegen.
+
+**KM-922 · NEC · Zwei Wechsel**
+
+> Zwei freigegebene Vorschläge für ein geprüftes Paar mit verschiedenen alten Stellen müssen verschieden sein.
+
+*Lean:* `Research.RevisionMemory.distinct_necessary` · *Geltung:* Paarvergleich bisher verschiedener Stellen mit symmetrischer Vergleichsrelation und festen Vorschlägen. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Der Vergleich nur mit alten Stellen reicht bei gemeinsamer Ausgabe nicht.
+
+**KM-923 · LAW · Kriterium für unabhängige Freigabe**
+
+> Eine Freigabemenge verhindert für jede Teilmenge neue Gleichheiten genau dann, wenn jeder zugelassene Vorschlag die fremde alte Stelle sowie alle zugelassenen fremden Vorschläge meidet.
+
+*Lean:* `Research.RevisionMemory.independent_iff` · *Geltung:* Paarvergleich bisher verschiedener Stellen mit symmetrischer Vergleichsrelation und festen Vorschlägen. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Damit lässt sich die formale Bedingung paarweise prüfen.
+
+**KM-924 · LAW · Größte Freigabe bei verschiedenen Zielen**
+
+> Sind die Vorschläge für jedes geprüfte Paar mit verschiedenen Ausgangsstellen verschieden, so erfüllt jeder unabhängig zulässige Wechsel die gemeinsame Prüfung.
+
+*Lean:* `Research.RevisionMemory.maximal_if_distinct` · *Geltung:* Paarvergleich bisher verschiedener Stellen mit symmetrischer Vergleichsrelation und festen Vorschlägen. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ohne konkurrierende Ziele sperrt die Prüfung keinen unabhängig zulässigen Vorschlag.
+
+**KM-925 · IMP · Konkurrierende Vorschläge**
+
+> Zwei Vorschläge für dieselbe freie Stelle können die gemeinsame Prüfung verfehlen, obwohl die Freigabe eines der beiden sicher wäre.
+
+*Lean:* `Research.RevisionMemory.two_competitors` · *Geltung:* Paarvergleich bisher verschiedener Stellen mit symmetrischer Vergleichsrelation und festen Vorschlägen. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Bei Konflikten darf die Prüfung mehr Wechsel als nötig sperren.
+
+**KM-926 · LAW · Kopplung über geteilte Eingänge**
+
+> Die Spannungsänderung beim Abruf entspricht der Schnittgröße mal dem einzelnen Korrekturschritt.
+
+*Lean:* `Research.SupportMemory.overlap_update` · *Geltung:* Ein lokaler Schritt mit rationalen Gewichten, Viertelrate und binären Eingängen vor zeitlicher Mittelung. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Gemeinsame aktive Eingänge sagen die sofortige Fremdwirkung vorher.
+
+**KM-927 · LAW · Wiederholung derselben Eingabe**
+
+> Die erneute Spannung eines nichtleeren Musters ist drei Viertel des früheren Werts plus ein Viertel des Ziels.
+
+*Lean:* `Research.SupportMemory.same_cue` · *Geltung:* Ein lokaler Schritt mit rationalen Gewichten, Viertelrate und binären Eingängen vor zeitlicher Mittelung. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Eine direkte Lehrprobe hat einen exakten Sollwert.
+
+**KM-928 · LAW · Abnahme des quadratischen Fehlers**
+
+> Bei identischer nichtleerer Eingabe bleiben unmittelbar neun Sechzehntel des ursprünglichen quadratischen Fehlers.
+
+*Lean:* `Research.SupportMemory.error_contraction` · *Geltung:* Ein lokaler Schritt mit rationalen Gewichten, Viertelrate und binären Eingängen vor zeitlicher Mittelung. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Damit ist der lokale Lernerfolg quantifizierbar.
+
+**KM-929 · SUF · Unabhängige Kontakte**
+
+> Ein disjunktes Abrufmuster behält seine Spannung während einer Korrektur vollständig.
+
+*Lean:* `Research.SupportMemory.disjoint_unchanged` · *Geltung:* Ein lokaler Schritt mit rationalen Gewichten, Viertelrate und binären Eingängen vor zeitlicher Mittelung. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Freie Kontakte können vorhandene Ausgaben schützen.
+
+**KM-930 · LAW · Kriterium unveränderter Spannung**
+
+> Die Spannung bleibt genau bei disjunkten Mustern oder bereits getroffenem Unterrichtsziel unverändert.
+
+*Lean:* `Research.SupportMemory.preservation_iff` · *Geltung:* Ein lokaler Schritt mit rationalen Gewichten, Viertelrate und binären Eingängen vor zeitlicher Mittelung. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Bei einer wirksamen Korrektur muss ein überlappender Abruf mit einer Änderung rechnen.
+
+**KM-931 · LAW · Gemeinsame Wirkung der Ausgänge**
+
+> Die Spannungsdifferenz folgt derselben Viertelregel mit der Differenz beider Lehrziele.
+
+*Lean:* `Research.SupportMemory.separate_channels` · *Geltung:* Ein lokaler Schritt mit rationalen Gewichten, Viertelrate und binären Eingängen vor zeitlicher Mittelung. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Eine verfehlte lösbare Frage hat ein anderes Ziel als eine unbelegte.
+
+**KM-932 · LAW · Grenze der Fremdwirkung**
+
+> Die absolute Spannungsänderung jedes Abrufs ist höchstens ein Viertel des Betrags des Lehrfehlers.
+
+*Lean:* `Research.SupportMemory.drift_bound` · *Geltung:* Ein lokaler Schritt mit rationalen Gewichten, Viertelrate und binären Eingängen vor zeitlicher Mittelung. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Einzelne Lernschritte haben eine messbare lokale Grenze.
+
+**KM-933 · LAW · Mehrwert gegenüber Enthaltung**
+
+> Die Gesamtwertung ergibt sich aus der Wertung ständiger Enthaltung plus der Summe der Differenzen von richtiger Ausgabe und fehlender Lösung.
+
+*Lean:* `Research.SupportMemory.advantage` · *Geltung:* Endliche Ausgaben auf einer festen Fragenmenge und rationale Werte gegenüber Enthaltung. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Beide Anteile müssen getrennt gemessen werden.
+
+**KM-934 · LAW · Gewinn gegenüber Schweigen**
+
+> Eine Auswahl ist mindestens so gut wie Schweigen genau dann, wenn ihr Wert für richtige Ausgaben ihren Wert für fehlende Lösungen erreicht.
+
+*Lean:* `Research.SupportMemory.silence_iff` · *Geltung:* Endliche Ausgaben auf einer festen Fragenmenge und rationale Werte gegenüber Enthaltung. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die bloße Zahl der Ausgaben entscheidet den Vergleich nicht.
+
+**KM-935 · IMP · Beantwortbarkeit allein genügt nicht**
+
+> Trotz kleinerer Wahrscheinlichkeit einer fehlenden Lösung kann der erwartete Gewinn einer Frage kleiner sein.
+
+*Lean:* `Research.SupportMemory.answerability_fails` · *Geltung:* Endliche Ausgaben auf einer festen Fragenmenge und rationale Werte gegenüber Enthaltung. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Der konkrete Antwortvorschlag beeinflusst die Freigabe.
+
+**KM-936 · LAW · Einzelner Tausch**
+
+> Beim Tausch einer gewählten mit einer freien Stelle ändert sich die Summe genau um die Differenz der beiden Werte.
+
+*Lean:* `Research.SupportMemory.swap_difference` · *Geltung:* Endliche feste Vorschläge mit rationalen Werten, gleicher Ausgabezahl und gegebenenfalls punktweiser Störgrenze. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Eine einzelne Umkehr kann Fehlordnung bezeugen.
+
+**KM-937 · NEC · Reihenfolge der Gewinner**
+
+> In jeder optimalen Auswahl muss jeder gewählte Wert jeden ausgelassenen erreichen oder übersteigen.
+
+*Lean:* `Research.SupportMemory.necessary_order` · *Geltung:* Endliche feste Vorschläge mit rationalen Werten, gleicher Ausgabezahl und gegebenenfalls punktweiser Störgrenze. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ein strenger Verstoß gibt einen verbessernden Tausch an.
+
+**KM-938 · LAW · Geteilte Entscheidungen**
+
+> Die Differenz zweier Summen hängt nur von den unterschiedlichen Mitgliedern der beiden Mengen ab.
+
+*Lean:* `Research.SupportMemory.cancel_common` · *Geltung:* Endliche feste Vorschläge mit rationalen Werten, gleicher Ausgabezahl und gegebenenfalls punktweiser Störgrenze. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Gleiche Freigaben müssen im Vergleich nicht erneut erklärt werden.
+
+**KM-939 · LAW · Schranke aus Einzelvergleichen**
+
+> Bei gleichem Umfang und einem möglichen Vorteil bis e je Tausch ist der Gesamtvorteil höchstens e mal die Anzahl hinzugekommener Fälle.
+
+*Lean:* `Research.SupportMemory.boundary_bound` · *Geltung:* Endliche feste Vorschläge mit rationalen Werten, gleicher Ausgabezahl und gegebenenfalls punktweiser Störgrenze. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Der Vergleich kann auf tatsächlich ausgetauschte Fälle beschränkt werden.
+
+**KM-940 · SUF · Ausreichende Reihenfolge**
+
+> Hat jede gewählte Frage mindestens den Wert jeder ungewählten, erreicht die Auswahl die größte Summe ihrer Größe.
+
+*Lean:* `Research.SupportMemory.sufficient_order` · *Geltung:* Endliche feste Vorschläge mit rationalen Werten, gleicher Ausgabezahl und gegebenenfalls punktweiser Störgrenze. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Für ein festes Budget genügt die sortierte Auswahl.
+
+**KM-941 · LAW · Optimale Freigabe bei fester Größe**
+
+> Maximale Summe und Ordnung über der Grenze sind äquivalent.
+
+*Lean:* `Research.SupportMemory.order_iff` · *Geltung:* Endliche feste Vorschläge mit rationalen Werten, gleicher Ausgabezahl und gegebenenfalls punktweiser Störgrenze. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Nachrechnung kann eine Auswahl mit einem Grenzvergleich prüfen.
+
+**KM-942 · LAW · Optimale Gesamtwertung**
+
+> Bei fester Ausgabezahl ist die Gesamtwertung genau bei geordneter Auswahl nach der Nutzendifferenz maximal.
+
+*Lean:* `Research.SupportMemory.correct_budget` · *Geltung:* Endliche feste Vorschläge mit rationalen Werten, gleicher Ausgabezahl und gegebenenfalls punktweiser Störgrenze. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Reihenfolge der beiden Kanäle wird an der eigentlichen Aufgabe gemessen.
+
+**KM-943 · LAW · Fehlerkosten einer Schätzung**
+
+> Bei einheitlicher Abweichung bis e kann eine Alternative höchstens zweimal e je ersetzter Frage gewinnen.
+
+*Lean:* `Research.SupportMemory.regret` · *Geltung:* Endliche feste Vorschläge mit rationalen Werten, gleicher Ausgabezahl und gegebenenfalls punktweiser Störgrenze. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Aussage setzt eine gesondert begründete Fehlergrenze voraus.
+
+**KM-944 · LAW · Fehler beider Ausgänge**
+
+> Die Abweichung der Wertdifferenz ist durch die Summe der beiden Einzelfehler begrenzt.
+
+*Lean:* `Research.SupportMemory.two_errors` · *Geltung:* Endliche feste Vorschläge mit rationalen Werten, gleicher Ausgabezahl und gegebenenfalls punktweiser Störgrenze. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Fehlergrenzen für getrennte Kanäle lassen sich zusammensetzen.
+
+**KM-945 · SUF · Stabile Auswahl**
+
+> Ein Abstand von mindestens zweimal e über der Grenze erhält die Optimalität bei jeder Abweichung bis e.
+
+*Lean:* `Research.SupportMemory.stable_selection` · *Geltung:* Endliche feste Vorschläge mit rationalen Werten, gleicher Ausgabezahl und gegebenenfalls punktweiser Störgrenze. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Auch bei Gleichstand kann eine Menge optimal bleiben.
+
+**KM-946 · LAW · Gegenläufige Störung**
+
+> Das Absenken aller gewählten und Anheben aller übrigen Werte um e hält die Fehlergrenze e ein.
+
+*Lean:* `Research.SupportMemory.extremes_allowed` · *Geltung:* Endliche feste Vorschläge mit rationalen Werten, gleicher Ausgabezahl und gegebenenfalls punktweiser Störgrenze. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Der gemeinsame Extremfall liefert einen Zeugen für die notwendige Bedingung.
+
+**KM-947 · LAW · Exaktes Stabilitätskriterium**
+
+> Eine Auswahl bleibt bei jeder Störung bis e genau dann optimal, wenn jeder Grenzvergleich mindestens zweimal e Abstand hat.
+
+*Lean:* `Research.SupportMemory.robust_iff` · *Geltung:* Endliche feste Vorschläge mit rationalen Werten, gleicher Ausgabezahl und gegebenenfalls punktweiser Störgrenze. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Der Grenzabstand entscheidet über Robustheit bei festen Vorschlägen.
+
+**KM-948 · SUF · Gemeinsame Freigabeschwelle**
+
+> Alle Werte auf oder über einer Grenze bilden eine geordnete Auswahl.
+
+*Lean:* `Research.SupportMemory.strict_cut` · *Geltung:* Endliche feste Vorschläge mit rationalen Werten, gleicher Ausgabezahl und gegebenenfalls punktweiser Störgrenze. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Bei der erreichten Größe ist diese Auswahl optimal für die verwendeten Werte.
+
+**KM-949 · IMP · Geteilte Gleichstände**
+
+> Keine einheitliche inklusive Schwelle kann einen Gleichstand in einen gewählten und einen abgewiesenen Fall teilen.
+
+*Lean:* `Research.SupportMemory.tie_obstruction` · *Geltung:* Endliche feste Vorschläge mit rationalen Werten, gleicher Ausgabezahl und gegebenenfalls punktweiser Störgrenze. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Bei fester Zahl ist gegebenenfalls eine eigene Gleichstandsregel nötig.
+
+**KM-950 · IMP · Schätzung und Erfolg**
+
+> Eine optimale Wahl nach geschätzten Werten kann bei gleicher Zahl nach den wahren Werten schlechter sein.
+
+*Lean:* `Research.SupportMemory.no_budget_protection` · *Geltung:* Endliche feste Vorschläge mit rationalen Werten, gleicher Ausgabezahl und gegebenenfalls punktweiser Störgrenze. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Das Ordnungszertifikat belegt keinen empirischen Vorteil.
+
+**KM-951 · LAW · Wert des Speicherwechsels**
+
+> Die Differenz zur bisherigen Auslese ist die Summe der Unterschiede auf den tatsächlich gewechselten Eingaben.
+
+*Lean:* `Research.SupportMemory.routing_difference` · *Geltung:* Zwei feste Leser mit rationalen Werten je Eingabe und deterministischer Bereichswahl. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die alte Leistung lässt sich an den geänderten Fällen auditieren.
+
+**KM-952 · LAW · Bestmöglicher Leser je Eingabe**
+
+> Der Vergleich beider tatsächlicher Gewinne liefert das punktweise Maximum.
+
+*Lean:* `Research.SupportMemory.optimal_route` · *Geltung:* Zwei feste Leser mit rationalen Werten je Eingabe und deterministischer Bereichswahl. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die hypothetische obere Grenze setzt Wissen über die Lösungen voraus.
+
+**KM-953 · LAW · Kosten einer Fehlleitung**
+
+> Eine falsche Wahl kostet genau den Betrag der Differenz der Leserwerte.
+
+*Lean:* `Research.SupportMemory.regret_one` · *Geltung:* Zwei feste Leser mit rationalen Werten je Eingabe und deterministischer Bereichswahl. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Nicht jeder Fehler bei der Herkunftserkennung ändert den Nutzen.
+
+**KM-954 · LAW · Gesamtverlust der Bereichswahl**
+
+> Der Abstand zum punktweisen Maximum ist die Summe der absoluten Wertunterschiede auf sämtlichen Fehlleitungen.
+
+*Lean:* `Research.SupportMemory.route_regret` · *Geltung:* Zwei feste Leser mit rationalen Werten je Eingabe und deterministischer Bereichswahl. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Schalterfehler werden nach ihrer Wirkung auf richtige Antworten gewichtet.
+
+**KM-955 · LAW · Schadensfreie Bereichswahl**
+
+> Alle bisherigen Werte bleiben mindestens erhalten genau dann, wenn bei jeder Verschlechterung der alte Leser aktiv bleibt.
+
+*Lean:* `Research.SupportMemory.no_damage_iff` · *Geltung:* Zwei feste Leser mit rationalen Werten je Eingabe und deterministischer Bereichswahl. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ein globaler Nettozuwachs ist eine schwächere Bedingung.
+
+**KM-956 · IMP · Unvereinbare Speicherwahl**
+
+> Identische Kodierungen mit entgegengesetzt strikter Präferenz erzwingen für jeden festen Schalter mindestens einen Verlust.
+
+*Lean:* `Research.SupportMemory.ambiguous_route` · *Geltung:* Zwei feste Leser mit rationalen Werten je Eingabe und deterministischer Bereichswahl. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Mehr Kapazität hinter einem identischen Signal kann diesen Konflikt nicht beheben.
+
+**KM-957 · LAW · Ausreichende Information für Speicherwahl**
+
+> Eine deterministische Wahl mit punktweise bestem Ergebnis existiert genau dann, wenn keine Kodierung entgegengesetzte strikte Präferenzen vereinigt.
+
+*Lean:* `Research.SupportMemory.best_information` · *Geltung:* Zwei feste Leser mit rationalen Werten je Eingabe und deterministischer Bereichswahl. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Prüfung muss auch Gleichstände erlauben.
+
+**KM-958 · LAW · Verschiebung eines Pfadwerts**
+
+> Der Wert eines Pfads ändert sich um Schrittweite mal Skalarprodukt von Update und Eingangsvektor.
+
+*Lean:* `Research.QuantityMemory.shift` · *Geltung:* Endlicher Träger, rationale Gewichte und Vielfachheiten vor Mittelung. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Fremdeffekte hängen von den beteiligten Kontakten ab.
+
+**KM-959 · LAW · Abstand als Einzelwert**
+
+> Die Differenz zweier Pfadwerte ist der Wert der Differenz ihrer Aktivitätsvektoren.
+
+*Lean:* `Research.QuantityMemory.contrast` · *Geltung:* Endlicher Träger, rationale Gewichte und Vielfachheiten vor Mittelung. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Korrektur darf die Häufigkeit mehrfacher Eingänge berücksichtigen.
+
+**KM-960 · LAW · Gemeinsame Komponenten**
+
+> Gleiche Vielfachheiten in beiden Pfaden löschen den Korrekturanteil eines Kontakts aus.
+
+*Lean:* `Research.QuantityMemory.cancellation` · *Geltung:* Endlicher Träger, rationale Gewichte und Vielfachheiten vor Mittelung. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Wiederverwendete Teile einer Rechnung müssen nicht umgelernt werden.
+
+**KM-961 · LAW · Positive Norm**
+
+> Ein abweichender Kontakt im Träger genügt für eine positive quadratische Norm.
+
+*Lean:* `Research.QuantityMemory.positive_norm` · *Geltung:* Endlicher Träger, rationale Gewichte und Vielfachheiten vor Mittelung. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Eine Korrektur in Differenzrichtung ist dann definiert.
+
+**KM-962 · LAW · Abstand nach Korrektur**
+
+> Eine ungekappte, durch die quadratische Norm geteilte Korrektur setzt den Kontrast genau auf eins.
+
+*Lean:* `Research.QuantityMemory.margin_step` · *Geltung:* Endlicher Träger, rationale Gewichte und Vielfachheiten vor Mittelung. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Gilt vor Rundung und Zeitmittelung.
+
+**KM-963 · LAW · Begrenzte Korrektur**
+
+> Liegt die quadratische Norm unter der fehlenden Marge, erreicht ein Schritt der Länge eins entlang der Differenz das Ziel nicht.
+
+*Lean:* `Research.QuantityMemory.clipping` · *Geltung:* Endlicher Träger, rationale Gewichte und Vielfachheiten vor Mittelung. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Eine Begrenzung kann weitere Lektionen nötig machen.
+
+**KM-964 · LAW · Exakter Erhalt**
+
+> Bei von null verschiedener Schrittweite bleibt der Wert eines anderen Pfads genau bei Orthogonalität erhalten.
+
+*Lean:* `Research.QuantityMemory.preserve` · *Geltung:* Endlicher Träger, rationale Gewichte und Vielfachheiten vor Mittelung. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ein Kontaktüberlapp allein erzwingt keinen Schaden.
+
+**KM-965 · LAW · Weitere Konkurrenz**
+
+> Die strikte Ordnung zweier Pfade nach einer Änderung ist durch Ausgangsabstand und Projektion der Änderung bestimmt.
+
+*Lean:* `Research.QuantityMemory.competitor` · *Geltung:* Endlicher Träger, rationale Gewichte und Vielfachheiten vor Mittelung. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Auch weitere Rivalen sind zu prüfen.
+
+**KM-966 · LAW · Untrennbare Pfade**
+
+> Gleiche Aktivitätsvektoren auf dem Träger ergeben bei allen Gewichten denselben Wert.
+
+*Lean:* `Research.QuantityMemory.tied_paths` · *Geltung:* Endlicher Träger, rationale Gewichte und Vielfachheiten vor Mittelung. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Nachgeschaltetes Lernen trennt solche Eingänge nicht.
+
+**KM-967 · LAW · Feste Wahl je Text**
+
+> Die Erfolge eines gemeinsamen Schalters überschreiten die größere der beiden Trefferzahlen nicht.
+
+*Lean:* `Research.QuantityMemory.shared_bound` · *Geltung:* Feste Kandidaten beider Zweige je Frage und Anzahlen exakter Treffer. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Auslese innerhalb jedes Bereichs darf die Frage weiterhin sehen.
+
+**KM-968 · LAW · Erreichbare Textgrenze**
+
+> Die Wahl der auf dem Text erfolgreicheren Auslese erreicht die Grenze für einen festen Schalter.
+
+*Lean:* `Research.QuantityMemory.shared_attained` · *Geltung:* Feste Kandidaten beider Zweige je Frage und Anzahlen exakter Treffer. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Diese Obergrenze verwendet die später bekannten Urteile.
+
+**KM-969 · LAW · Wert einer feineren Wahl**
+
+> Der Unterschied beider idealer Wahlen ist die kleinere Zahl der jeweils exklusiven Treffer.
+
+*Lean:* `Research.QuantityMemory.switch_value` · *Geltung:* Feste Kandidaten beider Zweige je Frage und Anzahlen exakter Treffer. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Gemeinsame Treffer liefern keinen Vorteil für das Umschalten.
+
+**KM-970 · LAW · Strikter Vorteil**
+
+> Die ideale Einzelwahl schlägt die ideale Textwahl genau dann, wenn beide Auslesen mindestens einen exklusiven Treffer haben.
+
+*Lean:* `Research.QuantityMemory.strict_switch` · *Geltung:* Feste Kandidaten beider Zweige je Frage und Anzahlen exakter Treffer. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Damit lassen sich informative Absätze identifizieren.
+
+**KM-971 · LAW · Summierter Gewinn**
+
+> Bei mehreren Texten addieren sich die Verluste der jeweiligen festen Wahl zur gesamten Differenz der Grenzen.
+
+*Lean:* `Research.QuantityMemory.group_gain` · *Geltung:* Feste Kandidaten beider Zweige je Frage und Anzahlen exakter Treffer. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Zuordnung der Fragen zu Absätzen ist relevant.
+
+**KM-972 · LAW · Kosten von Fehlentscheidungen**
+
+> Die tatsächliche Wahl schlägt die ideale Textwahl genau dann, wenn ihre Verluste unter der Zahl erzwungener Konflikte bleiben.
+
+*Lean:* `Research.QuantityMemory.paying_for_errors` · *Geltung:* Feste Kandidaten beider Zweige je Frage und Anzahlen exakter Treffer. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Eine größere Auswahl allein genügt nicht.
+
+**KM-973 · LAW · Zusammenlegen von Texten**
+
+> Beim Erzwingen eines gemeinsamen Schalters für zwei Gruppen kann die Mindestzahl verpasster Treffer nur wachsen.
+
+*Lean:* `Research.QuantityMemory.merge_cost` · *Geltung:* Feste Kandidaten beider Zweige je Frage und Anzahlen exakter Treffer. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Eine feinere Kodierung kann die Grenze anheben.
+
+**KM-974 · LAW · Entgegengesetzte Mehrheiten**
+
+> Strikt mehr Verlust beim Zusammenlegen entsteht genau bei gegenläufigen strikten Mehrheiten der exklusiven Treffer.
+
+*Lean:* `Research.QuantityMemory.opposing_groups` · *Geltung:* Feste Kandidaten beider Zweige je Frage und Anzahlen exakter Treffer. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Heterogenität innerhalb eines Textes ist messbar.
+
+**KM-975 · LAW · Wirkung der Zahlenänderung**
+
+> Bei einer Änderung um aufeinanderfolgende Dreierpotenzen ist der Zuwachs des Skalarprodukts die erste Schrittweite mal Koeffizientencode.
+
+*Lean:* `Research.QuantityMemory.edit_effect` · *Geltung:* Ganzzahlige affine Ausdrücke, für die Identifikation feste Länge und Koeffizienten aus −1, 0, 1. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Eine gezielte zweite Beobachtung kann mehrere einzelne Eingriffe ersetzen.
+
+**KM-976 · LAW · Differenz ohne konstanten Term**
+
+> Die Differenz zweier Antworten desselben affinen Ausdrucks hängt allein von Schrittweite und Koeffizienten ab.
+
+*Lean:* `Research.QuantityMemory.observed_change` · *Geltung:* Ganzzahlige affine Ausdrücke, für die Identifikation feste Länge und Koeffizienten aus −1, 0, 1. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ein konstanter Fehler kann diesen Vergleich bestehen.
+
+**KM-977 · LAW · Eindeutige erste Stelle**
+
+> Bei einer vorzeichenbehafteten Dreierdarstellung bestimmen gleiche Werte dieselbe erste Stelle und denselben Rest.
+
+*Lean:* `Research.QuantityMemory.digit_unique` · *Geltung:* Ganzzahlige affine Ausdrücke, für die Identifikation feste Länge und Koeffizienten aus −1, 0, 1. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Der Nachweis zerlegt eine Änderung in einzelne Beiträge.
+
+**KM-978 · LAW · Eindeutiger Koeffizientencode**
+
+> Der Code ist für gleich lange Vektoren mit Einträgen aus minus eins, null und eins injektiv.
+
+*Lean:* `Research.QuantityMemory.code_injective` · *Geltung:* Ganzzahlige affine Ausdrücke, für die Identifikation feste Länge und Koeffizienten aus −1, 0, 1. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Reihenfolge der Zahlennennungen muss feststehen.
+
+**KM-979 · LAW · Erkennung gleicher Operanden**
+
+> Bei einem Eingriff mit Schrittweite ungleich null stimmen die Änderungen genau bei gleichen Koeffizienten überein.
+
+*Lean:* `Research.QuantityMemory.operands_iff` · *Geltung:* Ganzzahlige affine Ausdrücke, für die Identifikation feste Länge und Koeffizienten aus −1, 0, 1. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Beide Programme dürfen unterschiedliche konstante Terme haben.
+
+**KM-980 · LAW · Vollständige Identifikation**
+
+> Zwei übereinstimmende Antworten vor und nach dem Eingriff bestimmen auch den konstanten Term eindeutig.
+
+*Lean:* `Research.QuantityMemory.identify` · *Geltung:* Ganzzahlige affine Ausdrücke, für die Identifikation feste Länge und Koeffizienten aus −1, 0, 1. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Rechenwege müssen über beide Eingaben fest bleiben.
+
+**KM-981 · LAW · Übertragung des Ausdrucks**
+
+> Nach Identifikation stimmen die zwei festen Ausdrücke auf allen weiteren Wertelisten überein.
+
+*Lean:* `Research.QuantityMemory.transfer` · *Geltung:* Ganzzahlige affine Ausdrücke, für die Identifikation feste Länge und Koeffizienten aus −1, 0, 1. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Dies ist keine Garantie für einen Wechsel der ausgewählten Pfade.
+
+**KM-982 · LAW · Fehlende Reaktion**
+
+> Ein verschwindender Code beschränkter Koeffizienten verlangt ausschließlich Nulleinträge.
+
+*Lean:* `Research.QuantityMemory.zero_response` · *Geltung:* Ganzzahlige affine Ausdrücke, für die Identifikation feste Länge und Koeffizienten aus −1, 0, 1. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Bei festem Ausdruck verrät dies fehlenden Zahleneinfluss.
+
+**KM-983 · LAW · Zwei Eingabestellen**
+
+> Der Code zweier Koeffizienten ist die erste Stelle plus dreimal die zweite.
+
+*Lean:* `Research.QuantityMemory.two_mentions` · *Geltung:* Zwei ganzzahlige Eingaben mit Schrittweiten k und 3k. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Kleine Beispiele werden direkt nachgerechnet.
+
+**KM-984 · LAW · Betrag einer Differenz**
+
+> Bei gleicher Orientierung der Größenrelation sinkt der Abstand der ersten beiden Werte um zweimal die Schrittweite.
+
+*Lean:* `Research.QuantityMemory.difference_probe` · *Geltung:* Zwei ganzzahlige Eingaben mit Schrittweiten k und 3k. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Für absolute Differenzen ist ein Vorzeichenwechsel zu kontrollieren.
+
+**KM-985 · LAW · Zuwachs einer Summe**
+
+> Die Summe der ersten beiden Werte steigt um viermal die Schrittweite.
+
+*Lean:* `Research.QuantityMemory.sum_probe` · *Geltung:* Zwei ganzzahlige Eingaben mit Schrittweiten k und 3k. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Reaktion unterscheidet sich von einer Kopie.
+
+**KM-986 · IMP · Zweierpotenzen reichen nicht**
+
+> Eine Kopie der ersten Zahl und eine gerichtete Differenz reagieren auf die Änderungen eins und zwei gleich.
+
+*Lean:* `Research.QuantityMemory.binary_collision` · *Geltung:* Explizites Gegenbeispiel mit ganzzahligen Werten. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Das Vorzeichen ermöglicht Überträge zwischen den Stellen.
+
+**KM-987 · IMP · Mehrfache Verwendung**
+
+> Mit einem Koeffizienten zwei können auch die Dreiercodes verschiedener Pfade zusammenfallen.
+
+*Lean:* `Research.QuantityMemory.unbounded_collision` · *Geltung:* Explizites Gegenbeispiel mit ganzzahligen Werten. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Koeffizientengrenze darf nicht entfallen.
+
+**KM-988 · IMP · Einzelbeispiel**
+
+> Eine konstante Ausgabe kann eine Summe auf einem Beispiel treffen und beim Eingriff verfehlen.
+
+*Lean:* `Research.QuantityMemory.single_observation` · *Geltung:* Explizites Gegenbeispiel mit ganzzahligen Werten. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Antwortgleichheit lässt die verwendeten Zahlen offen.
+
+**KM-989 · IMP · Wechselnde Rechenwege**
+
+> Zwei verschiedene konstante Ausgaben treffen eine Summe bei beiden Prüfungen und können danach scheitern.
+
+*Lean:* `Research.QuantityMemory.changing_path` · *Geltung:* Explizites Gegenbeispiel mit ganzzahligen Werten. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G18 Selbstständige Fehlerkorrektur, G19 Erkennen eigener Wissenslücken · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Stabilität des Rechenwegs muss gesondert geprüft werden.
+
+**KM-990 · IMP · Verlust der Reihenfolge**
+
+> Ein permutationsinvarianter Code kann zwei Folgen mit vertauschten verschiedenen Randzeichen bei gleicher Randfrage nicht beide korrekt beantworten.
+
+*Lean:* `Research.Cognitive.RelativeBinding.no_shared_answer` · *Geltung:* Beliebiger Coderaum, fester deterministischer Leser ohne weitere Eingänge. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G6 Generalisierung, G11 Abstraktion und Konzeptbildung · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Mehr nachgeschaltete Zellen können die verlorene Unterscheidung nicht zurückholen.
+
+**KM-991 · SUF · Gerichtete Nachbarschaft**
+
+> Ein einziges offenes Tor zur Randmarke auf der gesuchten Seite gibt für jede Folge das richtige Zeichen weiter, selbst bei umgeordneten Paaren.
+
+*Lean:* `Research.Cognitive.RelativeBinding.unordered_pairs_suffice` · *Geltung:* Ein Segment mit zwei gleichen Randmarken, unmittelbare gerichtete Nachbarn, vollständige Vorschlagsliste. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G11 Abstraktion und Konzeptbildung, G13 Selektive Aufmerksamkeit · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Reihenfolge der Paare ist entbehrlich, wenn die Nachbarseite im Paar erhalten bleibt.
+
+**KM-992 · NEC · Kurze Prüfungen legen die Tore fest**
+
+> Einzelzeichen und Verdopplungen für jedes Zeichen sowie ein einziges ungleiches Paar erzwingen bei exakter Auslese die geforderte Belegung.
+
+*Lean:* `Research.Cognitive.RelativeBinding.gate_of_short_tests` · *Geltung:* Zwei unmittelbare Nachbarn, nachbarabhängige Tore, keine Zusammenfassung mehrfacher Vorschläge. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G11 Abstraktion und Konzeptbildung · *Hängt ab von:* KM-991 · *Status:* bewiesen
+
+*NERVA:* Der Test hängt vom Ausgabeverfahren ab. Eine Mehrheitswahl verändert die Aufgabe.
+
+**KM-993 · LAW · Zwei Segmente liefern zwei Vorschlagslisten**
+
+> Eine innere Randmarke verkettet die Vorschläge der getrennt gelesenen Segmente.
+
+*Lean:* `Research.Cognitive.RelativeBinding.two_segments` · *Geltung:* Gleiche Markierung innen und außen, identische ortsunabhängige Tore. · *Annahmen:* — · *Ziele:* G11 Abstraktion und Konzeptbildung, G13 Selektive Aufmerksamkeit · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Wahl des gefragten Ordners bleibt eine zusätzliche Bindungsaufgabe.
+
+**KM-994 · LAW · Zwei gleichgerichtete Beobachtungen**
+
+> Zwei gleiche beobachtete Koinzidenzbits legen die Aktivität des Kontakts aus jedem der fünf Zustände fest.
+
+*Lean:* `Research.Cognitive.ContextContact.active_after_two` · *Geltung:* Nur anwesende Eingänge zählen als Beobachtungen. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G9 Lernstabilität bei korrigierbarem Wissen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Wiederholte Gegenbelege lösen auch einen geschützten Kontakt.
+
+**KM-995 · SUF · Erhalt bei vereinzelten Konflikten**
+
+> Ein geschützter Kontakt bleibt über beliebig viele Konflikte aktiv, wenn zwischen je zwei Konflikten eine Bestätigung liegt.
+
+*Lean:* `Research.Cognitive.ContextContact.protected_retention` · *Geltung:* Lokale Folge ab dem geschützten Zustand. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G9 Lernstabilität bei korrigierbarem Wissen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Aussage betrifft die Aktivität eines einzelnen Kontakts. Falsche Konkurrenten können trotzdem öffnen.
+
+**KM-996 · SUF · Gemeinsame Revision eines Kontaktspeichers**
+
+> Unberührte richtige Tore und pro übrigem Tor zwei abschließende Beobachtungen in der gewünschten Richtung genügen für die gemeinsame Zielbelegung.
+
+*Lean:* `Research.Cognitive.ContextContact.retain_and_revise` · *Geltung:* Dieselbe Eingangsfolge für alle Tore. Die letzten zwei Belege können zeitlich versetzt sein. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G9 Lernstabilität bei korrigierbarem Wissen, G13 Selektive Aufmerksamkeit · *Hängt ab von:* KM-994 · *Status:* bewiesen
+
+*NERVA:* Die Wirkung lokaler Evidenz lässt sich von ihrer Verfügbarkeit trennen.
+
+**KM-997 · SUF · Erwerb zweier Randrollen**
+
+> Sechs Vorführungen auf drei zyklischen Paaren verschiedener Zeichen genügen für beide Randabfragen auf beliebigen Zeichenfolgen aus demselben Speicher.
+
+*Lean:* `Research.Integration.LearnedBinding.joint_transfer` · *Geltung:* Leerer Start, ein Segment, direkte Nachbarn, geteilte Kontakte, zwei Abfragesignale und vorgeführte Zeichenidentität. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G7 Rekombination, G11 Abstraktion und Konzeptbildung, G13 Selektive Aufmerksamkeit · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Zuordnung der Abfragen wird gelernt. Das Reizformat mit Randmarken ist vorgegeben.
+
+**KM-998 · SUF · Untergrenze der gemeinsamen Stütze**
+
+> Nach 24 Paaren aus jeweils einer Bestätigung und einem Widerspruch bleiben selbst nach sechs weiteren Beobachtungen mindestens 18 Punkte.
+
+*Lean:* `Research.Cognitive.ContextSupport.after_twenty_four` · *Geltung:* Start null, Zunahme um zwei und Abnahme um eins, Sättigung bei 0 und 31. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G9 Lernstabilität bei korrigierbarem Wissen, G13 Selektive Aufmerksamkeit · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Eine Schwelle bis 18 erhält hier die Auslese. Gleiche Gesamthäufigkeiten ohne die Paarbedingung genügen nicht.
+
+**KM-999 · IMP · Gleiches Fenster bei zwei Randabständen**
+
+> Für zwei Streifen verlangt dasselbe Fenster einmal die Ausgabe am ersten Ort und einmal Stille am dritten Ort.
+
+*Lean:* `Research.Cognitive.SpacingCollision.no_joint_local` · *Geltung:* Radius drei, gemeinsamer deterministischer Leser ohne Belegungsbit oder globale Nachwahl. Das Hintergrundalphabet darf sich mit den Zeichen überschneiden. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G6 Generalisierung, G11 Abstraktion und Konzeptbildung, G13 Selektive Aufmerksamkeit · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die zusätzliche Information über die belegten Nachbarstellen ist eine eigene Versuchsbedingung.
+
+**KM-1000 · LAW · Gleiches Kontaktbudget**
+
+> Der Ersatz eines vorhandenen Eingangs durch einen neuen lässt die Anzahl der Eingänge gleich.
+
+*Lean:* `Research.Regionalization.budget` · *Geltung:* Endliche Mengen von Eingangskontakten, Austausch einer vorhandenen gegen eine neue Quelle. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Entwicklung kann Kontakte umverteilen, ohne zusätzliche Plätze zu belegen.
+
+**KM-1001 · LAW · Geschützter Eingang**
+
+> Jeder vorhandene Eingang außer dem ersetzten bleibt erhalten.
+
+*Lean:* `Research.Regionalization.keep_wire` · *Geltung:* Endliche Mengen von Eingangskontakten, Austausch einer vorhandenen gegen eine neue Quelle. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ein fest reservierter Kreis ist auch nach einem Tausch verfügbar.
+
+**KM-1002 · LAW · Keine Selbstkontakte**
+
+> Eine schleifenfreie Zeile bleibt beim Einsetzen einer anderen Quelle als der Zielzelle schleifenfrei.
+
+*Lean:* `Research.Regionalization.no_self` · *Geltung:* Endliche Mengen von Eingangskontakten, Austausch einer vorhandenen gegen eine neue Quelle. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ein lokales Verbot reicht für diese Invariante.
+
+**KM-1003 · SUF · Grenze vollständiger Vernetzung**
+
+> Sind Eingangszahl plus eins kleiner als Zellzahl, fehlt mindestens eine andere Quelle.
+
+*Lean:* `Research.Regionalization.sparse` · *Geltung:* Endliche Mengen von Eingangskontakten, Austausch einer vorhandenen gegen eine neue Quelle. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Das Budget schließt Vollvernetzung aus, kann aber keine funktionale Trennung garantieren.
+
+**KM-1004 · LAW · Weg längs der Vorgänger**
+
+> Von jedem iterierten Vorgänger führt ein gerichteter Weg zur Zielzelle.
+
+*Lean:* `Research.Regionalization.path` · *Geltung:* Gerichtete Eingangskanten mit geschütztem Vorgänger, beim Index n positiv. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Definition der Richtung für die Impulsübertragung.
+
+**KM-1005 · SUF · Starke Erreichbarkeit**
+
+> Durchläuft die geschützte Vorgängerfolge jedes Zieles alle Zellen, sind alle geordneten Paare erreichbar.
+
+*Lean:* `Research.Regionalization.connected` · *Geltung:* Gerichtete Eingangskanten mit geschütztem Vorgänger, beim Index n positiv. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die aktive Übertragung hängt zusätzlich von Schwellen und Reizen ab.
+
+**KM-1006 · NEC · Eingang über jede Grenze**
+
+> Jede nichtleere echte Teilmenge eines solchen Netzes hat einen Eingang von außen.
+
+*Lean:* `Research.Regionalization.across` · *Geltung:* Gerichtete Eingangskanten mit geschütztem Vorgänger, beim Index n positiv. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Gruppen können strukturell verbunden bleiben.
+
+**KM-1007 · LAW · Kreis erreicht alle Zellen**
+
+> Auf Fin n führt wiederholtes Abziehen von eins von jeder Zelle zu jeder anderen.
+
+*Lean:* `Research.Regionalization.ring` · *Geltung:* Gerichtete Eingangskanten mit geschütztem Vorgänger, beim Index n positiv. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Geschützter Vorgänger in EFR-01.
+
+**KM-1008 · LAW · Index des Vorgängers**
+
+> Der Vorgänger modulo n hat Index (i+n−1) mod n.
+
+*Lean:* `Research.Regionalization.ring_index` · *Geltung:* Gerichtete Eingangskanten mit geschütztem Vorgänger, beim Index n positiv. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Brücke zwischen der mathematischen Richtung und dem ersten Eingang in Rust.
+
+**KM-1009 · LAW · Ein lokaler Fortschritt**
+
+> Wird eine gruppenfremde Quelle durch eine eigene ersetzt, sinkt die fremde Anzahl um eins.
+
+*Lean:* `Research.Regionalization.progress` · *Geltung:* Feste beobachtete Partition bei einer Ersetzung. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Zuordnung erfolgt aus Sicht der Beobachtung.
+
+**KM-1010 · SUF · Monotonie der fremden Eingänge**
+
+> Wenn lokale Eingänge nur durch lokale Quellen ersetzt werden, wächst die fremde Anzahl nicht.
+
+*Lean:* `Research.Regionalization.retain` · *Geltung:* Feste beobachtete Partition bei einer Ersetzung. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Bedingung lässt Tausch unter gleichartigen Eingängen zu.
+
+**KM-1011 · LAW · Eintrittshürde**
+
+> Eine neue Quelle muss positiv und besser als der alte Wert plus achtmal Bestätigung sein.
+
+*Lean:* `Research.Regionalization.barrier` · *Geltung:* Ganzzahlige Kandidatenwerte am ausgewählten Kontakt vor einem Tausch. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Beide Grenzen wirken gleichzeitig.
+
+**KM-1012 · SUF · Schutz durch wiederholte Bestätigung**
+
+> Ein Vorteil von höchstens achtmal Bestätigung reicht zum Tausch nicht aus.
+
+*Lean:* `Research.Regionalization.preserve` · *Geltung:* Ganzzahlige Kandidatenwerte am ausgewählten Kontakt vor einem Tausch. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Erfahrung kann einen Wechsel verhindern.
+
+**KM-1013 · SUF · Überwindbarer Bestandsschutz**
+
+> Ein positiver Vorteilskandidat mit Wert über Altwert plus 48 schlägt eine höchstens sechsfache Bestätigung.
+
+*Lean:* `Research.Regionalization.replace` · *Geltung:* Ganzzahlige Kandidatenwerte am ausgewählten Kontakt vor einem Tausch. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Regel kann etablierte Verbindungen wieder auflösen.
+
+**KM-1014 · SUF · Bedingte Gruppenstabilität**
+
+> Wenn jeder fremde Bewerber an der lokalen Schutzhürde scheitert, erhöht kein akzeptierter Tausch die Zahl fremder Quellen.
+
+*Lean:* `Research.Regionalization.stable` · *Geltung:* Ganzzahlige Kandidatenwerte am ausgewählten Kontakt vor einem Tausch. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Trennung der Werte ist empirisch zu untersuchen.
+
+**KM-1015 · SUF · Annäherung an die Untergrenze**
+
+> Bei strengem Abbau oberhalb der Grenze und Erhaltung darunter ist der Überschuss nach t Schritten höchstens Anfangsüberschuss minus t, bei null abgeschnitten.
+
+*Lean:* `Research.Regionalization.saturation` · *Geltung:* Natürliche Anzahlen, strenger Fortschritt in jedem Schritt oberhalb der Grenze ohne späteren Rückfall. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Schritte müssen genügend geeignete Kandidaten liefern.
+
+**KM-1016 · SUF · Endliche Stabilisierung der Anzahl**
+
+> Bei zusätzlicher unterer Schranke erreicht die Folge spätestens nach dem Anfangsüberschuss die Schranke und bleibt dort.
+
+*Lean:* `Research.Regionalization.reaches_floor` · *Geltung:* Natürliche Anzahlen, strenger Fortschritt in jedem Schritt oberhalb der Grenze ohne späteren Rückfall. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Identität einzelner Kontakte darf weiter wechseln.
+
+**KM-1017 · LAW · Selektiver Ausfall**
+
+> Der Kontrast ist positiv genau bei größerem Schaden für die Zielfamilie als im Durchschnitt der drei übrigen.
+
+*Lean:* `Research.Regionalization.selective` · *Geltung:* Ganzzahlige Trefferzahlen bei vier gleich häufigen Familien, beliebige gemeinsame Skalierung. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Gegenprobe für unspezifischen Signalverlust.
+
+**KM-1018 · LAW · Gleichförmiger Ausfall**
+
+> Gleicher mittlerer Verlust je Familie liefert Kontrast null.
+
+*Lean:* `Research.Regionalization.uniform_cost` · *Geltung:* Ganzzahlige Trefferzahlen bei vier gleich häufigen Familien, beliebige gemeinsame Skalierung. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Auch ein großer Gesamtausfall kann unspezifisch sein.
+
+**KM-1019 · IMP · Graph allein erzwingt keinen Funktionsverlust**
+
+> Eine konstante Auslese hat auf jedem Graphen nach jeder Kantenänderung Kontrast null.
+
+*Lean:* `Research.Regionalization.wiring_alone` · *Geltung:* Ganzzahlige Trefferzahlen bei vier gleich häufigen Familien, beliebige gemeinsame Skalierung. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Modularität allein bestimmt keinen Verhaltensbeitrag.
+
+**KM-1020 · LAW · Zwei Richtungen der Störung**
+
+> Bei jeweils 16 Fällen pro Familie können Ausfälle beider Vorzeichen entstehen.
+
+*Lean:* `Research.Regionalization.opposite_sign` · *Geltung:* Ganzzahlige Trefferzahlen bei vier gleich häufigen Familien, beliebige gemeinsame Skalierung. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Negative Werte bleiben in der Auswertung.
+
+**KM-1021 · IMP · Doppelte Dissoziation schließt additive Erklärung aus**
+
+> Bei streng größerem eigenem Ausfall in beiden Zeilen ist die Verlustmatrix keine Summe aus Gruppen- und Familienanteil.
+
+*Lean:* `Research.Regionalization.nonadditive` · *Geltung:* Zwei Gruppen und zwei Familien, ganzzahlige kontrollbereinigte Schäden bei gleichem Nenner. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Familienunabhängiger Gruppenschaden allein erklärt diese Matrix nicht.
+
+**KM-1022 · NEC · Summenbedingung der doppelten Dissoziation**
+
+> Zwei gerichtete strenge Unterschiede implizieren eine höhere Diagonalsumme.
+
+*Lean:* `Research.Regionalization.crossed_total` · *Geltung:* Zwei Gruppen und zwei Familien, ganzzahlige kontrollbereinigte Schäden bei gleichem Nenner. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Prüfung beider Richtungen ist strenger als ein Vergleich der Summen.
+
+**KM-1023 · IMP · Summenbedingung reicht nicht**
+
+> Eine einzelne diagonal betroffene Familie kann schon eine höhere Diagonalsumme erzeugen.
+
+*Lean:* `Research.Regionalization.total_insufficient` · *Geltung:* Zwei Gruppen und zwei Familien, ganzzahlige kontrollbereinigte Schäden bei gleichem Nenner. · *Annahmen:* — · *Ziele:* G6 Generalisierung, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Deshalb werden die beiden gerichteten Unterschiede getrennt ausgewertet.
+
+**KM-1029 · LAW · Additive Zerlegung eines Abstandes**
+
+> Die Abstände zweier Ausgänge sind genau dann die Summe aus Vorgeschichte und Hinweis, wenn ihr Kreuzkontrast null ist.
+
+*Lean:* `Research.RegionalRecall.split_iff` · *Geltung:* Ganzzahlige Ausgaben für zwei Reihenfolgen und zwei Hinweise. Nur eindeutige Gewinner zählen. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G6 Generalisierung, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ein vierter Messwert prüft die additive Erklärung.
+
+**KM-1030 · LAW · Vollständiges Antwortquartett**
+
+> Vier Erfolge beim Zweiervergleich entsprechen genau dem strikten Vorzeichenwechsel in beiden Zeilen.
+
+*Lean:* `Research.RegionalRecall.perfect_iff` · *Geltung:* Ganzzahlige Ausgaben für zwei Reihenfolgen und zwei Hinweise. Nur eindeutige Gewinner zählen. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G6 Generalisierung, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Höchstgleichstand führt zu keinem Treffer.
+
+**KM-1031 · NEC · Mindestkontrast einer vollständigen Lösung**
+
+> Bei vier strikten Erfolgen erreicht der ganzzahlige Kreuzkontrast mindestens vier.
+
+*Lean:* `Research.RegionalRecall.contrast_bound` · *Geltung:* Ganzzahlige Ausgaben für zwei Reihenfolgen und zwei Hinweise. Nur eindeutige Gewinner zählen. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G6 Generalisierung, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Eine Wechselwirkung ist erforderlich.
+
+**KM-1032 · IMP · Grenze einer getrennten Auslese**
+
+> Getrennt addierte Beiträge erreichen höchstens drei der vier Zweiervergleiche.
+
+*Lean:* `Research.RegionalRecall.additive_bound` · *Geltung:* Ganzzahlige Ausgaben für zwei Reihenfolgen und zwei Hinweise. Nur eindeutige Gewinner zählen. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G6 Generalisierung, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Reihenfolge zu vertauschen prüft die Verbindung beider Informationen.
+
+**KM-1033 · SUF · Erreichbarkeit von drei Treffern**
+
+> Eine additive Tabelle mit genau drei Treffern existiert.
+
+*Lean:* `Research.RegionalRecall.additive_sharp` · *Geltung:* Ganzzahlige Ausgaben für zwei Reihenfolgen und zwei Hinweise. Nur eindeutige Gewinner zählen. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G6 Generalisierung, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Grenze lässt sich beim Paarvergleich nicht weiter senken.
+
+**KM-1034 · IMP · Hinweis ohne Erinnerung**
+
+> Ohne Zugriff auf die Vorgeschichte sind höchstens zwei von vier Treffern möglich.
+
+*Lean:* `Research.RegionalRecall.cue_only` · *Geltung:* Ganzzahlige Ausgaben für zwei Reihenfolgen und zwei Hinweise. Nur eindeutige Gewinner zählen. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G6 Generalisierung, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Der letzte Reiz allein genügt nicht.
+
+**KM-1035 · IMP · Erinnerung ohne Hinweis**
+
+> Ohne Zugriff auf den Hinweis sind höchstens zwei von vier Treffern möglich.
+
+*Lean:* `Research.RegionalRecall.history_only` · *Geltung:* Ganzzahlige Ausgaben für zwei Reihenfolgen und zwei Hinweise. Nur eindeutige Gewinner zählen. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G6 Generalisierung, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Eine erhaltene Spur ersetzt die Abfrage nicht.
+
+**KM-1036 · IMP · Großer Kreuzkontrast reicht nicht**
+
+> Eine Tabelle kann einen Kontrast von mindestens vier haben und trotzdem Fehler enthalten.
+
+*Lean:* `Research.RegionalRecall.cross_insufficient` · *Geltung:* Ganzzahlige Ausgaben für zwei Reihenfolgen und zwei Hinweise. Nur eindeutige Gewinner zählen. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G6 Generalisierung, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die vier Entscheidungen sind einzeln zu prüfen.
+
+**KM-1037 · NEC · Reduktion auf ein Ausgabepaar**
+
+> Vier strikte Siege unter allen Ausgängen erzwingen die vier Vorzeichen für die beiden gefragten Werte.
+
+*Lean:* `Research.RegionalRecall.strict_difference` · *Geltung:* Ganzzahlige Ausgaben für zwei Reihenfolgen und zwei Hinweise. Nur eindeutige Gewinner zählen. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G6 Generalisierung, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Obergrenze gilt auch bei weiteren Ausgängen.
+
+**KM-1038 · LAW · Zerlegung auf einzelne Kontakte**
+
+> Der Kontrast der linearen Auslese ist die gewichtete Summe der Produkte beider lokalen Differenzen.
+
+*Lean:* `Research.RegionalRecall.mixed_cross` · *Geltung:* Endliche Summen lokaler Koinzidenzen mit linearer Auslese bzw. deren Eingangsbedingungen. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G6 Generalisierung, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Kontaktbeiträge lassen sich der Wechselwirkung zuordnen.
+
+**KM-1039 · NEC · Wirksame gemischte Antwort**
+
+> Ein vollständiges Quartett erfordert mindestens eine gewichtete Zelle mit unterschiedlichen Antworten auf beide Vorgeschichten und beide Hinweise.
+
+*Lean:* `Research.RegionalRecall.informative` · *Geltung:* Endliche Summen lokaler Koinzidenzen mit linearer Auslese bzw. deren Eingangsbedingungen. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G6 Generalisierung, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Eine Zelle muss beide Unterschiede zusammenbringen.
+
+**KM-1040 · NEC · Veränderliche Quelle**
+
+> Wechselt das Vorhandensein eines eingehenden Impulses, unterscheidet sich mindestens eine Quelle.
+
+*Lean:* `Research.RegionalRecall.source_needed` · *Geltung:* Endliche Summen lokaler Koinzidenzen mit linearer Auslese bzw. deren Eingangsbedingungen. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G6 Generalisierung, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Änderung braucht einen realen Eingang.
+
+**KM-1041 · NEC · Bedingt erforderlicher Gruppenübergang**
+
+> Wenn bei allen gewichteten hinweisempfindlichen Zellen die internen Eingänge unverändert bleiben, erzwingt vollständiger Erfolg eine veränderliche Quelle in einer anderen Gruppe.
+
+*Lean:* `Research.RegionalRecall.crossing_needed` · *Geltung:* Endliche Summen lokaler Koinzidenzen mit linearer Auslese bzw. deren Eingangsbedingungen. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G6 Generalisierung, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Vor Anwendung ist die Annahme für die Eingangsdaten zu prüfen.
+
+**KM-1042 · LAW · Lokale Koinzidenz**
+
+> Bei Begrenzung beider Beiträge auf Schwelle minus eins ist ein Impuls genau bei vorhandenem Hinweis und mindestens einem eingehenden Impuls möglich.
+
+*Lean:* `Research.RegionalRecall.coincidence` · *Geltung:* Endliche Summen lokaler Koinzidenzen mit linearer Auslese bzw. deren Eingangsbedingungen. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G6 Generalisierung, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Binäre Regel für den letzten Schritt.
+
+**KM-1043 · SUF · Vier gemischte Detektoren**
+
+> Eine feste Konstruktion mit vier lokalen Produkten erfüllt alle vier Vorzeichen.
+
+*Lean:* `Research.RegionalRecall.all_four` · *Geltung:* Endliche Summen lokaler Koinzidenzen mit linearer Auslese bzw. deren Eingangsbedingungen. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G6 Generalisierung, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Existenzbeispiel ohne Behauptung über Erwerb.
+
+**KM-1044 · LAW · Lokaler Fixpunkttest**
+
+> Ein boolescher Zustand ist genau bei richtiger Schwellenlage an jeder Zelle ein Fixpunkt.
+
+*Lean:* `Research.RegionalRecall.fixed_iff` · *Geltung:* Deterministische Zustandsübergänge und feste Auslese bei unverändertem Hinweis. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G6 Generalisierung, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Alle Zellen müssen den eigenen Zustand reproduzieren.
+
+**KM-1045 · SUF · Beliebig lange Fortsetzung**
+
+> Sind zwei aufeinanderfolgende Zustände gleich, ändern beliebig viele weitere gleiche Schritte den Zustand nicht.
+
+*Lean:* `Research.RegionalRecall.fixed_future` · *Geltung:* Deterministische Zustandsübergänge und feste Auslese bei unverändertem Hinweis. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G6 Generalisierung, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Eine vollständige Zustandsprüfung kann eine lange Simulation ersetzen.
+
+**KM-1046 · SUF · Erhalt einer konkreten Antwort**
+
+> Mit unverändertem Leser und Hinweis bleibt die Antwort aus einem Fixpunkt dauerhaft gleich.
+
+*Lean:* `Research.RegionalRecall.recall_future` · *Geltung:* Deterministische Zustandsübergänge und feste Auslese bei unverändertem Hinweis. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G6 Generalisierung, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Nur eine bereits richtige Antwort ist damit dauerhaft richtig.
+
+**KM-1047 · IMP · Zusammengefallene Zustände**
+
+> Gleiche Zwischenzustände führen unter gleicher Fortsetzung und Abfrage zu gleichen Antworten.
+
+*Lean:* `Research.RegionalRecall.erased` · *Geltung:* Deterministische Zustandsübergänge und feste Auslese bei unverändertem Hinweis. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G6 Generalisierung, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Mehr Wartezeit kann den verlorenen Unterschied nicht zurückholen.
+
+**KM-1048 · NEC · Frühere Unterscheidbarkeit**
+
+> Verschiedene spätere Antworten unter gleicher Abfrage verlangen verschiedene frühere Zustände.
+
+*Lean:* `Research.RegionalRecall.distinguish` · *Geltung:* Deterministische Zustandsübergänge und feste Auslese bei unverändertem Hinweis. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G6 Generalisierung, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ein messbarer späterer Unterschied begrenzt den früheren Informationsverlust.
+
+**KM-1049 · IMP · Trivialer stabiler Zustand**
+
+> Eine konstante Abbildung liefert ab dem ersten Schritt für jede Eingabe denselben Zustand.
+
+*Lean:* `Research.RegionalRecall.constant_fixed` · *Geltung:* Deterministische Zustandsübergänge und feste Auslese bei unverändertem Hinweis. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G6 Generalisierung, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Stabilität genügt nicht für Gedächtnis.
+
+**KM-1050 · LAW · Scharfe Reserve für einen Impuls**
+
+> Die lokale Reserve ist genau dann gegeben, wenn jede Änderung der Eingangszahl um höchstens eins die richtige Aktivität erhält.
+
+*Lean:* `Research.RegionalRecall.robust_iff` · *Geltung:* Ganzzahlige Eingangsanzahlen, positive Schwellen bzw. lokale Kosten aus Fehlern und knappen Abständen. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G6 Generalisierung, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Reserve enthält die korrekte ungestörte Vorhersage.
+
+**KM-1051 · SUF · Robuster Zustand**
+
+> Ein Zustand mit lokaler Reserve an jeder Zelle reproduziert sich bei einer Störung von höchstens einem Eingang je Zelle.
+
+*Lean:* `Research.RegionalRecall.robust_state` · *Geltung:* Ganzzahlige Eingangsanzahlen, positive Schwellen bzw. lokale Kosten aus Fehlern und knappen Abständen. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G6 Generalisierung, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ein Quellenausfall kann mehrere Ziele betreffen.
+
+**KM-1052 · LAW · Verschwindende Kalibrierungskosten**
+
+> Viermal Fehlerzahl plus Zahl fehlender Reserven ist genau bei zwei Nullwerten null.
+
+*Lean:* `Research.RegionalRecall.cost_zero` · *Geltung:* Ganzzahlige Eingangsanzahlen, positive Schwellen bzw. lokale Kosten aus Fehlern und knappen Abständen. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G6 Generalisierung, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Fehlerfreie Vorhersage und Reserve sind getrennte Größen.
+
+**KM-1053 · NEC · Preis zusätzlicher Fehler**
+
+> Bei nicht steigenden Kosten und mindestens einem neuen Fehler sinkt die Zahl fehlender Reserven um mindestens vier.
+
+*Lean:* `Research.RegionalRecall.cost_tradeoff` · *Geltung:* Ganzzahlige Eingangsanzahlen, positive Schwellen bzw. lokale Kosten aus Fehlern und knappen Abständen. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G6 Generalisierung, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Gesamtkosten können einzelne Zunahmen verdecken.
+
+**KM-1054 · SUF · Summierte Kalibrierungsgrenze**
+
+> Wenn die Kosten an keiner Zelle steigen, steigt auch ihre Summe nicht.
+
+*Lean:* `Research.RegionalRecall.calibration_bound` · *Geltung:* Ganzzahlige Eingangsanzahlen, positive Schwellen bzw. lokale Kosten aus Fehlern und knappen Abständen. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G6 Generalisierung, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Aussage beschränkt sich auf die zur Kalibrierung benutzten Impulse.
+
+**KM-1055 · SUF · Wiederholte beschränkte Störungen**
+
+> Eine Reserve an allen Zellen erhält denselben Zustand bei beliebig vielen Schritten mit höchstens einer Eingangsänderung je Zelle und Schritt.
+
+*Lean:* `Research.RegionalRecall.robust_future` · *Geltung:* Ganzzahlige Eingangsanzahlen, positive Schwellen bzw. lokale Kosten aus Fehlern und knappen Abständen. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G6 Generalisierung, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Der Versuch mit größeren Störungen geht über diese Garantie hinaus.
+
+**KM-1056 · LAW · Erhalt der Impulszahl beim Tausch**
+
+> Eine Permutation der Versuche erhält die Summe der Eingangsimpulse eines Kontakts.
+
+*Lean:* `Research.RegionalRecall.equal_totals` · *Geltung:* Endliche Vertauschungen, gleich viele Kontakte je Ziel bzw. zwei gerichtete Trefferunterschiede. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G6 Generalisierung, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Gleiche Gesamtzahl lässt veränderte Einzelzeitpunkte zu.
+
+**KM-1057 · LAW · Beide Eingriffsrichtungen**
+
+> Das Minimum der beiden gerichteten Trefferunterschiede ist genau dann positiv, wenn beide Unterschiede positiv sind.
+
+*Lean:* `Research.RegionalRecall.both_positive` · *Geltung:* Endliche Vertauschungen, gleich viele Kontakte je Ziel bzw. zwei gerichtete Trefferunterschiede. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G6 Generalisierung, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die zeitliche Rollenverteilung verlangt beide Richtungen.
+
+**KM-1058 · IMP · Zusammengefasster Vorteil genügt nicht**
+
+> Eine positive Summe beider Unterschiede ist mit einem negativen frühen Unterschied vereinbar.
+
+*Lean:* `Research.RegionalRecall.pooled_insufficient` · *Geltung:* Endliche Vertauschungen, gleich viele Kontakte je Ziel bzw. zwei gerichtete Trefferunterschiede. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G6 Generalisierung, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Große Späteffekte können einen gegensinnigen Früheffekt überdecken.
+
+**KM-1059 · NEC · Grenze der gleich großen Eingriffe**
+
+> Die Anzahl je Richtung kann höchstens das Minimum beider Kontaktzahlen erreichen und belegt doppelt höchstens das Gesamtbudget.
+
+*Lean:* `Research.RegionalRecall.exchange_limit` · *Geltung:* Endliche Vertauschungen, gleich viele Kontakte je Ziel bzw. zwei gerichtete Trefferunterschiede. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G6 Generalisierung, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Bei vielen einseitigen Kontakten bleibt die Reichweite des Vergleichs begrenzt.
+
 ### 5.5 Forschungserkenntnisse
 
 *Was ist möglich, was ist unmöglich, was ist notwendig?*
@@ -2983,7 +8351,7 @@ gegeben. Allerdings: nur für das TAM, dessen Kanäle vorgegeben sind
 
 ### Kette 2 — Die Unmöglichkeitsseite (Grenze)
 
-*„Dauerhafte Speicherung ist unter den TAM-Regeln unmöglich."*
+*Bei positiver Depressionsschwelle kann eine lange Pause beide Gewichte löschen.*
 
 ```text
 KM-060  Das TAM
@@ -2997,16 +8365,12 @@ KM-060  Das TAM
                               └─ KM-130  HYP: Konsolidierung ermöglicht dauerhafte Speicherung [offen]
 ```
 
-**Was das bedeutet:** G2 ist unter den Regeln des TAM *nicht* dauerhaft
-erreichbar. Das ist kein gescheiterter Beweisversuch, sondern ein
-Unmöglichkeitsnachweis: die Regeln selbst erzeugen den Verlust. Die Kette
-endet in einem offenen Mechanismus (M-8) und einer offenen Hypothese (KM-130)
-— dort, nicht früher, ist die nächste Untersuchung.
-
-> Querverweis: **KM-146 (A2)** — `rho · peak ≥ theta` — ist die Annahme, unter
-> der die Erhaltung über *einen* Schritt gelingt. Sie ist in der Rust-Konfiguration
-> **nicht** garantiert. Der Meilenstein hängt damit an einer Randbedingung,
-> die praktisch noch nicht abgesichert ist.
+**Erweiterung durch [LR-0061](investigations/LR-0061.md).** KM-556 und
+KM-557 verallgemeinern den Verlust auf jede Vorgeschichte und alle
+Gedächtniskanäle bei positiver Schwelle. Bei Schwelle null gilt G5, dafür
+scheitert die Korrektur aus G9 (KM-558 bis KM-561). Für getrennt eintreffende
+lokale Vorschläge zeigt das Kontaktpaar in KM-564 bis KM-566 einen
+gemeinsamen positiven Fall.
 
 ### Kette 3 — Die Kopplung (Zweifel an der Modellierung)
 
@@ -3142,21 +8506,23 @@ numerische Aussage auf den produktiven Code übertragen wird.
 Die Karte zeigt, was *nicht* bewiesen ist. Diese Liste ist die ehrliche
 Bilanz des Forschungsbereichs.
 
-### 7.1 Offene Ziele
+### 7.1 Erreichbarkeit der Ziele
 
-| Ziel | Definition | Notwendige Bedingung | Hinreichende Bedingung | Mechanismus |
-|---|---|---|---|---|
-| **G0** Stabilität | KM-010 | KM-030, KM-031, KM-032, KM-034 | KM-068 | KM-070, KM-122 |
-| **G1** Repräsentation | KM-011 | KM-030; Voraussetzung von KM-036 … KM-041 | — | — |
-| **G2** Gedächtnis | KM-012 | KM-031, KM-033, KM-035, KM-038 | KM-067 (bedingt) | KM-121 |
-| **G3** Assoziation | KM-013 | KM-037, KM-038 | KM-074 | KM-120, KM-128 |
-| **G4** Vorhersage | KM-014 | KM-034, KM-039 | — | KM-123 |
-| **G5** Kontinuierliches Lernen | KM-015 | KM-032, KM-035, KM-036 | KM-068 | KM-121, KM-128 |
-| **G6** Generalisierung | KM-016 | KM-040 | — | KM-124 |
-| **G7** Rekombination | KM-017 | KM-041 | — | KM-125 |
+Die [Sollzustände](GOALS.md) und der [Bericht zur gemeinsamen Erreichbarkeit](investigations/LR-0061.md)
+trennen überprüfte Modellfälle von offenen Fragen. Die neuen Spezifikationen
+stehen in KM-527 bis KM-542. Die Kanten und Pfade sind in KM-598 und KM-599
+geprüft.
 
-Vier der acht Ziele (G1, G4, G6, G7) haben noch **keine** hinreichende
-Bedingung.
+| Frage | Befund | Grenze |
+|---|---|---|
+| Gemeinsamer Erwerb | KM-548 bis KM-553 | Einzelerfolge aus dem Start reichen nicht. |
+| Zwei-Assoziations-Modell | KM-556 bis KM-561 | Die feste Schwelle lässt G5 und G9 nicht zugleich zu. |
+| Getrennte lokale Vorschläge | KM-562 bis KM-566 | Das Routing der Vorschläge ist vorausgesetzt. |
+| Arbeitsgedächtnis | KM-567 bis KM-572, KM-594 | Der sichtbare Code und die Abhängigkeiten begrenzen den Abruf. |
+| Abstraktion, Kausalität und Exploration | KM-578 bis KM-585 | Die Eingangsmerkmale und Versuchsprotokolle sind festgelegt. |
+| Zielbildung, Planung und Logik | KM-586 bis KM-591 | Die Folgerungen betreffen jeweils den angegebenen Test. |
+
+Die gemeinsame Erreichbarkeit aller G0–G20 im nativen Netz bleibt offen.
 
 ### 7.2 Die zentrale strukturelle Lücke
 

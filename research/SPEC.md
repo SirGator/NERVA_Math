@@ -51,8 +51,12 @@ ersetzt oder entfernt werden, sofern R1–R8 erhalten bleiben.
 
 ## 3. Die funktionalen Sollzustände
 
-Die Sollzustände G0–G7 sind in [`GOALS.md`](GOALS.md) vollständig
-spezifiziert. Zusammenfassung:
+Der [Zielkatalog](GOALS.md) enthält die Grundziele G0–G7 und erste
+Prüfprotokolle für G8–G20. Die [Modulzuordnung](specifications/README.md)
+verweist auf die jeweiligen Definitionen. Der gemeinsame Erwerb wird
+gesondert an einem System und einer Geschichte geprüft.
+
+Die acht Grundziele sind wie folgt festgelegt.
 
 | ID | Fähigkeit | Kurzform |
 |---|---|---|
@@ -102,7 +106,7 @@ Drei Regeln gelten ohne Ausnahme:
   abgeschlossenen Beweisen getrennt.
 * Jede Untersuchung erhält eine ID (`LR-####`) und einen Bericht in
   [`investigations/`](investigations/) mit den in §6 geforderten Angaben.
-* Die Zugehörigkeit zu einem Sollzustand G0–G7 wird bei jeder Untersuchung
+* Die Zugehörigkeit zu einem Sollzustand G0–G20 wird bei jeder Untersuchung
   angegeben.
 * Jede mathematische Aussage ist in der **Wissenskarte**
   ([`KNOWLEDGE_MAP.md`](KNOWLEDGE_MAP.md), Quelle der Wahrheit:

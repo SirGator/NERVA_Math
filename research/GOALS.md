@@ -1,12 +1,12 @@
-# GOALS — Der Katalog der funktionalen Sollzustände G0–G7
+# Funktionale Sollzustände G0–G20
 
-Dieses Dokument ist die **vollständige Spezifikation** der acht funktionalen
-Fähigkeiten, die NERVA erreichen soll. Jeder Sollzustand ist formal in
-[`lean/Research/Goals.lean`](lean/Research/Goals.lean) definiert; dieses
-Dokument beschreibt die *Bedeutung* der Definition, ihren Geltungsbereich,
-die beobachtbaren Erfolgskriterien, die notwendigen Annahmen, den Ausschluss
-degenerierter Lösungen sowie die Bedingungen für Erreichbarkeit, Erhaltung und
-Robustheit.
+Die Grundziele G0–G7 stehen in [Goals.lean](lean/Research/Goals.lean).
+Die zusätzlichen Tests G8–G20 sind erste, eng abgegrenzte Spezifikationen.
+Ein bestandener Test belegt jeweils die genannte Funktion im geprüften Modell.
+Der gemeinsame Erwerb aller Fähigkeiten im laufenden NERVA-Netz ist offen.
+
+[Gemeinsame Erreichbarkeit und Grenzen](investigations/LR-0061.md) ·
+[Stärkere Repräsentation und Übertragung](investigations/LR-0007.md)
 
 > **Leitprinzip.** Kein Sollzustand ist von konkreten STDP-Regeln,
 > Neuronentypen, Gewichten oder Netzwerkstrukturen abhängig. Alle Prädikate
@@ -28,6 +28,19 @@ Robustheit.
 | G5 | Kontinuierliches Lernen | Erwerb ohne Verlust | `G5 s gap` | spezifiziert |
 | G6 | Generalisierung | Übertragung | `G6 s gap` | spezifiziert |
 | G7 | Rekombination | Superposition | `G7 s err gap` | konstruiert für disjunkte und eindeutig abdeckbare überlappende Reize |
+| G8 | Selektives Arbeitsgedächtnis | Schreiben, Leeren, Halten und Abruf an k unabhängig beschreibbaren Plätzen. | [`G8`](lean/Research/Cognitive/WorkingMemory.lean) | Referenzspeicher bewiesen |
+| G9 | Lernstabilität bei korrigierbarem Wissen | Ein alter Eintrag bleibt erhalten, ein zweiter ist nach jeder Protokollgeschichte in beide Richtungen revidierbar. | [`G9`](lean/Research/Cognitive/Metaplasticity.lean) | Metaplastisches Paar bewiesen |
+| G10 | Hierarchische Repräsentationen | Ein Grobcode trennt zwei Klassen invariant, ein Feincode trennt ihre Varianten. | [`G10`](lean/Research/Cognitive/Composition.lean) | über G11 konstruiert |
+| G11 | Abstraktion und Konzeptbildung | Die zuerst fehlende Hierarchie entsteht nach Training und erhält beide Merkmale auch an der ausgelassenen Kombination. | [`G11`](lean/Research/Cognitive/Abstraction.lean) | Merkmalsmodell bewiesen |
+| G12 | Kausaler Wissenserwerb | Eine feste Eingriffsfolge trennt direkte Wirkung und gemeinsame Ursache für beide verborgenen Ausgangswerte. | [`G12`](lean/Research/Cognitive/Causality.lean) | zwei Eingriffe genügen |
+| G13 | Selektive Aufmerksamkeit | Der Kontext wählt eine von zwei Komponenten unabhängig vom jeweiligen Ablenker. | [`G13`](lean/Research/Cognitive/Attention.lean) | Kontextwechsel notwendig |
+| G14 | Intrinsische Exploration | Ein lokal lernbarer Bereich erhält Vorrang vor Bekanntem und konstant hoher Abweichung. Nach Beherrschung sinkt sein Antrieb. | [`G14`](lean/Research/Cognitive/Curiosity.lean) | Fenstermodell bewiesen |
+| G15 | Zielbildung | Nach zwei unterschiedlichen Erfahrungen entstehen aus Gleichstand gegensätzliche stabile Präferenzen. | [`G15`](lean/Research/Cognitive/GoalFormation.lean) | Zustandstrennung notwendig |
+| G16 | Mehrstufige Handlungsplanung | Zwei Aktionen sind vorab ablesbar und werden in der geforderten Reihenfolge ausgeführt. | [`G16`](lean/Research/Cognitive/Planning.lean) | Zweischrittbeispiel bewiesen |
+| G17 | Logische Rekombination | Zwei erworbene Beiträge werden bei allen vier ungesehenen Abfragen gemäß XOR kombiniert. | [`G17`](lean/Research/Cognitive/Composition.lean) | additive Grenze bewiesen |
+| G18 | Selbstständige Fehlerkorrektur | Nach Beobachtung einer Wirkung liegt der Fehler innerhalb der Toleranz. Eine richtige Prognose bleibt richtig. | [`G18`](lean/Research/Cognitive/Metacognition.lean) | Antwortänderung notwendig |
+| G19 | Erkennen eigener Wissenslücken | Eine interne Rückfrage trennt zutreffende und klar fehlerhafte Prognosen. | [`G19`](lean/Research/Cognitive/Metacognition.lean) | G1 notwendig |
+| G20 | Funktionale Selbstorganisation | Aus Gleichstand entsteht für jede Präsentationsreihenfolge eine stabile eindeutige Zuordnung zu verschiedenen Ausgängen. | [`G20`](lean/Research/Cognitive/Metacognition.lean) | Asymmetrie notwendig |
 
 ## Der Rahmen `Research.System`
 
@@ -44,18 +57,14 @@ structure System (Obs : Type) where
   readout : State → ℝ               -- abgegebene Größe
 ```
 
-Der Rahmen enthält **keinen** Platz für eine externe Bewertung: `advance` sieht
-nur Zustand und Reiz. Damit sind die Rahmenbedingungen R1–R4, R6 und R8 des
-[`SPEC.md`](SPEC.md) **strukturell** gesichert — eine Implementierung, die
-Rückpropagation, eine globale Verlustfunktion, ein Belohnungssignal oder ein
-Label bräuchte, lässt sich in diesem Rahmen überhaupt nicht ausdrücken. Das ist
-der erste formal überprüfte Punkt des SPEC: nicht die Regeln, sondern der
-Rahmen selbst zeigt die Einhaltung der Randbedingungen.
+`advance` erhält den Zustand und den Reiz. Die Signatur hat keinen
+gesonderten Bewertungseingang. Welche Informationen die Reize und die
+lokalen Größen tatsächlich enthalten, ist pro Modell zu prüfen.
 
-Eine Reizfolge wirkt über `System.run`; `System.Reachable` ist die Menge aller
-unter irgendeiner Reizfolge erreichbaren Zustände. **Alle** Ziele quantifizieren
-über `System.Reachable` — nicht nur über den Anfangszustand. Das ist der Grund, warum
-die Ziele nicht durch einen einzelnen günstigen Moment erfüllt sind.
+`System.run` verarbeitet eine Reizfolge. `System.Reachable` umfasst alle
+so erreichbaren Zustände. G1 genügt ein einzelner Trennzeuge. G0 umfasst
+alle erreichbaren Zustände. Bei den übrigen Tests bestimmen die jeweiligen
+Quantoren, welche Vorgeschichten und Fortsetzungen zählen.
 
 ## G0 — Stabilität
 
@@ -83,13 +92,12 @@ Repräsentationen betragsmäßig höchstens `B` sind.
 Reizfolgen*; eine Konstruktion, die nur für eine vorgegebene Sequenz stabil
 ist, erfüllt G0 nicht.
 
-**Ausschluss trivialer oder degenerierter Lösungen.** `0 < B` schließt das
-triviale Nullsystem aus. Die Forderung nach einer Schranke — statt z. B. „das
-System bleibt endlich" — schließt das unbeschränkt wachsende System aus
-(Widerlegung: `growingSystem` in `Research.Counterexamples`).
+**Grenze des Kriteriums.** Das Nullsystem erfüllt G0 mit B = 1
+(`rigid_is_stable`). Unbeschränktes Wachstum scheitert an G0
+(`growing_not_G0`). Eine zusätzliche Funktionsprüfung ist erforderlich.
 
-**Erreichbarkeit.** G0 ist eine Voraussetzung vieler anderer Ziele: repräsentierte
-Distanzen, gemerkte Beträge und erworbene Maße müssen *in* die Schranke passen
+**Erreichbarkeit.** Bei gleichzeitig geforderter Stabilität müssen
+die beobachtbaren Abstände in die Schranke passen
 (`G0_G1_gap_le`, `G0_G2_gap_le`, `G0_G5_gap_le`).
 
 **Erhaltung.** G0 ist per Konstruktion erhalten: `G0.local_step` zeigt, dass ein
@@ -141,10 +149,12 @@ Ziele nicht erfüllen — formal in `Research.Dependencies` als
 `G3_implies_G1`, `G4_implies_G1`, `G5_implies_G1`, `G6_implies_G1`,
 `G7_implies_G1`.
 
-**Bekannte Schwäche der gegenwärtigen Formulierung.** G1 verlangt
-Unterscheidbarkeit in *mindestens einem* erreichbaren Zustand. Die stärkere
-Forderung — Unterscheidbarkeit in *jedem* erreichbaren Zustand — ist als
-Folgeuntersuchung `LR-0007` vorgemerkt und noch **nicht** bewiesen.
+**Zuverlässigkeit.** [GoalsStrong.lean](lean/Research/GoalsStrong.lean)
+ergänzt zwei Varianten. `G1strong` verlangt dasselbe Paar in jedem erreichbaren
+Zustand. `G1after` erlaubt ein festes Trainingspräfix und prüft dann sämtliche
+Fortsetzungen. Ein Messfehler von höchstens ε je Antwort kostet höchstens 2ε
+Trennabstand. `G6stable` prüft die Übertragung direkt am Trainingsende und nach
+jedem weiteren Schritt. Die ursprünglichen Definitionen bleiben erhalten.
 
 ## G2 — Gedächtnis
 
@@ -188,14 +198,14 @@ unmittelbar nach der Erfahrung, sondern nach *beliebiger* Fortsetzung bleibt
 der Kanal um `d` vom Anfangszustand entfernt. Das ist bewusst stärker als
 „unverändert nach der Erfahrung" — unverändert könnte auch Zufall sein.
 
-> **Befund aus `LR-0011`.** Diese Klausel ist im TAM-Modell für `theta > 0`
-> **unerfüllbar**: die zuerst gelernte Assoziation fällt nach endlich vielen
-> Schritten exakt auf Null (`abSeq_wA_zero`, `tam_no_durable_retention_A`).
-> G2 verlangt also von einem lernenden System mehr als das TAM-Modell leisten
-> kann — die Klausel ist damit *scharf*, nicht zu streng.
+> [LR-0011](investigations/LR-0011.md) zeigt den Verlust von A unter
+> wiederholtem B. [LR-0061](investigations/LR-0061.md) zeigt zusätzlich,
+> dass im TAM bei positiver Schwelle eine einheitliche Pause nach jeder
+> Lerngeschichte alle Gewichte löscht. Erst dieser zweite Nachweis
+> schließt sämtliche möglichen G2-Zeugen aus.
 
-**Robustheit.** Die Formulierung ist quantitativ und damit tolerant gegenüber
-Rauschen; sie fordert keine exakte Reproduktion.
+**Robustheit.** Der Betrag misst eine Mindestentfernung zum Start. Er
+kann bei einer Umkehr des Vorzeichens erhalten bleiben.
 
 **Abhängigkeit.** G5 (kontinuierliches Lernen) impliziert G2 mit derselben
 Schwelle `gap` (`G5_implies_G2`).
@@ -228,15 +238,14 @@ verschiedenen Abrufkontexten unterscheidet sich um mindestens `gap` — und zwar
 **Ausschluss trivialer oder degenerierter Lösungen.** Die Kombination aus
 `env_ne`, `probe_ne`, `stim_ne`, `chan_ne` und `gap > 0` schließt die
 trivialen Lösungen aus: derselbe Kontext, derselbe Kanal, Vergleich mit sich
-selbst, verschwindende Schwelle. Die getrennten `resp₁`/`resp₂` verhindern
-zusätzlich, dass eine einzige globale Antwort beide Erfahrungen „trägt".
+selbst, verschwindende Schwelle. Die beiden Antwortvergleiche dürfen nach
+beiden Lerngeschichten gleich ausfallen.
 
-**Erreichbarkeit.** G3 setzt G1 voraus (`sep` als Feld) und impliziert G1
-(`G3_implies_G1`); es benötigt außerdem G2 für die Gedächtnisanteile
-(`G3_implies_G2_exists`).
-
-**Erhaltung / Robustheit.** Die `mem₁`/`mem₂`-Klauseln verlangen, dass die
-Assoziation *über die Zeit* auf einem eigenen Kanal getragen wird.
+**Erreichbarkeit und Erhalt.** G3 impliziert G1 (`G3_implies_G1`).
+`G3_implies_G2_exists` belegt eine messbare Änderung. Die Klauseln
+`mem₁` und `mem₂` prüfen jeweils nur den Zustand unmittelbar nach der
+zugehörigen Erfahrung. Das Gegenbeispiel aus [LR-0061](investigations/LR-0061.md)
+zeigt, dass G2 scheitern kann.
 
 ## G4 — Vorhersage
 
@@ -264,15 +273,13 @@ Reiz mit absolutem Fehler höchstens `err` voraus.
 
 **Notwendige Annahmen.** `err ≥ 0`; `gap > 0`; eine nichtleere Umgebung.
 
-**Ausschluss trivialer oder degenerierter Lösungen.** `err ≥ 0` macht einen
-negativen Fehler unmöglich; die `sep`-Klausel schließt aus, dass „Vorhersage"
-durch eine konstante Ausgabe erfüllt wird — eine konstante Ausgabe kann
-höchstens *einen* Reizwert vorhersagen und ist dann mit `sep` unvereinbar
-(`constant_response_no_G1`).
+**Grenze des Kriteriums.** Die Trennung betrifft `respond`, die
+Vorhersage dagegen `readout`. Eine konstante Ausgabe kann eine einzelne
+passende Folge treffen. Ein belastbarer Versuch benötigt verschiedene
+Fortsetzungen und entsprechend unterscheidbare Präfixe.
 
-**Notwendige Bedingung an die Umwelt.** `G4_reading_bound`: Aus G0 und G4 folgt
-`|reading next| ≤ B + err`. Vorhersage setzt also *beschränkte Reizmessungen*
-voraus — eine Randbedingung an die Umgebung, nicht an das System.
+**Notwendige Bedingung an die Umwelt.** `G4_reading_bound` beschränkt bei
+G0 und G4 die Messwerte der geprüften Folge auf `|reading next| ≤ B + err`.
 
 **Robustheit.** Der Fehler ist eine Schranke, keine Gleichheit; Rauschen ist
 zulässig.
@@ -288,40 +295,30 @@ die native Vorhersage mit lokal gebildeten Afferenzen.
 
 **Ziel.** Erwerb neuer Informationen bei Erhalt bestehender Informationen.
 
-**Formales Prädikat.** `G5Witness s gap` mit:
+**Prüfprotokoll.** `G5Witness s gap` benennt zwei Eingabefolgen, zwei
+verschiedene Kanäle und zwei unterscheidbare Reize. Gemessen wird jeweils
+der Betrag der Abweichung vom Anfangswert mit positiver Marge `gap`.
 
-* `env₁`, `env₂` — zuerst und danach gelernt;
-* `k₁ ≠ k₂` — verschiedene Kanäle;
-* `mem₁` — die erste Erfahrung ist gelernt;
-* `mem₁₂` — die erste Erfahrung ist **nach** dem Erwerb der zweiten noch da;
-* `mem₂` — die zweite Erfahrung ist zusätzlich gelernt;
-* `persists` — die erste Erfahrung überdauert jede weitere Fortsetzung;
-* `sep` — repräsentativ unterscheidbare Reize.
+| Prüfzeitpunkt | Kanal 1 | Kanal 2 |
+|---|---|---|
+| Nach `env₁` | mindestens `gap` | offen |
+| Nach `env₁ ++ env₂` | mindestens `gap` | mindestens `gap` |
+| Nach jeder weiteren Fortsetzung | mindestens `gap` | offen |
 
-**Gültigkeitsbereich.** Sequenzen von Lernumgebungen; der entscheidende
-Punkt ist der *Zustand nach der zweiten* Umgebung.
-
-**Beobachtbares Erfolgskriterium.** Nach `env₁ ++ env₂` gilt: Kanal `k₁` trägt
-die erste Erfahrung **und** Kanal `k₂` die zweite — beides mit `gap`.
-
-**Notwendige Annahmen.** `gap > 0`; `k₁ ≠ k₂`.
-
-**Ausschluss trivialer oder degenerierter Lösungen.** `chan_ne` verhindert, dass
-„zwei Erfahrungen" auf demselben Kanal gespeichert werden — das wäre nur eine
-Erfahrung. Die `mem₁₂`/`persists`-Klauseln verhindern, dass die zweite
-Erfahrung die erste überschreibt.
-
-**Erhaltung.** `persists` ist die Erhaltungsklausel; sie ist quantitativ und
-über alle Fortsetzungen formuliert.
+**Grenze des Kriteriums.** G5 verlangt zwei verschiedene Kanäle.
+Der zweite muss am gemeinsamen Prüfpunkt verändert sein. Ob er vor der
+zweiten Erfahrung noch leer war, ist damit offen. Für den ersten Kanal
+bleibt der **Betrag** der Abweichung vom Anfang nach jeder Fortsetzung
+mindestens gap. Das Vorzeichen kann wechseln. G9 prüft einen geschützten
+positiven Inhalt und die Revision eines anderen Kanals gesondert.
 
 [LR-0038](investigations/LR-0038.md) prüft in Rust den Erhalt
 zweier unveränderter Kontextfolgen beim Umlernen zweier
 anderer Folgen unter voller Kontaktquote.
 
 **Abhängigkeiten.** G5 impliziert G2 (`G5_implies_G2`) und G1
-(`G5_implies_G1`). G5 ist damit das stärkste der „Lern"-Ziele im Sinne der
-Vorbedingungen: es trägt die Gedächtnis- und Repräsentationsanforderungen
-in sich.
+(`G5_implies_G1`). Im TAM gilt G5 für eine positive Marge genau bei
+Schwelle null (`Research.Tam.G5_iff_zero`).
 
 ## G6 — Generalisierung
 
@@ -351,17 +348,15 @@ Repräsentation von `a` um mindestens `gap` näher als der von `b`:
 **Notwendige Annahmen.** `gap > 0`; `a ≠ b`; beide eingeprägten Reize müssen
 tatsächlich in `train` vorkommen.
 
-**Ausschluss trivialer oder degenerierter Lösungen.** `c_out : c ∉ train`
-schließt aus, dass „Generalisierung" nur Wiederholung des Gelernten ist. Die
-*relative* Formulierung von `System.CloserTo` schließt die triviale Lösung aus, in der
-`c` von *beiden* Reizen gleich weit entfernt ist — das wäre keine
-Übertragung, sondern Nichtwissen.
+**Grenze des Kriteriums.** Bei positiver Marge ist ein Gleichstand
+ausgeschlossen. `c` fehlt zwar in `train`, kann aber bereits in der
+Vorgeschichte des Zustands für `CloserTo` aufgetreten sein. Auch der
+Trennzeuge für G1 darf aus einer anderen Geschichte stammen.
 
-**Erreichbarkeit.** G6 setzt G1 voraus (`sep`) und impliziert G1
-(`G6_implies_G1`).
-
-**Robustheit.** Die Aussage ist quantitativ und verlangt eine *Mindest*
-Überlegenheit von `a` gegenüber `b`.
+**Verschärfung.** [G6stable](lean/Research/GoalsStrong.lean) verlangt die
+Abstandsungleichung direkt nach `train` und nach jeder Fortsetzung. Die
+Dreiecksungleichung sichert an denselben Zeitpunkten die Trennung von
+`a` und `b`. So folgen G6 und G1after mit derselben Marge.
 
 ## G7 — Rekombination
 
@@ -392,11 +387,10 @@ auf `err` die **Summe** der Antworten auf die beiden Bestandteile.
 
 **Notwendige Annahmen.** `err ≥ 0`; `gap > 0`.
 
-**Ausschluss trivialer oder degenerierter Lösungen.** `envA_ne`, `envB_ne` und
-`chan_ne` schließen die leere Superposition aus (etwa: Kombination zweier
-leerer Umgebungen ist trivial die Summe leerer Beiträge). Die `sep`-Klausel
-verlangt zusätzlich, dass die beteiligten Reize repräsentativ unterscheidbar
-sind — sonst könnte die Superposition durch Zufall zustande kommen.
+**Grenze des Kriteriums.** Die Lernfolgen sind nicht leer und ändern
+verschiedene Kanäle. `sep` belegt eine Reiztrennung. Eine konstante
+Nullausgabe kann die Summengleichung dennoch erfüllen. G17 verlangt
+positive und negative Antworten auf vier ungesehene Paarproben.
 
 **Erreichbarkeit.** G7 impliziert G1 (`G7_implies_G1`).
 Das reduzierte Modell aus [LR-0035](investigations/LR-0035.md) erfüllt
@@ -413,10 +407,59 @@ mit dem Erwerb einer neuen Stütze im selben laufenden System.
 [LR-0042](investigations/LR-0042.md) zeigt den Erhalt dieses Abrufs
 beim bestätigten Austausch einer Quelle in einem vollständig belegten Pool.
 
+## G8–G20 im Versuch
+
+Die folgenden Prüfbedingungen ergänzen die Erfolgskriterien der Übersicht.
+Bei Tests mit positiver Marge ist diese vor der Prüfung festzulegen. G8 und
+G14 benutzen diskrete Werte. Die Auswertung vergleicht Antworten desselben
+Systems. Die Herkunft der Eingabesignale und der Ausschluss einer darin
+versteckten externen Bewertung sind je Modell separat zu belegen.
+
+**G8 · Selektives Arbeitsgedächtnis.** k ≥ 1, feste Kanäle und Reizarten, leerer Start, Codes −1, 0 und +1. Prüft die Kontrolle des Abrufs und die Unversehrtheit der anderen Plätze.
+
+**G9 · Lernstabilität bei korrigierbarem Wissen.** Zwei Kanäle, positive Marge, je n gleichgerichtete Reize und beliebige Haltezeit. Die Korrekturrichtung wird an der Wirkung der Evidenz geprüft.
+
+**G10 · Hierarchische Repräsentationen.** Zwei binäre Merkmale, getrennte Abfragen, positiver Mindestabstand. Vermeidet den Verlust aller Details bei der Klassenbildung.
+
+**G11 · Abstraktion und Konzeptbildung.** Drei Ecken des Quadrats im Training, vierte Ecke in beiden Abfragen ungesehen. Verbindet Erwerb, Übertragung und Erhalt.
+
+**G12 · Kausaler Wissenserwerb.** Binäres Modell mit konstantem C je Versuch und positiver Entscheidungsmarge. Isoliert den Informationsgewinn einer Intervention.
+
+**G13 · Selektive Aufmerksamkeit.** Alle vier Eingabepaare und beide Kontextreize am selben Ausgangszustand. Prüft einen wirksamen Wechsel des Lesers.
+
+**G14 · Intrinsische Exploration.** Vergleich lokaler Fensterwerte für drei Quellen nach beliebiger Vorgeschichte. Die Rangfolge ist ein Test für internen Antrieb, die Motorentscheidung bleibt offen.
+
+**G15 · Zielbildung.** Beide Optionen fehlen in den Episoden, beliebig viele neutrale Warteschritte. Prüft einen intern ablesbaren Zielunterschied.
+
+**G16 · Mehrstufige Handlungsplanung.** Zwei gegensätzliche Routen mit gleichen Auslösern und beliebiger Wartezeit. Prüft die minimale zeitliche Bindung eines Plans.
+
+**G17 · Logische Rekombination.** Positive Marge um null, beide Teile im Training, mindestens eine Antwort anfangs null. Trennt exakte Addition von einer nichtadditiven Verknüpfung.
+
+**G18 · Selbstständige Fehlerkorrektur.** Zwei verschiedene Reize und eine positive Lücke zur Fehlerschwelle. Prüft die Selektivität der Korrektur.
+
+**G19 · Erkennen eigener Wissenslücken.** Beide Fälle im selben Zustand, Bereich und Fehlergrenzen vorgegeben. Prüft kalibrierte Unsicherheit vor der nächsten Beobachtung.
+
+**G20 · Funktionale Selbstorganisation.** Mindestens zwei Eingänge und Ausgänge, beliebige Wiederholungen der Trainingsreize. Der Test legt die siegreiche Permutation nicht fest.
+
+### Gemeinsame Erreichbarkeit
+
+[JointReachability.lean](lean/Research/Integration/JointReachability.lean)
+unterscheidet den gleichzeitigen Erfolg (`JointReachable`), seinen Erhalt
+bei allen endlichen Fortsetzungen (`JointPersistent`) und den Erwerb zuvor
+fehlender Fähigkeiten (`JointLearning`). Ein Test ist ein Prädikat am
+aktuellen Zustand eines festen Systems. Auch Zwischenzeitpunkte zählen.
+
+Die Konjunktion globaler Zielprädikate kann verschiedene Trainingsgeschichten
+verwenden. Für einen gemeinsamen Versuch müssen die konkreten Proben,
+Eingänge und Schwellen vorab feststehen. Statische Randbedingungen wie G0
+werden separat geprüft. Bei G8 zählt die Fähigkeit zum Schreiben und Löschen,
+bei G9 die Fähigkeit zur Korrektur. Ein bestimmter überschreibbarer Wert
+muss dabei nicht für immer unverändert bleiben.
+
 ## Meilenstein-Prädikate (SPEC §8)
 
-Der erste Meilenstein besteht aus sechs Prädikaten, die alle in
-`Research.Goals` definiert sind:
+Der erste Meilenstein verwendet fünf Prädikate aus `Research.Goals`.
+Der Erwerb wird für beide Lernfolgen einzeln geprüft.
 
 | Prädikat | Bedeutung |
 |---|---|
@@ -513,26 +556,56 @@ von G2 — und sie ist im TAM für `theta > 0` erfüllt
 
 ## Abhängigkeiten zwischen den Zielen
 
-Bewiesen in `Research.Dependencies` (Untersuchung `LR-0006`):
+Ein Pfeil bedeutet „impliziert“. [Dependencies.lean](lean/Research/Dependencies.lean)
+speichert Paare in der Reihenfolge (Voraussetzung, Ziel).
+[Die semantische Prüfung](lean/Research/Integration/CognitiveDependencies.lean)
+beweist die Implikation für jede gespeicherte Kante und jeden Pfad
+(`Research.edge_sound`, `Research.Depends.sound`). Die Schwelle bleibt gleich.
+Das folgt zusätzlich zur Azyklizität.
 
-```text
-G5 ⇒ G2      G5 ⇒ G1      G3 ⇒ G1      G3 ⇒ G2 (existenziell)
-G4 ⇒ G1      G6 ⇒ G1      G7 ⇒ G1
+```mermaid
+graph LR
+  G1["G1 · Repräsentation"]
+  G2["G2 · Gedächtnis"]
+  G3["G3 · Assoziation"]
+  G4["G4 · Vorhersage"]
+  G5["G5 · Kontinuierliches Lernen"]
+  G6["G6 · Generalisierung"]
+  G7["G7 · Rekombination"]
+  G10["G10 · Hierarchie"]
+  G11["G11 · Abstraktion"]
+  G13["G13 · Aufmerksamkeit"]
+  G15["G15 · Zielbildung"]
+  G16["G16 · Planung"]
+  G19["G19 · Wissenslücken"]
+  G20["G20 · Selbstorganisation"]
+  G3 --> G1
+  G4 --> G1
+  G5 --> G1
+  G5 --> G2
+  G6 --> G1
+  G7 --> G1
+  G10 --> G1
+  G11 --> G10
+  G11 --> G6
+  G13 --> G1
+  G15 --> G1
+  G16 --> G1
+  G19 --> G1
+  G20 --> G1
 ```
 
-`dependencyEdges` enthält diese acht Kanten; die Azyklizität ist formal
-bewiesen. Ein *strikter* Rückschluss (etwa G1 ⇒ G2) wird **nicht** behauptet —
-die Richtung ist durchweg von den reicheren Zielen zu den ärmeren.
+**Bedingte Verbindung.** G8 mit zwei verschiedenen Plätzen erfüllt G9
+mit einer Schreibwiederholung und Marge eins (`Research.G8.implies_G9`).
+Im Graphen ohne Zusatzannahmen bleiben außerdem G0, G12, G14, G17 und G18 isoliert. Fehlende Pfeile
+lassen die jeweilige Frage grundsätzlich offen.
 
-| Abhängigkeit | Lean-Satz |
-|---|---|
-| G5 ⇒ G2 | `G5_implies_G2` |
-| G5 ⇒ G1 | `G5_implies_G1` |
-| G3 ⇒ G1 | `G3_implies_G1` |
-| G3 ⇒ G2 | `G3_implies_G2_exists` |
-| G4 ⇒ G1 | `G4_implies_G1` |
-| G6 ⇒ G1 | `G6_implies_G1` |
-| G7 ⇒ G1 | `G7_implies_G1` |
+**Gegenbeispiele.** Die früheren Kanten G2 ⇒ G1 und G3 ⇒ G2 entfallen.
+Ein dauerhaft gesetztes Bit kann mit konstanten Antworten einhergehen.
+Bei G3 genügt eine Änderung, die ein Leerschritt wieder löscht.
+`G3_implies_G2_exists` belegt allein diese messbare Änderung. Auch G16 ⇒ G8
+und G12 ⇒ G4 bei Vorhersagefehler null scheitern in den angegebenen
+[Vergleichsmodellen](lean/Research/Integration/Counterexamples.lean).
 
 ## Notwendige Bedingungen im Überblick
 
@@ -561,11 +634,11 @@ lokalen Regeln prüfen, ohne den globalen Zustandsraum zu enumerieren.
 
 | ID | Offener Punkt | Zuständige Untersuchung |
 |---|---|---|
-| O-1 | G1 in der stärkeren Form „unterscheidbar in *jedem* erreichbaren Zustand" | `LR-0007` |
+| O-1 | Erhalt der Trennung nach einer Einübungsphase im nativen Netz | [LR-0007](investigations/LR-0007.md) |
 | O-2 | Quantitative Mindestwerte für `gap`, `d`, `err` — derzeit frei wählbar, ohne Bindung an eine physikalische Skala | `LR-0007` |
 | O-3 | G4 ∧ G6 bei flexiblen Zeitabständen und neuen Reizfamilien | [LR-0036](investigations/LR-0036.md) |
 | O-4 | Ob `Selectivity` ohne die `sep`-Klauseln (nur Kreuzrede-Ausschluss) bereits ausreicht | `LR-0006` |
 | O-5 | Kontextabhängige Verallgemeinerung jenseits der geprüften vier Folgen und Wahl zwischen mehreren irredundanten Zerlegungen | `ROADMAP.md`, Meilenstein M2 |
 | O-6 | Erreichbarkeit von `ChannelIndependence` — existiert überhaupt eine lokale Regel, die die Lernkanäle entkoppelt? | `LR-0012` (O-3), `ROADMAP.md` M3 |
-| O-7 | Die Zuordnung Reiz → Gedächtniskanal ist in allen bisherigen Modellen *vorgegeben*; wie sie entsteht, ist formal unberührt | `ROADMAP.md` M2 |
-| O-8 | Gilt das unausweichliche Vergessen (`LR-0011`) auch bei gemischten Reizfolgen? | `LR-0011` (O-1) |
+| O-7 | Wie bleibt eine selbst erworbene Zuordnung bei Überlappung revidierbar? | `ROADMAP.md` M2 |
+| O-8 | Welche gemischten Folgen ohne lange Pausen erzwingen Vergessen? | [LR-0061](investigations/LR-0061.md) |

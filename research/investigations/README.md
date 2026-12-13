@@ -15,7 +15,7 @@ enthalten die formalen Aussagen und Beweise.
 | `LR-0004` | Notwendige Bedingungen der Sollzustände | G0–G7 | `Research.Necessary` | abgeschlossen |
 | `LR-0005` | Der erste Meilenstein: zwei Assoziationen | G0, G1, G2, G3, G5 | `Research.Model.TwoAssociation` | abgeschlossen |
 | `LR-0006` | Abhängigkeiten zwischen den Sollzuständen | alle | `Research.Dependencies` | abgeschlossen |
-| `LR-0007` | Stärkeres G1 und die Bindung der Schwellen | G1, G6 | — | **offen** |
+| [`LR-0007`](LR-0007.md) | Stärkeres G1 und die Bindung der Schwellen | G1, G6 | `Research.GoalsStrong` | Implikation und Gegenbeispiele geprüft, Messskala offen |
 | `LR-0008` | Übertragung des Meilensteins auf die weiche Landung | G0, G2, G3, G5 | `Research.Model.SoftLanding` | abgeschlossen |
 | `LR-0009` | Die Brücke zur Bibliotheksverifikation | G0, G2 | `Research.NERVALink` | abgeschlossen |
 | `LR-0010` | Sequenzieller Erwerb und gemeinsamer Abruf | G1, G2, G3, G5 | `Research.Model.Sequential` | abgeschlossen |
@@ -67,6 +67,15 @@ enthalten die formalen Aussagen und Beweise.
 | [`LR-0056`](LR-0056.md) | Lokal gelernte Motorports beim Ballabfangen | G4, G5 | `Research.Model.PaddleMotor` | Normales und vertauschtes Layout sowie Umlernen im laufenden Netz. |
 | [`LR-0059`](LR-0059.md) | Identifizierbarkeit von Zeichen und Wirkungen | G1, G2, G3, G4, G6 | `Research.Model.Grounding` | Informationsgrenzen und synthetische Gegenbeispiele geprüft. Der empirische Transfer bleibt offen. |
 | [`LR-0060`](LR-0060.md) | Eigene Einzeltasten, Kontext und Porttausch | G1–G7 | `Research.Model.PairedMotor` | Paargrenze und notwendige Abdeckung bewiesen. Im Idealfall ist die Schwelle scharf. |
+| [`LR-0061`](LR-0061.md) | Gemeinsamer Erwerb, Erhalt und Korrektur | G0–G20 | `Research.Integration.JointReachability` | Parametergrenze und Referenzfälle bewiesen, Gesamtnetz offen |
+| [`LR-0062`](LR-0062.md) | Jede Angabe einer Antwort einmal auswählen | G7, G8 | `Research.Model.ResponseMemory` | Scharfe Grenze der Hemmung bewiesen, Rollentreue offen |
+| [`LR-0063`](LR-0063.md) | Wann gehört eine Antwort zur richtigen Frage? | G6, G7, G13 | `Research.Model.EventMemory` | Scharfe Störgrenze für endliche Zuordnungen bewiesen, Dreierfehler in Messdaten geprüft |
+| [`LR-0064`](LR-0064.md) | Wann verbessert die zweite Wahl eine Antwort? | G6, G18, G19 | `Research.Model.RevisionMemory` | Schadensfreie Grenze und endliche Quoten bewiesen, Erhalt im Test begrenzt |
+| [`LR-0065`](LR-0065.md) | Welche Antworten lohnen eine Ausgabe und wann schützt ein zweiter Speicher? | G6, G18, G19 | `Research.Model.SupportMemory` | Freigabe bei gleichem Umfang und Grenze der Bereichswahl bewiesen, zwei Textsorten geprüft |
+| [`LR-0066`](LR-0066.md) | Absatzwahl und eindeutige Eingriffe auf Operanden | G6, G18, G19 | `Research.Model.QuantityMemory` | Grenzen bewiesen, beide Testmengen und 768 Eingriffe nachgerechnet |
+| [`LR-0067`](LR-0067.md) | Erwerb zweier Randrollen und Wechsel des Abstands | G6, G7, G9, G11, G13 | `Research.Integration.LearnedBinding` | Sechs Vorführungen und Grenze lokaler Fenster bewiesen |
+| [`LR-0068`](LR-0068.md) | Erreichbarkeit, Gruppenstabilität und selektive Ausfälle | G6, G20 | `Research.Model.Regionalization` | Bedingte Garantien bewiesen, Eingriffe in 320 Netzen nachgerechnet |
+| [`LR-0070`](LR-0070.md) | Verzögerter Abruf und Übertragung zwischen Gruppen | G2, G6, G20 | `Research.Model.RegionalRecall` | 31 Sätze geprüft, 72 Netzantwortserien und sechs Endzustände nachgerechnet |
 
 ## Vorlage
 

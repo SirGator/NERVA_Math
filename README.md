@@ -152,12 +152,12 @@ Die beiden Bereiche sind getrennt:
 | | Bibliotheksverifikation (`src/NERVA/`) | Forschungsbereich (`research/`) |
 |---|---|---|
 | Fragestellung | Ist die implementierte Regel richtig? | Welche Fähigkeiten sind möglich und notwendig? |
-| Gegenstand | feste Regeln (STDP, Homöostase, Wettbewerb) | Sollzustände G0–G7, mechanismusunabhängig |
+| Gegenstand | feste Regeln (STDP, Homöostase, Wettbewerb) | Sollzustände G0–G20, mechanismusunabhängig |
 | Bibliothek | `NERVA` | `Research` (eigenes Quellverzeichnis `research/lean`) |
 | Ergebnis | Sätze über die konkrete Regel | Notwendigkeits-, Unmöglichkeits- und Erreichbarkeitsaussagen |
 
 Der Forschungsbereich enthält die formale Spezifikation der funktionalen
-Sollzustände G0–G7, die Herleitung ihrer notwendigen Bedingungen, den ersten
+[Sollzustände G0–G20](research/GOALS.md), die Herleitung ihrer notwendigen Bedingungen, den ersten
 Forschungsmeilenstein (zwei nacheinander erworbene und gemeinsam abgerufene
 Assoziationen) sowie die Anknüpfung an die Bibliotheksverifikation.
 
@@ -170,7 +170,13 @@ wiederholter Reizung *nicht dauerhaft*, und seine Lernkanäle sind über den
 postsynaptischen Antrieb gekoppelt — Lokalität allein schließt das nicht aus.
 Beide sind Unmöglichkeitssätze, keine Implementierungsfehler.
 
-Einstiegspunkt: [`research/README.md`](research/README.md).
+[LR-0061](research/investigations/LR-0061.md) prüft gemeinsamen Erwerb,
+Erhalt und Korrektur. Für das Zwei-Assoziations-Modell ist die Grenze
+exakt. G5 verlangt Schwelle null. Dann kann kein Gewicht sinken, wie es
+G9 für eine Revision verlangt. Ein Modell mit zwei getrennt angesteuerten
+Kontakten und vorübergehendem Schutz erfüllt beide Tests.
+
+Weitere Ergebnisse stehen im [Forschungsbereich](research/README.md).
 
 ## Abstraktion
 

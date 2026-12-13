@@ -4,14 +4,13 @@
 Welche Sollzustände setzen welche voraus? Dieses Modul macht die Abhängigkeiten
 **beweisbar** statt nur beschreibbar.
 
-Behauptete Abhängigkeiten:
+Implikationen der Grundziele (weitere Kanten in Research.Integration.CognitiveDependencies)
 
 | Abhängigkeit | Bedeutung |
 |---|---|
 | G5 → G2 | kontinuierliches Lernen setzt persistentes Gedächtnis voraus |
 | G5 → G1 | kontinuierliches Lernen setzt unterscheidbare Repräsentationen voraus |
 | G3 → G1 | Assoziation setzt unterscheidbare Repräsentationen voraus |
-| G3 → G2 | Assoziation setzt gespeicherte Information voraus |
 | G4 → G1 | Vorhersage setzt unterscheidbare Repräsentationen voraus |
 | G6 → G1 | Generalisierung setzt unterscheidbare Repräsentationen voraus |
 | G7 → G1 | Rekombination setzt unterscheidbare Repräsentationen voraus |
@@ -57,7 +56,7 @@ theorem G3_implies_G1 {s : System Obs} {gap : ℝ} (h : G3 s gap) : G1 s gap := 
   obtain ⟨hgap, ⟨w⟩⟩ := h
   exact ⟨hgap, ⟨w.a, w.b, w.stim_ne, w.sep⟩⟩
 
-/-! ## G3 → G2 -/
+/-! ## G3 erzwingt Änderung -/
 
 /-- **Assoziation setzt gespeicherte Information voraus.** Wer zwei Inhalte
 selektiv verknüpft, muss sie zuvor gespeichert haben.
@@ -109,14 +108,16 @@ theorem GoalImplication.trans {P Q R : System Obs → Prop}
 /-! ## Der Abhängigkeitsgraph -/
 
 /-- Die Sollzustände als benannte Knoten. -/
-def goalNames : List String := ["G0", "G1", "G2", "G3", "G4", "G5", "G6", "G7"]
+def goalNames : List String := (List.range 21).map (fun n => "G" ++ toString n)
 
-/-- Die Kanten des Abhängigkeitsgraphen. Eine Kante `(a, b)` bedeutet:
-„`b` setzt `a` voraus" — `a` wird also **nach** `b` eingeordnet. -/
+/-- (a,b) bedeutet, dass b die Eigenschaft a impliziert. Die semantische
+Prüfung steht in Research.Integration.CognitiveDependencies. Bedingte
+Implikationen mit Zusatzannahmen bleiben außerhalb dieser Liste. -/
 def dependencyEdges : List (String × String) :=
-  [("G1", "G2"), ("G2", "G3"), ("G1", "G3"),
-   ("G1", "G4"), ("G2", "G5"), ("G1", "G5"),
-   ("G1", "G6"), ("G1", "G7")]
+  [("G1", "G3"), ("G1", "G4"), ("G2", "G5"), ("G1", "G5"),
+   ("G1", "G6"), ("G1", "G7"), ("G1", "G10"), ("G10", "G11"),
+   ("G6", "G11"), ("G1", "G13"), ("G1", "G15"), ("G1", "G16"),
+   ("G1", "G19"), ("G1", "G20")]
 
 /-- Die Rangzahl eines Sollzustands. Entlang jeder Abhängigkeitskante steigt
 die Rangzahl streng an. -/
@@ -129,7 +130,8 @@ def goalRank : String → ℕ
   | "G6" => 5
   | "G7" => 6
   | "G0" => 7
-  | _ => 8
+  | "G10" => 8
+  | _ => 9
 
 /-- **Die Rangzahl steigt entlang jeder Abhängigkeitskante streng an.** Damit
 ist der Abhängigkeitsgraph azyklisch: ein gerichteter Zyklus würde eine streng
@@ -137,10 +139,8 @@ wachsende Kette liefern, die zu ihrem Ausgangswert zurückkehrt. -/
 theorem dependencyEdges_rank_pair : ∀ a b : String, (a, b) ∈ dependencyEdges →
     goalRank a < goalRank b := by
   intro a b he
-  simp only [dependencyEdges, List.mem_cons, Prod.mk.injEq, List.not_mem_nil, or_false] at he
-  rcases he with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
-    | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
-  all_goals decide
+  have ranked : ∀ e ∈ dependencyEdges, goalRank e.1 < goalRank e.2 := by decide
+  exact ranked (a,b) he
 
 theorem dependencyEdges_rank_increases : ∀ e ∈ dependencyEdges,
     goalRank e.1 < goalRank e.2 := by
@@ -151,10 +151,7 @@ theorem dependencyEdges_rank_increases : ∀ e ∈ dependencyEdges,
 /-- Der Abhängigkeitsgraph enthält keine Selbstschleife. -/
 theorem dependencyEdges_irreflexive : ∀ a b : String, (a, b) ∈ dependencyEdges → a ≠ b := by
   intro a b he
-  simp only [dependencyEdges, List.mem_cons, Prod.mk.injEq, List.not_mem_nil, or_false] at he
-  rcases he with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
-    | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
-  all_goals decide
+  exact fun eq => (dependencyEdges_rank_pair a b he).ne (congrArg goalRank eq)
 
 /-- **Kein gerichteter Zyklus der Länge 2.** Eine wechselseitige Abhängigkeit
 zweier Sollzustände ist ausgeschlossen. -/

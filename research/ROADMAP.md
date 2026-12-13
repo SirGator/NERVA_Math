@@ -15,7 +15,7 @@ die Lücken); dieser Roadmap nennt nur die Aufgaben.
 > **Lesehinweis zu Modulnamen.** Modulnamen, die in dieser Roadmap als
 > *Ergebnis* einer noch offenen Aufgabe genannt werden (etwa
 > `Research.Model.Convergence`,
-> `Research.Interactions`, `Research/GoalsStrong.lean`), sind **geplante**
+> `Research.Interactions`), sind **geplante**
 > Module. Sie existieren noch nicht und lassen sich entsprechend noch nicht
 > mit `#check` auflösen. Die Liste der tatsächlich vorhandenen Module steht
 > in [`README.md`](README.md) → „Die Lean-Module".
@@ -30,6 +30,14 @@ die Lücken); dieser Roadmap nennt nur die Aufgaben.
 | **M2** | Erreichbarkeit G4, G6, G7 | Existenzfälle und Kopplung G4 ∧ G6 konstruiert |
 | **M3** | Mechanismeninteraktionen, strukturelle Dynamik, Lean↔Rust-Abgleich | offen |
 | **M4** | Übertragung auf NERVA mit experimenteller Validierung | offen |
+
+### Gemeinsame Erreichbarkeit
+
+[LR-0061](investigations/LR-0061.md) liefert Kriterien für endliche
+Zielmengen, Unmöglichkeitsbeweise und ein revidierbares Kontaktpaar.
+Als Nächstes sollen dieselben Proben im selben Netz die alte Antwort, den
+Neuerwerb und die Korrektur gemeinsam prüfen. Die getrennte Variation von
+Eingangsgrad, Zellzahl und Zeit soll die formalen Grenzen testen.
 
 ### Stand der abgeschlossenen Untersuchungen
 
@@ -218,22 +226,10 @@ Objekten und Hindernissen.
 
 ### M1.1 `LR-0007` — Stärkeres G1 und die Bindung der Schwellen
 
-* **Bezug:** G1 (und mittelbar G4, G6, G7)
-* **Abhängigkeiten:** keine — kann sofort begonnen werden
-* **Aufgabe:**
-  1. Die stärkere Form von G1 definieren: `∀ st, Reachable st → |respond st a − respond st b| ≥ gap`.
-  2. Untersuchen, ob die gegenwärtige (schwache) Form daraus folgt — und wenn
-     nicht, ein Gegenbeispiel suchen.
-  3. Festlegen, welche Mindestwerte für `gap`, `d`, `err` als „nichttrivial"
-     gelten, und diese an eine Referenzskala binden (etwa: Anteil der
-     Reizdynamik).
-  4. Für G6 zeigen: Generalisierung mit einem *absoluten* Mindestabstand ist
-     von Nichtwissen unterscheidbar; ohne ihn ist die gegenwärtige Fassung
-     zu schwach.
-* **Ergebnis:** neues Modul `Research/GoalsStrong.lean`; ein Bericht `LR-0007`;
-  mindestens ein Gegenbeispiel oder Unmöglichkeitssatz zur starken Form.
-* **Abgeschlossen, wenn:** die starke Form definiert und ihr Verhältnis zur
-  schwachen *entschieden* ist (Beweis oder Gegenbeispiel).
+[LR-0007](investigations/LR-0007.md) entscheidet das Verhältnis von G1
+und G1strong. `Research.GoalsStrong` enthält auch G1after, G6stable und
+die Fehlerschranke für zwei Messungen. Für das native Netz sind die
+Referenzskalen und tolerierbaren Messfehler vorab festzulegen.
 
 ### M1.2 Konvergenz statt nur Stabilität
 

@@ -12,6 +12,16 @@ Die neueren Versuchsberichte nennen die jeweils geprüften Versionen.
 > **Zur Wissenskarte.** Die [aktuelle Zählung](KNOWLEDGE_MAP.md) unterscheidet
 > katalogisierte Aussagen, Hilfssätze, Forschungserkenntnisse und Mechanismen.
 
+## Gemeinsame Erreichbarkeit
+
+[LR-0061](investigations/LR-0061.md) liefert eine exakte Zerlegung des
+dauerhaften Wiedererwerbs für endliche Zielmengen. Für das TAM ist
+G5 genau bei Schwelle null möglich und dann mit G9 unvereinbar. Zwei
+getrennte Kontakte mit lokalem Richtungsschutz erfüllen beide Ziele
+im Referenzversuch. Der [Zielkatalog](GOALS.md) enthält die G8–G20-Tests
+und die geprüfte Karte. Ein gemeinsamer Nachweis für das Gesamtnetz
+steht aus.
+
 ## Informationsgrenzen beim Erwerb von Zeichen und Wirkungen
 
 - [LR-0059](investigations/LR-0059.md) leitet her, wie identische Eingaben die erreichbare Trefferzahl begrenzen und welche Eingriffe verschiedene Wirkungsgesetze trennen können.
@@ -99,9 +109,9 @@ unabhängige Läufe.
 
 ### 1.3 Abhängigkeiten (`Research.Dependencies`, `LR-0006`)
 
-`G5⇒G2`, `G5⇒G1`, `G3⇒G1`, `G3⇒G2` (existenziell), `G4⇒G1`, `G6⇒G1`,
-`G7⇒G1`; `dependencyEdges` ist azyklisch. Die Richtung ist durchweg von den
-reicheren zu den ärmeren Zielen.
+Bei den Grundzielen gelten G5 ⇒ G2 sowie G3, G4, G5, G6 und G7 jeweils
+⇒ G1. G3 belegt nur eine Kanaländerung. [LR-0061](investigations/LR-0061.md)
+ergänzt Gegenbeispiele und die semantische Prüfung aller 14 Kanten.
 
 ### 1.4 Der erste Meilenstein (`Research.Model.TwoAssociation`, `LR-0005`)
 
@@ -219,7 +229,7 @@ Widerlegt heißt: es existiert ein formalisiertes Gegenbeispiel.
 
 | ID | Ziel | Bezug | Zuständige Untersuchung |
 |---|---|---|---|
-| P-1 | G1 in der Form „unterscheidbar in *jedem* erreichbaren Zustand" | G1 | `LR-0007` |
+| P-1 | Stabile Trennung nach Einübung im nativen Netz | G1 | `LR-0007` |
 | P-2 | Quantitative Mindestwerte für `gap`/`d`/`err` an eine Referenzskala binden | G1–G7 | `LR-0007` |
 | P-3 | `Selectivity` ohne die `sep`-Klauseln — reicht der Kreuzrede-Ausschluss? | G3 | `LR-0006` |
 | P-4 | Kontextabhängige Vorhersage bei längeren Folgen und mehreren aufeinanderfolgenden Kontextwechseln | G4 | [LR-0038](investigations/LR-0038.md) |
@@ -228,36 +238,29 @@ Widerlegt heißt: es existiert ein formalisiertes Gegenbeispiel.
 | P-7 | Kopplung G4 ∧ G6 bei neuen Reizfamilien und flexiblen Abständen | G4, G6 | [LR-0036](investigations/LR-0036.md) |
 | P-8 | Konvergenz statt nur Stabilität: strebt das System unter wiederholter Reizung einen Fixpunkt an? | G0 | `ROADMAP.md` M1 |
 | P-9 | Strukturelle Anpassung (R7) formal abbilden: Kanalentstehung/-entfernung | alle | `ROADMAP.md` M3 |
-| P-10 | Gilt die Unmöglichkeit dauerhafter Erhaltung auch bei **gemischten** Reizfolgen (`a, b, a, b, …`)? | G2 | `LR-0011` (O-1) |
+| P-10 | Welche unregelmäßigen Abstände erlauben dauerhaften Erhalt? Der strikte Wechsel hält beide Erwerbsmargen genau für θ ≤ ρ · peak. | G2 | [LR-0011](investigations/LR-0011.md) (O-1), [LR-0061](investigations/LR-0061.md) |
 | P-11 | Gilt `ChannelIndependence` für die weiche Landung? | G3, G5 | `LR-0012` (O-1) |
 | P-12 | Erreichbarkeit von `ChannelIndependence` für ein lokal lernendes System — existiert überhaupt eine Regel, die sie erfüllt? | G3, G5 | `ROADMAP.md` M3 |
 
 ## 4. Aktuelle Engpässe
 
-1. **Die Schwellen sind frei wählbar.** `gap`, `d`, `err` sind in den Prädikaten
-   Parameter. Die Beweise zeigen „es *gibt* ein `gap > 0`", nicht „das `gap`
-   ist mindestens so groß". Für den Meilenstein ist das handhabbar (ein
-   konkretes Parameterset liefert ein konkretes `gap`), für G6 (Generalisierung)
-   ist es die entscheidende offene Frage: Generalisierung ist ohne *absolute*
-   Mindestdistanz nicht von Nichtwissen unterscheidbar (`LR-0007`).
-2. **Nur ein Kanalmodell.** Die Ziele quantifizieren über `System.Reachable`, aber
-   die untersuchten Modelle sind winzig (zwei Kanäle). Aussagen über
-   Skalierung, Interferenz zwischen vielen Kanälen und Kapazitätsgrenzen
-   fehlen.
-3. **Strukturelle Dynamik fehlt.** `advance : State → Obs → State` erlaubt
-   formal bereits, dass der Zustand sich strukturell ändert (z. B. dass ein
-   Kanal verschwindet). Kein untersuchtes Modell macht davon Gebrauch; R7
-   (strukturelle Anpassungsfähigkeit) ist damit noch nicht untersucht.
-4. **Wechselwirkungen.** Bisher ist jeweils eine Regel isoliert betrachtet. Die
-   Bibliothek kombiniert STDP, Homöostase, Wettbewerb und Dämpfung — die
-   *gemeinsame* Wirkung ist formal nicht analysiert (`ROADMAP.md` M3).
-5. **Die Zuordnung Reiz → Gedächtniskanal ist vorgegeben.** `respond .a = wA`
-   und `respond .b = wB` sind im Modell *eingebaut*. Die entscheidende Frage
-   von NERVA — wie entsteht diese Zuordnung aus lokalen Mechanismen? — ist
-   damit formal **nicht** berührt (`ROADMAP.md` M2, Mechanismus M-9).
-6. **Die Lernkanäle sind gekoppelt.** `ChannelIndependence` ist definiert und
-   im TAM widerlegt (`LR-0012`). Ein System, das sie erfüllt, ist bisher nicht
-   konstruiert; die Erreichbarkeit ist offen (P-12).
+1. **Messskalen.** Die Schwellen müssen vor dem Versuch an messbare
+   Größen gebunden werden. [LR-0007](investigations/LR-0007.md) gibt
+   die Fehlerschranke für zwei getrennte Antworten an.
+2. **Skalierung in der gemeinsamen Aufgabe.** [LR-0061](investigations/LR-0061.md)
+   gibt Schranken für Kapazität und Reichweite. Welche davon den
+   gleichzeitigen Erwerb auf konkreten Netzen begrenzen, bleibt offen.
+3. **Strukturelle Dynamik.** Im gemeinsamen Erwerbsversuch ist zu
+   klären, wie Wachstum und Pruning den Erhalt der Antwort beeinflussen.
+4. **Wechselwirkungen.** [LR-0015](investigations/LR-0015.md) und
+   [LR-0061](investigations/LR-0061.md) behandeln ausgewählte Regelpaare.
+   Die gleichzeitige Wirkung aller Mechanismen bleibt offen.
+5. **Zuordnung.** Die Kontakte im Revisionsbeispiel sind getrennt
+   adressierbar. Der Übergang von der lokalen Rekrutierung zur stabilen,
+   revidierbaren Zuordnung muss im selben Modell gezeigt werden.
+6. **Kopplung.** Das TAM verletzt `ChannelIndependence` (LR-0012).
+   Getrennte Eingänge schließen indirekte Kopplung über einen gemeinsamen
+   Antrieb nicht aus.
 
 ### 4.7 Die Leiter zur Erreichbarkeit
 
@@ -285,7 +288,7 @@ erwirbt die Reizzuordnung aus lokalen Ankünften auf anfangs stummen Pfaden.
 
 | ID | Thema | Zustand |
 |---|---|---|
-| `LR-0007` | stärkere Form von G1, Schwellenbindung | offen |
+| `LR-0007` | stärkere Form von G1, Schwellenbindung | Verhältnis bewiesen, Messskala offen |
 | [`LR-0034`](investigations/LR-0034.md), [`LR-0036`](investigations/LR-0036.md), [`LR-0039`](investigations/LR-0039.md), [`LR-0040`](investigations/LR-0040.md), [`LR-0041`](investigations/LR-0041.md), [`LR-0042`](investigations/LR-0042.md) | Erreichbarkeit G4/G6/G7 | G6-Teilreizzeuge, G4 ∧ G6 für kontextabhängige Vorhersage und G7 für eindeutig abdeckbare überlappende Reize. LR-0040 belegt die kontextabhängige Auswahl zwischen Zerlegungen im eingefrorenen Zustand. LR-0041 bestätigt den Abruf während des Erwerbs. LR-0042 zeigt reversiblen Austausch einer Quelle bei vollem Pool. Längere Kontextfamilien bleiben offen. |
 | — | strukturelle Dynamik | nicht begonnen |
 | [LR-0016](investigations/LR-0016.md) | Emergenz der Kanalzuordnung (P-12, `LR-0012` O-3) | für disjunkte Reizpaare im Minimalmodell bewiesen |

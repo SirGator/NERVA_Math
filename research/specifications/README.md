@@ -1,12 +1,12 @@
 # Spezifikationen der funktionalen Sollzustände
 
-Dieser Ordner enthält die *formale* Spezifikation der Sollzustände G0–G7 und
+Dieser Ordner enthält die *formale* Spezifikation der Sollzustände G0–G20 und
 der Meilenstein-Prädikate. Die verbindliche, ausführliche Fassung steht in
 
 * [`../GOALS.md`](../GOALS.md) — der Katalog mit Bedeutung, Geltungsbereich,
   Erfolgskriterien, Annahmen, Nichtentartung und Robustheit;
 * [`../lean/Research/Goals.lean`](../lean/Research/Goals.lean) — die
-  ausführbare Definition.
+  Grunddefinitionen. Für die Erweiterungen gelten die in der Tabelle zugeordneten Module.
 
 Dieser Ordner hält die **Zuordnung** zwischen Spezifikation, Lean-Modul und
 Untersuchung fest.
@@ -28,7 +28,22 @@ Untersuchung fest.
 | S-M3 Selektivität | `Selectivity` | `Research.Goals` | `LR-0005` | abgeschlossen |
 | S-M4 Stabilität | `Stability` | `Research.Goals` | `LR-0005` | abgeschlossen |
 | S-M5 Lokalität | `Locality` | `Research.Goals` | `LR-0005` | abgeschlossen |
-| S-G1′ starkes G1 | — | — | `LR-0007` | **offen** |
+| S-G1′ zuverlässige Trennung | `G1strong`, `G1after` | `Research.GoalsStrong` | [LR-0007](../investigations/LR-0007.md) | Verhältnis zu G1 bewiesen |
+| S-G6′ stabile Übertragung | `G6stable` | `Research.GoalsStrong` | [LR-0007](../investigations/LR-0007.md) | Folgerungen bewiesen |
+| S-J gemeinsamer Erwerb | `JointLearning`, `Recoverable` | `Research.Integration.JointReachability` | [LR-0061](../investigations/LR-0061.md) | Kriterium bewiesen |
+| S-G8 Selektives Arbeitsgedächtnis | `G8` | `Research.Cognitive.WorkingMemory` | [LR-0061](../investigations/LR-0061.md) | Test spezifiziert |
+| S-G9 Lernstabilität bei korrigierbarem Wissen | `G9` | `Research.Cognitive.Metaplasticity` | [LR-0061](../investigations/LR-0061.md) | Test spezifiziert |
+| S-G10 Hierarchische Repräsentationen | `G10` | `Research.Cognitive.Composition` | [LR-0061](../investigations/LR-0061.md) | Test spezifiziert |
+| S-G11 Abstraktion und Konzeptbildung | `G11` | `Research.Cognitive.Abstraction` | [LR-0061](../investigations/LR-0061.md) | Test spezifiziert |
+| S-G12 Kausaler Wissenserwerb | `G12` | `Research.Cognitive.Causality` | [LR-0061](../investigations/LR-0061.md) | Test spezifiziert |
+| S-G13 Selektive Aufmerksamkeit | `G13` | `Research.Cognitive.Attention` | [LR-0061](../investigations/LR-0061.md) | Test spezifiziert |
+| S-G14 Intrinsische Exploration | `G14` | `Research.Cognitive.Curiosity` | [LR-0061](../investigations/LR-0061.md) | Test spezifiziert |
+| S-G15 Zielbildung | `G15` | `Research.Cognitive.GoalFormation` | [LR-0061](../investigations/LR-0061.md) | Test spezifiziert |
+| S-G16 Mehrstufige Handlungsplanung | `G16` | `Research.Cognitive.Planning` | [LR-0061](../investigations/LR-0061.md) | Test spezifiziert |
+| S-G17 Logische Rekombination | `G17` | `Research.Cognitive.Composition` | [LR-0061](../investigations/LR-0061.md) | Test spezifiziert |
+| S-G18 Selbstständige Fehlerkorrektur | `G18` | `Research.Cognitive.Metacognition` | [LR-0061](../investigations/LR-0061.md) | Test spezifiziert |
+| S-G19 Erkennen eigener Wissenslücken | `G19` | `Research.Cognitive.Metacognition` | [LR-0061](../investigations/LR-0061.md) | Test spezifiziert |
+| S-G20 Funktionale Selbstorganisation | `G20` | `Research.Cognitive.Metacognition` | [LR-0061](../investigations/LR-0061.md) | Test spezifiziert |
 
 ## Regeln für Spezifikationen
 

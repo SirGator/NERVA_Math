@@ -39,7 +39,7 @@ CATALOG = RESEARCH / "knowledge" / "catalog.yaml"
 MAP = RESEARCH / "KNOWLEDGE_MAP.md"
 
 VALID_CATEGORIES = {"DEF", "ASM", "LAW", "NEC", "SUF", "IMP", "HYP", "MEC", "LEM"}
-KM_ID = re.compile(r"\bKM-\d{3}\b")
+KM_ID = re.compile(r"\bKM-\d{3,}\b")
 UNKNOWN = re.compile(r"Unknown identifier `([^`]+)`")
 
 
@@ -150,22 +150,25 @@ def count_theorems() -> dict[str, list[str]]:
             parts.pop()
         module = ".".join(parts)
         names: list[str] = []
-        scope: list[str] = ["Research"]
+        # A file path need not be its namespace. Sections end like namespaces
+        # but do not change the qualified name of a declaration.
+        scope: list[str] = [""]
         for line in path.read_text(encoding="utf-8").splitlines():
             stripped = line.strip()
-            match = re.match(r"^namespace\s+(\w+)$", stripped)
+            match = re.match(r"^namespace\s+([\w.']+)", stripped)
             if match:
-                scope.append(match.group(1))
+                scope.append((scope[-1] + "." + match.group(1)).lstrip("."))
+                continue
+            if re.match(r"^(?:(?:noncomputable|public)\s+)?section(?:\s|$)", stripped):
+                scope.append(scope[-1])
                 continue
             if stripped == "end" or stripped.startswith("end "):
                 if len(scope) > 1:
                     scope.pop()
                 continue
-            match = re.match(r"^(theorem|lemma)\s+([\w.]+)", stripped)
+            match = re.match(r"^(theorem|lemma)\s+([\w.']+)", stripped)
             if match:
-                name = match.group(2)
-                full = ".".join(scope + [name]) if len(scope) > 1 else name
-                names.append(full)
+                names.append((scope[-1] + "." + match.group(2)).lstrip("."))
         modules[module] = names
     return modules
 
@@ -217,7 +220,11 @@ def main() -> int:
     assumption_ids = known_ids(r"\bA[1-9]\b", RESEARCH / "assumptions")
     finding_ids = known_ids(r"\bF-\d{1,2}\b", RESEARCH / "findings")
     mechanism_ids = known_ids(r"\bM-\d{1,2}\b", RESEARCH / "mechanisms")
-    goal_ids = {f"G{i}" for i in range(8)}
+    goal_ids = set(re.findall(
+        r"^\| (G\d+) \|", (RESEARCH / "GOALS.md").read_text(encoding="utf-8"), re.MULTILINE
+    ))
+    if goal_ids != {f"G{i}" for i in range(21)}:
+        errors.append("GOALS.md: Die Übersicht muss G0 bis G20 enthalten.")
 
     for entry in entries:
         km_id = entry["id"]
@@ -257,11 +264,14 @@ def main() -> int:
             errors.append(f"Mechanismus {mechanism} fehlt im Katalog")
 
     # 6. Die Hilfssatz-Rechnung stimmt mit den Lean-Quellen überein
-    cited_short = {e["lean"].split(".")[-1] for e in entries if e.get("lean")}
+    lean_names = sorted({e["lean"] for e in entries if e.get("lean")})
+    # Older entries such as NERVALink.decayFactor_half omit the Research
+    # prefix. A shared final component never establishes a citation.
+    cited_names = set(lean_names) | {"Research." + n for n in lean_names}
     modules = count_theorems()
     actual: dict[str, tuple[int, int, int]] = {}
     for module, names in modules.items():
-        cited = [n for n in names if n.split(".")[-1] in cited_short]
+        cited = [n for n in names if n in cited_names]
         actual[module] = (len(names), len(cited), len(names) - len(cited))
     for row in catalog.get("lemma_accounting", []):
         module = row["module"]
@@ -298,7 +308,6 @@ def main() -> int:
             errors.append(f"{km_id}: steht nicht in {MAP.name}")
 
     # 8. Lean-Namen auflösen
-    lean_names = sorted({e["lean"] for e in entries if e.get("lean")})
     check_names = sorted({c for name in lean_names for c in candidates(name)})
     resolved = resolve(check_names)
     # Ein Zitat gilt als aufgelöst, wenn *mindestens eine* seiner

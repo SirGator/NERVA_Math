@@ -20,6 +20,9 @@ lake --log-level=error build NERVA Research Knowledge:elabArts Reference NERVAKn
 
 echo "== Prüfe die NERVA-Beweistests =="
 lake --log-level=error test
+lake env lean -DwarningAsError=true research/validation/CheckJoint.lean
+lake env lean -DwarningAsError=true research/validation/CheckLearnedBinding.lean
+lake env lean -DwarningAsError=true research/validation/CheckTemporalBinding.lean
 
 echo "== Prüfe die GUI-Skalierung und die exportierten Programme =="
 lake env lean research/validation/CheckMillion.lean

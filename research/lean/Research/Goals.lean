@@ -74,8 +74,8 @@ Zustände, die unter irgendeiner Reizfolge entstehen können.
 
 *Erfolgskriterium*: die Schranke `B` existiert.
 
-*Nichtentartung*: `0 < B` schließt das triviale System aus, das alles auf `0`
-setzt.
+*Grenze des Kriteriums.* Auch konstante Nullwerte erfüllen G0 für jedes
+positive `B`. Eine Funktionsprüfung muss zusätzlich erfolgen.
 
 *Erhaltung und Robustheit*: Die Aussage ist invariant unter der Wahl der
 Reizfolge — sie bezieht alle erreichbaren Zustände ein und ist damit von
@@ -119,10 +119,9 @@ Zustands `st` bezüglich eines Reizes `o`.
 einzelner Reiz mit sich selbst verglichen wird; `0 < gap` schließt „alles ist
 gleich" aus.
 
-*Bemerkung zur Stärke*: die gegenwärtige Formulierung verlangt die
-Unterscheidbarkeit in *mindestens einem* erreichbaren Zustand. Die stärkere
-Forderung — Unterscheidbarkeit in *jedem* erreichbaren Zustand — ist als
-Folgeuntersuchung `LR-0007` vorgemerkt. -/
+*Stärke.* Ein erreichbarer Zustand genügt. In `Research.GoalsStrong`
+prüft `G1strong` dasselbe Reizpaar in jedem erreichbaren Zustand.
+`G1after` erlaubt zuvor ein festes Training (LR-0007). -/
 def G1 (s : System Obs) (gap : ℝ) : Prop :=
   0 < gap ∧ Nonempty (G1Witness s gap)
 
@@ -230,12 +229,9 @@ structure G4Witness (s : System Obs) (err gap : ℝ) where
 /-- **G4 — Vorhersage.** Nach dem Verarbeiten eines Präfixes `pre` sagt der
 Zustand den nächsten Reiz `next` mit Fehler höchstens `err` voraus.
 
-*Robustheit*: Die Vorhersage wird in der quantitativen Form mit einer
-Fehlerschrelle formuliert und ist damit tolerant gegenüber Rauschen.
-
-*Nichtentartung*: `err ≥ 0`, `0 < gap` und die Forderung, dass zwei verschiedene
-Reize in der Repräsentation unterscheidbar sind, schließen aus, dass
-„Vorhersage" durch eine konstante Ausgabe erfüllt wird. -/
+*Grenze des Kriteriums.* Die Fehlerschwelle gilt für eine nichtleere
+Folge. Die Trennung betrifft `respond`. Eine konstante Ausgabe `readout`
+kann genügen, etwa bei einer Folge mit nur einem Messwert. -/
 def G4 (s : System Obs) (err gap : ℝ) : Prop :=
   0 ≤ err ∧ 0 < gap ∧ Nonempty (G4Witness s err gap)
 
@@ -259,7 +255,7 @@ structure G5Witness (s : System Obs) (gap : ℝ) where
   mem₁₂ : |s.memory (s.run (env₁ ++ env₂)) k₁ - s.memory s.initial k₁| ≥ gap
   /-- Die zweite Erfahrung ist zusätzlich gelernt. -/
   mem₂ : |s.memory (s.run (env₁ ++ env₂)) k₂ - s.memory s.initial k₂| ≥ gap
-  /-- **Erhaltung:** die erste Erfahrung überdauert jede weitere Fortsetzung. -/
+  /-- Der erste Kanal behält den Mindestabstand zum Start bei jeder Fortsetzung. -/
   persists : ∀ tail : List Obs,
     |s.memory (s.run (env₁ ++ env₂ ++ tail)) k₁ - s.memory s.initial k₁| ≥ gap
   /-- Der erste repräsentativ unterscheidbare Reiz. -/
@@ -271,11 +267,10 @@ structure G5Witness (s : System Obs) (gap : ℝ) where
   /-- Die beiden Reize sind repräsentativ unterscheidbar. -/
   sep : s.Separates a b gap
 
-/-- **G5 — Kontinuierliches Lernen.** Eine neue Erfahrung `env₂` wird erworben,
-ohne dass die bereits gespeicherte Erfahrung `env₁` verloren geht.
-
-*Nichtentartung*: `chan_ne : k₁ ≠ k₂` verhindert, dass „zwei Erfahrungen" auf
-demselben Kanal gespeichert werden (das wäre nur eine Erfahrung). -/
+/-- **G5 — Kontinuierliches Lernen.** Nach `env₁` und `env₂` weichen zwei
+verschiedene Kanäle messbar vom Start ab. Beim ersten gilt dies schon nach
+`env₁` und dauerhaft ab Ende von `env₂`. Das Vorzeichen darf wechseln.
+Eine Änderung des zweiten Kanals gerade durch `env₂` bleibt offen. -/
 def G5 (s : System Obs) (gap : ℝ) : Prop :=
   0 < gap ∧ Nonempty (G5Witness s gap)
 
@@ -299,7 +294,7 @@ structure G6Witness (s : System Obs) (gap : ℝ) where
   c_out : c ∉ train
   /-- `a` und `b` sind verschieden. -/
   ne : a ≠ b
-  /-- Die eingeprägten Reize bleiben unterscheidbar. -/
+  /-- Die eingeprägten Reize sind in einem erreichbaren Zustand unterscheidbar. -/
   sep : s.Separates a b gap
   /-- Der unbekannte Reiz liegt näher an `a` als an `b`. -/
   closer : s.CloserTo a b c gap
@@ -307,8 +302,10 @@ structure G6Witness (s : System Obs) (gap : ℝ) where
 /-- **G6 — Generalisierung.** Ein unbekannter Reiz `c` wird einem eingeprägten
 Reiz `a` ähnlicher repräsentiert als einem anderen eingeprägten Reiz `b`.
 
-*Nichtentartung*: `c_out : c ∉ train` schließt aus, dass „Generalisierung"
-nur Wiederholung des Gelernten ist. -/
+*Grenze des Kriteriums.* `c` fehlt im Training. Die Zeugen für Trennung
+und Nähe können andere Verläufe benutzen. `G6stable` in
+`Research.GoalsStrong` bindet beide an das Trainingsende und alle
+Fortsetzungen. -/
 def G6 (s : System Obs) (gap : ℝ) : Prop :=
   0 < gap ∧ Nonempty (G6Witness s gap)
 
