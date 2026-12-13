@@ -1,74 +1,150 @@
-import Mathlib
+import Research.Model.PairedMotor
 
 /-!
-Autonomer sozialer und digitaler Wissenserwerb.
-Ein kleines Prüfproblem mit fünf möglichen zyklischen Verschiebungen.
-Der Prüfer kennt die Welt, das Modell erhält keine Lösungsdaten.
-Die Begriffe beschreiben beobachtbare Bedingungen nach dem Entfernen
-der Quellen. Es wird keine Schlussfolgerung im Netz implementiert.
+A communication-only learning phase followed by blind transfer.
+
+The host projects the learner's motor history onto a public transcript.
+Only the rendered screen reaches the learner. Messages, hidden partner
+state and scores are never additional inputs. A partner can depend on
+the entire public transcript and its own fixed random tape. Timing and
+observable side effects must be matched too. If a partner changes a file
+or the test GUI by another route, this model does not apply.
+
+All forks start from a common full checkpoint, including RNG and feedback.
+At transfer the guest is reset to the same unseen task and the partner is
+absent. No assumption that the retained state represents acquired knowledge.
 -/
 namespace Research.SocialTransfer
+open PairedMotor
 
-abbrev Wert := ZMod 5
+variable {S K V Public Msg : Type}
 
-def wirkung (welt eingabe : Wert) := eingabe + welt
+structure Room (K V Public Msg : Type) where
+  publish : List K → Public
+  screen : List K → Option Msg → V
 
-/-- Zwei fragliche Auskünfte lassen sich an einer unabhängig gemessenen
-Wirkung unterscheiden, sofern eine davon die richtige Verschiebung nennt. -/
-theorem pruefung (welt x a b : Wert) (verschieden : a ≠ b) (eine : a = welt ∨ b = welt) :
-    (wirkung a x = wirkung welt x ∧ wirkung b x ≠ wirkung welt x) ∨
-    (wirkung b x = wirkung welt x ∧ wirkung a x ≠ wirkung welt x) := by
-  simp only [wirkung, add_right_inj]
-  grind
+abbrev Partner (Public Msg : Type) := Nat → Public → Option Msg
 
-/-- Die gleiche Wirkung an einer Stelle legt die Verschiebung bereits fest.
-Die Einschränkung auf diese Familie ist wesentlich. -/
-theorem uebertragung (welt vermutung probe : Wert)
-    (passt : wirkung vermutung probe = wirkung welt probe) :
-    ∀ x, wirkung vermutung x = wirkung welt x := by
-  have h : vermutung = welt := add_left_cancel passt
-  simp [h]
+def free : Partner Public Msg := fun _ _ => none
+def fixed (tape : Nat → Option Msg) : Partner Public Msg := fun t _ => tape t
+def mixed (cut : Nat) (live : Partner Public Msg) : Partner Public Msg :=
+  fun i transcript => if i < cut then live i transcript else none
 
-theorem gleiche_falsche_quellen (welt x : Wert) :
-    ∃ a b, a = b ∧ wirkung a x ≠ wirkung welt x ∧ wirkung b x ≠ wirkung welt x := by
-  refine ⟨welt + 1, welt + 1, rfl, ?_, ?_⟩ <;> simp [wirkung] <;> decide
+variable (room : Room K V Public Msg) (step : S → V → S × K) (start : S)
+    (live other : Partner Public Msg)
 
-/-- Eine neue Eingabe trennt die einfache Kopie von der Anwendung. -/
-theorem keine_kopie (welt x y : Wert) (neu : x ≠ y) :
-    wirkung welt x ≠ wirkung welt y := fun h => neu (add_right_cancel h)
+def display (xs : List K) := room.screen xs (live xs.length (room.publish xs))
 
-/-- Ohne Einschränkung der Regelklasse kann dieselbe Probe täuschen. -/
-theorem eine_probe_genuegt_nicht (welt x y : Wert) (neu : x ≠ y) :
-    ∃ f : Wert → Wert, f x = wirkung welt x ∧ f y ≠ wirkung welt y :=
-  ⟨fun _ => wirkung welt x, rfl, keine_kopie welt x y neu⟩
+def train (n : Nat) := run step (display room live) start n
 
-section Gedaechtnis
-variable {S : Type} (stand : Wert → S) (pause : S → S) (teste : S → Wert → Option Wert)
+/-- Only the complete learner checkpoint survives. Blind trials have a
+separate test transition (e.g. frozen plasticity) and no partner argument. -/
+def blind (test : S → V → S × K) (guest : World V K) (checkpoint : S) (n : Nat) :=
+  (run test guest checkpoint n).2
 
-/-- Der Test erhält nur den erhaltenen Zustand und eine neue Eingabe.
-Alle anderen Ursachen einschließlich des Zufallsverlaufs sind gleich. -/
-theorem erhalten (a b y : Wert)
-    (ha : teste (pause (stand a)) y = some (wirkung a y))
-    (hb : teste (pause (stand b)) y = some (wirkung b y))
-    (gleich : pause (stand a) = pause (stand b)) : a = b := by
-  rw [gleich, hb] at ha
-  exact add_left_cancel (Option.some.inj ha.symm)
+/-- Fresh disconnected room. Its display ignores all partner responses,
+including those that could have differed on unvisited action histories. -/
+theorem unplugged (n : Nat) :
+    train room step start (mixed 0 live) n = train room step start free n := by
+  have off : mixed 0 live = free := by funext i xs; simp [mixed, free]
+  rw [off]
 
-/-- Bei vollständiger Unterscheidung nach der Pause sind mindestens
-fünf verschiedene erhaltene Zustände notwendig. -/
-theorem mindestzahl [Fintype S] (y : Wert)
-    (alle : ∀ a, teste (pause (stand a)) y = some (wirkung a y)) :
-    5 ≤ Fintype.card S := by
-  have inj : Function.Injective (pause ∘ stand) := by
-    intro a b h
-    exact erhalten stand pause teste a b y (alle a) (alle b) h
-  simpa [Wert] using Fintype.card_le_of_injective _ inj
+/-- For a fixed learner checkpoint, the disconnected path agrees with
+the blind execution that does not invoke any partner or transcript callback. -/
+theorem blind_disconnected (k : Nat) :
+    (train room step start (mixed 0 live) k).2 =
+      blind step (fun xs => room.screen xs none) start k := by
+  rw [unplugged]
+  rfl
 
-/-- Eine verborgene Abhängigkeit der Auswertungsumgebung von der Welt
-würde selbst bei konstantem Netzstand einen Scheinerfolg erlauben. -/
-theorem undichter_test (s : S) :
-    ∃ f : Wert → S → Wert → Option Wert, ∀ a y, f a s y = some (wirkung a y) :=
-  ⟨fun a _ y => some (wirkung a y), fun _ _ => rfl⟩
+/-- Matched visible histories force identical learner states and physical
+outputs by closed-loop coupling, even for different partner algorithms. -/
+theorem equal_screens (n : Nat)
+    (same : ∀ i < n, display room live (train room step start live i).2 =
+      display room other (train room step start other i).2) :
+    train room step start live n = train room step start other n :=
+  indistinguishable step _ _ start n same
 
-end Gedaechtnis
+/-- A difference on a blind test requires both a checkpoint difference
+and a visible difference during training at a common motor prefix. -/
+theorem transfer_witness (n k : Nat) (test : S → V → S × K) (guest : World V K)
+    (diff : blind test guest (train room step start live n).1 k ≠
+      blind test guest (train room step start other n).1 k) :
+    (train room step start live n).1 ≠ (train room step start other n).1 ∧
+    ∃ i < n, train room step start live i = train room step start other i ∧
+      display room live (train room step start live i).2 ≠
+        display room other (train room step start live i).2 := by
+  have state : (train room step start live n).1 ≠ (train room step start other n).1 :=
+    fun h => diff (congrArg (fun s => blind test guest s k) h)
+  exact ⟨state, Grounding.prefix_witness step start (display room live) (display room other)
+    n (fun h => state (congrArg Prod.fst h))⟩
+
+/-- The interactive-first arm changes the partner schedule only after cut.
+If its blind result changes, a discriminating frame occurred at or after cut. -/
+theorem mixed_witness (cut n k : Nat) (test : S → V → S × K) (guest : World V K)
+    (diff : blind test guest (train room step start live n).1 k ≠
+      blind test guest (train room step start (mixed cut live) n).1 k) :
+    ∃ i < n, cut ≤ i ∧ train room step start live i = train room step start (mixed cut live) i ∧
+      display room live (train room step start live i).2 ≠
+        display room free (train room step start live i).2 := by
+  obtain ⟨_, i, hi, same, contrast⟩ :=
+    transfer_witness room step start live (mixed cut live) n k test guest diff
+  have len : (train room step start live i).2.length = i :=
+    trace_length step (display room live) start i
+  by_cases before : i < cut
+  · exact (contrast (by simp [display, mixed, len, before])).elim
+  · exact ⟨i, hi, Nat.le_of_not_gt before, same, by
+      simpa [display, mixed, free, len, before] using contrast⟩
+
+/-- A yoked replay ignores the learner. Its tape records the actual live
+responses including silent windows. It need not agree off the realized path. -/
+def recorded (i : Nat) := live i (room.publish (train room step start live i).2)
+
+theorem replay_equivalent (n : Nat) :
+    train room step start live n =
+      train room step start (fixed (recorded room step start live)) n := by
+  by_contra differs
+  obtain ⟨i, _, _, contrast⟩ := Grounding.prefix_witness step start (display room live)
+    (display room (fixed (recorded room step start live))) n differs
+  apply contrast
+  have len : (train room step start live i).2.length = i :=
+    trace_length step (display room live) start i
+  change display room live (train room step start live i).2 =
+    display room (fixed (recorded room step start live)) (train room step start live i).2
+  simp only [display, len, fixed, recorded]
+
+theorem replay_blind (n k : Nat) (test : S → V → S × K) (guest : World V K) :
+    blind test guest (train room step start live n).1 k =
+      blind test guest (train room step start (fixed (recorded room step start live)) n).1 k :=
+  congrArg (fun r : S × List K => blind test guest r.1 k)
+    (replay_equivalent room step start live n)
+
+-- F free, S static reference, I interactive, M interactive then free.
+-- Matched scores must have the same unit, tasks, denominator and horizon.
+-- These are paired contrasts. There is no crossed factorial design.
+theorem contrasts (F S I M : Int) :
+    I - F = (I - S) + (S - F) ∧
+    M - F = (M - I) + (I - S) + (S - F) ∧
+    M - S = (M - I) + (I - S) := by omega
+
+namespace Control
+-- A one-bit recorder stores the last display and emits the preceding bit.
+-- The first answer on a fresh task is independent of that task's display.
+def remember (s : Bool) (x : Option Bool) := (x.getD s, s)
+def toy : Room Bool (Option Bool) (List Bool) Bool := ⟨id, fun _ msg => msg⟩
+def reference : Partner (List Bool) Bool := fixed (fun _ => some false)
+def dialogue : Partner (List Bool) Bool := fun _ xs => some (!xs.contains true)
+def response (arm : Partner (List Bool) Bool) (task : Bool) :=
+  blind remember (fun _ => some task) (train toy remember false arm 2).1 1
+
+/-- A genuinely contingent partner can beat a static reference on one
+held-out task purely by the last bit retained. The other task reverses the
+comparison. No inference of understanding or benefit of contingency follows. -/
+example : dialogue 1 [false] ≠ dialogue 1 [true] ∧
+    response dialogue true = [true] ∧ response reference true = [false] ∧
+    response dialogue false = [true] ∧ response reference false = [false] ∧
+    response (mixed 1 dialogue) false = [true] ∧ response free false = [false] := by
+  decide
+
+end Control
 end Research.SocialTransfer
