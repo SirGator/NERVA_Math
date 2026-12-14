@@ -128,4 +128,31 @@ theorem threshold_offset_at_least_constant {retention : ℝ} (hRetention : 0 ≤
           (mul_le_mul_of_nonneg_left ih (hRetention.trans (hActual n))))
         (le_refl gain)
 
+/-- Passive evolution between input batches under constant intrinsic drive.
+The equilibrium already includes the current times the membrane time constant. -/
+def biasedPotential (equilibrium initial : ℝ) (retention input : ℕ → ℝ) : ℕ → ℝ
+  | 0 => initial
+  | n + 1 => equilibrium +
+      retention n * (biasedPotential equilibrium initial retention input n - equilibrium) + input n
+
+theorem biasedPotential_shift (equilibrium initial : ℝ) (retention input : ℕ → ℝ) (n : ℕ) :
+    biasedPotential equilibrium initial retention input n =
+      equilibrium + potential (initial - equilibrium) retention input n := by
+  induction n with
+  | zero => simp [biasedPotential, potential]
+  | succ n ih =>
+      simp only [biasedPotential, potential, ih, add_sub_cancel_left]
+      ring
+
+/-- A subthreshold equilibrium cannot create an initial spike from a
+lower potential under passive evolution and nonpositive input batches. -/
+theorem subthreshold_bias_silent {equilibrium initial threshold : ℝ}
+    {retention input : ℕ → ℝ}
+    (hInitial : initial ≤ equilibrium) (hThreshold : equilibrium < threshold)
+    (hRetention : ∀ n, 0 ≤ retention n) (hInput : ∀ n, input n ≤ 0) (n : ℕ) :
+    biasedPotential equilibrium initial retention input n < threshold := by
+  rw [biasedPotential_shift]
+  have hDeviation := potential_nonpositive (sub_nonpos.mpr hInitial) hRetention hInput n
+  linarith
+
 end Research.SpatialTissueMotor
