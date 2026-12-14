@@ -12,6 +12,7 @@ Lean-Modul. Dieses Wurzelmodul führt alle Forschungsteile zusammen, damit
 | `Research.GoalsStrong` | Trennung und Übertragung nach beliebigen Fortsetzungen |
 | `Research.Cognitive.*` | Funktionale Tests G8–G20 und Referenzmodelle |
 | `Research.Scaling.*` | Kapazität, Eingangsgrad, Entwicklungszeit und Ausdrucksgrenzen |
+| `Research.Tissue.*` | Gewebestabilität, strukturelle Plastizität, Aktivitätsgruppen, Kommunikation und Erhalt |
 | `Research.Integration.*` | Gemeinsames Lernen, Abhängigkeiten und Gegenbeispiele |
 | `Research.Dependencies` | bewiesene Abhängigkeiten zwischen den Sollzuständen |
 | `Research.Necessary` | notwendige Bedingungen und Unmöglichkeitsaussagen |
@@ -54,6 +55,7 @@ Lean-Modul. Dieses Wurzelmodul führt alle Forschungsteile zusammen, damit
 Siehe `research/README.md`.
 -/
 import Research.Framework
+import Research.Tissue
 import Research.Goals
 import Research.Dependencies
 import Research.GoalsStrong
