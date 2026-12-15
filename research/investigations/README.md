@@ -80,6 +80,8 @@ enthalten die formalen Aussagen und Beweise.
 | [`LR-0072`](LR-0072.md) | Überlappende Vorräte, Rückwege und Zeitpunkt des Abrufs | G0–G6, G12, G20 | `Research.Tissue` | 32 Sätze geprüft, Abgleich mit wachsenden Geweben und Debian |
 | [`LR-0073`](LR-0073.md) | Sensorische Auflösung, Rückkopplung und Weiterlernen | G0–G7, G10, G12, G13, G18, G20 | `Research.Perception` | 38 Sätze geprüft, Abgleich mit Debian |
 | [`LR-0074`](LR-0074.md) | Neuronale Dimensionierung und regionale Abhängigkeiten | G0–G8, G10, G12, G13, G18, G20 | `Research.Scaling` | 81 Sätze geprüft, Zeitvergleich wiederholt, Größenprognose verfehlt |
+| [`LR-0075`](LR-0075.md) | Zeit, Koinzidenz und Neuerwerb | G0–G6, G20 | `Research.Temporal` | 24 Sätze geprüft, E09b negativ, Erwerb und Vorhersage im Vier-Zellen-Modell geprüft |
+| [`LR-0076`](LR-0076.md) | Räumliche Allometrie und bedingte Regionsbeziehungen | G0, G1, G4, G6, G20 | `Research.Allometry` | 30 Sätze geprüft, primärer Pilotvergleich im Deckeneffekt |
 
 ## Vorlage
 

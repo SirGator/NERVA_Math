@@ -18,6 +18,19 @@ maschinell nachprüfbar.
 > * [`STATUS.md`](STATUS.md) — der aktuelle Forschungsstand
 > * [`ROADMAP.md`](ROADMAP.md) — priorisierte Aufgaben und Meilensteine
 
+## Zeit, Neuerwerb und räumliche Allometrie
+
+[LR-0075](investigations/LR-0075.md) prüft zeitliche Übertragung und
+Erwerb getrennt. Der frühe Zugang im 512-Zellen-Gewebe blieb aus.
+Im konstruierten Vier-Zellen-Versuch stimmten die aus Endgewichten
+abgeleiteten Vorhersagen für 128 neue Entscheidungen mit den Messungen
+überein. [Zeitmodell und Grenzen](validation/Temporal.md).
+
+[LR-0076](investigations/LR-0076.md) verbindet Dichte, Laufzeiten,
+Kontaktbudgets und die Lösbarkeit optionaler Regionsbeziehungen.
+Die distale Übertragung zeigte sowohl Stille trotz Ankünften als auch
+Deckeneffekte. [Allometrie und Grenzen](validation/Allometry.md).
+
 ## Neuronale Dimensionierung und regionale Abhängigkeit
 
 [LR-0074](investigations/LR-0074.md) verbindet formale Kapazitätsgrenzen
@@ -215,6 +228,8 @@ der Bericht. Alle in den Berichten genannten Namen lassen sich mit
 | `Research.GoalsStrong` | G1 ab dem Start oder nach Training, stabiles G6 | geprüft |
 | `Research.Cognitive.*` | Prüfprotokolle G8–G20 und Modellfälle | teilweise realisiert |
 | `Research.Scaling.*` | Kapazitäts-, Reichweiten- und Ausdrucksgrenzen | geprüft |
+| `Research.Temporal.*` | Zeitliche Integration, Paarung und neuerworbene Fälle | geprüft |
+| `Research.Allometry.*` | Räumliche Skalierung und optionale Regionsbeziehungen | geprüft |
 | `Research.Integration.*` | Gemeinsamer Erwerb, Regelvergleich und Abhängigkeitskarte | Kriterien geprüft |
 | `Research.Goals` | die Sollzustände G0–G7 und die Meilenstein-Prädikate | abgeschlossen |
 | `Research.Dependencies` | bewiesene Abhängigkeiten zwischen den Sollzuständen | abgeschlossen |

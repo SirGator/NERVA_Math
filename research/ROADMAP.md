@@ -20,6 +20,24 @@ die Lücken); dieser Roadmap nennt nur die Aufgaben.
 > mit `#check` auflösen. Die Liste der tatsächlich vorhandenen Module steht
 > in [`README.md`](README.md) → „Die Lean-Module".
 
+## Folgefragen aus den Zeit- und Raumversuchen
+
+1. **Koinzidenz im durchgehenden Gewebe (G1–G5).** Nach
+   [LR-0075](investigations/LR-0075.md) bei gleichem Kontaktbudget und
+   gleicher Dosis die Verteilung der Ankunftszeiten und Ladungen messen.
+   Bei gepaarten Eingriffen nur die Laufzeiten permutieren. Zuerst
+   Zugang, dann Neuerwerb und Erhalt je Fall ausweisen. Getrennt prüfen,
+   ob ein Zeitfenster auch bei gemeinsam genutzten Kontakten bestehen bleibt.
+2. **Laufzeit und Integration (G0, G1, G4).** Nach
+   [LR-0076](investigations/LR-0076.md) dieselben Spikefolgen bei 12 und
+   24 ms auswerten. Bei festen und mitwachsenden Distanzen den Anteil
+   erstmaliger distaler Entladungen messen. Geänderte Sperrwirkung und
+   reine Auslesefrist getrennt berichten.
+3. **Regionsbeziehungen (G0).** Vor einer optionalen Steuerung die
+   gemeinsame Zulässigkeit mehrerer normierter Gleichungen mit
+   ganzzahligen Budgets und gerundeten Größen untersuchen. Für jede
+   Iteration die Stabilität eigens prüfen.
+
 ## Meilensteine
 
 | Meilenstein | Inhalt | Zielzustand |

@@ -34,13 +34,13 @@
 
 meta:
   version: 1
-  theorem_total: 1617          # 123 (Bibliothek) + 1494 (Forschungsbereich)
-  research_theorems: 1494
+  theorem_total: 1671          # 123 (Bibliothek) + 1548 (Forschungsbereich)
+  research_theorems: 1548
   library_theorems: 123
   findings: 11
   note: >-
-    Von den 1494 Sätzen des Forschungsbereichs sind 1075 in der Wissenskarte
-    katalogisiert. Die übrigen 419 werden als Hilfssätze (LEM) gezählt.
+    Von den 1548 Sätzen des Forschungsbereichs sind 1120 in der Wissenskarte
+    katalogisiert. Die übrigen 428 werden als Hilfssätze (LEM) gezählt.
     Die Karte enthält 11 dokumentierte Forschungserkenntnisse (F-1 bis F-11)
     und 11 Mechanismen.
 
@@ -760,6 +760,38 @@ lemma_accounting:
     theorems: 4
     cited: 4
     helper: 0
+  - module: "Research.Allometry.Geometry"
+    theorems: 12
+    cited: 8
+    helper: 4
+  - module: "Research.Allometry.RegionalGrowth"
+    theorems: 5
+    cited: 5
+    helper: 0
+  - module: "Research.Allometry.Relations"
+    theorems: 7
+    cited: 6
+    helper: 1
+  - module: "Research.Allometry.Wiring"
+    theorems: 6
+    cited: 5
+    helper: 1
+  - module: "Research.Temporal.Access"
+    theorems: 5
+    cited: 4
+    helper: 1
+  - module: "Research.Temporal.Acquisition"
+    theorems: 6
+    cited: 5
+    helper: 1
+  - module: "Research.Temporal.Integration"
+    theorems: 7
+    cited: 7
+    helper: 0
+  - module: "Research.Temporal.Plasticity"
+    theorems: 6
+    cited: 5
+    helper: 1
 
 levels:
   1:
@@ -775,7 +807,7 @@ levels:
   3:
     name: "Allgemeine Systemgesetze"
     question: "Welche Eigenschaften folgen unabhängig von einer konkreten Implementierung?"
-    modules: ["Research.Necessary", "Research.Dependencies", "Research.Counterexamples", "Research.Scaling.*", "Research.Integration.CognitiveDependencies", "Research.Integration.MechanismNecessity"]
+    modules: ["Research.Necessary", "Research.Dependencies", "Research.Counterexamples", "Research.Scaling.*", "Research.Temporal.*", "Research.Allometry.*", "Research.Integration.CognitiveDependencies", "Research.Integration.MechanismNecessity"]
     sources:
       - "research/lean/Research/Necessary.lean"
       - "research/lean/Research/Dependencies.lean"
@@ -16085,4 +16117,589 @@ entries:
     goals: [G6]
     depends_on: []
     nerva: "Zwischenwerte und größere Stufen vor der Anpassung zurückhalten."
+    status: proved
+
+  - id: KM-1212
+    level: 3
+    category: NEC
+    title: "Zeitliche Reichweite vor Bildeintritt"
+    claim: "Für Einfluss vor L existiert ein Weg mit höchstens ⌊(L−1)/d⌋ Kanten."
+    lean: "Research.Temporal.Access.before_image"
+    scope: "Diskrete Zeit, Mindestlaufzeit d positiv und lokale Ankunftsrelation."
+    assumptions: []
+    goals: [G1, G4]
+    depends_on: []
+    nerva: "Die Kantenreichweite aus dem Vorlauf bestimmen."
+    status: proved
+
+  - id: KM-1213
+    level: 3
+    category: IMP
+    title: "Erstes Fenster nach Unterbrechung"
+    claim: "Ohne Direktkontakt ist eine fremde Zielzelle vor 2d für die Ankunft unerreichbar."
+    lean: "Research.Temporal.Access.after_direct_cut"
+    scope: "Alle direkten Signalwege zur Zielzelle unterbrochen, Mindestlaufzeit d."
+    assumptions: []
+    goals: [G1, G4]
+    depends_on: []
+    nerva: "Direkte von mehrstufiger Übertragung trennen."
+    status: proved
+
+  - id: KM-1214
+    level: 3
+    category: LAW
+    title: "Später sichtbarer Spike"
+    claim: "Bei früher Stille erfordert eine nun sichtbare Antwort einen Spike im zusätzlichen Zeitbereich und umgekehrt."
+    lean: "Research.Temporal.Access.newly_visible"
+    scope: "Eine unveränderte Spikefolge und halboffene Fenster."
+    assumptions: []
+    goals: [G1, G4]
+    depends_on: []
+    nerva: "Das Verlängern der Auslese vom Eingriff in die Reizfolge trennen."
+    status: proved
+
+  - id: KM-1215
+    level: 3
+    category: SUF
+    title: "Refraktärkonflikt"
+    claim: "Ab einem frühen Spike bei t ≥ d ist die Zelle am Zeitpunkt L noch gesperrt, wenn t < L < d + Refraktärdauer."
+    lean: "Research.Temporal.Access.image_blocked"
+    scope: "Gleiche Zelle und durchgehende Sperre."
+    assumptions: []
+    goals: [G0, G4]
+    depends_on: []
+    nerva: "Vorzeitige Antworten und Bildantwort getrennt untersuchen."
+    status: proved
+
+  - id: KM-1216
+    level: 3
+    category: LAW
+    title: "Zeitliche Summation"
+    claim: "Eine kürzere Pause erhöht das Potential nach dem zweiten Impuls."
+    lean: "Research.Temporal.Integration.shorter_gap"
+    scope: "Exponentielles Leck, positive erste Anregung und Zeitkonstante, kein Reset."
+    assumptions: []
+    goals: [G1]
+    depends_on: []
+    nerva: "Abstand und Anregung unabhängig variieren."
+    status: proved
+
+  - id: KM-1217
+    level: 3
+    category: LAW
+    title: "Zeitkonstante und Restladung"
+    claim: "Eine längere Zeitkonstante erhöht bei positiver Pause das Potential nach dem zweiten Impuls."
+    lean: "Research.Temporal.Integration.slower_leak"
+    scope: "Positiver erster Impuls und exponentielles Leck ohne weitere Eingänge."
+    assumptions: []
+    goals: [G1]
+    depends_on: []
+    nerva: "Integration mit verschiedenen Membranzeitkonstanten vergleichen."
+    status: proved
+
+  - id: KM-1218
+    level: 3
+    category: LAW
+    title: "Integrationsgrenze"
+    claim: "Die Schwelle θ wird genau bis zum Abstand −τ log((θ−b)/a) erreicht."
+    lean: "Research.Temporal.Integration.integration_radius"
+    scope: "Impulse a positiv und b unter θ, positive Zeitkonstante, reine exponentielle Integration."
+    assumptions: []
+    goals: [G1]
+    depends_on: []
+    nerva: "Vorlauf und Koinzidenzfenster dimensional trennen."
+    status: proved
+
+  - id: KM-1219
+    level: 3
+    category: SUF
+    title: "Interne Unterscheidung der Reihenfolge"
+    claim: "Zwei ungleiche positive Impulse lassen bei festem Abstand eine Schwelle zu, die ihre Reihenfolgen unterscheidet."
+    lean: "Research.Temporal.Integration.ordered_spikes"
+    scope: "Positive Pause, exponentielles Leck und frei wählbare Schwelle."
+    assumptions: []
+    goals: [G1, G3]
+    depends_on: []
+    nerva: "Eine interne Zeitwirkung kann schon vor dem Lernen bestehen."
+    status: proved
+
+  - id: KM-1220
+    level: 3
+    category: NEC
+    title: "Direkte Koinzidenz aus Restladung"
+    claim: "Beim Feuern ist die Schwelle höchstens Restladung plus Zahl der Beiträge mal deren gemeinsame Obergrenze."
+    lean: "Research.Temporal.Integration.coincidence_floor"
+    scope: "Endliche Menge additiver, bereits gedämpfter Beiträge."
+    assumptions: []
+    goals: [G0, G4]
+    depends_on: []
+    nerva: "Eine zu geringe gleichzeitige Ladung von fehlenden Wegen unterscheiden."
+    status: proved
+
+  - id: KM-1221
+    level: 3
+    category: SUF
+    title: "Geteilter dritter Impuls"
+    claim: "Zwei gleichzeitige Impulse mit Summe ab 0,91 erreichen nach 200 µs mit einem Impuls von 0,2 die Schwelle eins."
+    lean: "Research.Temporal.Integration.background_assist"
+    scope: "Zeitkonstante 4000 µs, kein vorzeitiger Reset, reelle Summation."
+    assumptions: []
+    goals: [G1, G3]
+    depends_on: []
+    nerva: "Zeitpunkt der Lerngelegenheit konkret prüfen."
+    status: proved
+
+  - id: KM-1222
+    level: 3
+    category: SUF
+    title: "Gleiche Eingänge bei verschiedenen Laufzeiten"
+    claim: "Zwei simultane Ladungen erreichen die Schwelle eins, mit einer Zeitkonstante Abstand bleiben sie darunter."
+    lean: "Research.Temporal.Integration.internal_selectivity"
+    scope: "Gewichtssumme ab eins und Einzelgewichte höchstens 0,6, kein Restpotential."
+    assumptions: []
+    goals: [G1, G3]
+    depends_on: []
+    nerva: "Vorstrukturierte Koinzidenz ohne zeitliche Auslese testen."
+    status: proved
+
+  - id: KM-1223
+    level: 3
+    category: LAW
+    title: "Kontakt im Paarfenster"
+    claim: "Eine positive Kettentiefe mit strikt früher Paarung existiert genau dann, wenn die letzte strikt frühe nominelle Ankunft positiver Tiefe ins Fenster fällt."
+    lean: "Research.Temporal.Plasticity.possible_depth"
+    scope: "Gleiche positive Verzögerung je Kante, keine zusätzliche Wartezeit."
+    assumptions: []
+    goals: [G3, G4]
+    depends_on: []
+    nerva: "Den unterstützten Tiefenbereich der Lernregel bestimmen."
+    status: proved
+
+  - id: KM-1224
+    level: 3
+    category: LAW
+    title: "Neuer Schwellenübertritt"
+    claim: "Ein unterschwelliger Kontakt erreicht die Schwelle genau mit gültigem frühem Paar, hinreichender Gewichtsgrenze und hinreichendem Zuwachs."
+    lean: "Research.Temporal.Plasticity.new_crossing"
+    scope: "Ein einzelner gekappter positiver Schritt."
+    assumptions: []
+    goals: [G2, G3]
+    depends_on: []
+    nerva: "Gelegenheit, Plastizität und Wirkung getrennt messen."
+    status: proved
+
+  - id: KM-1225
+    level: 3
+    category: NEC
+    title: "Begrenzte Änderung"
+    claim: "Nach n Updates liegt das Gewicht höchstens n Schrittgrenzen über seinem Anfangswert."
+    lean: "Research.Temporal.Plasticity.accumulation"
+    scope: "Einheitliche obere Zuwachsschranke pro Update."
+    assumptions: []
+    goals: [G2, G3]
+    depends_on: []
+    nerva: "Zahl wirksamer Kontaktupdates erfassen."
+    status: proved
+
+  - id: KM-1226
+    level: 3
+    category: SUF
+    title: "Ausreichende Paarzahl"
+    claim: "Ein positiver Mindestzuwachs bis zur Schwelle genügt bei ausreichendem Paarbudget und monotonem Verlauf zum Erreichen der Schwelle."
+    lean: "Research.Temporal.Plasticity.reaches_by"
+    scope: "Mindestschritt bis zur Schwelle, anschließend kein Verlust."
+    assumptions: []
+    goals: [G2, G3]
+    depends_on: []
+    nerva: "Bei Depression ist die Voraussetzung neu zu prüfen."
+    status: proved
+
+  - id: KM-1227
+    level: 3
+    category: SUF
+    title: "Erworbene Antwort auf Koinzidenz"
+    claim: "Nach 16 wirksamen Paarungen entsteht eine zuvor fehlende simultane Antwort, während die versetzte ausbleibt."
+    lean: "Research.Temporal.Plasticity.acquired_selectivity"
+    scope: "Schwelle eins, 4000 µs Pause und Zeitkonstante, Start je 0,455 bis 0,485, Schritt höchstens je 0,0051, Summe monoton mit Zuwachs mindestens 0,009 unter eins."
+    assumptions: []
+    goals: [G1, G2, G3]
+    depends_on: [KM-1222, KM-1225, KM-1226]
+    nerva: "Ein bedingtes Lernmodell für den kleinen Kontrollkreis prüfen."
+    status: proved
+
+  - id: KM-1228
+    level: 3
+    category: LAW
+    title: "Leerer Erwerbsnenner"
+    claim: "Die Retention neuer Fälle ist genau ohne neue Treffer undefiniert."
+    lean: "Research.Temporal.Acquisition.undefined_iff"
+    scope: "Identische Fallmenge vor und nach dem Erwerb."
+    assumptions: []
+    goals: [G2, G5]
+    depends_on: []
+    nerva: "Bei leerem Nenner keine Erfolgsrate melden."
+    status: proved
+
+  - id: KM-1229
+    level: 3
+    category: LAW
+    title: "Grenzen des Erhalts neuer Fälle"
+    claim: "Die Zahl erhaltener neuer Fälle liegt zwischen dem positiven Teil der Überschneidungsuntergrenze und der kleineren Treffermenge."
+    lean: "Research.Temporal.Acquisition.survival_bounds"
+    scope: "Endliche Fallmenge, neue Treffer und spätere Treffer auf derselben Grundmenge."
+    assumptions: []
+    goals: [G2, G5]
+    depends_on: []
+    nerva: "Den Schnitt der Fallidentitäten auswerten."
+    status: proved
+
+  - id: KM-1230
+    level: 3
+    category: IMP
+    title: "Gleiche Trefferzahlen"
+    claim: "Bei gleicher Trefferzahl und gleichem Ausgang können null oder ein neuer Treffer vorliegen."
+    lean: "Research.Temporal.Acquisition.equal_totals_different_acquisition"
+    scope: "Zwei Fälle mit verschiedenen Identitäten."
+    assumptions: []
+    goals: [G2, G5]
+    depends_on: []
+    nerva: "Neue Fähigkeiten fallweise bilanzieren."
+    status: proved
+
+  - id: KM-1231
+    level: 3
+    category: LAW
+    title: "Gepaarter Überschuss"
+    claim: "Die Differenz der Erfolge zweier Arme ist gleich der Differenz ihrer exklusiven Erfolge."
+    lean: "Research.Temporal.Acquisition.paired_excess"
+    scope: "Fallweise Paarung der Treffermengen."
+    assumptions: []
+    goals: [G2, G5]
+    depends_on: []
+    nerva: "Gewinne und Verluste zwischen den Kontrollen zeigen."
+    status: proved
+
+  - id: KM-1232
+    level: 3
+    category: IMP
+    title: "Ausfall des gemeinsamen Kriteriums"
+    claim: "Zwei getrennte Erfolgsquoten von je mindestens der Hälfte lassen einen leeren gemeinsamen Erfolg zu."
+    lean: "Research.Temporal.Acquisition.marginal_only"
+    scope: "Endliche Gegenkonstruktion mit zwei Einheiten."
+    assumptions: []
+    goals: [G2, G5]
+    depends_on: []
+    nerva: "Erwerb und Erhalt auf denselben Einheiten prüfen."
+    status: proved
+
+  - id: KM-1233
+    level: 3
+    category: LAW
+    title: "Isotrope Verdichtung"
+    claim: "Bei Längenfaktor c bleibt die Dichte genau beim Massenfaktor c³ erhalten."
+    lean: "Research.Allometry.Geometry.same_density_iff"
+    scope: "Positive Anfangsmasse, positives Volumen und positive isotrope Streckung."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Kantenlänge aus der gewünschten mittleren Dichte herleiten."
+    status: proved
+
+  - id: KM-1234
+    level: 3
+    category: SUF
+    title: "Kubische Streckung"
+    claim: "Die Streckung um die Kubikwurzel des Massenfaktors erhält die mittlere Dichte."
+    lean: "Research.Allometry.Geometry.constant_density"
+    scope: "Positive Masse, positives Volumen und positiver Massenfaktor."
+    assumptions: []
+    goals: [G0]
+    depends_on: [KM-1233]
+    nerva: "Größen mit konstanter Dichte vergleichen."
+    status: proved
+
+  - id: KM-1235
+    level: 3
+    category: LAW
+    title: "Festes Volumen"
+    claim: "Das Dichteverhältnis ist bei festem Volumen der Massenfaktor."
+    lean: "Research.Allometry.Geometry.fixed_volume"
+    scope: "Positive Anfangsmasse und positives Volumen."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Dichteänderung und Längenzuwachs trennen."
+    status: proved
+
+  - id: KM-1236
+    level: 3
+    category: LAW
+    title: "Mitwachsender Radius"
+    claim: "Die gleiche Streckung von Abstand und Radius erhält das Nachbarschaftsprädikat."
+    lean: "Research.Allometry.Geometry.neighborhood_preserved"
+    scope: "Positiver Längenfaktor, unveränderte Paare."
+    assumptions: []
+    goals: [G0, G4]
+    depends_on: []
+    nerva: "Geometrische Kontrolle der lokalen Reichweite definieren."
+    status: proved
+
+  - id: KM-1237
+    level: 3
+    category: LAW
+    title: "Fester Radius"
+    claim: "Eine gestreckte Entfernung liegt genau dann im festen Radius, wenn der ursprüngliche Abstand den durch den Faktor geteilten Radius nicht übersteigt."
+    lean: "Research.Allometry.Geometry.reaches_fixed_radius"
+    scope: "Positive isotrope Streckung."
+    assumptions: []
+    goals: [G0, G4]
+    depends_on: []
+    nerva: "Einzugsbereiche bei wachsendem Volumen auswerten."
+    status: proved
+
+  - id: KM-1238
+    level: 3
+    category: LAW
+    title: "Zeitgrenze unter Streckung"
+    claim: "Die ideale Laufzeit liegt genau unter dem Fenster, wenn die Streckung unter der aus Zeitreserve, Geschwindigkeit und Weglänge berechneten Grenze bleibt."
+    lean: "Research.Allometry.Geometry.deadline"
+    scope: "Positive Geschwindigkeit, positive Weglänge, feste Hopzahl und Grundlaufzeit."
+    assumptions: []
+    goals: [G0, G4]
+    depends_on: []
+    nerva: "Laufzeitkosten vor und nach räumlicher Skalierung vergleichen."
+    status: proved
+
+  - id: KM-1239
+    level: 3
+    category: LAW
+    title: "Laufzeitkontrolle"
+    claim: "Gleiches Skalieren von Länge und Geschwindigkeit erhält auch die aufgerundete Laufzeit."
+    lean: "Research.Allometry.Geometry.scaled_speed"
+    scope: "Einheitlicher positiver Faktor und reelle Rechnung."
+    assumptions: []
+    goals: [G0, G4]
+    depends_on: []
+    nerva: "Den Längeneffekt der Fortleitung kontrollieren."
+    status: proved
+
+  - id: KM-1240
+    level: 3
+    category: LAW
+    title: "Rundungsverlust pro Weg"
+    claim: "Die Summe einzeln aufgerundeter Laufzeiten liegt mindestens beim idealen Wert und weniger als eine Zeiteinheit je Kante darüber."
+    lean: "Research.Allometry.Geometry.rounded_transit"
+    scope: "Nichtleerer endlicher Weg und unveränderte Grundzeiten."
+    assumptions: []
+    goals: [G0, G4]
+    depends_on: []
+    nerva: "Ein ganzzahliges Zeitfenster mit Rundungsreserve prüfen."
+    status: proved
+
+  - id: KM-1241
+    level: 3
+    category: LAW
+    title: "Kontaktanteil bei festem Grad"
+    claim: "Der Quotient S geteilt durch N(N−1) beträgt bei gleichem Eingangsgrad d genau d/(N−1)."
+    lean: "Research.Allometry.Wiring.edge_fraction"
+    scope: "Mindestens zwei Zellen und reguläre Kontaktzählung. Als Anteil nur für einfache gerichtete Graphen ohne Schleifen."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Grad und Verbindungsdichte unterscheiden."
+    status: proved
+
+  - id: KM-1242
+    level: 3
+    category: LAW
+    title: "Aktive direkte Quellen"
+    claim: "Die mittlere Zahl belegter aktiver Eingänge ist m·d/n."
+    lean: "Research.Allometry.Wiring.uniform_access"
+    scope: "Alle n möglichen Quellen gleich oft vertreten, d Kontakte pro Versuch im Mittel und m aktive Quellen."
+    assumptions: []
+    goals: [G1, G4]
+    depends_on: []
+    nerva: "Die balancierte Belegung als Vergleich zur lokalen Platzierung verwenden."
+    status: proved
+
+  - id: KM-1243
+    level: 3
+    category: LAW
+    title: "Verdünnung bei gleichem Grad"
+    claim: "Bei fester aktiver Quellzahl und festem Grad sinkt m·d/n mit wachsendem n streng."
+    lean: "Research.Allometry.Wiring.dilution"
+    scope: "Positive Größen im balancierten Modell."
+    assumptions: []
+    goals: [G1, G4]
+    depends_on: []
+    nerva: "Übertragung bei wenigen aktiven Quellen und größerem Gewebe testen."
+    status: proved
+
+  - id: KM-1244
+    level: 3
+    category: LAW
+    title: "Kompensation durch Grad"
+    claim: "Gleiches Skalieren von Kandidatenzahl und Grad erhält m·d/n."
+    lean: "Research.Allometry.Wiring.proportional_degree"
+    scope: "Positiver Faktor, feste aktive Quellzahl."
+    assumptions: []
+    goals: [G1, G4]
+    depends_on: []
+    nerva: "Kontaktkosten der Kompensation dokumentieren."
+    status: proved
+
+  - id: KM-1245
+    level: 3
+    category: NEC
+    title: "Begrenzte Direktversorgung"
+    claim: "Die Zahl der Ziele mit mindestens h Kontakten mal h liegt höchstens beim gesamten Kontaktbudget."
+    lean: "Research.Allometry.Wiring.fewer_dense_targets"
+    scope: "Endliche nichtnegative Kontaktzählung."
+    assumptions: []
+    goals: [G0, G4]
+    depends_on: []
+    nerva: "Gleichzeitig erreichbare Koinzidenzen begrenzen."
+    status: proved
+
+  - id: KM-1246
+    level: 3
+    category: LAW
+    title: "Anteil und heterogenes Wachstum"
+    claim: "Ein Massenanteil wächst genau dann, wenn sein regionaler Faktor den nach Masse gewichteten mittleren Faktor übersteigt."
+    lean: "Research.Allometry.RegionalGrowth.share_gain"
+    scope: "Positive lokale Ausgangsmasse und positive Gesamtsummen."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Den Zuwachs jedes weichen Feldes relativ zur Gesamtmasse angeben."
+    status: proved
+
+  - id: KM-1247
+    level: 3
+    category: LAW
+    title: "Einheitlicher Zuwachs"
+    claim: "Ein gemeinsamer positiver Wachstumsfaktor erhält alle Massenanteile."
+    lean: "Research.Allometry.RegionalGrowth.unchanged_uniform"
+    scope: "Feste Bezugsmenge und einheitlicher Faktor."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Eine proportionale Kontrolle für regionales Wachstum angeben."
+    status: proved
+
+  - id: KM-1248
+    level: 3
+    category: LAW
+    title: "Relative Allometrie"
+    claim: "Das Verhältnis zweier regionaler Massen ändert sich um k hoch Exponentendifferenz."
+    lean: "Research.Allometry.RegionalGrowth.relative_growth"
+    scope: "Positive normierte Größen und zwei angenommene Potenzgesetze."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Relative Allometrie als bedingte Vergleichsfunktion testen."
+    status: proved
+
+  - id: KM-1249
+    level: 3
+    category: SUF
+    title: "Größerer Exponent"
+    claim: "Bei Expansion erhöht ein größerer Exponent der ersten Region ihr Massenverhältnis zur zweiten."
+    lean: "Research.Allometry.RegionalGrowth.faster_region"
+    scope: "Positives Potenzmodell mit gemeinsamem Faktor größer eins."
+    assumptions: []
+    goals: [G0]
+    depends_on: [KM-1248]
+    nerva: "Die Richtung eines vorhergesagten Verhältniswechsels prüfen."
+    status: proved
+
+  - id: KM-1250
+    level: 3
+    category: LAW
+    title: "Verkettete Potenzbeziehungen"
+    claim: "Durch Hintereinanderschalten normierter Potenzgesetze multiplizieren sich deren Exponenten."
+    lean: "Research.Allometry.RegionalGrowth.compose_power"
+    scope: "Positiver Eingang mit Referenzwert eins."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Mehrstufige Referenzbeziehungen konsistent definieren."
+    status: proved
+
+  - id: KM-1251
+    level: 3
+    category: LAW
+    title: "Geteiltes Regionalbudget"
+    claim: "Zwei Intervalle erlauben eine exakte Aufteilung genau bei geordneten Grenzen und einer Summe zwischen beiden Grenzsummen."
+    lean: "Research.Allometry.Relations.split_feasible"
+    scope: "Zwei kontinuierliche reelle Massen unter einem festen Gesamtbudget."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Widersprüchliche Varianten vor der Simulation erkennen."
+    status: proved
+
+  - id: KM-1252
+    level: 3
+    category: LAW
+    title: "Rückweg zweier Potenzrelationen"
+    claim: "In logarithmischen Koordinaten ist der Rundlauf affin mit dem Produkt der Exponenten als Steigung."
+    lean: "Research.Allometry.Relations.log_roundtrip"
+    scope: "Positive normierte Variablen und Faktoren."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Zirkuläre Referenzvorgaben prüfen."
+    status: proved
+
+  - id: KM-1253
+    level: 3
+    category: LAW
+    title: "Positive Lösung des Rundlaufs"
+    claim: "Bei Exponentenprodukt ungleich eins gibt es genau einen positiven Fixpunkt mit expliziter Exponentialform."
+    lean: "Research.Allometry.Relations.positive_fixed"
+    scope: "Zwei verkettete positive Potenzrelationen."
+    assumptions: []
+    goals: [G0]
+    depends_on: [KM-1252]
+    nerva: "Kontinuierliche Lösbarkeit vor einer Rundung prüfen."
+    status: proved
+
+  - id: KM-1254
+    level: 3
+    category: LAW
+    title: "Widerspruch bei Einheitssteigung"
+    claim: "Ein affiner Schritt mit Steigung eins hat genau bei verschwindendem Versatz einen Fixpunkt."
+    lean: "Research.Allometry.Relations.unit_consistency"
+    scope: "Reeller logarithmischer Zustand."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Gegenseitig inkompatible Referenzfaktoren erkennen."
+    status: proved
+
+  - id: KM-1255
+    level: 3
+    category: SUF
+    title: "Stabilität der Iteration"
+    claim: "Bei Steigungsbetrag unter eins geht der absolute Fixpunktfehler gegen null."
+    lean: "Research.Allometry.Relations.iteration_converges"
+    scope: "Feste affine Iteration mit vorgegebenem Fixpunkt."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Stabilität einer ausdrücklich definierten Nachführung prüfen."
+    status: proved
+
+  - id: KM-1256
+    level: 3
+    category: IMP
+    title: "Lösbarkeit ohne Beruhigung"
+    claim: "Eine affine Abbildung kann einen Fixpunkt haben und zwei andere Zustände periodisch vertauschen."
+    lean: "Research.Allometry.Relations.feasible_oscillation"
+    scope: "Steigung minus eins ohne Versatz."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Die Existenz einer Lösung und die Laufzeitdynamik getrennt prüfen."
     status: proved

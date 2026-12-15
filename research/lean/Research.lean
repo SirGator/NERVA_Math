@@ -11,6 +11,8 @@ Lean-Modul. Dieses Wurzelmodul führt alle Forschungsteile zusammen, damit
 | `Research.Goals` | die formalen Sollzustände G0–G7 und die Meilenstein-Prädikate |
 | `Research.GoalsStrong` | Trennung und Übertragung nach beliebigen Fortsetzungen |
 | `Research.Cognitive.*` | Funktionale Tests G8–G20 und Referenzmodelle |
+| `Research.Temporal.*` | Vorlauf, interne Integration, Paarung und neuerworbene Fälle |
+| `Research.Allometry.*` | Dichte, Konnektivität, Wachstum und mathematische Regionsbeziehungen |
 | `Research.Scaling.*` | Kapazität, Eingangsgrad, Entwicklungszeit und Ausdrucksgrenzen |
 | `Research.Tissue.*` | Gewebestabilität, strukturelle Plastizität, Aktivitätsgruppen, Kommunikation und Erhalt |
 | `Research.Perception.*` | Rezeptorfelder, zeitliche Selektion, lokale Regulation, Konsolidierung und Transfer |
@@ -74,6 +76,8 @@ import Research.Cognitive.PlasticPair
 import Research.Cognitive.ContextSupport
 import Research.Cognitive.SpacingCollision
 import Research.Scaling
+import Research.Temporal
+import Research.Allometry
 import Research.Necessary
 import Research.Counterexamples
 import Research.Model.TwoAssociation

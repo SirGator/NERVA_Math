@@ -26,7 +26,7 @@ Diese Karte trennt deshalb streng:
 
 | Frage | Beantwortet durch |
 |---|---|
-| **Was wissen wir?** | §5 — alle 1150 katalogisierten Aussagen mit Geltungsbereich |
+| **Was wissen wir?** | §5 — alle 1195 katalogisierten Aussagen mit Geltungsbereich |
 | **Woher wissen wir es?** | §5 (*Lean:*-Feld) — jeder Eintrag nennt den bewiesenen Satz |
 | **Unter welchen Bedingungen gilt es?** | §5 (*Geltung:*- und *Annahmen:*-Feld) |
 | **Was folgt daraus?** | §6 — die Abhängigkeitsketten von Definition zu Mechanismus |
@@ -56,12 +56,12 @@ eine eigene Frage und stützt sich auf die darunterliegende.
 |---|---|---|---|---|
 | 1 | **Mathematische Grundlagen** | Was ist ein System, ein Zustand, ein Übergang, eine lokale Regel? | `Research.Framework` | 9 |
 | 2 | **Funktionale Sollzustände** | Was bedeutet Gedächtnis, Lernen, Vorhersage, Generalisierung? | `Research.Goals`, `Research.GoalsStrong`, `Research.Cognitive.*` | 37 |
-| 3 | **Allgemeine Systemgesetze** | Welche Eigenschaften folgen unabhängig von einer konkreten Implementierung? | `Research.Necessary`, `Research.Dependencies`, `Research.Counterexamples`, `Research.Scaling.*`, `Research.Integration.*` | 102 |
+| 3 | **Allgemeine Systemgesetze** | Welche Eigenschaften folgen unabhängig von einer konkreten Implementierung? | `Research.Necessary`, `Research.Dependencies`, `Research.Counterexamples`, `Research.Scaling.*`, `Research.Temporal.*`, `Research.Allometry.*`, `Research.Integration.*` | 147 |
 | 4 | **Mathematische Systemmodelle** | Wie verhalten sich konkrete Kombinationen von Regeln? | `Research.Model.*`, `Research.Cognitive.*`, `Research.Integration.*`, `Research.Generalization.*`, `Research.Tissue.*`, `Research.Perception.*` | 976 |
 | 5 | **Forschungserkenntnisse** | Was ist möglich, was ist unmöglich, was ist notwendig? | — (dokumentarisch) | 11 |
 | 6 | **Neue Mechanismen** | Was müssen wir entwickeln, damit das System seine Ziele erreicht? | — (dokumentarisch) | 15 |
 
-**Summe: 1150 Einträge.**
+**Summe: 1195 Einträge.**
 
 Die Ebenen 5 und 6 haben bewusst kein eigenes Lean-Modul: sie sind Verdichtungen
 der Ebenen 1–4 zu benannten, referenzierbaren Aussagen. Ebene 5 verdichtet zu
@@ -83,17 +83,17 @@ und umgekehrt das, was eine neue Implementation erfüllen *muss*.
 Die Zahlen des Forschungsbereichs dürfen nicht miteinander verwechselt werden:
 
 ```text
- 1617  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
+ 1671  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
       ├── 123  in der Bibliotheksverifikation (NERVA/)
-      └── 1494  im Forschungsbereich (research/lean/)
-              ├── 1075  in der Wissenskarte zitierte Lean-Sätze
-              └── 419  Hilfssätze (LEM)
- 1150  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
+      └── 1548  im Forschungsbereich (research/lean/)
+              ├── 1120  in der Wissenskarte zitierte Lean-Sätze
+              └── 428  Hilfssätze (LEM)
+ 1195  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
   11  Forschungserkenntnisse (F-1 … F-11)
   11  Mechanismen (M-1 … M-11)
 ```
 
-Die 419 Hilfssätze werden nicht einzeln im Katalog geführt. Die Prüfung
+Die 428 Hilfssätze werden nicht einzeln im Katalog geführt. Die Prüfung
 `check_catalog.py` zählt Deklarationen mit `theorem` oder `lemma` in den
 Lean-Quellen und gleicht sie mit dem Katalog ab.
 
@@ -279,7 +279,15 @@ Lean-Quellen und gleicht sie mit dem Katalog ab.
 | `Research.Scaling.RobustCapacity` | 4 | 2 | 2 |
 | `Research.Scaling.ScalingLaws` | 5 | 3 | 2 |
 | `Research.Scaling.TemporalCapacity` | 4 | 4 | 0 |
-| **Summe** | **1494** | **1075** | **419** |
+| `Research.Allometry.Geometry` | 12 | 8 | 4 |
+| `Research.Allometry.RegionalGrowth` | 5 | 5 | 0 |
+| `Research.Allometry.Relations` | 7 | 6 | 1 |
+| `Research.Allometry.Wiring` | 6 | 5 | 1 |
+| `Research.Temporal.Access` | 5 | 4 | 1 |
+| `Research.Temporal.Acquisition` | 6 | 5 | 1 |
+| `Research.Temporal.Integration` | 7 | 7 | 0 |
+| `Research.Temporal.Plasticity` | 6 | 5 | 1 |
+| **Summe** | **1548** | **1120** | **428** |
 
 ---
 
@@ -298,7 +306,7 @@ Frage, *was für eine Art von Aussage* das ist — nicht, in welcher Datei sie s
 | **IMP** | Unmöglichkeitsnachweis | Was kann *nicht* gelten? | Ist der Widerlegungsgegenstand präzise benannt? | `KM-078` TAM speichert A nicht dauerhaft |
 | **HYP** | Offene Hypothese | Was vermutet, aber unbewiesen ist? | Ist die Widerlegungsschwelle angebbar? | `KM-131` Kanalzuordnung kann emergieren |
 | **MEC** | Mechanismus | Welche konkrete lokale Regel erfüllt eine notwendige Bedingung? | Ist die notwendige Bedingung referenziert? | `KM-121` Spurenerhaltung |
-| **LEM** | Hilfssatz | Welcher Zwischenschritt trägt eine Aussage? | Wird er je einzeln geführt? **Nein** — je Modul gezählt. | 419 Stück |
+| **LEM** | Hilfssatz | Welcher Zwischenschritt trägt eine Aussage? | Wird er je einzeln geführt? **Nein** — je Modul gezählt. | 428 Stück |
 
 ### Die Nichtentartung der Kategorien
 
@@ -320,7 +328,7 @@ Damit die Karte keine neuen trivialen Aussagen aufnimmt, gilt je Kategorie:
 
 ## 5 Die Einträge Ebene für Ebene
 
-Die folgenden Abschnitte listen alle 1150 Einträge. Die Reihenfolge innerhalb einer
+Die folgenden Abschnitte listen alle 1195 Einträge. Die Reihenfolge innerhalb einer
 Ebene ist thematisch, nicht alphabetisch; die Ebene selbst ist die
 Gliederung, weil sie den Erkenntnisstand von unten nach oben abbildet.
 
@@ -724,7 +732,7 @@ Jeder Eintrag nennt:
 
 *Welche Eigenschaften folgen unabhängig von einer konkreten Implementierung?*
 
-**Lean-Module:** `Research.Necessary`, `Research.Dependencies`, `Research.Counterexamples`, `Research.Scaling.*`, `Research.Integration.CognitiveDependencies`, `Research.Integration.MechanismNecessity`
+**Lean-Module:** `Research.Necessary`, `Research.Dependencies`, `Research.Counterexamples`, `Research.Scaling.*`, `Research.Temporal.*`, `Research.Allometry.*`, `Research.Integration.CognitiveDependencies`, `Research.Integration.MechanismNecessity`
 
 **Quellen:** `research/lean/Research/Necessary.lean`, `research/lean/Research/Dependencies.lean`, `research/lean/Research/Counterexamples.lean`
 
@@ -1543,6 +1551,366 @@ Jeder Eintrag nennt:
 *Lean:* `Research.Scaling.ScalingLaws.unfixed_tail` · *Geltung:* Diskrete Argumente ohne zusätzliche Funktionsannahme. · *Annahmen:* — · *Ziele:* G6 Generalisierung · *Hängt ab von:* — · *Status:* bewiesen
 
 *NERVA:* Zwischenwerte und größere Stufen vor der Anpassung zurückhalten.
+
+**KM-1212 · NEC · Zeitliche Reichweite vor Bildeintritt**
+
+> Für Einfluss vor L existiert ein Weg mit höchstens ⌊(L−1)/d⌋ Kanten.
+
+*Lean:* `Research.Temporal.Access.before_image` · *Geltung:* Diskrete Zeit, Mindestlaufzeit d positiv und lokale Ankunftsrelation. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Kantenreichweite aus dem Vorlauf bestimmen.
+
+**KM-1213 · IMP · Erstes Fenster nach Unterbrechung**
+
+> Ohne Direktkontakt ist eine fremde Zielzelle vor 2d für die Ankunft unerreichbar.
+
+*Lean:* `Research.Temporal.Access.after_direct_cut` · *Geltung:* Alle direkten Signalwege zur Zielzelle unterbrochen, Mindestlaufzeit d. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Direkte von mehrstufiger Übertragung trennen.
+
+**KM-1214 · LAW · Später sichtbarer Spike**
+
+> Bei früher Stille erfordert eine nun sichtbare Antwort einen Spike im zusätzlichen Zeitbereich und umgekehrt.
+
+*Lean:* `Research.Temporal.Access.newly_visible` · *Geltung:* Eine unveränderte Spikefolge und halboffene Fenster. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Das Verlängern der Auslese vom Eingriff in die Reizfolge trennen.
+
+**KM-1215 · SUF · Refraktärkonflikt**
+
+> Ab einem frühen Spike bei t ≥ d ist die Zelle am Zeitpunkt L noch gesperrt, wenn t < L < d + Refraktärdauer.
+
+*Lean:* `Research.Temporal.Access.image_blocked` · *Geltung:* Gleiche Zelle und durchgehende Sperre. · *Annahmen:* — · *Ziele:* G0 Stabilität, G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Vorzeitige Antworten und Bildantwort getrennt untersuchen.
+
+**KM-1216 · LAW · Zeitliche Summation**
+
+> Eine kürzere Pause erhöht das Potential nach dem zweiten Impuls.
+
+*Lean:* `Research.Temporal.Integration.shorter_gap` · *Geltung:* Exponentielles Leck, positive erste Anregung und Zeitkonstante, kein Reset. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Abstand und Anregung unabhängig variieren.
+
+**KM-1217 · LAW · Zeitkonstante und Restladung**
+
+> Eine längere Zeitkonstante erhöht bei positiver Pause das Potential nach dem zweiten Impuls.
+
+*Lean:* `Research.Temporal.Integration.slower_leak` · *Geltung:* Positiver erster Impuls und exponentielles Leck ohne weitere Eingänge. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Integration mit verschiedenen Membranzeitkonstanten vergleichen.
+
+**KM-1218 · LAW · Integrationsgrenze**
+
+> Die Schwelle θ wird genau bis zum Abstand −τ log((θ−b)/a) erreicht.
+
+*Lean:* `Research.Temporal.Integration.integration_radius` · *Geltung:* Impulse a positiv und b unter θ, positive Zeitkonstante, reine exponentielle Integration. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Vorlauf und Koinzidenzfenster dimensional trennen.
+
+**KM-1219 · SUF · Interne Unterscheidung der Reihenfolge**
+
+> Zwei ungleiche positive Impulse lassen bei festem Abstand eine Schwelle zu, die ihre Reihenfolgen unterscheidet.
+
+*Lean:* `Research.Temporal.Integration.ordered_spikes` · *Geltung:* Positive Pause, exponentielles Leck und frei wählbare Schwelle. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G3 Assoziation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Eine interne Zeitwirkung kann schon vor dem Lernen bestehen.
+
+**KM-1220 · NEC · Direkte Koinzidenz aus Restladung**
+
+> Beim Feuern ist die Schwelle höchstens Restladung plus Zahl der Beiträge mal deren gemeinsame Obergrenze.
+
+*Lean:* `Research.Temporal.Integration.coincidence_floor` · *Geltung:* Endliche Menge additiver, bereits gedämpfter Beiträge. · *Annahmen:* — · *Ziele:* G0 Stabilität, G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Eine zu geringe gleichzeitige Ladung von fehlenden Wegen unterscheiden.
+
+**KM-1221 · SUF · Geteilter dritter Impuls**
+
+> Zwei gleichzeitige Impulse mit Summe ab 0,91 erreichen nach 200 µs mit einem Impuls von 0,2 die Schwelle eins.
+
+*Lean:* `Research.Temporal.Integration.background_assist` · *Geltung:* Zeitkonstante 4000 µs, kein vorzeitiger Reset, reelle Summation. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G3 Assoziation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Zeitpunkt der Lerngelegenheit konkret prüfen.
+
+**KM-1222 · SUF · Gleiche Eingänge bei verschiedenen Laufzeiten**
+
+> Zwei simultane Ladungen erreichen die Schwelle eins, mit einer Zeitkonstante Abstand bleiben sie darunter.
+
+*Lean:* `Research.Temporal.Integration.internal_selectivity` · *Geltung:* Gewichtssumme ab eins und Einzelgewichte höchstens 0,6, kein Restpotential. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G3 Assoziation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Vorstrukturierte Koinzidenz ohne zeitliche Auslese testen.
+
+**KM-1223 · LAW · Kontakt im Paarfenster**
+
+> Eine positive Kettentiefe mit strikt früher Paarung existiert genau dann, wenn die letzte strikt frühe nominelle Ankunft positiver Tiefe ins Fenster fällt.
+
+*Lean:* `Research.Temporal.Plasticity.possible_depth` · *Geltung:* Gleiche positive Verzögerung je Kante, keine zusätzliche Wartezeit. · *Annahmen:* — · *Ziele:* G3 Assoziation, G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Den unterstützten Tiefenbereich der Lernregel bestimmen.
+
+**KM-1224 · LAW · Neuer Schwellenübertritt**
+
+> Ein unterschwelliger Kontakt erreicht die Schwelle genau mit gültigem frühem Paar, hinreichender Gewichtsgrenze und hinreichendem Zuwachs.
+
+*Lean:* `Research.Temporal.Plasticity.new_crossing` · *Geltung:* Ein einzelner gekappter positiver Schritt. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G3 Assoziation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Gelegenheit, Plastizität und Wirkung getrennt messen.
+
+**KM-1225 · NEC · Begrenzte Änderung**
+
+> Nach n Updates liegt das Gewicht höchstens n Schrittgrenzen über seinem Anfangswert.
+
+*Lean:* `Research.Temporal.Plasticity.accumulation` · *Geltung:* Einheitliche obere Zuwachsschranke pro Update. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G3 Assoziation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Zahl wirksamer Kontaktupdates erfassen.
+
+**KM-1226 · SUF · Ausreichende Paarzahl**
+
+> Ein positiver Mindestzuwachs bis zur Schwelle genügt bei ausreichendem Paarbudget und monotonem Verlauf zum Erreichen der Schwelle.
+
+*Lean:* `Research.Temporal.Plasticity.reaches_by` · *Geltung:* Mindestschritt bis zur Schwelle, anschließend kein Verlust. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G3 Assoziation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Bei Depression ist die Voraussetzung neu zu prüfen.
+
+**KM-1227 · SUF · Erworbene Antwort auf Koinzidenz**
+
+> Nach 16 wirksamen Paarungen entsteht eine zuvor fehlende simultane Antwort, während die versetzte ausbleibt.
+
+*Lean:* `Research.Temporal.Plasticity.acquired_selectivity` · *Geltung:* Schwelle eins, 4000 µs Pause und Zeitkonstante, Start je 0,455 bis 0,485, Schritt höchstens je 0,0051, Summe monoton mit Zuwachs mindestens 0,009 unter eins. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G2 Gedächtnis, G3 Assoziation · *Hängt ab von:* KM-1222, KM-1225, KM-1226 · *Status:* bewiesen
+
+*NERVA:* Ein bedingtes Lernmodell für den kleinen Kontrollkreis prüfen.
+
+**KM-1228 · LAW · Leerer Erwerbsnenner**
+
+> Die Retention neuer Fälle ist genau ohne neue Treffer undefiniert.
+
+*Lean:* `Research.Temporal.Acquisition.undefined_iff` · *Geltung:* Identische Fallmenge vor und nach dem Erwerb. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Bei leerem Nenner keine Erfolgsrate melden.
+
+**KM-1229 · LAW · Grenzen des Erhalts neuer Fälle**
+
+> Die Zahl erhaltener neuer Fälle liegt zwischen dem positiven Teil der Überschneidungsuntergrenze und der kleineren Treffermenge.
+
+*Lean:* `Research.Temporal.Acquisition.survival_bounds` · *Geltung:* Endliche Fallmenge, neue Treffer und spätere Treffer auf derselben Grundmenge. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Den Schnitt der Fallidentitäten auswerten.
+
+**KM-1230 · IMP · Gleiche Trefferzahlen**
+
+> Bei gleicher Trefferzahl und gleichem Ausgang können null oder ein neuer Treffer vorliegen.
+
+*Lean:* `Research.Temporal.Acquisition.equal_totals_different_acquisition` · *Geltung:* Zwei Fälle mit verschiedenen Identitäten. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Neue Fähigkeiten fallweise bilanzieren.
+
+**KM-1231 · LAW · Gepaarter Überschuss**
+
+> Die Differenz der Erfolge zweier Arme ist gleich der Differenz ihrer exklusiven Erfolge.
+
+*Lean:* `Research.Temporal.Acquisition.paired_excess` · *Geltung:* Fallweise Paarung der Treffermengen. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Gewinne und Verluste zwischen den Kontrollen zeigen.
+
+**KM-1232 · IMP · Ausfall des gemeinsamen Kriteriums**
+
+> Zwei getrennte Erfolgsquoten von je mindestens der Hälfte lassen einen leeren gemeinsamen Erfolg zu.
+
+*Lean:* `Research.Temporal.Acquisition.marginal_only` · *Geltung:* Endliche Gegenkonstruktion mit zwei Einheiten. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Erwerb und Erhalt auf denselben Einheiten prüfen.
+
+**KM-1233 · LAW · Isotrope Verdichtung**
+
+> Bei Längenfaktor c bleibt die Dichte genau beim Massenfaktor c³ erhalten.
+
+*Lean:* `Research.Allometry.Geometry.same_density_iff` · *Geltung:* Positive Anfangsmasse, positives Volumen und positive isotrope Streckung. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Kantenlänge aus der gewünschten mittleren Dichte herleiten.
+
+**KM-1234 · SUF · Kubische Streckung**
+
+> Die Streckung um die Kubikwurzel des Massenfaktors erhält die mittlere Dichte.
+
+*Lean:* `Research.Allometry.Geometry.constant_density` · *Geltung:* Positive Masse, positives Volumen und positiver Massenfaktor. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* KM-1233 · *Status:* bewiesen
+
+*NERVA:* Größen mit konstanter Dichte vergleichen.
+
+**KM-1235 · LAW · Festes Volumen**
+
+> Das Dichteverhältnis ist bei festem Volumen der Massenfaktor.
+
+*Lean:* `Research.Allometry.Geometry.fixed_volume` · *Geltung:* Positive Anfangsmasse und positives Volumen. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Dichteänderung und Längenzuwachs trennen.
+
+**KM-1236 · LAW · Mitwachsender Radius**
+
+> Die gleiche Streckung von Abstand und Radius erhält das Nachbarschaftsprädikat.
+
+*Lean:* `Research.Allometry.Geometry.neighborhood_preserved` · *Geltung:* Positiver Längenfaktor, unveränderte Paare. · *Annahmen:* — · *Ziele:* G0 Stabilität, G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Geometrische Kontrolle der lokalen Reichweite definieren.
+
+**KM-1237 · LAW · Fester Radius**
+
+> Eine gestreckte Entfernung liegt genau dann im festen Radius, wenn der ursprüngliche Abstand den durch den Faktor geteilten Radius nicht übersteigt.
+
+*Lean:* `Research.Allometry.Geometry.reaches_fixed_radius` · *Geltung:* Positive isotrope Streckung. · *Annahmen:* — · *Ziele:* G0 Stabilität, G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Einzugsbereiche bei wachsendem Volumen auswerten.
+
+**KM-1238 · LAW · Zeitgrenze unter Streckung**
+
+> Die ideale Laufzeit liegt genau unter dem Fenster, wenn die Streckung unter der aus Zeitreserve, Geschwindigkeit und Weglänge berechneten Grenze bleibt.
+
+*Lean:* `Research.Allometry.Geometry.deadline` · *Geltung:* Positive Geschwindigkeit, positive Weglänge, feste Hopzahl und Grundlaufzeit. · *Annahmen:* — · *Ziele:* G0 Stabilität, G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Laufzeitkosten vor und nach räumlicher Skalierung vergleichen.
+
+**KM-1239 · LAW · Laufzeitkontrolle**
+
+> Gleiches Skalieren von Länge und Geschwindigkeit erhält auch die aufgerundete Laufzeit.
+
+*Lean:* `Research.Allometry.Geometry.scaled_speed` · *Geltung:* Einheitlicher positiver Faktor und reelle Rechnung. · *Annahmen:* — · *Ziele:* G0 Stabilität, G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Den Längeneffekt der Fortleitung kontrollieren.
+
+**KM-1240 · LAW · Rundungsverlust pro Weg**
+
+> Die Summe einzeln aufgerundeter Laufzeiten liegt mindestens beim idealen Wert und weniger als eine Zeiteinheit je Kante darüber.
+
+*Lean:* `Research.Allometry.Geometry.rounded_transit` · *Geltung:* Nichtleerer endlicher Weg und unveränderte Grundzeiten. · *Annahmen:* — · *Ziele:* G0 Stabilität, G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ein ganzzahliges Zeitfenster mit Rundungsreserve prüfen.
+
+**KM-1241 · LAW · Kontaktanteil bei festem Grad**
+
+> Der Quotient S geteilt durch N(N−1) beträgt bei gleichem Eingangsgrad d genau d/(N−1).
+
+*Lean:* `Research.Allometry.Wiring.edge_fraction` · *Geltung:* Mindestens zwei Zellen und reguläre Kontaktzählung. Als Anteil nur für einfache gerichtete Graphen ohne Schleifen. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Grad und Verbindungsdichte unterscheiden.
+
+**KM-1242 · LAW · Aktive direkte Quellen**
+
+> Die mittlere Zahl belegter aktiver Eingänge ist m·d/n.
+
+*Lean:* `Research.Allometry.Wiring.uniform_access` · *Geltung:* Alle n möglichen Quellen gleich oft vertreten, d Kontakte pro Versuch im Mittel und m aktive Quellen. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die balancierte Belegung als Vergleich zur lokalen Platzierung verwenden.
+
+**KM-1243 · LAW · Verdünnung bei gleichem Grad**
+
+> Bei fester aktiver Quellzahl und festem Grad sinkt m·d/n mit wachsendem n streng.
+
+*Lean:* `Research.Allometry.Wiring.dilution` · *Geltung:* Positive Größen im balancierten Modell. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Übertragung bei wenigen aktiven Quellen und größerem Gewebe testen.
+
+**KM-1244 · LAW · Kompensation durch Grad**
+
+> Gleiches Skalieren von Kandidatenzahl und Grad erhält m·d/n.
+
+*Lean:* `Research.Allometry.Wiring.proportional_degree` · *Geltung:* Positiver Faktor, feste aktive Quellzahl. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Kontaktkosten der Kompensation dokumentieren.
+
+**KM-1245 · NEC · Begrenzte Direktversorgung**
+
+> Die Zahl der Ziele mit mindestens h Kontakten mal h liegt höchstens beim gesamten Kontaktbudget.
+
+*Lean:* `Research.Allometry.Wiring.fewer_dense_targets` · *Geltung:* Endliche nichtnegative Kontaktzählung. · *Annahmen:* — · *Ziele:* G0 Stabilität, G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Gleichzeitig erreichbare Koinzidenzen begrenzen.
+
+**KM-1246 · LAW · Anteil und heterogenes Wachstum**
+
+> Ein Massenanteil wächst genau dann, wenn sein regionaler Faktor den nach Masse gewichteten mittleren Faktor übersteigt.
+
+*Lean:* `Research.Allometry.RegionalGrowth.share_gain` · *Geltung:* Positive lokale Ausgangsmasse und positive Gesamtsummen. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Den Zuwachs jedes weichen Feldes relativ zur Gesamtmasse angeben.
+
+**KM-1247 · LAW · Einheitlicher Zuwachs**
+
+> Ein gemeinsamer positiver Wachstumsfaktor erhält alle Massenanteile.
+
+*Lean:* `Research.Allometry.RegionalGrowth.unchanged_uniform` · *Geltung:* Feste Bezugsmenge und einheitlicher Faktor. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Eine proportionale Kontrolle für regionales Wachstum angeben.
+
+**KM-1248 · LAW · Relative Allometrie**
+
+> Das Verhältnis zweier regionaler Massen ändert sich um k hoch Exponentendifferenz.
+
+*Lean:* `Research.Allometry.RegionalGrowth.relative_growth` · *Geltung:* Positive normierte Größen und zwei angenommene Potenzgesetze. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Relative Allometrie als bedingte Vergleichsfunktion testen.
+
+**KM-1249 · SUF · Größerer Exponent**
+
+> Bei Expansion erhöht ein größerer Exponent der ersten Region ihr Massenverhältnis zur zweiten.
+
+*Lean:* `Research.Allometry.RegionalGrowth.faster_region` · *Geltung:* Positives Potenzmodell mit gemeinsamem Faktor größer eins. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* KM-1248 · *Status:* bewiesen
+
+*NERVA:* Die Richtung eines vorhergesagten Verhältniswechsels prüfen.
+
+**KM-1250 · LAW · Verkettete Potenzbeziehungen**
+
+> Durch Hintereinanderschalten normierter Potenzgesetze multiplizieren sich deren Exponenten.
+
+*Lean:* `Research.Allometry.RegionalGrowth.compose_power` · *Geltung:* Positiver Eingang mit Referenzwert eins. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Mehrstufige Referenzbeziehungen konsistent definieren.
+
+**KM-1251 · LAW · Geteiltes Regionalbudget**
+
+> Zwei Intervalle erlauben eine exakte Aufteilung genau bei geordneten Grenzen und einer Summe zwischen beiden Grenzsummen.
+
+*Lean:* `Research.Allometry.Relations.split_feasible` · *Geltung:* Zwei kontinuierliche reelle Massen unter einem festen Gesamtbudget. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Widersprüchliche Varianten vor der Simulation erkennen.
+
+**KM-1252 · LAW · Rückweg zweier Potenzrelationen**
+
+> In logarithmischen Koordinaten ist der Rundlauf affin mit dem Produkt der Exponenten als Steigung.
+
+*Lean:* `Research.Allometry.Relations.log_roundtrip` · *Geltung:* Positive normierte Variablen und Faktoren. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Zirkuläre Referenzvorgaben prüfen.
+
+**KM-1253 · LAW · Positive Lösung des Rundlaufs**
+
+> Bei Exponentenprodukt ungleich eins gibt es genau einen positiven Fixpunkt mit expliziter Exponentialform.
+
+*Lean:* `Research.Allometry.Relations.positive_fixed` · *Geltung:* Zwei verkettete positive Potenzrelationen. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* KM-1252 · *Status:* bewiesen
+
+*NERVA:* Kontinuierliche Lösbarkeit vor einer Rundung prüfen.
+
+**KM-1254 · LAW · Widerspruch bei Einheitssteigung**
+
+> Ein affiner Schritt mit Steigung eins hat genau bei verschwindendem Versatz einen Fixpunkt.
+
+*Lean:* `Research.Allometry.Relations.unit_consistency` · *Geltung:* Reeller logarithmischer Zustand. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Gegenseitig inkompatible Referenzfaktoren erkennen.
+
+**KM-1255 · SUF · Stabilität der Iteration**
+
+> Bei Steigungsbetrag unter eins geht der absolute Fixpunktfehler gegen null.
+
+*Lean:* `Research.Allometry.Relations.iteration_converges` · *Geltung:* Feste affine Iteration mit vorgegebenem Fixpunkt. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Stabilität einer ausdrücklich definierten Nachführung prüfen.
+
+**KM-1256 · IMP · Lösbarkeit ohne Beruhigung**
+
+> Eine affine Abbildung kann einen Fixpunkt haben und zwei andere Zustände periodisch vertauschen.
+
+*Lean:* `Research.Allometry.Relations.feasible_oscillation` · *Geltung:* Steigung minus eins ohne Versatz. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Existenz einer Lösung und die Laufzeitdynamik getrennt prüfen.
 
 ### 5.4 Mathematische Systemmodelle
 

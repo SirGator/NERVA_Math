@@ -12,6 +12,19 @@ Die neueren Versuchsberichte nennen die jeweils geprüften Versionen.
 > **Zur Wissenskarte.** Die [aktuelle Zählung](KNOWLEDGE_MAP.md) unterscheidet
 > katalogisierte Aussagen, Hilfssätze, Forschungserkenntnisse und Mechanismen.
 
+## Zeit, Neuerwerb und räumliche Allometrie
+
+[LR-0075](investigations/LR-0075.md) prüft zeitliche Übertragung und
+Erwerb getrennt. Der frühe Zugang im 512-Zellen-Gewebe blieb aus.
+Im konstruierten Vier-Zellen-Versuch stimmten die aus Endgewichten
+abgeleiteten Vorhersagen für 128 neue Entscheidungen mit den Messungen
+überein. [Zeitmodell und Grenzen](validation/Temporal.md).
+
+[LR-0076](investigations/LR-0076.md) verbindet Dichte, Laufzeiten,
+Kontaktbudgets und die Lösbarkeit optionaler Regionsbeziehungen.
+Die distale Übertragung zeigte sowohl Stille trotz Ankünften als auch
+Deckeneffekte. [Allometrie und Grenzen](validation/Allometry.md).
+
 ## Neuronale Dimensionierung und regionale Abhängigkeit
 
 [LR-0074](investigations/LR-0074.md) verbindet formale Kapazitätsgrenzen
