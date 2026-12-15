@@ -18,6 +18,16 @@ maschinell nachprüfbar.
 > * [`STATUS.md`](STATUS.md) — der aktuelle Forschungsstand
 > * [`ROADMAP.md`](ROADMAP.md) — priorisierte Aufgaben und Meilensteine
 
+## Verdrahtung, Überlappung und Zeitfenster
+
+[LR-0081](investigations/LR-0081.md) untersucht Eingangsgrade und
+Kontaktbudgets. [LR-0082](investigations/LR-0082.md) trennt private
+Eingangsstellen, gemeinsame Anteile und Gesamtdosis.
+[LR-0083](investigations/LR-0083.md) vergleicht Zeitfenster und
+die Fehlerfortpflanzung in verketteten Zuordnungen. Die
+[84 formalen Aussagen und Parameterrechnungen](validation/LinkStudy.md)
+grenzen Kontaktmöglichkeiten, Schwellen und Ausleseerfolge voneinander ab.
+
 ## Fortgesetzter Erwerb und gleichzeitiger Abruf
 
 [LR-0080](investigations/LR-0080.md) verknüpft Erwerb, Robustheit und
@@ -264,6 +274,7 @@ der Bericht. Alle in den Berichten genannten Namen lassen sich mit
 | `Research.Scaling.*` | Kapazitäts-, Reichweiten- und Ausdrucksgrenzen | geprüft |
 | `Research.Temporal.*` | Zeitliche Integration, Paarung und neuerworbene Fälle | geprüft |
 | `Research.Allometry.*` | Räumliche Skalierung und optionale Regionsbeziehungen | geprüft |
+| `Research.LinkStudy.*` | Grad, private Träger, Zeitfenster und Verkettung | geprüft |
 | `Research.Ladder.*` | Robuster Erwerb, fortgesetzte Träger und verkettete Zuordnungen | geprüft |
 | `Research.Regulation.*` | Ortsfeste Entwicklung, Mustertrennung, Zeit und lokale Budgets | geprüft |
 | `Research.Selectivity.*` | Lokale Konkurrenz, Erhalt im Verlauf, Eingriffe und zeitliche Summation | geprüft |

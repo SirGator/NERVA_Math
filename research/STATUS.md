@@ -12,6 +12,16 @@ Die neueren Versuchsberichte nennen die jeweils geprüften Versionen.
 > **Zur Wissenskarte.** Die [aktuelle Zählung](KNOWLEDGE_MAP.md) unterscheidet
 > katalogisierte Aussagen, Hilfssätze, Forschungserkenntnisse und Mechanismen.
 
+## Verdrahtung, Überlappung und Zeitfenster
+
+[LR-0081](investigations/LR-0081.md) untersucht Eingangsgrade und
+Kontaktbudgets. [LR-0082](investigations/LR-0082.md) trennt private
+Eingangsstellen, gemeinsame Anteile und Gesamtdosis.
+[LR-0083](investigations/LR-0083.md) vergleicht Zeitfenster und
+die Fehlerfortpflanzung in verketteten Zuordnungen. Die
+[84 formalen Aussagen und Parameterrechnungen](validation/LinkStudy.md)
+grenzen Kontaktmöglichkeiten, Schwellen und Ausleseerfolge voneinander ab.
+
 ## Fortgesetzter Erwerb und gleichzeitiger Abruf
 
 [LR-0080](investigations/LR-0080.md) verknüpft Erwerb, Robustheit und

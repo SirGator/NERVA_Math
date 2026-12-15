@@ -26,7 +26,7 @@ Diese Karte trennt deshalb streng:
 
 | Frage | Beantwortet durch |
 |---|---|
-| **Was wissen wir?** | §5 — alle 1404 katalogisierten Aussagen mit Geltungsbereich |
+| **Was wissen wir?** | §5 — alle 1469 katalogisierten Aussagen mit Geltungsbereich |
 | **Woher wissen wir es?** | §5 (*Lean:*-Feld) — jeder Eintrag nennt den bewiesenen Satz |
 | **Unter welchen Bedingungen gilt es?** | §5 (*Geltung:*- und *Annahmen:*-Feld) |
 | **Was folgt daraus?** | §6 — die Abhängigkeitsketten von Definition zu Mechanismus |
@@ -56,12 +56,12 @@ eine eigene Frage und stützt sich auf die darunterliegende.
 |---|---|---|---|---|
 | 1 | **Mathematische Grundlagen** | Was ist ein System, ein Zustand, ein Übergang, eine lokale Regel? | `Research.Framework` | 9 |
 | 2 | **Funktionale Sollzustände** | Was bedeutet Gedächtnis, Lernen, Vorhersage, Generalisierung? | `Research.Goals`, `Research.GoalsStrong`, `Research.Cognitive.*` | 37 |
-| 3 | **Allgemeine Systemgesetze** | Welche Eigenschaften folgen unabhängig von einer konkreten Implementierung? | `Research.Necessary`, `Research.Dependencies`, `Research.Counterexamples`, `Research.Scaling.*`, `Research.Temporal.*`, `Research.Allometry.*`, `Research.AESM.*`, `Research.Selectivity.*`, `Research.Regulation.*`, `Research.Ladder.*`, `Research.Integration.*` | 356 |
+| 3 | **Allgemeine Systemgesetze** | Welche Eigenschaften folgen unabhängig von einer konkreten Implementierung? | `Research.Necessary`, `Research.Dependencies`, `Research.Counterexamples`, `Research.Scaling.*`, `Research.Temporal.*`, `Research.Allometry.*`, `Research.AESM.*`, `Research.Selectivity.*`, `Research.Regulation.*`, `Research.Ladder.*`, `Research.LinkStudy.*`, `Research.Integration.*` | 421 |
 | 4 | **Mathematische Systemmodelle** | Wie verhalten sich konkrete Kombinationen von Regeln? | `Research.Model.*`, `Research.Cognitive.*`, `Research.Integration.*`, `Research.Generalization.*`, `Research.Tissue.*`, `Research.Perception.*` | 976 |
 | 5 | **Forschungserkenntnisse** | Was ist möglich, was ist unmöglich, was ist notwendig? | — (dokumentarisch) | 11 |
 | 6 | **Neue Mechanismen** | Was müssen wir entwickeln, damit das System seine Ziele erreicht? | — (dokumentarisch) | 15 |
 
-**Summe: 1404 Einträge.**
+**Summe: 1469 Einträge.**
 
 Die Ebenen 5 und 6 haben bewusst kein eigenes Lean-Modul: sie sind Verdichtungen
 der Ebenen 1–4 zu benannten, referenzierbaren Aussagen. Ebene 5 verdichtet zu
@@ -84,17 +84,17 @@ Nachweis dieser Voraussetzungen.
 Die Zahlen des Forschungsbereichs dürfen nicht miteinander verwechselt werden:
 
 ```text
- 1910  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
+ 1994  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
       ├── 123  in der Bibliotheksverifikation (NERVA/)
-      └── 1787  im Forschungsbereich (research/lean/)
-              ├── 1329  in der Wissenskarte zitierte Lean-Sätze
-              └── 458  Hilfssätze (LEM)
- 1404  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
+      └── 1871  im Forschungsbereich (research/lean/)
+              ├── 1394  in der Wissenskarte zitierte Lean-Sätze
+              └── 477  Hilfssätze (LEM)
+ 1469  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
   11  Forschungserkenntnisse (F-1 … F-11)
   11  Mechanismen (M-1 … M-11)
 ```
 
-Die 458 Hilfssätze werden nicht einzeln im Katalog geführt. Die Prüfung
+Die 477 Hilfssätze werden nicht einzeln im Katalog geführt. Die Prüfung
 `check_catalog.py` zählt Deklarationen mit `theorem` oder `lemma` in den
 Lean-Quellen und gleicht sie mit dem Katalog ab.
 
@@ -321,7 +321,18 @@ Lean-Quellen und gleicht sie mit dem Katalog ab.
 | `Research.Ladder.Masks` | 6 | 0 | 6 |
 | `Research.Ladder.Retention` | 8 | 8 | 0 |
 | `Research.Ladder.Timing` | 5 | 4 | 1 |
-| **Summe** | **1787** | **1329** | **458** |
+| `Research.LinkStudy.Coincidence` | 7 | 6 | 1 |
+| `Research.LinkStudy.Composition` | 8 | 7 | 1 |
+| `Research.LinkStudy.Counts` | 4 | 1 | 3 |
+| `Research.LinkStudy.Degree` | 10 | 10 | 0 |
+| `Research.LinkStudy.Density` | 8 | 8 | 0 |
+| `Research.LinkStudy.Overlap` | 10 | 8 | 2 |
+| `Research.LinkStudy.Readout` | 8 | 6 | 2 |
+| `Research.LinkStudy.Sampling` | 5 | 4 | 1 |
+| `Research.LinkStudy.Shared` | 10 | 6 | 4 |
+| `Research.LinkStudy.Timing` | 9 | 5 | 4 |
+| `Research.LinkStudy.Waves` | 5 | 4 | 1 |
+| **Summe** | **1871** | **1394** | **477** |
 
 ---
 
@@ -340,7 +351,7 @@ Frage, *was für eine Art von Aussage* das ist — nicht, in welcher Datei sie s
 | **IMP** | Unmöglichkeitsnachweis | Was kann *nicht* gelten? | Ist der Widerlegungsgegenstand präzise benannt? | `KM-078` TAM speichert A nicht dauerhaft |
 | **HYP** | Offene Hypothese | Was vermutet, aber unbewiesen ist? | Ist die Widerlegungsschwelle angebbar? | `KM-131` Kanalzuordnung kann emergieren |
 | **MEC** | Mechanismus | Welche konkrete lokale Regel erfüllt eine notwendige Bedingung? | Ist die notwendige Bedingung referenziert? | `KM-121` Spurenerhaltung |
-| **LEM** | Hilfssatz | Welcher Zwischenschritt trägt eine Aussage? | Wird er je einzeln geführt? **Nein** — je Modul gezählt. | 458 Stück |
+| **LEM** | Hilfssatz | Welcher Zwischenschritt trägt eine Aussage? | Wird er je einzeln geführt? **Nein** — je Modul gezählt. | 477 Stück |
 
 ### Die Nichtentartung der Kategorien
 
@@ -362,7 +373,7 @@ Damit die Karte keine neuen trivialen Aussagen aufnimmt, gilt je Kategorie:
 
 ## 5 Die Einträge Ebene für Ebene
 
-Die folgenden Abschnitte listen alle 1404 Einträge. Die Reihenfolge innerhalb einer
+Die folgenden Abschnitte listen alle 1469 Einträge. Die Reihenfolge innerhalb einer
 Ebene ist thematisch, nicht alphabetisch; die Ebene selbst ist die
 Gliederung, weil sie den Erkenntnisstand von unten nach oben abbildet.
 
@@ -766,7 +777,7 @@ Jeder Eintrag nennt:
 
 *Welche Eigenschaften folgen unabhängig von einer konkreten Implementierung?*
 
-**Lean-Module:** `Research.Necessary`, `Research.Dependencies`, `Research.Counterexamples`, `Research.Scaling.*`, `Research.Temporal.*`, `Research.Allometry.*`, `Research.AESM.*`, `Research.Selectivity.*`, `Research.Regulation.*`, `Research.Ladder.*`, `Research.Integration.CognitiveDependencies`, `Research.Integration.MechanismNecessity`
+**Lean-Module:** `Research.Necessary`, `Research.Dependencies`, `Research.Counterexamples`, `Research.Scaling.*`, `Research.Temporal.*`, `Research.Allometry.*`, `Research.AESM.*`, `Research.Selectivity.*`, `Research.Regulation.*`, `Research.Ladder.*`, `Research.LinkStudy.*`, `Research.Integration.CognitiveDependencies`, `Research.Integration.MechanismNecessity`
 
 **Quellen:** `research/lean/Research/Necessary.lean`, `research/lean/Research/Dependencies.lean`, `research/lean/Research/Counterexamples.lean`
 
@@ -3617,6 +3628,526 @@ Jeder Eintrag nennt:
 *Lean:* `Research.Ladder.Composition.double_error` · *Geltung:* Zweifache Negation bei identischem Soll. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
 
 *NERVA:* Enderfolg begrenzen.
+
+**KM-1466 · LAW · Gleiche Kantensumme**
+
+> Die Summe der Ausgangsgrade zählt dieselben Kontakte wie die Summe der Eingangsgrade.
+
+*Lean:* `Research.LinkStudy.Degree.incidence` · *Geltung:* Gerichtete Vorgängermengen. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Gradbilanzen prüfen.
+
+**KM-1467 · NEC · Lokale Gradgrenze**
+
+> Bei N Zellen hat jedes Ziel höchstens N−1 Eingänge.
+
+*Lean:* `Research.LinkStudy.Degree.local_cap` · *Geltung:* Keine Schleifen oder mehrfachen Vorgänger. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Unzulässige Grade erkennen.
+
+**KM-1468 · NEC · Gesamtgrenze**
+
+> Einfache gerichtete Graphen tragen höchstens N(N−1) Kontakte.
+
+*Lean:* `Research.LinkStudy.Degree.global_cap` · *Geltung:* Keine Selbstkontakte. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* KM-1467 · *Status:* bewiesen
+
+*NERVA:* Kontaktbudgets begrenzen.
+
+**KM-1469 · LAW · Regelmäßiger Eingangsgrad**
+
+> Der einheitliche Eingangsgrad k erzeugt Nk Kontakte.
+
+*Lean:* `Research.LinkStudy.Degree.regular_count` · *Geltung:* Jedes Ziel besitzt denselben Grad. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Aufwand berechnen.
+
+**KM-1470 · SUF · Realisierbare Grade**
+
+> Jede Liste zulässiger Eingangsgrade lässt sich gleichzeitig verwirklichen.
+
+*Lean:* `Research.LinkStudy.Degree.realize` · *Geltung:* Vorgänger frei wählbar, kein Ausgangslimit. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Strukturelle Voraussetzungen prüfen.
+
+**KM-1471 · LAW · Verteilbarkeit des Budgets**
+
+> E Kontakte mit höchstens zwei benachbarten Eingangsgraden sind genau bis N(N−1) realisierbar.
+
+*Lean:* `Research.LinkStudy.Degree.balanced_iff` · *Geltung:* N positiv, einfache gerichtete Kontakte, freie Partnerwahl. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* KM-1468, KM-1470 · *Status:* bewiesen
+
+*NERVA:* Feste Budgets konstruieren.
+
+**KM-1472 · LAW · Zahl höherer Grade**
+
+> E modulo N ist die Anzahl der Ziele über dem abgerundeten Mittelgrad.
+
+*Lean:* `Research.LinkStudy.Degree.upper_count` · *Geltung:* Ausgeglichene Gradesetzung. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Rundung dokumentieren.
+
+**KM-1473 · LAW · Fester Aufwand**
+
+> Die gerichtete Kantendichte sinkt streng mit der Zellzahl.
+
+*Lean:* `Research.LinkStudy.Degree.budget_dilution` · *Geltung:* Positives Kontaktbudget, mehr als eine Zelle. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Skalierung vergleichen.
+
+**KM-1474 · LAW · Belegungsanteil**
+
+> Bei k Eingängen beträgt der belegte Anteil k/(N−1).
+
+*Lean:* `Research.LinkStudy.Degree.regular_density` · *Geltung:* Reguläres Design für N größer eins. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Grad und Anteil unterscheiden.
+
+**KM-1475 · IMP · Ungleiche Ausgänge**
+
+> Ein Eingang pro Zelle erlaubt zwischen null und drei Ausgängen.
+
+*Lean:* `Research.LinkStudy.Degree.degree_not_outdegree` · *Geltung:* Vier Zellen ohne Schleifen. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Fanout separat messen.
+
+**KM-1476 · LAW · Stichprobe ohne Zurücklegen**
+
+> Genau j markierte Partner werden durch getrennte Auswahl aus markierten und übrigen Partnern gezählt.
+
+*Lean:* `Research.LinkStudy.Sampling.exact_count` · *Geltung:* Endliche Menge, j höchstens Stichprobengröße. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Aktive Kontakte zählen.
+
+**KM-1477 · LAW · Fehlender Zugriff**
+
+> Die Zahl der Stichproben ohne markierten Partner ist der Binomialkoeffizient des unmarkierten Vorrats.
+
+*Lean:* `Research.LinkStudy.Sampling.none_selected` · *Geltung:* Einmalige Wahl verschiedener Partner. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* KM-1476 · *Status:* bewiesen
+
+*NERVA:* Kontaktlose Ziele prüfen.
+
+**KM-1478 · LAW · Mittlerer Zugriff**
+
+> Über alle k-Teilmengen enthält jede Position denselben Anteil an Inzidenzen.
+
+*Lean:* `Research.LinkStudy.Sampling.first_moment` · *Geltung:* Vorgegebene markierte Teilmenge. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Erwartungswert begründen.
+
+**KM-1479 · LAW · Schwellenzählung**
+
+> Die Zahl der Stichproben oberhalb einer Mindestquote ist die Summe der zulässigen Trefferhäufigkeiten.
+
+*Lean:* `Research.LinkStudy.Sampling.threshold_count` · *Geltung:* Einheitliche Stichprobengröße. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* KM-1476 · *Status:* bewiesen
+
+*NERVA:* Anteil möglicher Verdrahtungen bestimmen.
+
+**KM-1480 · LAW · Exakter Nenner**
+
+> Die ausführbare Rechnung liefert die Zahl ausreichender und aller möglichen Stichproben.
+
+*Lean:* `Research.LinkStudy.Counts.ratio_meaning` · *Geltung:* Zulässige Stichprobengröße und feste Markierung. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* KM-1479 · *Status:* bewiesen
+
+*NERVA:* Parameter ohne Rundungsverlust prüfen.
+
+**KM-1481 · LAW · Erwartete aktive Eingänge**
+
+> Ein Ziel außerhalb m aktiver Zellen erhält im Mittel mk/(N−1) aktive Eingänge.
+
+*Lean:* `Research.LinkStudy.Density.direct_mean` · *Geltung:* Gleichgewichtete k-Teilmengen aller anderen Zellen. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* KM-1478 · *Status:* bewiesen
+
+*NERVA:* Kontakt und Spike trennen.
+
+**KM-1482 · LAW · Mitwachsende Reize**
+
+> Der mittlere Zugriff beträgt k/16 plus k/(16(N−1)).
+
+*Lean:* `Research.LinkStudy.Density.fixed_degree` · *Geltung:* Aktive Masse N/16, fester Grad im Modell. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Größenvergleich bedingen.
+
+**KM-1483 · LAW · Fallender Mittelwert**
+
+> Bei positivem konstantem Grad und N/16 aktiven Quellen sinkt der erwartete Zugriff mit N.
+
+*Lean:* `Research.LinkStudy.Density.larger_pool` · *Geltung:* Ziel selbst inaktiv, gleichförmige Wahl. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* KM-1482 · *Status:* bewiesen
+
+*NERVA:* Grenzrichtung prüfen.
+
+**KM-1484 · LAW · Konstanter Kantenanteil**
+
+> Beim Anteil p beträgt der modellierte Zugriff Np/16.
+
+*Lean:* `Research.LinkStudy.Density.fixed_share` · *Geltung:* Aktive Masse N/16, mittlerer Grad p(N−1). · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Größenabhängigkeit trennen.
+
+**KM-1485 · LAW · Konstante Kontaktzahl**
+
+> Bei E Kontakten beträgt der modellierte Zugriff E/(16(N−1)).
+
+*Lean:* `Research.LinkStudy.Density.fixed_budget` · *Geltung:* Aktive Masse N/16, betrachtete Ziele mit Mittelgrad E/N. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Zielgruppe kennzeichnen.
+
+**KM-1486 · SUF · Zielgruppenmittel**
+
+> Der Mittelgrad einer Zielgruppe reicht zur Berechnung ihrer erwarteten Trefferzahl im linearen Modell.
+
+*Lean:* `Research.LinkStudy.Density.subset_mean` · *Geltung:* Gleiche markierte Quellmasse für alle Ziele. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Teilgruppen getrennt prüfen.
+
+**KM-1487 · IMP · Abweichender Teilgrad**
+
+> Selbst zwei benachbarte Grade garantieren kein repräsentatives Zielgruppenmittel.
+
+*Lean:* `Research.LinkStudy.Density.target_bias` · *Geltung:* Vier Ziele. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Tatsächliche Gradverteilung ausweisen.
+
+**KM-1488 · IMP · Mittelwert ohne Schwelleninformation**
+
+> Gleiche Summen über zwei Ziele erlauben verschiedene Zahlen von Schwellenüberschreitungen.
+
+*Lean:* `Research.LinkStudy.Density.mean_not_threshold` · *Geltung:* Ganzzahlige Kontakte, Schwelle zwei. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Verteilung messen.
+
+**KM-1489 · NEC · Begrenzte Beiträge**
+
+> Das Erreichen einer Schwelle verlangt eine entsprechend große Summe maximaler Einzelbeiträge und Restspannung.
+
+*Lean:* `Research.LinkStudy.Coincidence.limited` · *Geltung:* Nichtnegative Impulsalter, exponentieller Zerfall. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Aktivierungen begrenzen.
+
+**KM-1490 · LAW · Sicheres Erreichen**
+
+> Die Summe der minimalen Amplituden bei maximalem Alter entscheidet über sicheres Erreichen am Prüfzeitpunkt.
+
+*Lean:* `Research.LinkStudy.Coincidence.robust_iff` · *Geltung:* Fester Rest, linearer Zerfall, Extremfall gemeinsam zulässig. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Zeitstreuung mit Kosten vergleichen.
+
+**KM-1491 · NEC · Mindestzahl anfänglicher Beiträge**
+
+> Bei höchstens 0,065 pro Beitrag sind mindestens 16 Impulse für Schwelle eins nötig.
+
+*Lean:* `Research.LinkStudy.Coincidence.initial_floor` · *Geltung:* Aus Ruhe ohne weiteren Antrieb. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* KM-1489 · *Status:* bewiesen
+
+*NERVA:* Vor dem Lernen prüfen.
+
+**KM-1492 · NEC · Grenze nach Gewichtsänderung**
+
+> Bei höchstens 0,82 je Beitrag braucht Schwelle eins mindestens zwei Impulse.
+
+*Lean:* `Research.LinkStudy.Coincidence.learned_floor` · *Geltung:* Aus Ruhe ohne weiteren Antrieb. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* KM-1489 · *Status:* bewiesen
+
+*NERVA:* Zugang zur Aktivierung prüfen.
+
+**KM-1493 · IMP · Verlust durch Alterung**
+
+> Sechzehn identische Beiträge erreichen gemeinsam Schwelle eins und nach einer Zeitkonstante verfehlen sie diese.
+
+*Lean:* `Research.LinkStudy.Coincidence.dispersed` · *Geltung:* Lineares Modell am festen Auslesezeitpunkt. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Spitzen und verfügbare Ladung unterscheiden.
+
+**KM-1494 · IMP · Restspannung**
+
+> Ein Impuls von 0,82 kann mit 0,2 Restspannung Schwelle eins überschreiten.
+
+*Lean:* `Research.LinkStudy.Coincidence.residual_matters` · *Geltung:* Linearer Summationsfall. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ruheannahme prüfen.
+
+**KM-1495 · NEC · Versorgte Folgewelle**
+
+> Jede Folgewelle benötigt mindestens so viele Eingänge wie Zielzahl mal Mindestanschlüsse.
+
+*Lean:* `Research.LinkStudy.Waves.one_wave` · *Geltung:* Beschränkte Ausgänge der Quellen, einmalige Inzidenzen. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Vorgängerbeitrag prüfen.
+
+**KM-1496 · NEC · Tiefe der Wellen**
+
+> Die aktive Masse nach h Schritten mal q hoch h ist höchstens die Anfangsmasse mal b hoch h.
+
+*Lean:* `Research.LinkStudy.Waves.chain` · *Geltung:* Je Ziel mindestens q aktive Vorgänger der Vorwelle und je Quelle höchstens b Folgekontakte. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* KM-1495 · *Status:* bewiesen
+
+*NERVA:* Kettenbreite begrenzen.
+
+**KM-1497 · SUF · Leere Folgewelle**
+
+> Unterschreitet das gesamte fortgesetzte Budget den Bedarf eines Ziels, bleibt die Welle leer.
+
+*Lean:* `Research.LinkStudy.Waves.extinction` · *Geltung:* Gleiche Vorwellenannahmen auf jedem Schritt. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* KM-1496 · *Status:* bewiesen
+
+*NERVA:* Aktivierung ohne Zusatzquellen prüfen.
+
+**KM-1498 · IMP · Gleicher Grad und anderer Weg**
+
+> Eingangsgrad und Ausgangsgrad eins an allen Zellen bestimmen die Erreichbarkeit nach zwei Schritten nicht.
+
+*Lean:* `Research.LinkStudy.Waves.routing` · *Geltung:* Zwei Graphen auf vier Zellen. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Topologie als Einflussgröße festhalten.
+
+**KM-1499 · LAW · Maximaler privater Verlust**
+
+> Gezielte Auslassung trifft so viele private Stellen wie mit ihrem Budget möglich.
+
+*Lean:* `Research.LinkStudy.Overlap.attained` · *Geltung:* Endliche Reizmenge. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G6 Generalisierung · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Schlechtesten Fall konstruieren.
+
+**KM-1500 · LAW · Garantierte private Quote**
+
+> Eine positive Quote m bleibt sicher, wenn und nur wenn Überlappung plus Auslassungsbudget plus m in die Reizgröße passt.
+
+*Lean:* `Research.LinkStudy.Overlap.guarantee_iff` · *Geltung:* Beliebige Auslassungen bis zum Budget. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G6 Generalisierung · *Hängt ab von:* KM-1499 · *Status:* bewiesen
+
+*NERVA:* Trennbedingungen definieren.
+
+**KM-1501 · LAW · Sechzehn Stellen**
+
+> Vier private Stellen sind bei vier möglichen Auslassungen genau bis acht gemeinsamen Stellen garantiert.
+
+*Lean:* `Research.LinkStudy.Overlap.sixteen` · *Geltung:* Festes Motiv mit sechzehn Stellen. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G6 Generalisierung · *Hängt ab von:* KM-1500 · *Status:* bewiesen
+
+*NERVA:* Überlappungsreihe einordnen.
+
+**KM-1502 · LAW · Verbleibende Privatmenge**
+
+> Eine Mindestzahl privater Stellen lässt sich durch markierte Stichproben der verbleibenden Reizmenge zählen.
+
+*Lean:* `Research.LinkStudy.Overlap.retained_count` · *Geltung:* Gleich große Restmengen. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G6 Generalisierung · *Hängt ab von:* KM-1479 · *Status:* bewiesen
+
+*NERVA:* Gleichverteilung getrennt voraussetzen.
+
+**KM-1503 · LAW · Strikte Dominanz**
+
+> Eine einzige aktive Stelle außerhalb des Rivalen genügt genau zur strikten Dominanz.
+
+*Lean:* `Research.LinkStudy.Overlap.strict_iff` · *Geltung:* Alle aktiven Stellen gehören zum Ziel. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Absolute Quote getrennt prüfen.
+
+**KM-1504 · LAW · Mindestquote und Dominanz**
+
+> Die robuste ideale Entscheidung verlangt ausreichend Gesamtstellen und mindestens eine verbleibende Stelle außerhalb des Rivalen.
+
+*Lean:* `Research.LinkStudy.Overlap.ideal_gate` · *Geltung:* Antwort genau gleich überlebenden Zielstellen. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G6 Generalisierung · *Hängt ab von:* KM-1500, KM-1503 · *Status:* bewiesen
+
+*NERVA:* Grenze des idealen Vergleichs bestimmen.
+
+**KM-1505 · IMP · Paarweise Trennung**
+
+> Strikte Dominanz gegenüber jedem Rivalen erfordert keine gemeinsam exklusive Kennung.
+
+*Lean:* `Research.LinkStudy.Overlap.no_common_private` · *Geltung:* Kleine Gruppen mit verschiedenen Überlappungen. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Private Stellen gegen die Vereinigung prüfen.
+
+**KM-1506 · IMP · Gleiche Zielüberlappung**
+
+> Dieselben Zielüberschneidungen mit drei Rivalen lassen auch zwei private Stellen zu.
+
+*Lean:* `Research.LinkStudy.Overlap.same_pairwise` · *Geltung:* Alternatives kleines Beispiel. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Geometrie der Rivalen beachten.
+
+**KM-1507 · LAW · Gemeinsamer Kern**
+
+> Ein gemeinsamer disjunkter Kern ändert bei fester Antwort die Rangfolge nicht.
+
+*Lean:* `Research.LinkStudy.Shared.invariant_rank` · *Geltung:* Gleiche Gewichtung aller Treffer. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Trainings- und Ausleseeffekt unterscheiden.
+
+**KM-1508 · LAW · Kern und Quote**
+
+> Die aktive Kernmenge reduziert die nötige private Aktivität für die Gesamtquote.
+
+*Lean:* `Research.LinkStudy.Shared.quota` · *Geltung:* Getrennter Kern und Privatteil. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Erfolgskriterium zerlegen.
+
+**KM-1509 · NEC · Identische Mengen**
+
+> Vollständig überlappende gleich große Mengen erzwingen gleiche deterministische Antworten.
+
+*Lean:* `Research.LinkStudy.Shared.full_overlap` · *Geltung:* Derselbe Zustand und keine Zusatzinformation. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Unterscheidbarkeit begrenzen.
+
+**KM-1510 · LAW · Erhalt der Gesamtdosis**
+
+> Die Dosis nach Weglassen gemeinsamer Stellen bleibt genau bei proportionaler Amplitudenerhöhung gleich.
+
+*Lean:* `Research.LinkStudy.Shared.compensated_iff` · *Geltung:* Gleiche positive Restzahl von Eingängen, lineare Summe. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Kontrolle dimensionieren.
+
+**KM-1511 · IMP · Vollständiges Entfernen**
+
+> Nach Entfernen aller Eingänge kann keine endliche Einzelstärke eine positive Gesamtdosis erhalten.
+
+*Lean:* `Research.LinkStudy.Shared.no_compensation` · *Geltung:* Positive Ausgangsdosis. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Nicht verfügbare Kontrolle ausweisen.
+
+**KM-1512 · IMP · Gleiche Ladung**
+
+> Gleich große positive Gesamtdosen erlauben null oder eine aktive Zelle.
+
+*Lean:* `Research.LinkStudy.Shared.equal_charge` · *Geltung:* Zwei Zielzellen mit Einzelschwelle eins. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ladung und Aktivität getrennt messen.
+
+**KM-1513 · LAW · Variable Schrittfehler**
+
+> Der Betrag des Gesamtfehlers ist höchstens die Summe der einzelnen Fehlergrenzen einschließlich Startfehler.
+
+*Lean:* `Research.LinkStudy.Timing.cumulative` · *Geltung:* Additive Laufzeit eines bestimmten Weges. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Zeitliche Reichweite berechnen.
+
+**KM-1514 · LAW · Scharfe Fensterbreite**
+
+> Der Startradius plus h mal Schrittfehler ist der kleinste sicher deckende Radius.
+
+*Lean:* `Research.LinkStudy.Timing.covers_iff` · *Geltung:* Alle gleichgerichteten Extremwerte sind zulässig. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Verdeckung durch enge Fenster prüfen.
+
+**KM-1515 · LAW · Verwechslungsfreie Fenster**
+
+> Zwei geschlossene Zeitfenster sind genau bei Abstand größer als der Summe ihrer Radien getrennt.
+
+*Lean:* `Research.LinkStudy.Timing.separated_iff` · *Geltung:* Geordnete Zentren, nichtnegative Radien. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Randfälle festlegen.
+
+**KM-1516 · LAW · Benachbarte Übergänge**
+
+> Beim Abstand D sind die sicheren Fenster genau für 2b+(2h+1)j kleiner als D getrennt.
+
+*Lean:* `Research.LinkStudy.Timing.adjacent` · *Geltung:* Startfehler b und gleicher Schrittfehler j. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* KM-1515 · *Status:* bewiesen
+
+*NERVA:* Kettentiefe und Streuung vergleichen.
+
+**KM-1517 · IMP · Verdeckte Zeitabweichung**
+
+> Eine späte Zwischenantwort kann bei der nächsten Antwort exakt ausgeglichen werden.
+
+*Lean:* `Research.LinkStudy.Timing.cancellation` · *Geltung:* Gegenläufige Schrittfehler. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Zwischenzeiten prüfen.
+
+**KM-1518 · LAW · Breiteres Zeitfenster**
+
+> Bei unveränderten Ereignissen kann die erfasste Zellmenge nur wachsen.
+
+*Lean:* `Research.LinkStudy.Readout.widening` · *Geltung:* Gleiches Zentrum. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Neue Aktivität von Ausleseeffekten trennen.
+
+**KM-1519 · SUF · Getrennte Ereignisse**
+
+> Nicht überlappende Fenster können kein Ereignis gemeinsam enthalten.
+
+*Lean:* `Research.LinkStudy.Readout.no_double_event` · *Geltung:* Geschlossene Intervalle. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* KM-1515 · *Status:* bewiesen
+
+*NERVA:* Zeitzuordnung prüfen.
+
+**KM-1520 · IMP · Wiederkehrende Zelle**
+
+> Getrennte Ereignisse können dieselbe Zellkennung tragen.
+
+*Lean:* `Research.LinkStudy.Readout.event_vs_cell` · *Geltung:* Zwei Spikes in getrennten Fenstern. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Identitäten gesondert vergleichen.
+
+**KM-1521 · LAW · Erhalt strikter Dominanz**
+
+> Die zusätzlichen Rivalentreffer müssen unter altem Vorsprung plus neuen Zieltreffern bleiben.
+
+*Lean:* `Research.LinkStudy.Readout.survival` · *Geltung:* Ursprüngliche Quote erreicht, Antwortmenge erweitert. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Verlust der Dominanz erklären.
+
+**KM-1522 · IMP · Neue Gleichstände**
+
+> Breitere Fenster können einen bisherigen Erfolg zerstören.
+
+*Lean:* `Research.LinkStudy.Readout.lost_in_wide` · *Geltung:* Fester Spikezug und zwei Alternativen. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Änderungsrichtung getrennt messen.
+
+**KM-1523 · IMP · Neue Treffer**
+
+> Breitere Fenster können die nötige Zielquote erstmals erfüllen.
+
+*Lean:* `Research.LinkStudy.Readout.regained_in_wide` · *Geltung:* Fester Spikezug und zwei Alternativen. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Gegenrichtung erfassen.
+
+**KM-1524 · LAW · Dreistufige Verkettung**
+
+> Korrekte Antworten an allen Übergängen entsprechen korrekten Teilfunktionen auf den Sollvorgängern.
+
+*Lean:* `Research.LinkStudy.Composition.three_links` · *Geltung:* Deterministische Vermittlung ohne Umgehung. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Zwischenwerte separat prüfen.
+
+**KM-1525 · NEC · Endfehler**
+
+> Ein falscher Endwert verlangt mindestens einen Fehler auf dem vorgesehenen Weg.
+
+*Lean:* `Research.LinkStudy.Composition.wrong_endpoint` · *Geltung:* Drei reine Funktionsschritte. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* KM-1524 · *Status:* bewiesen
+
+*NERVA:* Teilfehler suchen.
+
+**KM-1526 · LAW · Gemeinsamer Fehler**
+
+> Die Fehlerzahl der gesamten Kette ist höchstens die Summe der drei Fehlerzahlen.
+
+*Lean:* `Research.LinkStudy.Composition.accumulated` · *Geltung:* Dieselben Startfälle. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Keine Unabhängigkeit erforderlich.
+
+**KM-1527 · LAW · Untere Schranke für Ketten**
+
+> Die Zahl gemeinsamer Erfolge beträgt mindestens die Summe der Einzelzahlen abzüglich zweier Stichprobengrößen.
+
+*Lean:* `Research.LinkStudy.Composition.joint_floor` · *Geltung:* Drei Teilmengen derselben Fälle. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Kettenraten plausibilisieren.
+
+**KM-1528 · SUF · Rücktransport von Fehlern**
+
+> Eine injektive Zuordnung vervielfacht die Zahl schlechter Zwischenwerte beim Rücktransport nicht.
+
+*Lean:* `Research.LinkStudy.Composition.transport` · *Geltung:* Gemeinsame Zuordnungen und Fallidentitäten. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Permutationen berücksichtigen.
+
+**KM-1529 · IMP · Gemeinsamer Engpass**
+
+> Ein einziger fehlerhafter Zwischenwert kann vier Startfälle treffen.
+
+*Lean:* `Research.LinkStudy.Composition.bottleneck` · *Geltung:* Viele Startwerte mit gleichem Nachfolger. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Injektivität prüfen.
+
+**KM-1530 · IMP · Gleiche Teilraten**
+
+> Dreimal drei Viertel Erfolg lassen ein oder drei gemeinsame Erfolge von vier zu.
+
+*Lean:* `Research.LinkStudy.Composition.different_alignment` · *Geltung:* Fehler einmal deckungsgleich und einmal disjunkt. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Produkte der Raten vermeiden.
 
 ### 5.4 Mathematische Systemmodelle
 

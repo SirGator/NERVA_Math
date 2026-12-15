@@ -35,6 +35,7 @@ lake env lean -DwarningAsError=true research/validation/CheckRegulation.lean
 printf "%s\n" "5 2 24 3 6 1 3 2 1 2 3" "8 0 0 1 0 1 0 1 2 1 2 1 2 1 2 0 0 1 0 1 2 1 2 1 1 2 2 0 0 1 1 2 0" |
   lake env lean -DwarningAsError=true --run research/validation/ReplayRegulation.lean
 lake env lean -DwarningAsError=true research/validation/CheckLadder.lean
+lake env lean -DwarningAsError=true research/validation/CheckLinkStudy.lean
 python3 -c 'print(256,*([0]*16),1,1,1,1,*([0]*12),*([1,1,0,1]+[0]*12)*4)' |
   lake env lean -DwarningAsError=true --run research/validation/ReplayLadder.lean
 lake env lean -DwarningAsError=true research/validation/CheckLearnedBinding.lean

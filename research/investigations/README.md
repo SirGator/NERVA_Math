@@ -86,6 +86,9 @@ enthalten die formalen Aussagen und Beweise.
 | [`LR-0078`](LR-0078.md) | Selektivität im Verlauf und schwache Startkontakte | G0, G2, G4, G5, G20 | `Research.Selectivity` | 50 Sätze geprüft, 1476 Sitzungen abgeglichen, gemeinsamer Erwerb durch Tausch offen |
 | [`LR-0079`](LR-0079.md) | Ortsfeste Entwicklung und Mustertrennung | G0, G1, G2, G4, G5, G6, G13, G20 | `Research.Regulation` | 78 Sätze geprüft, 35.836 Antwortpaare abgeglichen, primäres Hemmungskriterium verfehlt |
 | [`LR-0080`](LR-0080.md) | Fortgesetzter Erwerb und gleichzeitiger Abruf | G1, G2, G5, G12 | `Research.Ladder` | 41 Sätze geprüft, 46.080 Maskenzeilen abgeglichen, Gegenbeispiel zur Verkettung |
+| [`LR-0081`](LR-0081.md) | Zellzahl, Eingangsgrad und Verkettungstiefe | G0, G1 | `Research.LinkStudy` | 39 Sätze geprüft, exakte Stichproben und Schwellengrenzen |
+| [`LR-0082`](LR-0082.md) | Überlappung, private Träger und Stimulationsstärke | G1, G6 | `Research.LinkStudy` | 20 Sätze geprüft, scharfe Auslassungsgrenze und Gegenbeispiele |
+| [`LR-0083`](LR-0083.md) | Streuung der Leitungszeiten und Auslesefenster | G1, G5 | `Research.LinkStudy` | 25 Sätze geprüft, Zeitgrenzen und Fehlerfortpflanzung |
 
 ## Vorlage
 

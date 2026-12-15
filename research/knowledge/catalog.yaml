@@ -34,13 +34,13 @@
 
 meta:
   version: 1
-  theorem_total: 1910          # 123 (Bibliothek) + 1787 (Forschungsbereich)
-  research_theorems: 1787
+  theorem_total: 1994          # 123 (Bibliothek) + 1871 (Forschungsbereich)
+  research_theorems: 1871
   library_theorems: 123
   findings: 11
   note: >-
-    Von den 1787 Sätzen des Forschungsbereichs sind 1329 in der Wissenskarte
-    katalogisiert. Die übrigen 458 werden als Hilfssätze (LEM) gezählt.
+    Von den 1871 Sätzen des Forschungsbereichs sind 1394 in der Wissenskarte
+    katalogisiert. Die übrigen 477 werden als Hilfssätze (LEM) gezählt.
     Die Karte enthält 11 dokumentierte Forschungserkenntnisse (F-1 bis F-11)
     und 11 Mechanismen.
 
@@ -924,6 +924,50 @@ lemma_accounting:
     theorems: 5
     cited: 4
     helper: 1
+  - module: "Research.LinkStudy.Coincidence"
+    theorems: 7
+    cited: 6
+    helper: 1
+  - module: "Research.LinkStudy.Composition"
+    theorems: 8
+    cited: 7
+    helper: 1
+  - module: "Research.LinkStudy.Counts"
+    theorems: 4
+    cited: 1
+    helper: 3
+  - module: "Research.LinkStudy.Degree"
+    theorems: 10
+    cited: 10
+    helper: 0
+  - module: "Research.LinkStudy.Density"
+    theorems: 8
+    cited: 8
+    helper: 0
+  - module: "Research.LinkStudy.Overlap"
+    theorems: 10
+    cited: 8
+    helper: 2
+  - module: "Research.LinkStudy.Readout"
+    theorems: 8
+    cited: 6
+    helper: 2
+  - module: "Research.LinkStudy.Sampling"
+    theorems: 5
+    cited: 4
+    helper: 1
+  - module: "Research.LinkStudy.Shared"
+    theorems: 10
+    cited: 6
+    helper: 4
+  - module: "Research.LinkStudy.Timing"
+    theorems: 9
+    cited: 5
+    helper: 4
+  - module: "Research.LinkStudy.Waves"
+    theorems: 5
+    cited: 4
+    helper: 1
 
 levels:
   1:
@@ -939,7 +983,7 @@ levels:
   3:
     name: "Allgemeine Systemgesetze"
     question: "Welche Eigenschaften folgen unabhängig von einer konkreten Implementierung?"
-    modules: ["Research.Necessary", "Research.Dependencies", "Research.Counterexamples", "Research.Scaling.*", "Research.Temporal.*", "Research.Allometry.*", "Research.AESM.*", "Research.Selectivity.*", "Research.Regulation.*", "Research.Ladder.*", "Research.Integration.CognitiveDependencies", "Research.Integration.MechanismNecessity"]
+    modules: ["Research.Necessary", "Research.Dependencies", "Research.Counterexamples", "Research.Scaling.*", "Research.Temporal.*", "Research.Allometry.*", "Research.AESM.*", "Research.Selectivity.*", "Research.Regulation.*", "Research.Ladder.*", "Research.LinkStudy.*", "Research.Integration.CognitiveDependencies", "Research.Integration.MechanismNecessity"]
     sources:
       - "research/lean/Research/Necessary.lean"
       - "research/lean/Research/Dependencies.lean"
@@ -19551,4 +19595,849 @@ entries:
     goals: [G1]
     depends_on: []
     nerva: "Enderfolg begrenzen."
+    status: proved
+
+  - id: KM-1466
+    level: 3
+    category: LAW
+    title: "Gleiche Kantensumme"
+    claim: "Die Summe der Ausgangsgrade zählt dieselben Kontakte wie die Summe der Eingangsgrade."
+    lean: "Research.LinkStudy.Degree.incidence"
+    scope: "Gerichtete Vorgängermengen."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Gradbilanzen prüfen."
+    status: proved
+
+  - id: KM-1467
+    level: 3
+    category: NEC
+    title: "Lokale Gradgrenze"
+    claim: "Bei N Zellen hat jedes Ziel höchstens N−1 Eingänge."
+    lean: "Research.LinkStudy.Degree.local_cap"
+    scope: "Keine Schleifen oder mehrfachen Vorgänger."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Unzulässige Grade erkennen."
+    status: proved
+
+  - id: KM-1468
+    level: 3
+    category: NEC
+    title: "Gesamtgrenze"
+    claim: "Einfache gerichtete Graphen tragen höchstens N(N−1) Kontakte."
+    lean: "Research.LinkStudy.Degree.global_cap"
+    scope: "Keine Selbstkontakte."
+    assumptions: []
+    goals: [G0]
+    depends_on: [KM-1467]
+    nerva: "Kontaktbudgets begrenzen."
+    status: proved
+
+  - id: KM-1469
+    level: 3
+    category: LAW
+    title: "Regelmäßiger Eingangsgrad"
+    claim: "Der einheitliche Eingangsgrad k erzeugt Nk Kontakte."
+    lean: "Research.LinkStudy.Degree.regular_count"
+    scope: "Jedes Ziel besitzt denselben Grad."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Aufwand berechnen."
+    status: proved
+
+  - id: KM-1470
+    level: 3
+    category: SUF
+    title: "Realisierbare Grade"
+    claim: "Jede Liste zulässiger Eingangsgrade lässt sich gleichzeitig verwirklichen."
+    lean: "Research.LinkStudy.Degree.realize"
+    scope: "Vorgänger frei wählbar, kein Ausgangslimit."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Strukturelle Voraussetzungen prüfen."
+    status: proved
+
+  - id: KM-1471
+    level: 3
+    category: LAW
+    title: "Verteilbarkeit des Budgets"
+    claim: "E Kontakte mit höchstens zwei benachbarten Eingangsgraden sind genau bis N(N−1) realisierbar."
+    lean: "Research.LinkStudy.Degree.balanced_iff"
+    scope: "N positiv, einfache gerichtete Kontakte, freie Partnerwahl."
+    assumptions: []
+    goals: [G0]
+    depends_on: [KM-1468, KM-1470]
+    nerva: "Feste Budgets konstruieren."
+    status: proved
+
+  - id: KM-1472
+    level: 3
+    category: LAW
+    title: "Zahl höherer Grade"
+    claim: "E modulo N ist die Anzahl der Ziele über dem abgerundeten Mittelgrad."
+    lean: "Research.LinkStudy.Degree.upper_count"
+    scope: "Ausgeglichene Gradesetzung."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Rundung dokumentieren."
+    status: proved
+
+  - id: KM-1473
+    level: 3
+    category: LAW
+    title: "Fester Aufwand"
+    claim: "Die gerichtete Kantendichte sinkt streng mit der Zellzahl."
+    lean: "Research.LinkStudy.Degree.budget_dilution"
+    scope: "Positives Kontaktbudget, mehr als eine Zelle."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Skalierung vergleichen."
+    status: proved
+
+  - id: KM-1474
+    level: 3
+    category: LAW
+    title: "Belegungsanteil"
+    claim: "Bei k Eingängen beträgt der belegte Anteil k/(N−1)."
+    lean: "Research.LinkStudy.Degree.regular_density"
+    scope: "Reguläres Design für N größer eins."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Grad und Anteil unterscheiden."
+    status: proved
+
+  - id: KM-1475
+    level: 3
+    category: IMP
+    title: "Ungleiche Ausgänge"
+    claim: "Ein Eingang pro Zelle erlaubt zwischen null und drei Ausgängen."
+    lean: "Research.LinkStudy.Degree.degree_not_outdegree"
+    scope: "Vier Zellen ohne Schleifen."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Fanout separat messen."
+    status: proved
+
+  - id: KM-1476
+    level: 3
+    category: LAW
+    title: "Stichprobe ohne Zurücklegen"
+    claim: "Genau j markierte Partner werden durch getrennte Auswahl aus markierten und übrigen Partnern gezählt."
+    lean: "Research.LinkStudy.Sampling.exact_count"
+    scope: "Endliche Menge, j höchstens Stichprobengröße."
+    assumptions: []
+    goals: [G1]
+    depends_on: []
+    nerva: "Aktive Kontakte zählen."
+    status: proved
+
+  - id: KM-1477
+    level: 3
+    category: LAW
+    title: "Fehlender Zugriff"
+    claim: "Die Zahl der Stichproben ohne markierten Partner ist der Binomialkoeffizient des unmarkierten Vorrats."
+    lean: "Research.LinkStudy.Sampling.none_selected"
+    scope: "Einmalige Wahl verschiedener Partner."
+    assumptions: []
+    goals: [G1]
+    depends_on: [KM-1476]
+    nerva: "Kontaktlose Ziele prüfen."
+    status: proved
+
+  - id: KM-1478
+    level: 3
+    category: LAW
+    title: "Mittlerer Zugriff"
+    claim: "Über alle k-Teilmengen enthält jede Position denselben Anteil an Inzidenzen."
+    lean: "Research.LinkStudy.Sampling.first_moment"
+    scope: "Vorgegebene markierte Teilmenge."
+    assumptions: []
+    goals: [G1]
+    depends_on: []
+    nerva: "Erwartungswert begründen."
+    status: proved
+
+  - id: KM-1479
+    level: 3
+    category: LAW
+    title: "Schwellenzählung"
+    claim: "Die Zahl der Stichproben oberhalb einer Mindestquote ist die Summe der zulässigen Trefferhäufigkeiten."
+    lean: "Research.LinkStudy.Sampling.threshold_count"
+    scope: "Einheitliche Stichprobengröße."
+    assumptions: []
+    goals: [G1]
+    depends_on: [KM-1476]
+    nerva: "Anteil möglicher Verdrahtungen bestimmen."
+    status: proved
+
+  - id: KM-1480
+    level: 3
+    category: LAW
+    title: "Exakter Nenner"
+    claim: "Die ausführbare Rechnung liefert die Zahl ausreichender und aller möglichen Stichproben."
+    lean: "Research.LinkStudy.Counts.ratio_meaning"
+    scope: "Zulässige Stichprobengröße und feste Markierung."
+    assumptions: []
+    goals: [G1]
+    depends_on: [KM-1479]
+    nerva: "Parameter ohne Rundungsverlust prüfen."
+    status: proved
+
+  - id: KM-1481
+    level: 3
+    category: LAW
+    title: "Erwartete aktive Eingänge"
+    claim: "Ein Ziel außerhalb m aktiver Zellen erhält im Mittel mk/(N−1) aktive Eingänge."
+    lean: "Research.LinkStudy.Density.direct_mean"
+    scope: "Gleichgewichtete k-Teilmengen aller anderen Zellen."
+    assumptions: []
+    goals: [G1]
+    depends_on: [KM-1478]
+    nerva: "Kontakt und Spike trennen."
+    status: proved
+
+  - id: KM-1482
+    level: 3
+    category: LAW
+    title: "Mitwachsende Reize"
+    claim: "Der mittlere Zugriff beträgt k/16 plus k/(16(N−1))."
+    lean: "Research.LinkStudy.Density.fixed_degree"
+    scope: "Aktive Masse N/16, fester Grad im Modell."
+    assumptions: []
+    goals: [G1]
+    depends_on: []
+    nerva: "Größenvergleich bedingen."
+    status: proved
+
+  - id: KM-1483
+    level: 3
+    category: LAW
+    title: "Fallender Mittelwert"
+    claim: "Bei positivem konstantem Grad und N/16 aktiven Quellen sinkt der erwartete Zugriff mit N."
+    lean: "Research.LinkStudy.Density.larger_pool"
+    scope: "Ziel selbst inaktiv, gleichförmige Wahl."
+    assumptions: []
+    goals: [G1]
+    depends_on: [KM-1482]
+    nerva: "Grenzrichtung prüfen."
+    status: proved
+
+  - id: KM-1484
+    level: 3
+    category: LAW
+    title: "Konstanter Kantenanteil"
+    claim: "Beim Anteil p beträgt der modellierte Zugriff Np/16."
+    lean: "Research.LinkStudy.Density.fixed_share"
+    scope: "Aktive Masse N/16, mittlerer Grad p(N−1)."
+    assumptions: []
+    goals: [G1]
+    depends_on: []
+    nerva: "Größenabhängigkeit trennen."
+    status: proved
+
+  - id: KM-1485
+    level: 3
+    category: LAW
+    title: "Konstante Kontaktzahl"
+    claim: "Bei E Kontakten beträgt der modellierte Zugriff E/(16(N−1))."
+    lean: "Research.LinkStudy.Density.fixed_budget"
+    scope: "Aktive Masse N/16, betrachtete Ziele mit Mittelgrad E/N."
+    assumptions: []
+    goals: [G1]
+    depends_on: []
+    nerva: "Zielgruppe kennzeichnen."
+    status: proved
+
+  - id: KM-1486
+    level: 3
+    category: SUF
+    title: "Zielgruppenmittel"
+    claim: "Der Mittelgrad einer Zielgruppe reicht zur Berechnung ihrer erwarteten Trefferzahl im linearen Modell."
+    lean: "Research.LinkStudy.Density.subset_mean"
+    scope: "Gleiche markierte Quellmasse für alle Ziele."
+    assumptions: []
+    goals: [G1]
+    depends_on: []
+    nerva: "Teilgruppen getrennt prüfen."
+    status: proved
+
+  - id: KM-1487
+    level: 3
+    category: IMP
+    title: "Abweichender Teilgrad"
+    claim: "Selbst zwei benachbarte Grade garantieren kein repräsentatives Zielgruppenmittel."
+    lean: "Research.LinkStudy.Density.target_bias"
+    scope: "Vier Ziele."
+    assumptions: []
+    goals: [G1]
+    depends_on: []
+    nerva: "Tatsächliche Gradverteilung ausweisen."
+    status: proved
+
+  - id: KM-1488
+    level: 3
+    category: IMP
+    title: "Mittelwert ohne Schwelleninformation"
+    claim: "Gleiche Summen über zwei Ziele erlauben verschiedene Zahlen von Schwellenüberschreitungen."
+    lean: "Research.LinkStudy.Density.mean_not_threshold"
+    scope: "Ganzzahlige Kontakte, Schwelle zwei."
+    assumptions: []
+    goals: [G1]
+    depends_on: []
+    nerva: "Verteilung messen."
+    status: proved
+
+  - id: KM-1489
+    level: 3
+    category: NEC
+    title: "Begrenzte Beiträge"
+    claim: "Das Erreichen einer Schwelle verlangt eine entsprechend große Summe maximaler Einzelbeiträge und Restspannung."
+    lean: "Research.LinkStudy.Coincidence.limited"
+    scope: "Nichtnegative Impulsalter, exponentieller Zerfall."
+    assumptions: []
+    goals: [G1]
+    depends_on: []
+    nerva: "Aktivierungen begrenzen."
+    status: proved
+
+  - id: KM-1490
+    level: 3
+    category: LAW
+    title: "Sicheres Erreichen"
+    claim: "Die Summe der minimalen Amplituden bei maximalem Alter entscheidet über sicheres Erreichen am Prüfzeitpunkt."
+    lean: "Research.LinkStudy.Coincidence.robust_iff"
+    scope: "Fester Rest, linearer Zerfall, Extremfall gemeinsam zulässig."
+    assumptions: []
+    goals: [G1]
+    depends_on: []
+    nerva: "Zeitstreuung mit Kosten vergleichen."
+    status: proved
+
+  - id: KM-1491
+    level: 3
+    category: NEC
+    title: "Mindestzahl anfänglicher Beiträge"
+    claim: "Bei höchstens 0,065 pro Beitrag sind mindestens 16 Impulse für Schwelle eins nötig."
+    lean: "Research.LinkStudy.Coincidence.initial_floor"
+    scope: "Aus Ruhe ohne weiteren Antrieb."
+    assumptions: []
+    goals: [G1]
+    depends_on: [KM-1489]
+    nerva: "Vor dem Lernen prüfen."
+    status: proved
+
+  - id: KM-1492
+    level: 3
+    category: NEC
+    title: "Grenze nach Gewichtsänderung"
+    claim: "Bei höchstens 0,82 je Beitrag braucht Schwelle eins mindestens zwei Impulse."
+    lean: "Research.LinkStudy.Coincidence.learned_floor"
+    scope: "Aus Ruhe ohne weiteren Antrieb."
+    assumptions: []
+    goals: [G1]
+    depends_on: [KM-1489]
+    nerva: "Zugang zur Aktivierung prüfen."
+    status: proved
+
+  - id: KM-1493
+    level: 3
+    category: IMP
+    title: "Verlust durch Alterung"
+    claim: "Sechzehn identische Beiträge erreichen gemeinsam Schwelle eins und nach einer Zeitkonstante verfehlen sie diese."
+    lean: "Research.LinkStudy.Coincidence.dispersed"
+    scope: "Lineares Modell am festen Auslesezeitpunkt."
+    assumptions: []
+    goals: [G1]
+    depends_on: []
+    nerva: "Spitzen und verfügbare Ladung unterscheiden."
+    status: proved
+
+  - id: KM-1494
+    level: 3
+    category: IMP
+    title: "Restspannung"
+    claim: "Ein Impuls von 0,82 kann mit 0,2 Restspannung Schwelle eins überschreiten."
+    lean: "Research.LinkStudy.Coincidence.residual_matters"
+    scope: "Linearer Summationsfall."
+    assumptions: []
+    goals: [G1]
+    depends_on: []
+    nerva: "Ruheannahme prüfen."
+    status: proved
+
+  - id: KM-1495
+    level: 3
+    category: NEC
+    title: "Versorgte Folgewelle"
+    claim: "Jede Folgewelle benötigt mindestens so viele Eingänge wie Zielzahl mal Mindestanschlüsse."
+    lean: "Research.LinkStudy.Waves.one_wave"
+    scope: "Beschränkte Ausgänge der Quellen, einmalige Inzidenzen."
+    assumptions: []
+    goals: [G1]
+    depends_on: []
+    nerva: "Vorgängerbeitrag prüfen."
+    status: proved
+
+  - id: KM-1496
+    level: 3
+    category: NEC
+    title: "Tiefe der Wellen"
+    claim: "Die aktive Masse nach h Schritten mal q hoch h ist höchstens die Anfangsmasse mal b hoch h."
+    lean: "Research.LinkStudy.Waves.chain"
+    scope: "Je Ziel mindestens q aktive Vorgänger der Vorwelle und je Quelle höchstens b Folgekontakte."
+    assumptions: []
+    goals: [G1]
+    depends_on: [KM-1495]
+    nerva: "Kettenbreite begrenzen."
+    status: proved
+
+  - id: KM-1497
+    level: 3
+    category: SUF
+    title: "Leere Folgewelle"
+    claim: "Unterschreitet das gesamte fortgesetzte Budget den Bedarf eines Ziels, bleibt die Welle leer."
+    lean: "Research.LinkStudy.Waves.extinction"
+    scope: "Gleiche Vorwellenannahmen auf jedem Schritt."
+    assumptions: []
+    goals: [G1]
+    depends_on: [KM-1496]
+    nerva: "Aktivierung ohne Zusatzquellen prüfen."
+    status: proved
+
+  - id: KM-1498
+    level: 3
+    category: IMP
+    title: "Gleicher Grad und anderer Weg"
+    claim: "Eingangsgrad und Ausgangsgrad eins an allen Zellen bestimmen die Erreichbarkeit nach zwei Schritten nicht."
+    lean: "Research.LinkStudy.Waves.routing"
+    scope: "Zwei Graphen auf vier Zellen."
+    assumptions: []
+    goals: [G1]
+    depends_on: []
+    nerva: "Topologie als Einflussgröße festhalten."
+    status: proved
+
+  - id: KM-1499
+    level: 3
+    category: LAW
+    title: "Maximaler privater Verlust"
+    claim: "Gezielte Auslassung trifft so viele private Stellen wie mit ihrem Budget möglich."
+    lean: "Research.LinkStudy.Overlap.attained"
+    scope: "Endliche Reizmenge."
+    assumptions: []
+    goals: [G1, G6]
+    depends_on: []
+    nerva: "Schlechtesten Fall konstruieren."
+    status: proved
+
+  - id: KM-1500
+    level: 3
+    category: LAW
+    title: "Garantierte private Quote"
+    claim: "Eine positive Quote m bleibt sicher, wenn und nur wenn Überlappung plus Auslassungsbudget plus m in die Reizgröße passt."
+    lean: "Research.LinkStudy.Overlap.guarantee_iff"
+    scope: "Beliebige Auslassungen bis zum Budget."
+    assumptions: []
+    goals: [G1, G6]
+    depends_on: [KM-1499]
+    nerva: "Trennbedingungen definieren."
+    status: proved
+
+  - id: KM-1501
+    level: 3
+    category: LAW
+    title: "Sechzehn Stellen"
+    claim: "Vier private Stellen sind bei vier möglichen Auslassungen genau bis acht gemeinsamen Stellen garantiert."
+    lean: "Research.LinkStudy.Overlap.sixteen"
+    scope: "Festes Motiv mit sechzehn Stellen."
+    assumptions: []
+    goals: [G1, G6]
+    depends_on: [KM-1500]
+    nerva: "Überlappungsreihe einordnen."
+    status: proved
+
+  - id: KM-1502
+    level: 3
+    category: LAW
+    title: "Verbleibende Privatmenge"
+    claim: "Eine Mindestzahl privater Stellen lässt sich durch markierte Stichproben der verbleibenden Reizmenge zählen."
+    lean: "Research.LinkStudy.Overlap.retained_count"
+    scope: "Gleich große Restmengen."
+    assumptions: []
+    goals: [G1, G6]
+    depends_on: [KM-1479]
+    nerva: "Gleichverteilung getrennt voraussetzen."
+    status: proved
+
+  - id: KM-1503
+    level: 3
+    category: LAW
+    title: "Strikte Dominanz"
+    claim: "Eine einzige aktive Stelle außerhalb des Rivalen genügt genau zur strikten Dominanz."
+    lean: "Research.LinkStudy.Overlap.strict_iff"
+    scope: "Alle aktiven Stellen gehören zum Ziel."
+    assumptions: []
+    goals: [G1]
+    depends_on: []
+    nerva: "Absolute Quote getrennt prüfen."
+    status: proved
+
+  - id: KM-1504
+    level: 3
+    category: LAW
+    title: "Mindestquote und Dominanz"
+    claim: "Die robuste ideale Entscheidung verlangt ausreichend Gesamtstellen und mindestens eine verbleibende Stelle außerhalb des Rivalen."
+    lean: "Research.LinkStudy.Overlap.ideal_gate"
+    scope: "Antwort genau gleich überlebenden Zielstellen."
+    assumptions: []
+    goals: [G1, G6]
+    depends_on: [KM-1500, KM-1503]
+    nerva: "Grenze des idealen Vergleichs bestimmen."
+    status: proved
+
+  - id: KM-1505
+    level: 3
+    category: IMP
+    title: "Paarweise Trennung"
+    claim: "Strikte Dominanz gegenüber jedem Rivalen erfordert keine gemeinsam exklusive Kennung."
+    lean: "Research.LinkStudy.Overlap.no_common_private"
+    scope: "Kleine Gruppen mit verschiedenen Überlappungen."
+    assumptions: []
+    goals: [G1]
+    depends_on: []
+    nerva: "Private Stellen gegen die Vereinigung prüfen."
+    status: proved
+
+  - id: KM-1506
+    level: 3
+    category: IMP
+    title: "Gleiche Zielüberlappung"
+    claim: "Dieselben Zielüberschneidungen mit drei Rivalen lassen auch zwei private Stellen zu."
+    lean: "Research.LinkStudy.Overlap.same_pairwise"
+    scope: "Alternatives kleines Beispiel."
+    assumptions: []
+    goals: [G1]
+    depends_on: []
+    nerva: "Geometrie der Rivalen beachten."
+    status: proved
+
+  - id: KM-1507
+    level: 3
+    category: LAW
+    title: "Gemeinsamer Kern"
+    claim: "Ein gemeinsamer disjunkter Kern ändert bei fester Antwort die Rangfolge nicht."
+    lean: "Research.LinkStudy.Shared.invariant_rank"
+    scope: "Gleiche Gewichtung aller Treffer."
+    assumptions: []
+    goals: [G1]
+    depends_on: []
+    nerva: "Trainings- und Ausleseeffekt unterscheiden."
+    status: proved
+
+  - id: KM-1508
+    level: 3
+    category: LAW
+    title: "Kern und Quote"
+    claim: "Die aktive Kernmenge reduziert die nötige private Aktivität für die Gesamtquote."
+    lean: "Research.LinkStudy.Shared.quota"
+    scope: "Getrennter Kern und Privatteil."
+    assumptions: []
+    goals: [G1]
+    depends_on: []
+    nerva: "Erfolgskriterium zerlegen."
+    status: proved
+
+  - id: KM-1509
+    level: 3
+    category: NEC
+    title: "Identische Mengen"
+    claim: "Vollständig überlappende gleich große Mengen erzwingen gleiche deterministische Antworten."
+    lean: "Research.LinkStudy.Shared.full_overlap"
+    scope: "Derselbe Zustand und keine Zusatzinformation."
+    assumptions: []
+    goals: [G1]
+    depends_on: []
+    nerva: "Unterscheidbarkeit begrenzen."
+    status: proved
+
+  - id: KM-1510
+    level: 3
+    category: LAW
+    title: "Erhalt der Gesamtdosis"
+    claim: "Die Dosis nach Weglassen gemeinsamer Stellen bleibt genau bei proportionaler Amplitudenerhöhung gleich."
+    lean: "Research.LinkStudy.Shared.compensated_iff"
+    scope: "Gleiche positive Restzahl von Eingängen, lineare Summe."
+    assumptions: []
+    goals: [G1]
+    depends_on: []
+    nerva: "Kontrolle dimensionieren."
+    status: proved
+
+  - id: KM-1511
+    level: 3
+    category: IMP
+    title: "Vollständiges Entfernen"
+    claim: "Nach Entfernen aller Eingänge kann keine endliche Einzelstärke eine positive Gesamtdosis erhalten."
+    lean: "Research.LinkStudy.Shared.no_compensation"
+    scope: "Positive Ausgangsdosis."
+    assumptions: []
+    goals: [G1]
+    depends_on: []
+    nerva: "Nicht verfügbare Kontrolle ausweisen."
+    status: proved
+
+  - id: KM-1512
+    level: 3
+    category: IMP
+    title: "Gleiche Ladung"
+    claim: "Gleich große positive Gesamtdosen erlauben null oder eine aktive Zelle."
+    lean: "Research.LinkStudy.Shared.equal_charge"
+    scope: "Zwei Zielzellen mit Einzelschwelle eins."
+    assumptions: []
+    goals: [G1]
+    depends_on: []
+    nerva: "Ladung und Aktivität getrennt messen."
+    status: proved
+
+  - id: KM-1513
+    level: 3
+    category: LAW
+    title: "Variable Schrittfehler"
+    claim: "Der Betrag des Gesamtfehlers ist höchstens die Summe der einzelnen Fehlergrenzen einschließlich Startfehler."
+    lean: "Research.LinkStudy.Timing.cumulative"
+    scope: "Additive Laufzeit eines bestimmten Weges."
+    assumptions: []
+    goals: [G1]
+    depends_on: []
+    nerva: "Zeitliche Reichweite berechnen."
+    status: proved
+
+  - id: KM-1514
+    level: 3
+    category: LAW
+    title: "Scharfe Fensterbreite"
+    claim: "Der Startradius plus h mal Schrittfehler ist der kleinste sicher deckende Radius."
+    lean: "Research.LinkStudy.Timing.covers_iff"
+    scope: "Alle gleichgerichteten Extremwerte sind zulässig."
+    assumptions: []
+    goals: [G1]
+    depends_on: []
+    nerva: "Verdeckung durch enge Fenster prüfen."
+    status: proved
+
+  - id: KM-1515
+    level: 3
+    category: LAW
+    title: "Verwechslungsfreie Fenster"
+    claim: "Zwei geschlossene Zeitfenster sind genau bei Abstand größer als der Summe ihrer Radien getrennt."
+    lean: "Research.LinkStudy.Timing.separated_iff"
+    scope: "Geordnete Zentren, nichtnegative Radien."
+    assumptions: []
+    goals: [G1]
+    depends_on: []
+    nerva: "Randfälle festlegen."
+    status: proved
+
+  - id: KM-1516
+    level: 3
+    category: LAW
+    title: "Benachbarte Übergänge"
+    claim: "Beim Abstand D sind die sicheren Fenster genau für 2b+(2h+1)j kleiner als D getrennt."
+    lean: "Research.LinkStudy.Timing.adjacent"
+    scope: "Startfehler b und gleicher Schrittfehler j."
+    assumptions: []
+    goals: [G1]
+    depends_on: [KM-1515]
+    nerva: "Kettentiefe und Streuung vergleichen."
+    status: proved
+
+  - id: KM-1517
+    level: 3
+    category: IMP
+    title: "Verdeckte Zeitabweichung"
+    claim: "Eine späte Zwischenantwort kann bei der nächsten Antwort exakt ausgeglichen werden."
+    lean: "Research.LinkStudy.Timing.cancellation"
+    scope: "Gegenläufige Schrittfehler."
+    assumptions: []
+    goals: [G1]
+    depends_on: []
+    nerva: "Zwischenzeiten prüfen."
+    status: proved
+
+  - id: KM-1518
+    level: 3
+    category: LAW
+    title: "Breiteres Zeitfenster"
+    claim: "Bei unveränderten Ereignissen kann die erfasste Zellmenge nur wachsen."
+    lean: "Research.LinkStudy.Readout.widening"
+    scope: "Gleiches Zentrum."
+    assumptions: []
+    goals: [G1]
+    depends_on: []
+    nerva: "Neue Aktivität von Ausleseeffekten trennen."
+    status: proved
+
+  - id: KM-1519
+    level: 3
+    category: SUF
+    title: "Getrennte Ereignisse"
+    claim: "Nicht überlappende Fenster können kein Ereignis gemeinsam enthalten."
+    lean: "Research.LinkStudy.Readout.no_double_event"
+    scope: "Geschlossene Intervalle."
+    assumptions: []
+    goals: [G1]
+    depends_on: [KM-1515]
+    nerva: "Zeitzuordnung prüfen."
+    status: proved
+
+  - id: KM-1520
+    level: 3
+    category: IMP
+    title: "Wiederkehrende Zelle"
+    claim: "Getrennte Ereignisse können dieselbe Zellkennung tragen."
+    lean: "Research.LinkStudy.Readout.event_vs_cell"
+    scope: "Zwei Spikes in getrennten Fenstern."
+    assumptions: []
+    goals: [G1]
+    depends_on: []
+    nerva: "Identitäten gesondert vergleichen."
+    status: proved
+
+  - id: KM-1521
+    level: 3
+    category: LAW
+    title: "Erhalt strikter Dominanz"
+    claim: "Die zusätzlichen Rivalentreffer müssen unter altem Vorsprung plus neuen Zieltreffern bleiben."
+    lean: "Research.LinkStudy.Readout.survival"
+    scope: "Ursprüngliche Quote erreicht, Antwortmenge erweitert."
+    assumptions: []
+    goals: [G1]
+    depends_on: []
+    nerva: "Verlust der Dominanz erklären."
+    status: proved
+
+  - id: KM-1522
+    level: 3
+    category: IMP
+    title: "Neue Gleichstände"
+    claim: "Breitere Fenster können einen bisherigen Erfolg zerstören."
+    lean: "Research.LinkStudy.Readout.lost_in_wide"
+    scope: "Fester Spikezug und zwei Alternativen."
+    assumptions: []
+    goals: [G1]
+    depends_on: []
+    nerva: "Änderungsrichtung getrennt messen."
+    status: proved
+
+  - id: KM-1523
+    level: 3
+    category: IMP
+    title: "Neue Treffer"
+    claim: "Breitere Fenster können die nötige Zielquote erstmals erfüllen."
+    lean: "Research.LinkStudy.Readout.regained_in_wide"
+    scope: "Fester Spikezug und zwei Alternativen."
+    assumptions: []
+    goals: [G1]
+    depends_on: []
+    nerva: "Gegenrichtung erfassen."
+    status: proved
+
+  - id: KM-1524
+    level: 3
+    category: LAW
+    title: "Dreistufige Verkettung"
+    claim: "Korrekte Antworten an allen Übergängen entsprechen korrekten Teilfunktionen auf den Sollvorgängern."
+    lean: "Research.LinkStudy.Composition.three_links"
+    scope: "Deterministische Vermittlung ohne Umgehung."
+    assumptions: []
+    goals: [G1, G5]
+    depends_on: []
+    nerva: "Zwischenwerte separat prüfen."
+    status: proved
+
+  - id: KM-1525
+    level: 3
+    category: NEC
+    title: "Endfehler"
+    claim: "Ein falscher Endwert verlangt mindestens einen Fehler auf dem vorgesehenen Weg."
+    lean: "Research.LinkStudy.Composition.wrong_endpoint"
+    scope: "Drei reine Funktionsschritte."
+    assumptions: []
+    goals: [G1]
+    depends_on: [KM-1524]
+    nerva: "Teilfehler suchen."
+    status: proved
+
+  - id: KM-1526
+    level: 3
+    category: LAW
+    title: "Gemeinsamer Fehler"
+    claim: "Die Fehlerzahl der gesamten Kette ist höchstens die Summe der drei Fehlerzahlen."
+    lean: "Research.LinkStudy.Composition.accumulated"
+    scope: "Dieselben Startfälle."
+    assumptions: []
+    goals: [G1]
+    depends_on: []
+    nerva: "Keine Unabhängigkeit erforderlich."
+    status: proved
+
+  - id: KM-1527
+    level: 3
+    category: LAW
+    title: "Untere Schranke für Ketten"
+    claim: "Die Zahl gemeinsamer Erfolge beträgt mindestens die Summe der Einzelzahlen abzüglich zweier Stichprobengrößen."
+    lean: "Research.LinkStudy.Composition.joint_floor"
+    scope: "Drei Teilmengen derselben Fälle."
+    assumptions: []
+    goals: [G1]
+    depends_on: []
+    nerva: "Kettenraten plausibilisieren."
+    status: proved
+
+  - id: KM-1528
+    level: 3
+    category: SUF
+    title: "Rücktransport von Fehlern"
+    claim: "Eine injektive Zuordnung vervielfacht die Zahl schlechter Zwischenwerte beim Rücktransport nicht."
+    lean: "Research.LinkStudy.Composition.transport"
+    scope: "Gemeinsame Zuordnungen und Fallidentitäten."
+    assumptions: []
+    goals: [G1]
+    depends_on: []
+    nerva: "Permutationen berücksichtigen."
+    status: proved
+
+  - id: KM-1529
+    level: 3
+    category: IMP
+    title: "Gemeinsamer Engpass"
+    claim: "Ein einziger fehlerhafter Zwischenwert kann vier Startfälle treffen."
+    lean: "Research.LinkStudy.Composition.bottleneck"
+    scope: "Viele Startwerte mit gleichem Nachfolger."
+    assumptions: []
+    goals: [G1]
+    depends_on: []
+    nerva: "Injektivität prüfen."
+    status: proved
+
+  - id: KM-1530
+    level: 3
+    category: IMP
+    title: "Gleiche Teilraten"
+    claim: "Dreimal drei Viertel Erfolg lassen ein oder drei gemeinsame Erfolge von vier zu."
+    lean: "Research.LinkStudy.Composition.different_alignment"
+    scope: "Fehler einmal deckungsgleich und einmal disjunkt."
+    assumptions: []
+    goals: [G1]
+    depends_on: []
+    nerva: "Produkte der Raten vermeiden."
     status: proved
