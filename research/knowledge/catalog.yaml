@@ -34,13 +34,13 @@
 
 meta:
   version: 1
-  theorem_total: 1466          # 123 (Bibliothek) + 1343 (Forschungsbereich)
-  research_theorems: 1343
+  theorem_total: 1498          # 123 (Bibliothek) + 1375 (Forschungsbereich)
+  research_theorems: 1375
   library_theorems: 123
   findings: 11
   note: >-
-    Von den 1343 Sätzen des Forschungsbereichs sind 973 in der Wissenskarte
-    katalogisiert. Die übrigen 370 werden als Hilfssätze (LEM) gezählt.
+    Von den 1375 Sätzen des Forschungsbereichs sind 998 in der Wissenskarte
+    katalogisiert. Die übrigen 377 werden als Hilfssätze (LEM) gezählt.
     Die Karte enthält 11 dokumentierte Forschungserkenntnisse (F-1 bis F-11)
     und 11 Mechanismen.
 
@@ -628,6 +628,22 @@ lemma_accounting:
     theorems: 11
     cited: 1
     helper: 10
+  - module: "Research.Tissue.DevelopmentField"
+    theorems: 11
+    cited: 7
+    helper: 4
+  - module: "Research.Tissue.EffectOnset"
+    theorems: 7
+    cited: 6
+    helper: 1
+  - module: "Research.Tissue.GrowthBudget"
+    theorems: 8
+    cited: 7
+    helper: 1
+  - module: "Research.Tissue.ReturnPath"
+    theorems: 6
+    cited: 5
+    helper: 1
 
 levels:
   1:
@@ -14625,4 +14641,329 @@ entries:
     goals: [G3, G6]
     depends_on: []
     nerva: "Direkte Evidenz getrennt erfassen."
+    status: proved
+
+  - id: KM-1110
+    level: 4
+    category: LAW
+    title: "Stetiger Zugang"
+    claim: "Der Zugangsanteil jeder Quelle ist auch am Rand der Abdeckung stetig."
+    lean: "Research.Tissue.DevelopmentField.access_continuous"
+    scope: "Endliche Familie kompakter quadratischer Profile im reellen Raum mit drei Koordinaten."
+    assumptions: []
+    goals: [G0, G20]
+    depends_on: []
+    nerva: "Sprünge einer Vergabe von Unstetigkeiten des Feldes unterscheiden."
+    status: proved
+
+  - id: KM-1111
+    level: 4
+    category: LAW
+    title: "Reichweite einer Quelle"
+    claim: "Der Zugang ist genau im offenen Ball mit dem Radius der Quelle positiv."
+    lean: "Research.Tissue.DevelopmentField.access_iff"
+    scope: "Positiver Radius und Normierung durch das Maximum von eins und der Profilsumme."
+    assumptions: []
+    goals: [G20]
+    depends_on: []
+    nerva: "An der äußeren Grenze kann die Quelle keine neue Verbindung finanzieren."
+    status: proved
+
+  - id: KM-1112
+    level: 4
+    category: LAW
+    title: "Zugangsmasse"
+    claim: "Die Summe der Anteile ist das Minimum von eins und der unnormierten Profilsumme."
+    lean: "Research.Tissue.DevelopmentField.total_access"
+    scope: "Endlich viele Quellen und reelle Rechnung."
+    assumptions: []
+    goals: [G0, G20]
+    depends_on: []
+    nerva: "Restmasse bezeichnet einen Versuch ohne ausgewählte Quelle."
+    status: proved
+
+  - id: KM-1113
+    level: 4
+    category: LAW
+    title: "Vollständige Abdeckung"
+    claim: "Alle Versuche wählen eine Quelle genau bei einer Profilsumme von mindestens eins."
+    lean: "Research.Tissue.DevelopmentField.full_coverage_iff"
+    scope: "Normierte Anteile vor der Prüfung des Vorrats."
+    assumptions: []
+    goals: [G20]
+    depends_on: [KM-1112]
+    nerva: "Unerreichbarkeit und Erschöpfung getrennt protokollieren."
+    status: proved
+
+  - id: KM-1114
+    level: 4
+    category: SUF
+    title: "Überlagerung ohne Versorgungsgefälle"
+    claim: "Bei voller Abdeckung und gleicher bedingter Bedienungsrate bleibt die Gesamtrate räumlich konstant."
+    lean: "Research.Tissue.DevelopmentField.equal_service"
+    scope: "Lineare Mischung der Zugangsanteile mit identischen Faktoren."
+    assumptions: []
+    goals: [G20]
+    depends_on: [KM-1113]
+    nerva: "Eine unterschiedliche Nähe zu Quellen allein erzwingt keine Spezialisierung."
+    status: proved
+
+  - id: KM-1115
+    level: 4
+    category: LAW
+    title: "Wann die Nähe hilft"
+    claim: "Mehr Zugang zur ersten von zwei Quellen erhöht die gemischte Bedienungsrate genau bei höherer Bedienungsrate dieser Quelle."
+    lean: "Research.Tissue.DevelopmentField.gradient_iff"
+    scope: "Vollständige Abdeckung und zwei ortsunabhängig gehaltene Faktoren."
+    assumptions: []
+    goals: [G20]
+    depends_on: []
+    nerva: "Die gemeinsame Nachfrage kann den Vorteil einer Quelle verändern."
+    status: proved
+
+  - id: KM-1116
+    level: 4
+    category: SUF
+    title: "Abdeckung im Gewebewürfel"
+    claim: "Die beiden Profile mit Radius zehn und Zentren bei x gleich ±3 erreichen auf dem ganzen Würfel der Kantenlänge sieben zusammen mindestens eins."
+    lean: "Research.Tissue.DevelopmentField.cube_coverage"
+    scope: "Zentrierter Würfel und reelle Koordinaten."
+    assumptions: []
+    goals: [G20]
+    depends_on: []
+    nerva: "Im Spiegelversuch ist eine fehlende Quelle keine erwartete Ursache von Ablehnungen."
+    status: proved
+
+  - id: KM-1117
+    level: 4
+    category: LAW
+    title: "Kapazitätsgrenze über beliebige Folgen"
+    claim: "Der Vorrat bleibt bei beliebiger Nachfrage unter oder auf der Kapazitätsgrenze."
+    lean: "Research.Tissue.GrowthBudget.stock_bounded"
+    scope: "Ganzzahlige Kontingente und zulässiger Anfangsbestand."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Der Vorrat an einer Quelle kann lokal begrenzt bleiben."
+    status: proved
+
+  - id: KM-1118
+    level: 4
+    category: LAW
+    title: "Exakte Bilanz des Wachstums"
+    claim: "Erfüllte Anträge und Endbestand summieren sich zu Anfangsbestand und tatsächlich gutgeschriebener Nachfüllung."
+    lean: "Research.Tissue.GrowthBudget.conservation"
+    scope: "Ganzzahliger Einzelvorrat mit Kappung nach jedem Schritt."
+    assumptions: []
+    goals: [G0, G5]
+    depends_on: []
+    nerva: "Jede erfolgreiche Ersetzung verursacht eine Buchung."
+    status: proved
+
+  - id: KM-1119
+    level: 4
+    category: NEC
+    title: "Ausgaben bis zum letzten Fenster"
+    claim: "Die Ausgaben über n Fenster überschreiten den Anfangsbestand plus die Nachfüllung in den höchstens n minus eins Zwischenräumen nicht."
+    lean: "Research.Tissue.GrowthBudget.horizon_bound"
+    scope: "Konstante ganzzahlige Nachfüllrate je Fenster."
+    assumptions: []
+    goals: [G0, G5]
+    depends_on: []
+    nerva: "Liefert eine obere Grenze für neue Kontakte im Versuch."
+    status: proved
+
+  - id: KM-1120
+    level: 4
+    category: LAW
+    title: "Rückwärts berechnete Mindestreserve"
+    claim: "Alle Anträge gelingen genau dann, wenn der Anfangsbestand den rekursiven Bedarf deckt und die Kapazität für jeden späteren Restbedarf reicht."
+    lean: "Research.Tissue.GrowthBudget.all_served_iff"
+    scope: "Feste Antragsfolge einer Quelle mit begrenzter Nachfüllung."
+    assumptions: []
+    goals: [G5]
+    depends_on: []
+    nerva: "Die Verteilung der Nachfrage über die Zeit ist entscheidend."
+    status: proved
+
+  - id: KM-1121
+    level: 4
+    category: IMP
+    title: "Gleiche Nachfrage mit unterschiedlichem Ausgang"
+    claim: "Zwei Folgen mit sieben Anträgen in vier Fenstern erlauben bei gleichem Vorrat fünf beziehungsweise sieben erfolgreiche Ersetzungen."
+    lean: "Research.Tissue.GrowthBudget.burst_counterexample"
+    scope: "Kapazität vier und Nachfüllrate eins."
+    assumptions: []
+    goals: [G5]
+    depends_on: []
+    nerva: "Die Gesamtzahl der Beispiele reicht als Maß für Lerngelegenheiten nicht aus."
+    status: proved
+
+  - id: KM-1122
+    level: 4
+    category: LAW
+    title: "Zusammenfassen leerer Intervalle"
+    claim: "Zwei Nachfüllungen ohne Nachfrage wirken wie eine Nachfüllung mit der summierten Rate."
+    lean: "Research.Tissue.GrowthBudget.combine_idle"
+    scope: "Gleiche Kapazität und kein Verbrauch."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Leere Lernfenster dürfen bis zur nächsten Aktivität zusammengefasst werden."
+    status: proved
+
+  - id: KM-1123
+    level: 4
+    category: IMP
+    title: "Lokale Knappheit bei globalem Überschuss"
+    claim: "Eine räumlich einseitige Nachfrage kann trotz ausreichender Gesamtkapazität scheitern."
+    lean: "Research.Tissue.GrowthBudget.local_bottleneck"
+    scope: "Zwei Quellen ohne zweiten Versuch."
+    assumptions: []
+    goals: [G20]
+    depends_on: []
+    nerva: "Gleich große Vorräte im Gesamtgewebe schließen örtliche Konkurrenz nicht aus."
+    status: proved
+
+  - id: KM-1124
+    level: 4
+    category: LAW
+    title: "Rückweg aus einer neuen Schicht"
+    claim: "Jede Zelle erreicht das alte Gewebe genau dann, wenn jede nichtleere Teilmenge der neuen Zellen mindestens eine ausgehende Kante nach außen hat."
+    lean: "Research.Tissue.ReturnPath.return_iff"
+    scope: "Beliebiger gerichteter Graph und endliche Wege."
+    assumptions: []
+    goals: [G20]
+    depends_on: []
+    nerva: "Die Gesamtzahl der Rückkontakte reicht zur Beurteilung einer Schicht nicht aus."
+    status: proved
+
+  - id: KM-1125
+    level: 4
+    category: NEC
+    title: "Anschluss ohne Rückwirkung"
+    claim: "Ohne gerichtete Kante von neu nach alt erreicht keine neue Zelle das alte Gewebe über Synapsen."
+    lean: "Research.Tissue.ReturnPath.no_return"
+    scope: "Feste Momentaufnahme der Kantenrelation."
+    assumptions: []
+    goals: [G20]
+    depends_on: []
+    nerva: "Eingänge neuer Zellen getrennt von Rückwegen prüfen."
+    status: proved
+
+  - id: KM-1126
+    level: 4
+    category: SUF
+    title: "Direkte Rückgabe"
+    claim: "Ein direkter Rückkontakt je neuer Zelle reicht zur Erreichbarkeit des alten Gewebes."
+    lean: "Research.Tissue.ReturnPath.direct_sufficient"
+    scope: "Gerichteter Graph ohne Schwellenmodell."
+    assumptions: []
+    goals: [G20]
+    depends_on: []
+    nerva: "Dies ist keine Garantie für wirksame Impulse."
+    status: proved
+
+  - id: KM-1127
+    level: 4
+    category: IMP
+    title: "Indirekter Anschluss"
+    claim: "Alle Knoten können die ursprüngliche Zelle erreichen, auch wenn ein Knoten keine direkte Kante zu ihr besitzt."
+    lean: "Research.Tissue.ReturnPath.indirect_example"
+    scope: "Gerichtete Vorgängerkette der natürlichen Zahlen."
+    assumptions: []
+    goals: [G20]
+    depends_on: [KM-1126]
+    nerva: "Indirekte Verbindungen dürfen bei der Messung nicht verloren gehen."
+    status: proved
+
+  - id: KM-1128
+    level: 4
+    category: IMP
+    title: "Beeinflussung über einen gemeinsamen Vorrat"
+    claim: "Die Belegung der letzten Einheit durch einen Konkurrenten verändert die Vergabe an eine alte Zelle."
+    lean: "Research.Tissue.ReturnPath.budget_coupling"
+    scope: "Ein Restplatz und priorisierte Vergabe."
+    assumptions: []
+    goals: [G5, G20]
+    depends_on: []
+    nerva: "Ein Eingriff nach dem Lernen misst keine Konkurrenz während der Entwicklung."
+    status: proved
+
+  - id: KM-1129
+    level: 4
+    category: LAW
+    title: "Rangwechsel bei später Aktivierung"
+    claim: "Eine Antwort gewinnt genau dann, wenn der frühe Vorsprung den zusätzlichen Nettogewinn des Rivalen übertrifft."
+    lean: "Research.Tissue.EffectOnset.late_win_iff"
+    scope: "Disjunkte Mengen früh und erstmals spät aktiver Zellen."
+    assumptions: []
+    goals: [G1, G4]
+    depends_on: []
+    nerva: "Spätere Aktivität kann eine zunächst passende Wirkung verdecken."
+    status: proved
+
+  - id: KM-1130
+    level: 4
+    category: SUF
+    title: "Schutz durch frühen Vorsprung"
+    claim: "Ein Vorsprung über der Zahl neu hinzukommender Zellen schützt den strikten Rang."
+    lean: "Research.Tissue.EffectOnset.protected_margin"
+    scope: "Binäre Antwortmengen und ein Rivale."
+    assumptions: []
+    goals: [G4]
+    depends_on: [KM-1129]
+    nerva: "Liefert eine hinreichende Schranke ohne Kenntnis der neuen Zellpräferenzen."
+    status: proved
+
+  - id: KM-1131
+    level: 4
+    category: IMP
+    title: "Sättigung zerstört den Rang"
+    claim: "Eine Aktivität, die zwei gleich große Muster vollständig umfasst, kann keines von ihnen strikt bevorzugen."
+    lean: "Research.Tissue.EffectOnset.saturation_tie"
+    scope: "Ungewichtete Schnittgrößen."
+    assumptions: []
+    goals: [G1, G4]
+    depends_on: []
+    nerva: "Hohe Aktivität allein ist kein Erfolg."
+    status: proved
+
+  - id: KM-1132
+    level: 4
+    category: IMP
+    title: "Verlust bei monotoner Ausbreitung"
+    claim: "Schon die zweite aktive Zelle kann einen korrekten Abruf in einen Gleichstand verwandeln."
+    lean: "Research.Tissue.EffectOnset.spreading_loss"
+    scope: "Zwei verschiedene einelementige Muster."
+    assumptions: []
+    goals: [G1, G4]
+    depends_on: []
+    nerva: "Kurze und lange Beobachtungsfenster getrennt testen."
+    status: proved
+
+  - id: KM-1133
+    level: 4
+    category: NEC
+    title: "Erste mögliche Ankunft"
+    claim: "Vor Ablauf der doppelten Mindestverzögerung hat jeder bereits angekommene nichtleere kausale Weg genau einen Schritt."
+    lean: "Research.Tissue.EffectOnset.one_hop"
+    scope: "Einheitliche positive untere Latenzschranke je Kante und Bezug auf den neuen Impuls."
+    assumptions: []
+    goals: [G4, G12]
+    depends_on: []
+    nerva: "Restaktivität früherer Fenster braucht eine Auslassungskontrolle."
+    status: proved
+
+  - id: KM-1134
+    level: 4
+    category: SUF
+    title: "Auslassung mit gleicher Überdeckung"
+    claim: "Tragen auch ohne Impuls aktive Antwortzellen gleich viel zu beiden Mustern bei, bleibt ihr Rang nach Entfernen dieses Anteils bestehen."
+    lean: "Research.Tissue.EffectOnset.omission_rank"
+    scope: "Zwei binäre Antwortmengen aus gleichem Ausgangszustand."
+    assumptions: []
+    goals: [G4, G12]
+    depends_on: []
+    nerva: "Für jeden Rivalen separat prüfen, ob Restaktivität die Auswertung beeinflusst."
     status: proved

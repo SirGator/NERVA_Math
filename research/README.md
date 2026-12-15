@@ -18,6 +18,14 @@ maschinell nachprüfbar.
 > * [`STATUS.md`](STATUS.md) — der aktuelle Forschungsstand
 > * [`ROADMAP.md`](ROADMAP.md) — priorisierte Aufgaben und Meilensteine
 
+## Entwicklung im räumlichen Gewebe
+
+[LR-0072](investigations/LR-0072.md) untersucht stetige Zugangsanteile,
+begrenzte Vorräte, gerichtete Rückwege und den Verlust einer frühen
+Unterscheidung bei fortgesetzter Aktivierung. Der
+[Abgleich](validation/Morphogenesis.md) verknüpft die vier Modelle mit
+dem Wachstum um eine Schicht im Debian-Versuch.
+
 ## Lernbare Generalisierung
 
 [LR-0071](investigations/LR-0071.md) verbindet Bedingungen für trennbare

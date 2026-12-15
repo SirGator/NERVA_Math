@@ -26,7 +26,7 @@ Diese Karte trennt deshalb streng:
 
 | Frage | Beantwortet durch |
 |---|---|
-| **Was wissen wir?** | §5 — alle 1048 katalogisierten Aussagen mit Geltungsbereich |
+| **Was wissen wir?** | §5 — alle 1073 katalogisierten Aussagen mit Geltungsbereich |
 | **Woher wissen wir es?** | §5 (*Lean:*-Feld) — jeder Eintrag nennt den bewiesenen Satz |
 | **Unter welchen Bedingungen gilt es?** | §5 (*Geltung:*- und *Annahmen:*-Feld) |
 | **Was folgt daraus?** | §6 — die Abhängigkeitsketten von Definition zu Mechanismus |
@@ -57,11 +57,11 @@ eine eigene Frage und stützt sich auf die darunterliegende.
 | 1 | **Mathematische Grundlagen** | Was ist ein System, ein Zustand, ein Übergang, eine lokale Regel? | `Research.Framework` | 9 |
 | 2 | **Funktionale Sollzustände** | Was bedeutet Gedächtnis, Lernen, Vorhersage, Generalisierung? | `Research.Goals`, `Research.GoalsStrong`, `Research.Cognitive.*` | 37 |
 | 3 | **Allgemeine Systemgesetze** | Welche Eigenschaften folgen unabhängig von einer konkreten Implementierung? | `Research.Necessary`, `Research.Dependencies`, `Research.Counterexamples`, `Research.Scaling.*`, `Research.Integration.*` | 59 |
-| 4 | **Mathematische Systemmodelle** | Wie verhalten sich konkrete Kombinationen von Regeln? | `Research.Model.*`, `Research.Cognitive.*`, `Research.Integration.*`, `Research.Generalization.*`, `Research.Tissue.*` | 917 |
+| 4 | **Mathematische Systemmodelle** | Wie verhalten sich konkrete Kombinationen von Regeln? | `Research.Model.*`, `Research.Cognitive.*`, `Research.Integration.*`, `Research.Generalization.*`, `Research.Tissue.*` | 942 |
 | 5 | **Forschungserkenntnisse** | Was ist möglich, was ist unmöglich, was ist notwendig? | — (dokumentarisch) | 11 |
 | 6 | **Neue Mechanismen** | Was müssen wir entwickeln, damit das System seine Ziele erreicht? | — (dokumentarisch) | 15 |
 
-**Summe: 1048 Einträge.**
+**Summe: 1073 Einträge.**
 
 Die Ebenen 5 und 6 haben bewusst kein eigenes Lean-Modul: sie sind Verdichtungen
 der Ebenen 1–4 zu benannten, referenzierbaren Aussagen. Ebene 5 verdichtet zu
@@ -83,17 +83,17 @@ und umgekehrt das, was eine neue Implementation erfüllen *muss*.
 Die Zahlen des Forschungsbereichs dürfen nicht miteinander verwechselt werden:
 
 ```text
- 1466  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
+ 1498  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
       ├── 123  in der Bibliotheksverifikation (NERVA/)
-      └── 1343  im Forschungsbereich (research/lean/)
-              ├── 973  in der Wissenskarte zitierte Lean-Sätze
-              └── 370  Hilfssätze (LEM)
- 1048  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
+      └── 1375  im Forschungsbereich (research/lean/)
+              ├── 998  in der Wissenskarte zitierte Lean-Sätze
+              └── 377  Hilfssätze (LEM)
+ 1073  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
   11  Forschungserkenntnisse (F-1 … F-11)
   11  Mechanismen (M-1 … M-11)
 ```
 
-Die 370 Hilfssätze werden nicht einzeln im Katalog geführt. Die Prüfung
+Die 377 Hilfssätze werden nicht einzeln im Katalog geführt. Die Prüfung
 `check_catalog.py` zählt Deklarationen mit `theorem` oder `lemma` in den
 Lean-Quellen und gleicht sie mit dem Katalog ab.
 
@@ -246,7 +246,11 @@ Lean-Quellen und gleicht sie mit dem Katalog ab.
 | `Research.Tissue.Release` | 5 | 1 | 4 |
 | `Research.Tissue.Stability` | 5 | 1 | 4 |
 | `Research.Tissue.ViewLearning` | 11 | 1 | 10 |
-| **Summe** | **1343** | **973** | **370** |
+| `Research.Tissue.DevelopmentField` | 11 | 7 | 4 |
+| `Research.Tissue.EffectOnset` | 7 | 6 | 1 |
+| `Research.Tissue.GrowthBudget` | 8 | 7 | 1 |
+| `Research.Tissue.ReturnPath` | 6 | 5 | 1 |
+| **Summe** | **1375** | **998** | **377** |
 
 ---
 
@@ -265,7 +269,7 @@ Frage, *was für eine Art von Aussage* das ist — nicht, in welcher Datei sie s
 | **IMP** | Unmöglichkeitsnachweis | Was kann *nicht* gelten? | Ist der Widerlegungsgegenstand präzise benannt? | `KM-078` TAM speichert A nicht dauerhaft |
 | **HYP** | Offene Hypothese | Was vermutet, aber unbewiesen ist? | Ist die Widerlegungsschwelle angebbar? | `KM-131` Kanalzuordnung kann emergieren |
 | **MEC** | Mechanismus | Welche konkrete lokale Regel erfüllt eine notwendige Bedingung? | Ist die notwendige Bedingung referenziert? | `KM-121` Spurenerhaltung |
-| **LEM** | Hilfssatz | Welcher Zwischenschritt trägt eine Aussage? | Wird er je einzeln geführt? **Nein** — je Modul gezählt. | 370 Stück |
+| **LEM** | Hilfssatz | Welcher Zwischenschritt trägt eine Aussage? | Wird er je einzeln geführt? **Nein** — je Modul gezählt. | 377 Stück |
 
 ### Die Nichtentartung der Kategorien
 
@@ -287,7 +291,7 @@ Damit die Karte keine neuen trivialen Aussagen aufnimmt, gilt je Kategorie:
 
 ## 5 Die Einträge Ebene für Ebene
 
-Die folgenden Abschnitte listen alle 1048 Einträge. Die Reihenfolge innerhalb einer
+Die folgenden Abschnitte listen alle 1073 Einträge. Die Reihenfolge innerhalb einer
 Ebene ist thematisch, nicht alphabetisch; die Ebene selbst ist die
 Gliederung, weil sie den Erkenntnisstand von unten nach oben abbildet.
 
@@ -8510,6 +8514,206 @@ Jeder Eintrag nennt:
 *Lean:* `Research.Tissue.ViewLearning.repeated_recall_can_preserve_a_wrong_assignment` · *Geltung:* Zwei übereinstimmende Abrufe eines bestätigten Vorgängers. · *Annahmen:* — · *Ziele:* G3 Assoziation, G6 Generalisierung · *Hängt ab von:* — · *Status:* bewiesen
 
 *NERVA:* Direkte Evidenz getrennt erfassen.
+
+**KM-1110 · LAW · Stetiger Zugang**
+
+> Der Zugangsanteil jeder Quelle ist auch am Rand der Abdeckung stetig.
+
+*Lean:* `Research.Tissue.DevelopmentField.access_continuous` · *Geltung:* Endliche Familie kompakter quadratischer Profile im reellen Raum mit drei Koordinaten. · *Annahmen:* — · *Ziele:* G0 Stabilität, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Sprünge einer Vergabe von Unstetigkeiten des Feldes unterscheiden.
+
+**KM-1111 · LAW · Reichweite einer Quelle**
+
+> Der Zugang ist genau im offenen Ball mit dem Radius der Quelle positiv.
+
+*Lean:* `Research.Tissue.DevelopmentField.access_iff` · *Geltung:* Positiver Radius und Normierung durch das Maximum von eins und der Profilsumme. · *Annahmen:* — · *Ziele:* G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* An der äußeren Grenze kann die Quelle keine neue Verbindung finanzieren.
+
+**KM-1112 · LAW · Zugangsmasse**
+
+> Die Summe der Anteile ist das Minimum von eins und der unnormierten Profilsumme.
+
+*Lean:* `Research.Tissue.DevelopmentField.total_access` · *Geltung:* Endlich viele Quellen und reelle Rechnung. · *Annahmen:* — · *Ziele:* G0 Stabilität, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Restmasse bezeichnet einen Versuch ohne ausgewählte Quelle.
+
+**KM-1113 · LAW · Vollständige Abdeckung**
+
+> Alle Versuche wählen eine Quelle genau bei einer Profilsumme von mindestens eins.
+
+*Lean:* `Research.Tissue.DevelopmentField.full_coverage_iff` · *Geltung:* Normierte Anteile vor der Prüfung des Vorrats. · *Annahmen:* — · *Ziele:* G20 Funktionale Selbstorganisation · *Hängt ab von:* KM-1112 · *Status:* bewiesen
+
+*NERVA:* Unerreichbarkeit und Erschöpfung getrennt protokollieren.
+
+**KM-1114 · SUF · Überlagerung ohne Versorgungsgefälle**
+
+> Bei voller Abdeckung und gleicher bedingter Bedienungsrate bleibt die Gesamtrate räumlich konstant.
+
+*Lean:* `Research.Tissue.DevelopmentField.equal_service` · *Geltung:* Lineare Mischung der Zugangsanteile mit identischen Faktoren. · *Annahmen:* — · *Ziele:* G20 Funktionale Selbstorganisation · *Hängt ab von:* KM-1113 · *Status:* bewiesen
+
+*NERVA:* Eine unterschiedliche Nähe zu Quellen allein erzwingt keine Spezialisierung.
+
+**KM-1115 · LAW · Wann die Nähe hilft**
+
+> Mehr Zugang zur ersten von zwei Quellen erhöht die gemischte Bedienungsrate genau bei höherer Bedienungsrate dieser Quelle.
+
+*Lean:* `Research.Tissue.DevelopmentField.gradient_iff` · *Geltung:* Vollständige Abdeckung und zwei ortsunabhängig gehaltene Faktoren. · *Annahmen:* — · *Ziele:* G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die gemeinsame Nachfrage kann den Vorteil einer Quelle verändern.
+
+**KM-1116 · SUF · Abdeckung im Gewebewürfel**
+
+> Die beiden Profile mit Radius zehn und Zentren bei x gleich ±3 erreichen auf dem ganzen Würfel der Kantenlänge sieben zusammen mindestens eins.
+
+*Lean:* `Research.Tissue.DevelopmentField.cube_coverage` · *Geltung:* Zentrierter Würfel und reelle Koordinaten. · *Annahmen:* — · *Ziele:* G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Im Spiegelversuch ist eine fehlende Quelle keine erwartete Ursache von Ablehnungen.
+
+**KM-1117 · LAW · Kapazitätsgrenze über beliebige Folgen**
+
+> Der Vorrat bleibt bei beliebiger Nachfrage unter oder auf der Kapazitätsgrenze.
+
+*Lean:* `Research.Tissue.GrowthBudget.stock_bounded` · *Geltung:* Ganzzahlige Kontingente und zulässiger Anfangsbestand. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Der Vorrat an einer Quelle kann lokal begrenzt bleiben.
+
+**KM-1118 · LAW · Exakte Bilanz des Wachstums**
+
+> Erfüllte Anträge und Endbestand summieren sich zu Anfangsbestand und tatsächlich gutgeschriebener Nachfüllung.
+
+*Lean:* `Research.Tissue.GrowthBudget.conservation` · *Geltung:* Ganzzahliger Einzelvorrat mit Kappung nach jedem Schritt. · *Annahmen:* — · *Ziele:* G0 Stabilität, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Jede erfolgreiche Ersetzung verursacht eine Buchung.
+
+**KM-1119 · NEC · Ausgaben bis zum letzten Fenster**
+
+> Die Ausgaben über n Fenster überschreiten den Anfangsbestand plus die Nachfüllung in den höchstens n minus eins Zwischenräumen nicht.
+
+*Lean:* `Research.Tissue.GrowthBudget.horizon_bound` · *Geltung:* Konstante ganzzahlige Nachfüllrate je Fenster. · *Annahmen:* — · *Ziele:* G0 Stabilität, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Liefert eine obere Grenze für neue Kontakte im Versuch.
+
+**KM-1120 · LAW · Rückwärts berechnete Mindestreserve**
+
+> Alle Anträge gelingen genau dann, wenn der Anfangsbestand den rekursiven Bedarf deckt und die Kapazität für jeden späteren Restbedarf reicht.
+
+*Lean:* `Research.Tissue.GrowthBudget.all_served_iff` · *Geltung:* Feste Antragsfolge einer Quelle mit begrenzter Nachfüllung. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Verteilung der Nachfrage über die Zeit ist entscheidend.
+
+**KM-1121 · IMP · Gleiche Nachfrage mit unterschiedlichem Ausgang**
+
+> Zwei Folgen mit sieben Anträgen in vier Fenstern erlauben bei gleichem Vorrat fünf beziehungsweise sieben erfolgreiche Ersetzungen.
+
+*Lean:* `Research.Tissue.GrowthBudget.burst_counterexample` · *Geltung:* Kapazität vier und Nachfüllrate eins. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Gesamtzahl der Beispiele reicht als Maß für Lerngelegenheiten nicht aus.
+
+**KM-1122 · LAW · Zusammenfassen leerer Intervalle**
+
+> Zwei Nachfüllungen ohne Nachfrage wirken wie eine Nachfüllung mit der summierten Rate.
+
+*Lean:* `Research.Tissue.GrowthBudget.combine_idle` · *Geltung:* Gleiche Kapazität und kein Verbrauch. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Leere Lernfenster dürfen bis zur nächsten Aktivität zusammengefasst werden.
+
+**KM-1123 · IMP · Lokale Knappheit bei globalem Überschuss**
+
+> Eine räumlich einseitige Nachfrage kann trotz ausreichender Gesamtkapazität scheitern.
+
+*Lean:* `Research.Tissue.GrowthBudget.local_bottleneck` · *Geltung:* Zwei Quellen ohne zweiten Versuch. · *Annahmen:* — · *Ziele:* G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Gleich große Vorräte im Gesamtgewebe schließen örtliche Konkurrenz nicht aus.
+
+**KM-1124 · LAW · Rückweg aus einer neuen Schicht**
+
+> Jede Zelle erreicht das alte Gewebe genau dann, wenn jede nichtleere Teilmenge der neuen Zellen mindestens eine ausgehende Kante nach außen hat.
+
+*Lean:* `Research.Tissue.ReturnPath.return_iff` · *Geltung:* Beliebiger gerichteter Graph und endliche Wege. · *Annahmen:* — · *Ziele:* G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Gesamtzahl der Rückkontakte reicht zur Beurteilung einer Schicht nicht aus.
+
+**KM-1125 · NEC · Anschluss ohne Rückwirkung**
+
+> Ohne gerichtete Kante von neu nach alt erreicht keine neue Zelle das alte Gewebe über Synapsen.
+
+*Lean:* `Research.Tissue.ReturnPath.no_return` · *Geltung:* Feste Momentaufnahme der Kantenrelation. · *Annahmen:* — · *Ziele:* G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Eingänge neuer Zellen getrennt von Rückwegen prüfen.
+
+**KM-1126 · SUF · Direkte Rückgabe**
+
+> Ein direkter Rückkontakt je neuer Zelle reicht zur Erreichbarkeit des alten Gewebes.
+
+*Lean:* `Research.Tissue.ReturnPath.direct_sufficient` · *Geltung:* Gerichteter Graph ohne Schwellenmodell. · *Annahmen:* — · *Ziele:* G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Dies ist keine Garantie für wirksame Impulse.
+
+**KM-1127 · IMP · Indirekter Anschluss**
+
+> Alle Knoten können die ursprüngliche Zelle erreichen, auch wenn ein Knoten keine direkte Kante zu ihr besitzt.
+
+*Lean:* `Research.Tissue.ReturnPath.indirect_example` · *Geltung:* Gerichtete Vorgängerkette der natürlichen Zahlen. · *Annahmen:* — · *Ziele:* G20 Funktionale Selbstorganisation · *Hängt ab von:* KM-1126 · *Status:* bewiesen
+
+*NERVA:* Indirekte Verbindungen dürfen bei der Messung nicht verloren gehen.
+
+**KM-1128 · IMP · Beeinflussung über einen gemeinsamen Vorrat**
+
+> Die Belegung der letzten Einheit durch einen Konkurrenten verändert die Vergabe an eine alte Zelle.
+
+*Lean:* `Research.Tissue.ReturnPath.budget_coupling` · *Geltung:* Ein Restplatz und priorisierte Vergabe. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ein Eingriff nach dem Lernen misst keine Konkurrenz während der Entwicklung.
+
+**KM-1129 · LAW · Rangwechsel bei später Aktivierung**
+
+> Eine Antwort gewinnt genau dann, wenn der frühe Vorsprung den zusätzlichen Nettogewinn des Rivalen übertrifft.
+
+*Lean:* `Research.Tissue.EffectOnset.late_win_iff` · *Geltung:* Disjunkte Mengen früh und erstmals spät aktiver Zellen. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Spätere Aktivität kann eine zunächst passende Wirkung verdecken.
+
+**KM-1130 · SUF · Schutz durch frühen Vorsprung**
+
+> Ein Vorsprung über der Zahl neu hinzukommender Zellen schützt den strikten Rang.
+
+*Lean:* `Research.Tissue.EffectOnset.protected_margin` · *Geltung:* Binäre Antwortmengen und ein Rivale. · *Annahmen:* — · *Ziele:* G4 Vorhersage · *Hängt ab von:* KM-1129 · *Status:* bewiesen
+
+*NERVA:* Liefert eine hinreichende Schranke ohne Kenntnis der neuen Zellpräferenzen.
+
+**KM-1131 · IMP · Sättigung zerstört den Rang**
+
+> Eine Aktivität, die zwei gleich große Muster vollständig umfasst, kann keines von ihnen strikt bevorzugen.
+
+*Lean:* `Research.Tissue.EffectOnset.saturation_tie` · *Geltung:* Ungewichtete Schnittgrößen. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Hohe Aktivität allein ist kein Erfolg.
+
+**KM-1132 · IMP · Verlust bei monotoner Ausbreitung**
+
+> Schon die zweite aktive Zelle kann einen korrekten Abruf in einen Gleichstand verwandeln.
+
+*Lean:* `Research.Tissue.EffectOnset.spreading_loss` · *Geltung:* Zwei verschiedene einelementige Muster. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Kurze und lange Beobachtungsfenster getrennt testen.
+
+**KM-1133 · NEC · Erste mögliche Ankunft**
+
+> Vor Ablauf der doppelten Mindestverzögerung hat jeder bereits angekommene nichtleere kausale Weg genau einen Schritt.
+
+*Lean:* `Research.Tissue.EffectOnset.one_hop` · *Geltung:* Einheitliche positive untere Latenzschranke je Kante und Bezug auf den neuen Impuls. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G12 Kausaler Wissenserwerb · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Restaktivität früherer Fenster braucht eine Auslassungskontrolle.
+
+**KM-1134 · SUF · Auslassung mit gleicher Überdeckung**
+
+> Tragen auch ohne Impuls aktive Antwortzellen gleich viel zu beiden Mustern bei, bleibt ihr Rang nach Entfernen dieses Anteils bestehen.
+
+*Lean:* `Research.Tissue.EffectOnset.omission_rank` · *Geltung:* Zwei binäre Antwortmengen aus gleichem Ausgangszustand. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G12 Kausaler Wissenserwerb · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Für jeden Rivalen separat prüfen, ob Restaktivität die Auswertung beeinflusst.
 
 ### 5.5 Forschungserkenntnisse
 

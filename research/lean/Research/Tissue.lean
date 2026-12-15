@@ -8,3 +8,7 @@ import Research.Tissue.Feedback
 import Research.Tissue.Continuity
 import Research.Tissue.ActionRepair
 import Research.Tissue.ViewLearning
+import Research.Tissue.DevelopmentField
+import Research.Tissue.GrowthBudget
+import Research.Tissue.ReturnPath
+import Research.Tissue.EffectOnset
