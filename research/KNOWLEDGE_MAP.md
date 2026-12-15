@@ -26,7 +26,7 @@ Diese Karte trennt deshalb streng:
 
 | Frage | Beantwortet durch |
 |---|---|
-| **Was wissen wir?** | §5 — alle 1553 katalogisierten Aussagen mit Geltungsbereich |
+| **Was wissen wir?** | §5 — alle 1571 katalogisierten Aussagen mit Geltungsbereich |
 | **Woher wissen wir es?** | §5 (*Lean:*-Feld) — jeder Eintrag nennt den bewiesenen Satz |
 | **Unter welchen Bedingungen gilt es?** | §5 (*Geltung:*- und *Annahmen:*-Feld) |
 | **Was folgt daraus?** | §6 — die Abhängigkeitsketten von Definition zu Mechanismus |
@@ -56,12 +56,12 @@ eine eigene Frage und stützt sich auf die darunterliegende.
 |---|---|---|---|---|
 | 1 | **Mathematische Grundlagen** | Was ist ein System, ein Zustand, ein Übergang, eine lokale Regel? | `Research.Framework` | 9 |
 | 2 | **Funktionale Sollzustände** | Was bedeutet Gedächtnis, Lernen, Vorhersage, Generalisierung? | `Research.Goals`, `Research.GoalsStrong`, `Research.Cognitive.*` | 37 |
-| 3 | **Allgemeine Systemgesetze** | Welche Eigenschaften folgen unabhängig von einer konkreten Implementierung? | `Research.Necessary`, `Research.Dependencies`, `Research.Counterexamples`, `Research.Scaling.*`, `Research.Temporal.*`, `Research.Allometry.*`, `Research.AESM.*`, `Research.Selectivity.*`, `Research.Regulation.*`, `Research.Ladder.*`, `Research.LinkStudy.*`, `Research.LocalDynamics.*`, `Research.Integration.*` | 505 |
+| 3 | **Allgemeine Systemgesetze** | Welche Eigenschaften folgen unabhängig von einer konkreten Implementierung? | `Research.Necessary`, `Research.Dependencies`, `Research.Counterexamples`, `Research.Scaling.*`, `Research.Temporal.*`, `Research.Allometry.*`, `Research.AESM.*`, `Research.Selectivity.*`, `Research.Regulation.*`, `Research.Ladder.*`, `Research.LinkStudy.*`, `Research.LocalDynamics.*`, `Research.Integrated.*`, `Research.Integration.*` | 523 |
 | 4 | **Mathematische Systemmodelle** | Wie verhalten sich konkrete Kombinationen von Regeln? | `Research.Model.*`, `Research.Cognitive.*`, `Research.Integration.*`, `Research.Generalization.*`, `Research.Tissue.*`, `Research.Perception.*` | 976 |
 | 5 | **Forschungserkenntnisse** | Was ist möglich, was ist unmöglich, was ist notwendig? | — (dokumentarisch) | 11 |
 | 6 | **Neue Mechanismen** | Was müssen wir entwickeln, damit das System seine Ziele erreicht? | — (dokumentarisch) | 15 |
 
-**Summe: 1553 Einträge.**
+**Summe: 1571 Einträge.**
 
 Die Ebenen 5 und 6 haben bewusst kein eigenes Lean-Modul: sie sind Verdichtungen
 der Ebenen 1–4 zu benannten, referenzierbaren Aussagen. Ebene 5 verdichtet zu
@@ -84,12 +84,12 @@ Nachweis dieser Voraussetzungen.
 Die Zahlen des Forschungsbereichs dürfen nicht miteinander verwechselt werden:
 
 ```text
- 2097  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
+ 2115  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
       ├── 123  in der Bibliotheksverifikation (NERVA/)
-      └── 1974  im Forschungsbereich (research/lean/)
-              ├── 1478  in der Wissenskarte zitierte Lean-Sätze
+      └── 1992  im Forschungsbereich (research/lean/)
+              ├── 1496  in der Wissenskarte zitierte Lean-Sätze
               └── 496  Hilfssätze (LEM)
- 1553  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
+ 1571  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
   11  Forschungserkenntnisse (F-1 … F-11)
   11  Mechanismen (M-1 … M-11)
 ```
@@ -343,7 +343,10 @@ Lean-Quellen und gleicht sie mit dem Katalog ab.
 | `Research.LocalDynamics.Motor` | 7 | 7 | 0 |
 | `Research.LocalDynamics.Relay` | 6 | 6 | 0 |
 | `Research.LocalDynamics.Replay` | 7 | 5 | 2 |
-| **Summe** | **1974** | **1478** | **496** |
+| `Research.Integrated.Continuity` | 7 | 7 | 0 |
+| `Research.Integrated.Exploration` | 4 | 4 | 0 |
+| `Research.Integrated.Joint` | 7 | 7 | 0 |
+| **Summe** | **1992** | **1496** | **496** |
 
 ---
 
@@ -384,7 +387,7 @@ Damit die Karte keine neuen trivialen Aussagen aufnimmt, gilt je Kategorie:
 
 ## 5 Die Einträge Ebene für Ebene
 
-Die folgenden Abschnitte listen alle 1553 Einträge. Die Reihenfolge innerhalb einer
+Die folgenden Abschnitte listen alle 1571 Einträge. Die Reihenfolge innerhalb einer
 Ebene ist thematisch, nicht alphabetisch; die Ebene selbst ist die
 Gliederung, weil sie den Erkenntnisstand von unten nach oben abbildet.
 
@@ -788,7 +791,7 @@ Jeder Eintrag nennt:
 
 *Welche Eigenschaften folgen unabhängig von einer konkreten Implementierung?*
 
-**Lean-Module:** `Research.Necessary`, `Research.Dependencies`, `Research.Counterexamples`, `Research.Scaling.*`, `Research.Temporal.*`, `Research.Allometry.*`, `Research.AESM.*`, `Research.Selectivity.*`, `Research.Regulation.*`, `Research.Ladder.*`, `Research.LinkStudy.*`, `Research.LocalDynamics.*`, `Research.Integration.CognitiveDependencies`, `Research.Integration.MechanismNecessity`
+**Lean-Module:** `Research.Necessary`, `Research.Dependencies`, `Research.Counterexamples`, `Research.Scaling.*`, `Research.Temporal.*`, `Research.Allometry.*`, `Research.AESM.*`, `Research.Selectivity.*`, `Research.Regulation.*`, `Research.Ladder.*`, `Research.LinkStudy.*`, `Research.LocalDynamics.*`, `Research.Integrated.*`, `Research.Integration.CognitiveDependencies`, `Research.Integration.MechanismNecessity`
 
 **Quellen:** `research/lean/Research/Necessary.lean`, `research/lean/Research/Dependencies.lean`, `research/lean/Research/Counterexamples.lean`
 
@@ -4831,6 +4834,150 @@ Jeder Eintrag nennt:
 *Lean:* `Research.LocalDynamics.Exploration.miss_bound` · *Geltung:* Explizite rekursive Schranke und Startanteil eins. · *Annahmen:* — · *Ziele:* G14 Intrinsische Exploration · *Hängt ab von:* — · *Status:* bewiesen
 
 *NERVA:* Abhängige Wiederholungen getrennt prüfen.
+
+**KM-1615 · LAW · Exakte Fortsetzung einer Sitzung**
+
+> Eine Unterbrechung trennt den Lauf in zwei Teilfolgen mit gleichem Endzustand wie im ungeteilten Versuch, sofern die zweite am vollständigen Zustand der ersten beginnt.
+
+*Lean:* `Research.Integrated.Continuity.resume` · *Geltung:* Deterministischer Schritt einschließlich Zufall, Verzögerungen und Umwelt. · *Annahmen:* — · *Ziele:* G0 Stabilität, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Nach dem Wiederanlauf auch Spuren und Nachrichten vergleichen.
+
+**KM-1616 · SUF · Gleiche Präfixe**
+
+> Gleiche Anfangszustände und Eingaben bis vor Schritt n liefern denselben Zustand bei n.
+
+*Lean:* `Research.Integrated.Continuity.same_history` · *Geltung:* Identischer deterministischer Übergang. · *Annahmen:* — · *Ziele:* G0 Stabilität, G12 Kausaler Wissenserwerb · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Interventionskopien erst nach einem geprüften gemeinsamen Verlauf trennen.
+
+**KM-1617 · LAW · Lückenlose Zeitstufen**
+
+> Die Aktivitätsbedingung auf einem zusammenhängenden Intervall gilt genau dann, wenn sie im Anfangsteil und in der anschließenden Fortsetzung desselben Verlaufs gilt.
+
+*Lean:* `Research.Integrated.Continuity.cover` · *Geltung:* Extern bewertete Prüfintervalle ohne Lücken oder Wechsel des Verlaufs. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Zwischenzeiten mitprüfen.
+
+**KM-1618 · IMP · Endliche Betriebsdauer**
+
+> Für jede endliche Zahl bestandener Prüfintervalle gibt es einen Verlauf mit Ausfall im direkt folgenden Intervall.
+
+*Lean:* `Research.Integrated.Continuity.any_finite_run` · *Geltung:* Beliebige Aktivitätsprädikate ohne zusätzliche Stabilitätsannahme. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Langzeitbefunde bis zur ausgewiesenen Frist begrenzen.
+
+**KM-1619 · LAW · Pause bis zur sensorischen Wirkung**
+
+> Im offenen Paarfenster gilt genau dann zeitliche Zulassung, wenn die Summe aus Pause und Wirkungslatenz zwischen Kopierverzögerung und deren Summe mit der Spurbreite liegt.
+
+*Lean:* `Research.Integrated.Continuity.pause_band` · *Geltung:* Nichtnegative ganzzahlige Zeiten auf derselben Uhr, gemeinsamer Ausgangszeitpunkt. · *Annahmen:* — · *Ziele:* G3 Assoziation, G12 Kausaler Wissenserwerb · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Laufzeit und simulierte Pausen getrennt erfassen.
+
+**KM-1620 · IMP · Verspätete Wirkung**
+
+> Zwei zusätzliche Zeiteinheiten verschieben eine Wirkung vom Inneren auf den ausgeschlossenen Rand einer vier Einheiten breiten Spur.
+
+*Lean:* `Research.Integrated.Continuity.pause_can_destroy` · *Geltung:* Offenes Paarfenster mit Ankunft bei drei und Wirkung bei fünf. · *Annahmen:* — · *Ziele:* G3 Assoziation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Bei Ruhephasen die verbleibende Zeit bis zur Wirkung kontrollieren.
+
+**KM-1621 · IMP · Gekoppelte äußere Anregung**
+
+> Wenn Handlung und Außenreiz immer zusammen auftreten, können zwei auf diesen Fällen gleiche Modelle auf die Unterdrückung der Handlung verschieden reagieren.
+
+*Lean:* `Research.Integrated.Continuity.cue_confound` · *Geltung:* Binäre Handlung und binärer Außenreiz. · *Annahmen:* — · *Ziele:* G12 Kausaler Wissenserwerb · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Bei identischem Außenreiz die Handlung gezielt unterdrücken.
+
+**KM-1622 · LAW · Fünf Befunde am selben Verlauf**
+
+> Die um alle Ausfälle bereinigte Sitzungsmenge enthält genau die in allen fünf Anforderungen erfolgreichen zugelassenen Kennungen.
+
+*Lean:* `Research.Integrated.Joint.joint_iff` · *Geltung:* Fünf Tests, eine feste endliche Grundgesamtheit, vollständige Sitzungsschlüssel. · *Annahmen:* — · *Ziele:* G0 Stabilität, G1 Repräsentation, G2 Gedächtnis, G3 Assoziation, G14 Intrinsische Exploration · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ergebnisse getrennter Lernverläufe getrennt kennzeichnen.
+
+**KM-1623 · LAW · Untergrenze gemeinsamer Treffer**
+
+> Die Anzahl gemeinsamer Treffer plus die Summe der Ausfälle pro Anforderung deckt wenigstens die Größe der Sitzungsmenge.
+
+*Lean:* `Research.Integrated.Joint.failure_bound` · *Geltung:* Fünf Kriterien auf denselben Sitzungen. Ausfälle dürfen sich überschneiden. · *Annahmen:* — · *Ziele:* G0 Stabilität, G1 Repräsentation, G2 Gedächtnis, G3 Assoziation, G14 Intrinsische Exploration · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Bei bekannten Einzelergebnissen die Schnittmenge direkt messen.
+
+**KM-1624 · SUF · Hinreichend wenige Ausfälle**
+
+> Bleibt die Summe der Ausfälle strikt unter der Zahl der Sitzungen, besteht wenigstens eine Sitzung alle Kriterien.
+
+*Lean:* `Research.Integrated.Joint.guarantee` · *Geltung:* Gemeinsame endliche Grundgesamtheit. · *Annahmen:* — · *Ziele:* G0 Stabilität, G1 Repräsentation, G2 Gedächtnis, G3 Assoziation, G14 Intrinsische Exploration · *Hängt ab von:* KM-1623 · *Status:* bewiesen
+
+*NERVA:* Eine bestandene Sitzung begründet noch keine verlässliche Wiederholbarkeit.
+
+**KM-1625 · IMP · Getrennte Erfolge bei vier von fünf**
+
+> Jedes der fünf Kriterien kann in vier von fünf Sitzungen gelingen, während keines der fünf Protokolle alle Anforderungen erfüllt.
+
+*Lean:* `Research.Integrated.Joint.isolated_passes` · *Geltung:* Jede Sitzung verfehlt genau eine andere Anforderung. · *Annahmen:* — · *Ziele:* G0 Stabilität, G1 Repräsentation, G2 Gedächtnis, G3 Assoziation, G14 Intrinsische Exploration · *Hängt ab von:* KM-1622 · *Status:* bewiesen
+
+*NERVA:* Einzelquoten stets mit gemeinsamer Erfolgszahl berichten.
+
+**KM-1626 · LAW · Erhalt eigener neuer Zuordnungen**
+
+> Gefordert sind eigene Exposition, anfängliches Verfehlen, Erfolg nach Erwerb und späterer Erfolg mit derselben Zuordnungskennung.
+
+*Lean:* `Research.Integrated.Joint.durable_iff` · *Geltung:* Gleiche Fallkennungen und vergleichbare Prüfung zu allen Zeitpunkten. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G3 Assoziation, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Selbst erlebte Effekte und externe Demonstrationen unterscheiden.
+
+**KM-1627 · LAW · Nenner des behaltenen Erwerbs**
+
+> Die Zahl eigener, erhaltener neuer Treffer überschreitet die Gesamtzahl neuer Treffer nicht.
+
+*Lean:* `Research.Integrated.Joint.exposure_bound` · *Geltung:* Feste Prüffälle, Erhalt an einem späteren Zeitpunkt. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* KM-1626 · *Status:* bewiesen
+
+*NERVA:* Bei fehlendem Erwerb bleibt die Erhaltungsquote undefiniert.
+
+**KM-1628 · IMP · Verlust zwischen zwei Erfolgen**
+
+> Eine am Ende erhaltene neue Zuordnung kann bei einer Zwischenprobe fehlen.
+
+*Lean:* `Research.Integrated.Joint.endpoint_relearning` · *Geltung:* Beobachtete Testerfolge mit stabilen Kennungen. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Zur Prüfung lückenlosen Erhalts weitere Kontrollpunkte messen.
+
+**KM-1629 · LAW · Erkundungsbreite im Paar**
+
+> Ein positiver Unterschied der Anzahlen erreichter Funktionen liegt genau dann vor, wenn mehr Funktionen allein im aktiven als allein im eingefrorenen Arm erreicht werden.
+
+*Lean:* `Research.Integrated.Exploration.breadth` · *Geltung:* Zwei endliche Mengen von Funktionskennungen derselben Paarung. · *Annahmen:* — · *Ziele:* G14 Intrinsische Exploration · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Beidseitig nur in einem Arm erreichte Funktionen getrennt angeben.
+
+**KM-1630 · LAW · Bilanz über Sitzungspaare**
+
+> Die Summe der Funktionszahlen im aktiven Arm zuzüglich der ausschließlich eingefroren erreichten Fälle entspricht der umgekehrten Bilanz.
+
+*Lean:* `Research.Integrated.Exploration.aggregate_balance` · *Geltung:* Paarweise vollständige Vergleichsmenge. Gezählt wird pro Sitzung. · *Annahmen:* — · *Ziele:* G14 Intrinsische Exploration · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Gesamteffekt und Verteilung der Paardifferenzen getrennt ausweisen.
+
+**KM-1631 · IMP · Scheingewinn durch Zusammenlegen**
+
+> Eine größere Vereinigung aller erreichten Funktionen kann mit gleicher Funktionszahl in jedem Paar einhergehen.
+
+*Lean:* `Research.Integrated.Exploration.pooled_mirage` · *Geltung:* Zwei Sitzungspaare mit jeweils einer erreichten Funktion. · *Annahmen:* — · *Ziele:* G14 Intrinsische Exploration · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Den Vergleich an den Paaren führen.
+
+**KM-1632 · IMP · Fehlende gemeinsame Startpaare**
+
+> Identische Mengen von Netzstarts und Umweltstarts in zwei Armen können mit vollständig disjunkten Kombinationen einhergehen.
+
+*Lean:* `Research.Integrated.Exploration.crossed_seeds` · *Geltung:* Zwei binäre Startfaktoren, je zwei Kombinationen. · *Annahmen:* — · *Ziele:* G12 Kausaler Wissenserwerb, G14 Intrinsische Exploration · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Beide Seeds zusammen mit Wiederholungsnummer und Versuchsbedingung prüfen.
 
 ### 5.4 Mathematische Systemmodelle
 

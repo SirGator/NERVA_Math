@@ -34,12 +34,12 @@
 
 meta:
   version: 1
-  theorem_total: 2097          # 123 (Bibliothek) + 1974 (Forschungsbereich)
-  research_theorems: 1974
+  theorem_total: 2115          # 123 (Bibliothek) + 1992 (Forschungsbereich)
+  research_theorems: 1992
   library_theorems: 123
   findings: 11
   note: >-
-    Von den 1974 Sätzen des Forschungsbereichs sind 1478 in der Wissenskarte
+    Von den 1992 Sätzen des Forschungsbereichs sind 1496 in der Wissenskarte
     katalogisiert. Die übrigen 496 werden als Hilfssätze (LEM) gezählt.
     Die Karte enthält 11 dokumentierte Forschungserkenntnisse (F-1 bis F-11)
     und 11 Mechanismen.
@@ -1012,6 +1012,18 @@ lemma_accounting:
     theorems: 7
     cited: 5
     helper: 2
+  - module: "Research.Integrated.Continuity"
+    theorems: 7
+    cited: 7
+    helper: 0
+  - module: "Research.Integrated.Exploration"
+    theorems: 4
+    cited: 4
+    helper: 0
+  - module: "Research.Integrated.Joint"
+    theorems: 7
+    cited: 7
+    helper: 0
 
 levels:
   1:
@@ -1027,7 +1039,7 @@ levels:
   3:
     name: "Allgemeine Systemgesetze"
     question: "Welche Eigenschaften folgen unabhängig von einer konkreten Implementierung?"
-    modules: ["Research.Necessary", "Research.Dependencies", "Research.Counterexamples", "Research.Scaling.*", "Research.Temporal.*", "Research.Allometry.*", "Research.AESM.*", "Research.Selectivity.*", "Research.Regulation.*", "Research.Ladder.*", "Research.LinkStudy.*", "Research.LocalDynamics.*", "Research.Integration.CognitiveDependencies", "Research.Integration.MechanismNecessity"]
+    modules: ["Research.Necessary", "Research.Dependencies", "Research.Counterexamples", "Research.Scaling.*", "Research.Temporal.*", "Research.Allometry.*", "Research.AESM.*", "Research.Selectivity.*", "Research.Regulation.*", "Research.Ladder.*", "Research.LinkStudy.*", "Research.LocalDynamics.*", "Research.Integrated.*", "Research.Integration.CognitiveDependencies", "Research.Integration.MechanismNecessity"]
     sources:
       - "research/lean/Research/Necessary.lean"
       - "research/lean/Research/Dependencies.lean"
@@ -21576,4 +21588,238 @@ entries:
     goals: [G14]
     depends_on: []
     nerva: "Abhängige Wiederholungen getrennt prüfen."
+    status: proved
+
+  - id: KM-1615
+    level: 3
+    category: LAW
+    title: "Exakte Fortsetzung einer Sitzung"
+    claim: "Eine Unterbrechung trennt den Lauf in zwei Teilfolgen mit gleichem Endzustand wie im ungeteilten Versuch, sofern die zweite am vollständigen Zustand der ersten beginnt."
+    lean: "Research.Integrated.Continuity.resume"
+    scope: "Deterministischer Schritt einschließlich Zufall, Verzögerungen und Umwelt."
+    assumptions: []
+    goals: [G0, G5]
+    depends_on: []
+    nerva: "Nach dem Wiederanlauf auch Spuren und Nachrichten vergleichen."
+    status: proved
+
+  - id: KM-1616
+    level: 3
+    category: SUF
+    title: "Gleiche Präfixe"
+    claim: "Gleiche Anfangszustände und Eingaben bis vor Schritt n liefern denselben Zustand bei n."
+    lean: "Research.Integrated.Continuity.same_history"
+    scope: "Identischer deterministischer Übergang."
+    assumptions: []
+    goals: [G0, G12]
+    depends_on: []
+    nerva: "Interventionskopien erst nach einem geprüften gemeinsamen Verlauf trennen."
+    status: proved
+
+  - id: KM-1617
+    level: 3
+    category: LAW
+    title: "Lückenlose Zeitstufen"
+    claim: "Die Aktivitätsbedingung auf einem zusammenhängenden Intervall gilt genau dann, wenn sie im Anfangsteil und in der anschließenden Fortsetzung desselben Verlaufs gilt."
+    lean: "Research.Integrated.Continuity.cover"
+    scope: "Extern bewertete Prüfintervalle ohne Lücken oder Wechsel des Verlaufs."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Zwischenzeiten mitprüfen."
+    status: proved
+
+  - id: KM-1618
+    level: 3
+    category: IMP
+    title: "Endliche Betriebsdauer"
+    claim: "Für jede endliche Zahl bestandener Prüfintervalle gibt es einen Verlauf mit Ausfall im direkt folgenden Intervall."
+    lean: "Research.Integrated.Continuity.any_finite_run"
+    scope: "Beliebige Aktivitätsprädikate ohne zusätzliche Stabilitätsannahme."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Langzeitbefunde bis zur ausgewiesenen Frist begrenzen."
+    status: proved
+
+  - id: KM-1619
+    level: 3
+    category: LAW
+    title: "Pause bis zur sensorischen Wirkung"
+    claim: "Im offenen Paarfenster gilt genau dann zeitliche Zulassung, wenn die Summe aus Pause und Wirkungslatenz zwischen Kopierverzögerung und deren Summe mit der Spurbreite liegt."
+    lean: "Research.Integrated.Continuity.pause_band"
+    scope: "Nichtnegative ganzzahlige Zeiten auf derselben Uhr, gemeinsamer Ausgangszeitpunkt."
+    assumptions: []
+    goals: [G3, G12]
+    depends_on: []
+    nerva: "Laufzeit und simulierte Pausen getrennt erfassen."
+    status: proved
+
+  - id: KM-1620
+    level: 3
+    category: IMP
+    title: "Verspätete Wirkung"
+    claim: "Zwei zusätzliche Zeiteinheiten verschieben eine Wirkung vom Inneren auf den ausgeschlossenen Rand einer vier Einheiten breiten Spur."
+    lean: "Research.Integrated.Continuity.pause_can_destroy"
+    scope: "Offenes Paarfenster mit Ankunft bei drei und Wirkung bei fünf."
+    assumptions: []
+    goals: [G3]
+    depends_on: []
+    nerva: "Bei Ruhephasen die verbleibende Zeit bis zur Wirkung kontrollieren."
+    status: proved
+
+  - id: KM-1621
+    level: 3
+    category: IMP
+    title: "Gekoppelte äußere Anregung"
+    claim: "Wenn Handlung und Außenreiz immer zusammen auftreten, können zwei auf diesen Fällen gleiche Modelle auf die Unterdrückung der Handlung verschieden reagieren."
+    lean: "Research.Integrated.Continuity.cue_confound"
+    scope: "Binäre Handlung und binärer Außenreiz."
+    assumptions: []
+    goals: [G12]
+    depends_on: []
+    nerva: "Bei identischem Außenreiz die Handlung gezielt unterdrücken."
+    status: proved
+
+  - id: KM-1622
+    level: 3
+    category: LAW
+    title: "Fünf Befunde am selben Verlauf"
+    claim: "Die um alle Ausfälle bereinigte Sitzungsmenge enthält genau die in allen fünf Anforderungen erfolgreichen zugelassenen Kennungen."
+    lean: "Research.Integrated.Joint.joint_iff"
+    scope: "Fünf Tests, eine feste endliche Grundgesamtheit, vollständige Sitzungsschlüssel."
+    assumptions: []
+    goals: [G0, G1, G2, G3, G14]
+    depends_on: []
+    nerva: "Ergebnisse getrennter Lernverläufe getrennt kennzeichnen."
+    status: proved
+
+  - id: KM-1623
+    level: 3
+    category: LAW
+    title: "Untergrenze gemeinsamer Treffer"
+    claim: "Die Anzahl gemeinsamer Treffer plus die Summe der Ausfälle pro Anforderung deckt wenigstens die Größe der Sitzungsmenge."
+    lean: "Research.Integrated.Joint.failure_bound"
+    scope: "Fünf Kriterien auf denselben Sitzungen. Ausfälle dürfen sich überschneiden."
+    assumptions: []
+    goals: [G0, G1, G2, G3, G14]
+    depends_on: []
+    nerva: "Bei bekannten Einzelergebnissen die Schnittmenge direkt messen."
+    status: proved
+
+  - id: KM-1624
+    level: 3
+    category: SUF
+    title: "Hinreichend wenige Ausfälle"
+    claim: "Bleibt die Summe der Ausfälle strikt unter der Zahl der Sitzungen, besteht wenigstens eine Sitzung alle Kriterien."
+    lean: "Research.Integrated.Joint.guarantee"
+    scope: "Gemeinsame endliche Grundgesamtheit."
+    assumptions: []
+    goals: [G0, G1, G2, G3, G14]
+    depends_on: [KM-1623]
+    nerva: "Eine bestandene Sitzung begründet noch keine verlässliche Wiederholbarkeit."
+    status: proved
+
+  - id: KM-1625
+    level: 3
+    category: IMP
+    title: "Getrennte Erfolge bei vier von fünf"
+    claim: "Jedes der fünf Kriterien kann in vier von fünf Sitzungen gelingen, während keines der fünf Protokolle alle Anforderungen erfüllt."
+    lean: "Research.Integrated.Joint.isolated_passes"
+    scope: "Jede Sitzung verfehlt genau eine andere Anforderung."
+    assumptions: []
+    goals: [G0, G1, G2, G3, G14]
+    depends_on: [KM-1622]
+    nerva: "Einzelquoten stets mit gemeinsamer Erfolgszahl berichten."
+    status: proved
+
+  - id: KM-1626
+    level: 3
+    category: LAW
+    title: "Erhalt eigener neuer Zuordnungen"
+    claim: "Gefordert sind eigene Exposition, anfängliches Verfehlen, Erfolg nach Erwerb und späterer Erfolg mit derselben Zuordnungskennung."
+    lean: "Research.Integrated.Joint.durable_iff"
+    scope: "Gleiche Fallkennungen und vergleichbare Prüfung zu allen Zeitpunkten."
+    assumptions: []
+    goals: [G2, G3, G5]
+    depends_on: []
+    nerva: "Selbst erlebte Effekte und externe Demonstrationen unterscheiden."
+    status: proved
+
+  - id: KM-1627
+    level: 3
+    category: LAW
+    title: "Nenner des behaltenen Erwerbs"
+    claim: "Die Zahl eigener, erhaltener neuer Treffer überschreitet die Gesamtzahl neuer Treffer nicht."
+    lean: "Research.Integrated.Joint.exposure_bound"
+    scope: "Feste Prüffälle, Erhalt an einem späteren Zeitpunkt."
+    assumptions: []
+    goals: [G2, G5]
+    depends_on: [KM-1626]
+    nerva: "Bei fehlendem Erwerb bleibt die Erhaltungsquote undefiniert."
+    status: proved
+
+  - id: KM-1628
+    level: 3
+    category: IMP
+    title: "Verlust zwischen zwei Erfolgen"
+    claim: "Eine am Ende erhaltene neue Zuordnung kann bei einer Zwischenprobe fehlen."
+    lean: "Research.Integrated.Joint.endpoint_relearning"
+    scope: "Beobachtete Testerfolge mit stabilen Kennungen."
+    assumptions: []
+    goals: [G2, G5]
+    depends_on: []
+    nerva: "Zur Prüfung lückenlosen Erhalts weitere Kontrollpunkte messen."
+    status: proved
+
+  - id: KM-1629
+    level: 3
+    category: LAW
+    title: "Erkundungsbreite im Paar"
+    claim: "Ein positiver Unterschied der Anzahlen erreichter Funktionen liegt genau dann vor, wenn mehr Funktionen allein im aktiven als allein im eingefrorenen Arm erreicht werden."
+    lean: "Research.Integrated.Exploration.breadth"
+    scope: "Zwei endliche Mengen von Funktionskennungen derselben Paarung."
+    assumptions: []
+    goals: [G14]
+    depends_on: []
+    nerva: "Beidseitig nur in einem Arm erreichte Funktionen getrennt angeben."
+    status: proved
+
+  - id: KM-1630
+    level: 3
+    category: LAW
+    title: "Bilanz über Sitzungspaare"
+    claim: "Die Summe der Funktionszahlen im aktiven Arm zuzüglich der ausschließlich eingefroren erreichten Fälle entspricht der umgekehrten Bilanz."
+    lean: "Research.Integrated.Exploration.aggregate_balance"
+    scope: "Paarweise vollständige Vergleichsmenge. Gezählt wird pro Sitzung."
+    assumptions: []
+    goals: [G14]
+    depends_on: []
+    nerva: "Gesamteffekt und Verteilung der Paardifferenzen getrennt ausweisen."
+    status: proved
+
+  - id: KM-1631
+    level: 3
+    category: IMP
+    title: "Scheingewinn durch Zusammenlegen"
+    claim: "Eine größere Vereinigung aller erreichten Funktionen kann mit gleicher Funktionszahl in jedem Paar einhergehen."
+    lean: "Research.Integrated.Exploration.pooled_mirage"
+    scope: "Zwei Sitzungspaare mit jeweils einer erreichten Funktion."
+    assumptions: []
+    goals: [G14]
+    depends_on: []
+    nerva: "Den Vergleich an den Paaren führen."
+    status: proved
+
+  - id: KM-1632
+    level: 3
+    category: IMP
+    title: "Fehlende gemeinsame Startpaare"
+    claim: "Identische Mengen von Netzstarts und Umweltstarts in zwei Armen können mit vollständig disjunkten Kombinationen einhergehen."
+    lean: "Research.Integrated.Exploration.crossed_seeds"
+    scope: "Zwei binäre Startfaktoren, je zwei Kombinationen."
+    assumptions: []
+    goals: [G12, G14]
+    depends_on: []
+    nerva: "Beide Seeds zusammen mit Wiederholungsnummer und Versuchsbedingung prüfen."
     status: proved

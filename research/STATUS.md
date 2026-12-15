@@ -12,6 +12,15 @@ Die neueren Versuchsberichte nennen die jeweils geprüften Versionen.
 > **Zur Wissenskarte.** Die [aktuelle Zählung](KNOWLEDGE_MAP.md) unterscheidet
 > katalogisierte Aussagen, Hilfssätze, Forschungserkenntnisse und Mechanismen.
 
+## NDM-0 im fortgesetzten Lauf
+
+[LR-0085](investigations/LR-0085.md) führt die Befunde zu Betrieb,
+Sehen, Handlungslernen, Exploration und Erhalt über gemeinsame
+Sitzungskennungen zusammen. [Mathematisch geprüft](validation/Integrated.md)
+sind 18 Sätze und 14 Kleinstbeispiele. Fünf Einzelquoten von je 80 %
+lassen null gemeinsame Erfolge zu. Bei bekannten Sitzungskennungen
+lässt sich die Zahl gemeinsamer Erfolge über die Schnittmenge prüfen.
+
 ## Lokale Stabilisierung und Exploration
 
 [LR-0084](investigations/LR-0084.md) trennt ausgehende und eingehende

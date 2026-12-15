@@ -18,6 +18,14 @@ maschinell nachprüfbar.
 > * [`STATUS.md`](STATUS.md) — der aktuelle Forschungsstand
 > * [`ROADMAP.md`](ROADMAP.md) — priorisierte Aufgaben und Meilensteine
 
+## NDM-0 im fortgesetzten Lauf
+
+[LR-0085](investigations/LR-0085.md) prüft, welche Aussagen sich aus
+fünf Befunden am selben Verlauf ableiten lassen. Die
+[18 Sätze und 14 Beispiele](validation/Integrated.md) behandeln
+Fortsetzung, Zeitfenster, eigenen Erwerb und Erhalt sowie die
+Paarung nach Netz- und Umgebungsstart.
+
 ## Lokale Stabilisierung und Exploration
 
 [LR-0084](investigations/LR-0084.md) trennt ausgehende und eingehende
@@ -283,6 +291,7 @@ der Bericht. Alle in den Berichten genannten Namen lassen sich mit
 | `Research.Scaling.*` | Kapazitäts-, Reichweiten- und Ausdrucksgrenzen | geprüft |
 | `Research.Temporal.*` | Zeitliche Integration, Paarung und neuerworbene Fälle | geprüft |
 | `Research.Allometry.*` | Räumliche Skalierung und optionale Regionsbeziehungen | geprüft |
+| `Research.Integrated.*` | NDM-0, gemeinsame Befunde und Kontrollpaare | geprüft |
 | `Research.LocalDynamics.*` | Lokale Gewichtsbudgets, Aktivitätsregulation und Exploration | geprüft |
 | `Research.LinkStudy.*` | Grad, private Träger, Zeitfenster und Verkettung | geprüft |
 | `Research.Ladder.*` | Robuster Erwerb, fortgesetzte Träger und verkettete Zuordnungen | geprüft |

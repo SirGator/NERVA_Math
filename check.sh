@@ -37,6 +37,7 @@ printf "%s\n" "5 2 24 3 6 1 3 2 1 2 3" "8 0 0 1 0 1 0 1 2 1 2 1 2 1 2 0 0 1 0 1 
 lake env lean -DwarningAsError=true research/validation/CheckLadder.lean
 lake env lean -DwarningAsError=true research/validation/CheckLinkStudy.lean
 lake env lean -DwarningAsError=true research/validation/CheckLocalDynamics.lean
+lake env lean -DwarningAsError=true research/validation/CheckIntegrated.lean
 python3 research/validation/check_local_dynamics.py
 python3 -c 'print(256,*([0]*16),1,1,1,1,*([0]*12),*([1,1,0,1]+[0]*12)*4)' |
   lake env lean -DwarningAsError=true --run research/validation/ReplayLadder.lean
