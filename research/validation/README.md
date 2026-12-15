@@ -5,6 +5,9 @@ und der Implementierungsebene (Rust). Er ist die einzige Stelle, an der
 aus einem formalen Ergebnis eine Aussage über NERVA werden darf — und er
 enthält auch die Fälle, in denen das **nicht** zulässig ist.
 
+[Sensorische Auflösung und lokale Regulation](Perception.md) verknüpft die
+zehn Wahrnehmungsmodelle mit den Eingriffen im Debian-Versuch.
+
 ## Automatisierte Prüfungen
 
 In diesem Ordner liegen die Skripte, die die formale *Verknüpfung* prüfen

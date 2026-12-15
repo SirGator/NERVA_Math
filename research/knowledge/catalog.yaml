@@ -34,13 +34,13 @@
 
 meta:
   version: 1
-  theorem_total: 1498          # 123 (Bibliothek) + 1375 (Forschungsbereich)
-  research_theorems: 1375
+  theorem_total: 1536          # 123 (Bibliothek) + 1413 (Forschungsbereich)
+  research_theorems: 1413
   library_theorems: 123
   findings: 11
   note: >-
-    Von den 1375 Sätzen des Forschungsbereichs sind 998 in der Wissenskarte
-    katalogisiert. Die übrigen 377 werden als Hilfssätze (LEM) gezählt.
+    Von den 1413 Sätzen des Forschungsbereichs sind 1032 in der Wissenskarte
+    katalogisiert. Die übrigen 381 werden als Hilfssätze (LEM) gezählt.
     Die Karte enthält 11 dokumentierte Forschungserkenntnisse (F-1 bis F-11)
     und 11 Mechanismen.
 
@@ -644,6 +644,46 @@ lemma_accounting:
     theorems: 6
     cited: 5
     helper: 1
+  - module: "Research.Perception.ContinualGeneralization"
+    theorems: 4
+    cited: 4
+    helper: 0
+  - module: "Research.Perception.DevelopmentalIntegration"
+    theorems: 3
+    cited: 3
+    helper: 0
+  - module: "Research.Perception.FunctionalSpecialization"
+    theorems: 3
+    cited: 2
+    helper: 1
+  - module: "Research.Perception.InformationPreservation"
+    theorems: 4
+    cited: 4
+    helper: 0
+  - module: "Research.Perception.InhibitoryDynamics"
+    theorems: 4
+    cited: 3
+    helper: 1
+  - module: "Research.Perception.MemoryConsolidationDynamics"
+    theorems: 4
+    cited: 4
+    helper: 0
+  - module: "Research.Perception.ReceptiveFieldDevelopment"
+    theorems: 6
+    cited: 6
+    helper: 0
+  - module: "Research.Perception.SensorimotorPrediction"
+    theorems: 4
+    cited: 3
+    helper: 1
+  - module: "Research.Perception.SpontaneousReactivation"
+    theorems: 3
+    cited: 2
+    helper: 1
+  - module: "Research.Perception.TemporalSelectivity"
+    theorems: 3
+    cited: 3
+    helper: 0
 
 levels:
   1:
@@ -712,12 +752,14 @@ levels:
       - "Research.Model.RegionalRecall"
       - "Research.Generalization"
       - "Research.Tissue"
+      - "Research.Perception"
     sources:
       - "research/lean/Research/Model/QuantityMemory.lean"
       - "research/lean/Research/Model/Regionalization.lean"
       - "research/lean/Research/Model/RegionalRecall.lean"
       - "research/lean/Research/Generalization.lean"
       - "research/lean/Research/Tissue.lean"
+      - "research/lean/Research/Perception.lean"
       - "research/lean/Research/Model/TwoAssociation.lean"
       - "research/lean/Research/Model/SoftLanding.lean"
       - "research/lean/Research/Model/Sequential.lean"
@@ -14966,4 +15008,446 @@ entries:
     goals: [G4, G12]
     depends_on: []
     nerva: "Für jeden Rivalen separat prüfen, ob Restaktivität die Auswertung beeinflusst."
+    status: proved
+
+  - id: KM-1135
+    level: 4
+    category: LAW
+    title: "Rekonstruktion über die Zeit"
+    claim: "Die Summe der adressierten Änderungen und des ersten Bildes ergibt jedes spätere Bild."
+    lean: "Research.Perception.InformationPreservation.recover"
+    scope: "Ganzzahlige Pegel und vollständig erfasste Bildfolge."
+    assumptions: []
+    goals: [G1]
+    depends_on: []
+    nerva: "Die Rekonstruktion bis zur ersten Synapse prüfen."
+    status: proved
+
+  - id: KM-1136
+    level: 4
+    category: LAW
+    title: "Mehrdeutige Adaptation"
+    claim: "Zwei Ereignisfolgen stimmen genau bei zeitlich konstantem Unterschied je Adresse überein."
+    lean: "Research.Perception.InformationPreservation.equal_events_iff"
+    scope: "Fester Adressraum mit ganzzahligen Pegeln."
+    assumptions: []
+    goals: [G1, G10]
+    depends_on: [KM-1135]
+    nerva: "Ein konstanter Bildteil bleibt einem reinen Änderungsempfänger verborgen."
+    status: proved
+
+  - id: KM-1137
+    level: 4
+    category: SUF
+    title: "Vollständige sensorische Aufzeichnung"
+    claim: "Anfangsbild und identische Änderungen erzwingen identische Pegel zu allen Zeitpunkten."
+    lean: "Research.Perception.InformationPreservation.stream_injective"
+    scope: "Vollständige Aufzeichnung ohne Schwellenbildung."
+    assumptions: []
+    goals: [G1]
+    depends_on: [KM-1136]
+    nerva: "Die Archivgrenze von der neuronalen Weiterleitung trennen."
+    status: proved
+
+  - id: KM-1138
+    level: 4
+    category: IMP
+    title: "Verlust bei Mittelung"
+    claim: "Eine ganzzahlige Mittelung über drei Farbkanäle kann sowohl einen Farbwechsel als auch einen Einzelschritt verbergen."
+    lean: "Research.Perception.InformationPreservation.colour_collision"
+    scope: "Drei ganzzahlige Kanäle mit Abrundung."
+    assumptions: []
+    goals: [G1]
+    depends_on: []
+    nerva: "Farbe und kleine Änderungen vor der Konvergenz erhalten."
+    status: proved
+
+  - id: KM-1139
+    level: 4
+    category: LAW
+    title: "Reststrom bei lateraler Hemmung"
+    claim: "Ein positiver Zentralreiz behält mindestens ein Fünfundzwanzigstel seiner Stärke und wird höchstens unverändert weitergereicht."
+    lean: "Research.Perception.ReceptiveFieldDevelopment.graded"
+    scope: "Nichtnegatives Umfeld bis eins und lateraler Faktor 24/25."
+    assumptions: []
+    goals: [G0, G1]
+    depends_on: []
+    nerva: "Ein Ausfall nach der Schwelle kann trotz positiver Einzelströme auftreten."
+    status: proved
+
+  - id: KM-1140
+    level: 4
+    category: SUF
+    title: "Beschränkte lokale Lernschritte"
+    claim: "Eine konvexe Aktualisierung bleibt zwischen einer Hälfte und drei Hälften."
+    lean: "Research.Perception.ReceptiveFieldDevelopment.contact_bound"
+    scope: "Ausgangswert und Ziel im Intervall und Lernanteil zwischen null und eins."
+    assumptions: []
+    goals: [G0, G5]
+    depends_on: []
+    nerva: "Schnelle und langsame Änderung getrennt prüfen."
+    status: proved
+
+  - id: KM-1141
+    level: 4
+    category: IMP
+    title: "Mehrdeutige Stromsumme"
+    claim: "Verschiedene positive Paare liefern bei gleichem Umfeld exakt dieselbe Summe."
+    lean: "Research.Perception.ReceptiveFieldDevelopment.convergence_collision"
+    scope: "Zwei lineare Zentrumströme am selben Ziel."
+    assumptions: []
+    goals: [G1, G6]
+    depends_on: []
+    nerva: "Adressierte Reize vor und nach ihrer Zusammenführung vergleichen."
+    status: proved
+
+  - id: KM-1142
+    level: 4
+    category: LAW
+    title: "Grenze der Verstärkung"
+    claim: "Verstärkung tritt genau dann ein, wenn das Dreizehnfache der Spannung das Zweiunddreißigfache der Spur übersteigt."
+    lean: "Research.Perception.InhibitoryDynamics.amplifies_iff"
+    scope: "Positives Feld und nichtnegative Spur bei festgelegten Koeffizienten."
+    assumptions: []
+    goals: [G0, G13]
+    depends_on: []
+    nerva: "Den Einfluss der Vorgeschichte vom Ortsfaktor trennen."
+    status: proved
+
+  - id: KM-1143
+    level: 4
+    category: LAW
+    title: "Lokale Verstärkungsgrenze"
+    claim: "Die Verstärkung ist positiv und höchstens 33/20."
+    lean: "Research.Perception.InhibitoryDynamics.gain_bounds"
+    scope: "Feld und Spannung zwischen null und eins und nichtnegative Spur."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Begrenzt einen lokalen Faktor ohne Stabilitätszusage für das Netz."
+    status: proved
+
+  - id: KM-1144
+    level: 4
+    category: LAW
+    title: "Regulation durch jüngste Aktivität"
+    claim: "Mehr Spur senkt bei gleicher Spannung die Verstärkung strikt."
+    lean: "Research.Perception.InhibitoryDynamics.trace_suppresses"
+    scope: "Positives Feld sowie nichtnegative Spannung und Spuren."
+    assumptions: []
+    goals: [G0, G13]
+    depends_on: []
+    nerva: "Reizpaare mit verschiedenen Pausen prüfen."
+    status: proved
+
+  - id: KM-1145
+    level: 4
+    category: LAW
+    title: "Trennendes Zeitfenster"
+    claim: "Die aktiven Mengen unterscheiden sich genau dann, wenn eine Zellankunft die Grenze einhält und die entsprechende andere sie überschreitet."
+    lean: "Research.Perception.TemporalSelectivity.distinct_iff"
+    scope: "Endliche erste Ankunft je Zelle für beide Reize."
+    assumptions: []
+    goals: [G1, G4]
+    depends_on: []
+    nerva: "Gleiche Grenze für beide Alternativen verwenden."
+    status: proved
+
+  - id: KM-1146
+    level: 4
+    category: SUF
+    title: "Erste Ankunft aus allen Fenstern"
+    claim: "Übereinstimmende kumulative Antworten für alle Horizonte bestimmen identische erste Ankunftszeiten."
+    lean: "Research.Perception.TemporalSelectivity.all_horizons_injective"
+    scope: "Diskrete erste Zeiten und beobachtbare Zellidentitäten."
+    assumptions: []
+    goals: [G1]
+    depends_on: []
+    nerva: "Zeitliche Information kann in einem einzelnen Fenster fehlen."
+    status: proved
+
+  - id: KM-1147
+    level: 4
+    category: IMP
+    title: "Auslöschung der Reihenfolge"
+    claim: "Zwei vertauschte Ankünfte sind im ersten Fenster unterscheidbar und im zweiten gleich."
+    lean: "Research.Perception.TemporalSelectivity.horizon_collision"
+    scope: "Zwei Zellen und zwei Zeitpunkte."
+    assumptions: []
+    goals: [G1, G4]
+    depends_on: []
+    nerva: "Zeitlicher Vergleich bleibt auch bei gleicher Gesamtaktivität nötig."
+    status: proved
+
+  - id: KM-1148
+    level: 4
+    category: LAW
+    title: "Abstand nach einer Pause"
+    claim: "Der Abstand der schnellen und langsamen Gewichte wird mit 105/128 multipliziert."
+    lean: "Research.Perception.MemoryConsolidationDynamics.rest_gap"
+    scope: "Zuerst bewegt sich das langsame Gewicht um ein Achtel, danach das schnelle um ein Sechzehntel."
+    assumptions: []
+    goals: [G2, G5]
+    depends_on: []
+    nerva: "Pausen ohne äußere Wiederholung isolieren."
+    status: proved
+
+  - id: KM-1149
+    level: 4
+    category: LAW
+    title: "Erhaltener gewichteter Wert"
+    claim: "Das Sechzehnfache des schnellen plus das Siebenfache des langsamen Gewichts bleibt erhalten."
+    lean: "Research.Perception.MemoryConsolidationDynamics.conserved"
+    scope: "Zwei reelle Register während eines reinen Ruheupdates."
+    assumptions: []
+    goals: [G2]
+    depends_on: []
+    nerva: "Die konstante Größe ist vom wirksamen Gewicht zu unterscheiden."
+    status: proved
+
+  - id: KM-1150
+    level: 4
+    category: LAW
+    title: "Wiederholte Konsolidierung"
+    claim: "Nach n Ruheupdates gilt der Faktor 105/128 hoch n für den Abstand."
+    lean: "Research.Perception.MemoryConsolidationDynamics.repeated_gap"
+    scope: "Keine weiteren Lernereignisse zwischen den Schritten."
+    assumptions: []
+    goals: [G2, G5]
+    depends_on: [KM-1148]
+    nerva: "Die Länge der Ruhephase explizit dokumentieren."
+    status: proved
+
+  - id: KM-1151
+    level: 4
+    category: LAW
+    title: "Schwächung in Ruhe"
+    claim: "Das wirksame Gewicht sinkt genau bei einem vorher stärkeren schnellen Register."
+    lean: "Research.Perception.MemoryConsolidationDynamics.efficacy_decreases_iff"
+    scope: "Mischung der Register im Verhältnis drei zu eins."
+    assumptions: []
+    goals: [G2, G5]
+    depends_on: []
+    nerva: "Ein kleinerer Abstand garantiert keinen stärkeren Abruf."
+    status: proved
+
+  - id: KM-1152
+    level: 4
+    category: NEC
+    title: "Antrieb zur Reaktivierung"
+    claim: "Für das Erreichen der Schwelle muss der Antrieb den Abfall an der Schwelle strikt übertreffen."
+    lean: "Research.Perception.SpontaneousReactivation.reactivation_requires_drive"
+    scope: "Unterschwelliger Beginn und affine obere Schranke mit positiver Steigung."
+    assumptions: []
+    goals: [G0, G2]
+    depends_on: []
+    nerva: "Eine ruhende Spur allein begründet keine spontane Aktivierung."
+    status: proved
+
+  - id: KM-1153
+    level: 4
+    category: LAW
+    title: "Grenze spontaner Aktivierung"
+    claim: "Bei exakter affiner Dynamik genügt der strikt über dem Schwellenabfall liegende Antrieb auch für einen endlichen Übertritt."
+    lean: "Research.Perception.SpontaneousReactivation.eventual_crossing"
+    scope: "Positiver Faktor kleiner eins, konstanter Antrieb und unterschwelliger Beginn."
+    assumptions: []
+    goals: [G0, G2]
+    depends_on: [KM-1152]
+    nerva: "Den Grenzfall asymptotischer Annäherung separat behandeln."
+    status: proved
+
+  - id: KM-1154
+    level: 4
+    category: IMP
+    title: "Gleiche Reizpräferenz"
+    claim: "Zwei positive Skalierungen derselben Antwort können keine entgegengesetzten Präferenzen erzeugen."
+    lean: "Research.Perception.FunctionalSpecialization.uniform_impossible"
+    scope: "Ein konstanter Multiplikator je Gruppe für beide Reize."
+    assumptions: []
+    goals: [G13, G20]
+    depends_on: []
+    nerva: "Die Wirkung der lokalen Vorgeschichte getrennt untersuchen."
+    status: proved
+
+  - id: KM-1155
+    level: 4
+    category: LAW
+    title: "Robuste gegenläufige Präferenz"
+    claim: "Zwei gegensätzliche Präferenzen bleiben genau bei beiden Abständen über der doppelten Störgrenze strikt."
+    lean: "Research.Perception.FunctionalSpecialization.tolerance_iff"
+    scope: "Vier unabhängig störbare reelle Antworten mit derselben nichtnegativen Fehlerschranke."
+    assumptions: []
+    goals: [G1, G20]
+    depends_on: []
+    nerva: "Selektivität über Darstellungen anhand der kleinsten Reserve prüfen."
+    status: proved
+
+  - id: KM-1156
+    level: 4
+    category: NEC
+    title: "Zeitlich möglicher Einfluss"
+    claim: "Unterschiedliche Zustände erfordern eine in der verstrichenen Schrittzahl erreichbare Anfangsdifferenz."
+    lean: "Research.Perception.DevelopmentalIntegration.influence_needs_route"
+    scope: "Gleiche lokale Dynamik und nur entlang von Kanten oder Zellspeichern übertragene Unterschiede."
+    assumptions: []
+    goals: [G12, G20]
+    depends_on: []
+    nerva: "Rückwirkung neuer Zellen nur bei vollständiger Erfassung der Kopplungen beurteilen."
+    status: proved
+
+  - id: KM-1157
+    level: 4
+    category: NEC
+    title: "Untere Schranke der Wirkzeit"
+    claim: "Eine erreichbare Zelle hat höchstens die verstrichene Schrittzahl als Tiefe."
+    lean: "Research.Perception.DevelopmentalIntegration.no_shortcut"
+    scope: "Anfangstiefe null und Tiefenzuwachs höchstens eins pro Kante."
+    assumptions: []
+    goals: [G12, G20]
+    depends_on: []
+    nerva: "Geometrische Entfernung allein liefert keine solche Schranke."
+    status: proved
+
+  - id: KM-1158
+    level: 4
+    category: IMP
+    title: "Wirkungsloser Rückweg"
+    claim: "Selbst eine direkte Kante kann bei gleicher Folgedynamik jede Ausgangsdifferenz verlieren."
+    lean: "Research.Perception.DevelopmentalIntegration.route_without_effect"
+    scope: "Zwei Zellen mit konstantem Folgezustand."
+    assumptions: []
+    goals: [G12, G20]
+    depends_on: []
+    nerva: "Den Eingriff neben dem Vorhandensein der Kanten messen."
+    status: proved
+
+  - id: KM-1159
+    level: 4
+    category: LAW
+    title: "Kontextwechsel mit zwei Reizen"
+    claim: "Eine doppelte Auswahl gelingt genau bei einer Ausgangsdifferenz strikt zwischen den beiden Kontextdifferenzen."
+    lean: "Research.Perception.SensorimotorPrediction.discriminates_iff"
+    scope: "Zwei additive Bewertungen je Kontext."
+    assumptions: []
+    goals: [G4, G13]
+    depends_on: []
+    nerva: "Beide Richtungen des Wechsels am selben Bild prüfen."
+    status: proved
+
+  - id: KM-1160
+    level: 4
+    category: IMP
+    title: "Gleicher Kontextzuschlag"
+    claim: "Eine gleiche additive Verschiebung beider Beiträge kann keine doppelte Auswahl bewirken."
+    lean: "Research.Perception.SensorimotorPrediction.common_context_impossible"
+    scope: "Unveränderte Grundantworten und strikte Entscheidungen."
+    assumptions: []
+    goals: [G4, G13]
+    depends_on: [KM-1159]
+    nerva: "Hohe Aktivität unter einem Zusatzreiz genügt nicht."
+    status: proved
+
+  - id: KM-1161
+    level: 4
+    category: IMP
+    title: "Ununterscheidbare Ersetzung"
+    claim: "Bei überlappenden Beobachtungen können korrektes Belassen und sicheres Löschen einer Ersetzung nicht beide garantiert werden."
+    lean: "Research.Perception.SensorimotorPrediction.ambiguous_correction"
+    scope: "Deterministische Entscheidung allein aus der Beobachtung."
+    assumptions: []
+    goals: [G4, G18]
+    depends_on: []
+    nerva: "Auslassungen und Ersetzungen separat stören."
+    status: proved
+
+  - id: KM-1162
+    level: 4
+    category: LAW
+    title: "Untergrenze gemeinsamen Abrufs"
+    claim: "Die Summe zweier Erfolgszahlen übersteigt die Populationsgröße höchstens um die Zahl gemeinsamer Erfolge."
+    lean: "Research.Perception.ContinualGeneralization.retained_sharp"
+    scope: "Zwei Teilmengen derselben endlichen Bevölkerung."
+    assumptions: []
+    goals: [G2, G5]
+    depends_on: []
+    nerva: "Frühen und späten Abruf mit identischen Identitäten abgleichen."
+    status: proved
+
+  - id: KM-1163
+    level: 4
+    category: IMP
+    title: "Vollständiger Verlust bei konstanter Zahl"
+    claim: "Gleiche Erfolgszahlen von je drei sind mit leerem Durchschnitt vereinbar."
+    lean: "Research.Perception.ContinualGeneralization.unchanged_count_complete_loss"
+    scope: "Verschiedene erfolgreiche Dreiermengen."
+    assumptions: []
+    goals: [G2, G5]
+    depends_on: []
+    nerva: "Gepaartes Behalten für A auch nach C angeben."
+    status: proved
+
+  - id: KM-1164
+    level: 4
+    category: SUF
+    title: "Transfer auf neue Handlungsfolgen"
+    claim: "Übereinstimmende Übergänge auf einer abgeschlossenen Zustandsmenge übertragen sich auf jede endliche Folge."
+    lean: "Research.Perception.ContinualGeneralization.word_transfer"
+    scope: "Identischer Start innerhalb der Menge und deterministische Übergänge."
+    assumptions: []
+    goals: [G6, G7]
+    depends_on: []
+    nerva: "Die Ausgangszustände nach Teilhandlungen in die Prüfung aufnehmen."
+    status: proved
+
+  - id: KM-1165
+    level: 4
+    category: IMP
+    title: "Grenze isolierter Einzelschritte"
+    claim: "Zwei vom Anfang aus korrekt beantwortete Einzelhandlungen können als Zweierfolge scheitern."
+    lean: "Research.Perception.ContinualGeneralization.isolated_skills_do_not_compose"
+    scope: "Deterministische Übergänge auf natürlichen Zahlen."
+    assumptions: []
+    goals: [G6, G7]
+    depends_on: []
+    nerva: "Erfolg an einzelnen Zeichen begründet keine freie Kombination."
+    status: proved
+
+  - id: KM-1166
+    level: 4
+    category: LAW
+    title: "Stromteilung mit komplementären Toren"
+    claim: "Ein beliebig tiefer Baum komplementärer Verzweigungen erhält die Summe vor der Gewichtung."
+    lean: "Research.Perception.ReceptiveFieldDevelopment.split_conserves"
+    scope: "Exakte reelle Arithmetik und Weiterleitung beider Zweige."
+    assumptions: []
+    goals: [G0, G1]
+    depends_on: []
+    nerva: "Initiale Strommenge und Verteilung auf Empfänger getrennt kontrollieren."
+    status: proved
+
+  - id: KM-1167
+    level: 4
+    category: LAW
+    title: "Grenze wiederholter Verschaltung"
+    claim: "Die Ströme zweier korrespondierender Kontaktgruppen sind für alle Anregungen genau bei gleichen effektiven Gewichten gleich."
+    lean: "Research.Perception.ReceptiveFieldDevelopment.aligned_iff"
+    scope: "Endliche Menge ausgerichteter Zweige und frei wählbare reelle Anregung je Zweig."
+    assumptions: []
+    goals: [G1, G6]
+    depends_on: []
+    nerva: "Getrenntes Lernen an zwei Orten kann eine anfängliche Symmetrie brechen."
+    status: proved
+
+  - id: KM-1168
+    level: 4
+    category: SUF
+    title: "Abweichung nach lokalem Lernen"
+    claim: "Die Stromdifferenz ist höchstens die einheitliche Gewichtsdifferenzschranke mal Gesamtanregung."
+    lean: "Research.Perception.ReceptiveFieldDevelopment.drift_bound"
+    scope: "Gleiche nichtnegative Anregung je korrespondierendem Zweig an beiden Orten."
+    assumptions: []
+    goals: [G5, G6]
+    depends_on: []
+    nerva: "Vor der Schwellenbildung den Verlust der anfänglichen Symmetrie messen."
     status: proved

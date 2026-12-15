@@ -23,6 +23,7 @@ lake --log-level=error test
 lake env lean -DwarningAsError=true research/validation/CheckJoint.lean
 lake env lean -DwarningAsError=true research/validation/CheckGeneralization.lean
 lake env lean -DwarningAsError=true research/validation/CheckMorphogenesis.lean
+lake env lean -DwarningAsError=true research/validation/CheckPerception.lean
 lake env lean -DwarningAsError=true research/validation/CheckLearnedBinding.lean
 lake env lean -DwarningAsError=true research/validation/CheckTemporalBinding.lean
 lake env lean -DwarningAsError=true research/validation/CheckSpatialTissueMotor.lean

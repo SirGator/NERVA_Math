@@ -12,6 +12,13 @@ Die neueren Versuchsberichte nennen die jeweils geprüften Versionen.
 > **Zur Wissenskarte.** Die [aktuelle Zählung](KNOWLEDGE_MAP.md) unterscheidet
 > katalogisierte Aussagen, Hilfssätze, Forschungserkenntnisse und Mechanismen.
 
+## Sensorische Auflösung und Rückkopplung
+
+[LR-0073](investigations/LR-0073.md) untersucht die Rekonstruktion von
+Bildfolgen, lokale Selektion, die Konsolidierung in Ruhe und den Transfer
+auf neue Handlungsfolgen. Der [Abgleich](validation/Perception.md)
+trennt die Wirkung räumlicher Vorstruktur von lernbarer Generalisierung.
+
 ## Gemeinsame Erreichbarkeit
 
 [LR-0061](investigations/LR-0061.md) liefert eine exakte Zerlegung des

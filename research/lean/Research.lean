@@ -13,6 +13,7 @@ Lean-Modul. Dieses Wurzelmodul führt alle Forschungsteile zusammen, damit
 | `Research.Cognitive.*` | Funktionale Tests G8–G20 und Referenzmodelle |
 | `Research.Scaling.*` | Kapazität, Eingangsgrad, Entwicklungszeit und Ausdrucksgrenzen |
 | `Research.Tissue.*` | Gewebestabilität, strukturelle Plastizität, Aktivitätsgruppen, Kommunikation und Erhalt |
+| `Research.Perception.*` | Rezeptorfelder, zeitliche Selektion, lokale Regulation, Konsolidierung und Transfer |
 | `Research.Generalization.*` | Invarianz, Lernfolgen, Vorhersage, Eingriffe und Grenzen der Übertragung |
 | `Research.Integration.*` | Gemeinsames Lernen, Abhängigkeiten und Gegenbeispiele |
 | `Research.Dependencies` | bewiesene Abhängigkeiten zwischen den Sollzuständen |
@@ -57,6 +58,7 @@ Siehe `research/README.md`.
 -/
 import Research.Framework
 import Research.Tissue
+import Research.Perception
 import Research.Generalization
 import Research.Goals
 import Research.Dependencies

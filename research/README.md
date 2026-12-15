@@ -18,6 +18,13 @@ maschinell nachprüfbar.
 > * [`STATUS.md`](STATUS.md) — der aktuelle Forschungsstand
 > * [`ROADMAP.md`](ROADMAP.md) — priorisierte Aufgaben und Meilensteine
 
+## Sensorische Auflösung und Rückkopplung
+
+[LR-0073](investigations/LR-0073.md) untersucht die Rekonstruktion von
+Bildfolgen, lokale Selektion, die Konsolidierung in Ruhe und den Transfer
+auf neue Handlungsfolgen. Der [Abgleich](validation/Perception.md)
+trennt die Wirkung räumlicher Vorstruktur von lernbarer Generalisierung.
+
 ## Entwicklung im räumlichen Gewebe
 
 [LR-0072](investigations/LR-0072.md) untersucht stetige Zugangsanteile,
