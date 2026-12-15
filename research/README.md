@@ -18,6 +18,14 @@ maschinell nachprüfbar.
 > * [`STATUS.md`](STATUS.md) — der aktuelle Forschungsstand
 > * [`ROADMAP.md`](ROADMAP.md) — priorisierte Aufgaben und Meilensteine
 
+## Fortgesetzter Erwerb und gleichzeitiger Abruf
+
+[LR-0080](investigations/LR-0080.md) verknüpft Erwerb, Robustheit und
+Erhalt über vier Motive. Der [Messabgleich](validation/Ladder.md) prüft
+46.080 Maskenzeilen. Die formalen Gegenbeispiele erklären, warum hohe
+Einzelraten und richtige Endwerte allein den gemeinsamen Abruf oder
+die korrekte Verkettung zweier Schritte offenlassen.
+
 ## Ortsfeste Entwicklung und Mustertrennung
 
 [LR-0079](investigations/LR-0079.md) untersucht Wachstum an festen
@@ -256,6 +264,7 @@ der Bericht. Alle in den Berichten genannten Namen lassen sich mit
 | `Research.Scaling.*` | Kapazitäts-, Reichweiten- und Ausdrucksgrenzen | geprüft |
 | `Research.Temporal.*` | Zeitliche Integration, Paarung und neuerworbene Fälle | geprüft |
 | `Research.Allometry.*` | Räumliche Skalierung und optionale Regionsbeziehungen | geprüft |
+| `Research.Ladder.*` | Robuster Erwerb, fortgesetzte Träger und verkettete Zuordnungen | geprüft |
 | `Research.Regulation.*` | Ortsfeste Entwicklung, Mustertrennung, Zeit und lokale Budgets | geprüft |
 | `Research.Selectivity.*` | Lokale Konkurrenz, Erhalt im Verlauf, Eingriffe und zeitliche Summation | geprüft |
 | `Research.AESM.*` | Lokale Ressourcen, Umbau, Laufzeiten und Gedächtnisschutz | geprüft |

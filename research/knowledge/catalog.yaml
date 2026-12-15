@@ -34,13 +34,13 @@
 
 meta:
   version: 1
-  theorem_total: 1869          # 123 (Bibliothek) + 1746 (Forschungsbereich)
-  research_theorems: 1746
+  theorem_total: 1910          # 123 (Bibliothek) + 1787 (Forschungsbereich)
+  research_theorems: 1787
   library_theorems: 123
   findings: 11
   note: >-
-    Von den 1746 Sätzen des Forschungsbereichs sind 1295 in der Wissenskarte
-    katalogisiert. Die übrigen 451 werden als Hilfssätze (LEM) gezählt.
+    Von den 1787 Sätzen des Forschungsbereichs sind 1329 in der Wissenskarte
+    katalogisiert. Die übrigen 458 werden als Hilfssätze (LEM) gezählt.
     Die Karte enthält 11 dokumentierte Forschungserkenntnisse (F-1 bis F-11)
     und 11 Mechanismen.
 
@@ -900,6 +900,30 @@ lemma_accounting:
     theorems: 6
     cited: 6
     helper: 0
+  - module: "Research.Ladder.Composition"
+    theorems: 4
+    cited: 4
+    helper: 0
+  - module: "Research.Ladder.Controls"
+    theorems: 8
+    cited: 8
+    helper: 0
+  - module: "Research.Ladder.Exclusivity"
+    theorems: 10
+    cited: 10
+    helper: 0
+  - module: "Research.Ladder.Masks"
+    theorems: 6
+    cited: 0
+    helper: 6
+  - module: "Research.Ladder.Retention"
+    theorems: 8
+    cited: 8
+    helper: 0
+  - module: "Research.Ladder.Timing"
+    theorems: 5
+    cited: 4
+    helper: 1
 
 levels:
   1:
@@ -915,7 +939,7 @@ levels:
   3:
     name: "Allgemeine Systemgesetze"
     question: "Welche Eigenschaften folgen unabhängig von einer konkreten Implementierung?"
-    modules: ["Research.Necessary", "Research.Dependencies", "Research.Counterexamples", "Research.Scaling.*", "Research.Temporal.*", "Research.Allometry.*", "Research.AESM.*", "Research.Selectivity.*", "Research.Regulation.*", "Research.Integration.CognitiveDependencies", "Research.Integration.MechanismNecessity"]
+    modules: ["Research.Necessary", "Research.Dependencies", "Research.Counterexamples", "Research.Scaling.*", "Research.Temporal.*", "Research.Allometry.*", "Research.AESM.*", "Research.Selectivity.*", "Research.Regulation.*", "Research.Ladder.*", "Research.Integration.CognitiveDependencies", "Research.Integration.MechanismNecessity"]
     sources:
       - "research/lean/Research/Necessary.lean"
       - "research/lean/Research/Dependencies.lean"
@@ -19085,4 +19109,446 @@ entries:
     goals: [G0, G20]
     depends_on: []
     nerva: "Eine Einzelmessung bestimmt kein Skalierungsgesetz."
+    status: proved
+
+  - id: KM-1432
+    level: 3
+    category: LAW
+    title: "Eindeutiger Träger"
+    claim: "Exklusivität verlangt eine Antwort nur auf den eigenen Reiz."
+    lean: "Research.Ladder.Exclusivity.exclusive_iff"
+    scope: "Endliche Rivalenmenge."
+    assumptions: []
+    goals: [G1]
+    depends_on: []
+    nerva: "Masken aufteilen."
+    status: proved
+
+  - id: KM-1433
+    level: 3
+    category: LAW
+    title: "Getrennte Träger"
+    claim: "Verschiedene Motive haben disjunkte exklusive Träger."
+    lean: "Research.Ladder.Exclusivity.rivals"
+    scope: "Gemeinsame Vergleichsmenge."
+    assumptions: []
+    goals: [G1]
+    depends_on: []
+    nerva: "Doppelzählung ausschließen."
+    status: proved
+
+  - id: KM-1434
+    level: 3
+    category: LAW
+    title: "Weitere Konkurrenten"
+    claim: "Zusätzliche Konkurrenten können Exklusivität nur beschneiden."
+    lean: "Research.Ladder.Exclusivity.add_rivals"
+    scope: "Feste Antworten."
+    assumptions: []
+    goals: [G1]
+    depends_on: []
+    nerva: "Prüfumfang fixieren."
+    status: proved
+
+  - id: KM-1435
+    level: 3
+    category: LAW
+    title: "Strengerer Erwerb"
+    claim: "Mehr Konkurrenten vergrößern den Neuerwerb nicht."
+    lean: "Research.Ladder.Exclusivity.harder_gain"
+    scope: "Identische Antwortdaten vor und nach dem Block."
+    assumptions: []
+    goals: [G5]
+    depends_on: []
+    nerva: "Vergleichsmenge fixieren."
+    status: proved
+
+  - id: KM-1436
+    level: 3
+    category: LAW
+    title: "Robuster Zugang"
+    claim: "Neue Träger sind in beiden Darstellungen exklusiv und vorher bei beiden abwesend."
+    lean: "Research.Ladder.Exclusivity.gain_iff"
+    scope: "Derselbe Zielreiz."
+    assumptions: []
+    goals: [G5]
+    depends_on: []
+    nerva: "Erwerb operationalisieren."
+    status: proved
+
+  - id: KM-1437
+    level: 3
+    category: IMP
+    title: "Keine Änderung"
+    claim: "Unveränderte Antworten lassen keinen neuen Träger zu."
+    lean: "Research.Ladder.Exclusivity.unchanged"
+    scope: "Beide Proben identisch zur Vorstufe."
+    assumptions: []
+    goals: [G5]
+    depends_on: []
+    nerva: "Vorherwert beachten."
+    status: proved
+
+  - id: KM-1438
+    level: 3
+    category: IMP
+    title: "Getrennte Kennungen"
+    claim: "Gleich große Antwortmengen können disjunkt sein."
+    lean: "Research.Ladder.Exclusivity.no_common_witness"
+    scope: "Endliches Beispiel."
+    assumptions: []
+    goals: [G2]
+    depends_on: []
+    nerva: "Träger vergleichen."
+    status: proved
+
+  - id: KM-1439
+    level: 3
+    category: IMP
+    title: "Wiederverwendung"
+    claim: "Ein Neuerwerb kann einen früher bei anderen Reizen aktiven Träger nutzen."
+    lean: "Research.Ladder.Exclusivity.reuse"
+    scope: "Reizspezifischer Ausschluss."
+    assumptions: []
+    goals: [G2]
+    depends_on: []
+    nerva: "Strenge Vorgeschichte getrennt prüfen."
+    status: proved
+
+  - id: KM-1440
+    level: 3
+    category: LAW
+    title: "Gemeinsamer Merkmalsraum"
+    claim: "Die Summe exklusiver Träger ist durch das Merkmalsbudget beschränkt."
+    lean: "Research.Ladder.Exclusivity.feature_budget"
+    scope: "Gleiche Auslese und disjunkte Zuweisung."
+    assumptions: []
+    goals: [G1]
+    depends_on: []
+    nerva: "Kapazität begrenzen."
+    status: proved
+
+  - id: KM-1441
+    level: 3
+    category: NEC
+    title: "Mindestzahl an Merkmalen"
+    claim: "Je m Träger für k Motive erfordern mindestens k mal m Merkmale."
+    lean: "Research.Ladder.Exclusivity.simultaneous_limit"
+    scope: "Gleichzeitig exklusive Antworten."
+    assumptions: []
+    goals: [G1]
+    depends_on: []
+    nerva: "Nutzbarkeit separat prüfen."
+    status: proved
+
+  - id: KM-1442
+    level: 3
+    category: LAW
+    title: "Lückenloser Erhalt"
+    claim: "Jeder verbleibende Träger bestand alle geforderten Proben."
+    lean: "Research.Ladder.Retention.follow_iff"
+    scope: "Endliche Prüfliste."
+    assumptions: []
+    goals: [G2]
+    depends_on: []
+    nerva: "Kennungen fortschreiben."
+    status: proved
+
+  - id: KM-1443
+    level: 3
+    category: LAW
+    title: "Verlängerter Horizont"
+    claim: "Zusätzliche Proben können den erhaltenen Bestand nur verkleinern."
+    lean: "Research.Ladder.Retention.extension"
+    scope: "Identische Vorgeschichte."
+    assumptions: []
+    goals: [G2]
+    depends_on: []
+    nerva: "Verlust von Erholung trennen."
+    status: proved
+
+  - id: KM-1444
+    level: 3
+    category: LAW
+    title: "Nächster Schnitt"
+    claim: "Eine weitere Probe schneidet den Bestand mit ihrer Trägermenge."
+    lean: "Research.Ladder.Retention.next_probe"
+    scope: "Fortgesetzte Prüfung."
+    assumptions: []
+    goals: [G2]
+    depends_on: []
+    nerva: "Replay validieren."
+    status: proved
+
+  - id: KM-1445
+    level: 3
+    category: LAW
+    title: "Verlustbilanz"
+    claim: "Der bisherige Bestand zerfällt in erhaltene und verlorene Kennungen."
+    lean: "Research.Ladder.Retention.loss_balance"
+    scope: "Feste Merkmalskennungen."
+    assumptions: []
+    goals: [G2]
+    depends_on: []
+    nerva: "Verlust quantifizieren."
+    status: proved
+
+  - id: KM-1446
+    level: 3
+    category: IMP
+    title: "Verdeckte Unterbrechung"
+    claim: "Ausgelassene Proben können zwischenzeitlichen Verlust verbergen."
+    lean: "Research.Ladder.Retention.interrupted"
+    scope: "Endliches Gegenbeispiel."
+    assumptions: []
+    goals: [G2]
+    depends_on: []
+    nerva: "Prüfdichte angeben."
+    status: proved
+
+  - id: KM-1447
+    level: 3
+    category: NEC
+    title: "Erfolgreiche Vorstufe"
+    claim: "Ein später Erfolg erfordert bestandene Vorstufen."
+    lean: "Research.Ladder.Retention.earlier_level"
+    scope: "Geschachtelte Anforderungen und schrumpfende alte Mengen."
+    assumptions: []
+    goals: [G5]
+    depends_on: []
+    nerva: "Schwierigkeit ordnen."
+    status: proved
+
+  - id: KM-1448
+    level: 3
+    category: SUF
+    title: "Gleicher Anfang"
+    claim: "Identische Präfixe ergeben identische Zwischenzustände."
+    lean: "Research.Ladder.Retention.crossed_prefix"
+    scope: "Gleicher Start und deterministische Aktualisierung."
+    assumptions: []
+    goals: [G12]
+    depends_on: []
+    nerva: "Kontrollarme paaren."
+    status: proved
+
+  - id: KM-1449
+    level: 3
+    category: IMP
+    title: "Späteres Vergessen"
+    claim: "Jeder endliche Erfolg ist mit späterem Vergessen vereinbar."
+    lean: "Research.Ladder.Retention.finite_horizon"
+    scope: "Unbeschränkte Fortsetzung."
+    assumptions: []
+    goals: [G2]
+    depends_on: []
+    nerva: "Dauer begrenzen."
+    status: proved
+
+  - id: KM-1450
+    level: 3
+    category: LAW
+    title: "Zeitkennung"
+    claim: "Zeitfach und Zellnummer sind aus dem Schlüssel eindeutig bestimmbar."
+    lean: "Research.Ladder.Timing.key_injective"
+    scope: "Zellnummer unter der Breite."
+    assumptions: []
+    goals: [G1]
+    depends_on: []
+    nerva: "Masken vergleichen."
+    status: proved
+
+  - id: KM-1451
+    level: 3
+    category: IMP
+    title: "Zeitliche Trennung"
+    claim: "Eine einzelne Zelle kann in zwei Zeitfächern trennen."
+    lean: "Research.Ladder.Timing.one_cell_two_bins"
+    scope: "Diskrete Fächer."
+    assumptions: []
+    goals: [G1]
+    depends_on: []
+    nerva: "Zellen und Zeit getrennt zählen."
+    status: proved
+
+  - id: KM-1452
+    level: 3
+    category: IMP
+    title: "Zeitversatz"
+    claim: "Ein stabiler Zellträger kann bei Zeitverschiebung ausfallen."
+    lean: "Research.Ladder.Timing.timing_jitter"
+    scope: "Exakter Zeitabgleich."
+    assumptions: []
+    goals: [G1]
+    depends_on: []
+    nerva: "Robustheit pro Code prüfen."
+    status: proved
+
+  - id: KM-1453
+    level: 3
+    category: IMP
+    title: "Neues Zeitfach"
+    claim: "Ein neues Zeitmerkmal erfordert keine neu reagierende Zelle."
+    lean: "Research.Ladder.Timing.temporal_novelty"
+    scope: "Gleiche Zellnummer."
+    assumptions: []
+    goals: [G5]
+    depends_on: []
+    nerva: "Erwerb begrenzen."
+    status: proved
+
+  - id: KM-1454
+    level: 3
+    category: LAW
+    title: "Paarbilanz"
+    claim: "Mehr Erfolge entsprechen einem Überschuss einseitiger Siege."
+    lean: "Research.Ladder.Controls.paired_gain"
+    scope: "Gemeinsame Sitzungskennungen."
+    assumptions: []
+    goals: [G12]
+    depends_on: []
+    nerva: "Kontrollen paaren."
+    status: proved
+
+  - id: KM-1455
+    level: 3
+    category: LAW
+    title: "Gemeinsame Siege"
+    claim: "Der Überschuss gegenüber der Summe beider Kontrollen begrenzt alleinige Siege nach unten."
+    lean: "Research.Ladder.Controls.common_wins"
+    scope: "Gepaarte Fälle."
+    assumptions: []
+    goals: [G12]
+    depends_on: []
+    nerva: "Gemeinsame Erfolge prüfen."
+    status: proved
+
+  - id: KM-1456
+    level: 3
+    category: IMP
+    title: "Getrennte Vorteile"
+    claim: "Zwei Einzelvorteile garantieren keinen gemeinsamen Sieg."
+    lean: "Research.Ladder.Controls.separate_advantages"
+    scope: "Zwei gepaarte Fälle."
+    assumptions: []
+    goals: [G12]
+    depends_on: []
+    nerva: "Gemeinsame Kontrolle einfordern."
+    status: proved
+
+  - id: KM-1457
+    level: 3
+    category: IMP
+    title: "Hohe Einzelraten"
+    claim: "Vier Einzelraten von je drei Vierteln erlauben null gemeinsame Erfolge."
+    lean: "Research.Ladder.Controls.marginal_trap"
+    scope: "Vier Sitzungen."
+    assumptions: []
+    goals: [G5]
+    depends_on: []
+    nerva: "Schnitt je Sitzung zählen."
+    status: proved
+
+  - id: KM-1458
+    level: 3
+    category: IMP
+    title: "Austausch der Träger"
+    claim: "Zwei bestandene Prüfungen garantieren keine gemeinsame Kennung."
+    lean: "Research.Ladder.Controls.displaced_carrier"
+    scope: "Vier Motive."
+    assumptions: []
+    goals: [G2]
+    depends_on: []
+    nerva: "Träger verfolgen."
+    status: proved
+
+  - id: KM-1459
+    level: 3
+    category: NEC
+    title: "Unterschiedliche Erfahrungen"
+    claim: "Verschiedene Ausgaben verlangen verschiedene Folgen und Endzustände."
+    lean: "Research.Ladder.Controls.exposure_witness"
+    scope: "Gleiche feste Funktionen und Startzustände."
+    assumptions: []
+    goals: [G12]
+    depends_on: []
+    nerva: "Ursachen eingrenzen."
+    status: proved
+
+  - id: KM-1460
+    level: 3
+    category: IMP
+    title: "Flüchtiger Unterschied"
+    claim: "Ein festes Speicherregister erlaubt kurzzeitig verschiedene Ausgaben."
+    lean: "Research.Ladder.Controls.transient_only"
+    scope: "Zustand mit flüchtiger Komponente."
+    assumptions: []
+    goals: [G2]
+    depends_on: []
+    nerva: "Speicherwirkung getrennt testen."
+    status: proved
+
+  - id: KM-1461
+    level: 3
+    category: LAW
+    title: "Strengere Vorgeschichte"
+    claim: "Mehr ausgeschlossene Kennungen vergrößern den Erwerb nicht."
+    lean: "Research.Ladder.Controls.stricter_history"
+    scope: "Feste Endantwort."
+    assumptions: []
+    goals: [G5]
+    depends_on: []
+    nerva: "Vorgeschichte auswerten."
+    status: proved
+
+  - id: KM-1462
+    level: 3
+    category: LAW
+    title: "Zwei korrekte Schritte"
+    claim: "Bei korrektem Zwischenwert ist die Zielprüfung die Prüfung des zweiten Schritts am Sollwert."
+    lean: "Research.Ladder.Composition.correct_chain"
+    scope: "Deterministische Verkettung."
+    assumptions: []
+    goals: [G1]
+    depends_on: []
+    nerva: "Zwischenantwort erfassen."
+    status: proved
+
+  - id: KM-1463
+    level: 3
+    category: SUF
+    title: "Rückschluss vom Ziel"
+    claim: "Korrektes Ende erzwingt korrekten Zwischenwert bei treuer zweiter Stufe und injektivem Soll."
+    lean: "Research.Ladder.Composition.faithful_second"
+    scope: "Keine Umgehung."
+    assumptions: []
+    goals: [G1]
+    depends_on: []
+    nerva: "Voraussetzungen prüfen."
+    status: proved
+
+  - id: KM-1464
+    level: 3
+    category: LAW
+    title: "Vertauschte Zwischenwerte"
+    claim: "Gegenläufige Permutationen lassen alle Endwerte unverändert."
+    lean: "Research.Ladder.Composition.relabeling"
+    scope: "Zwei verkettete Funktionen."
+    assumptions: []
+    goals: [G1]
+    depends_on: []
+    nerva: "Zwischenstufe intervenieren."
+    status: proved
+
+  - id: KM-1465
+    level: 3
+    category: IMP
+    title: "Doppelfehler"
+    claim: "Zwei durchgehend falsche Teilantworten können jedes Endziel erreichen."
+    lean: "Research.Ladder.Composition.double_error"
+    scope: "Zweifache Negation bei identischem Soll."
+    assumptions: []
+    goals: [G1]
+    depends_on: []
+    nerva: "Enderfolg begrenzen."
     status: proved

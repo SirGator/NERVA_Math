@@ -85,6 +85,7 @@ enthalten die formalen Aussagen und Beweise.
 | [`LR-0077`](LR-0077.md) | Räumliche Entwicklung und lokale Ressourcen | G0–G6, G20 | `Research.AESM` | 70 Sätze geprüft, primäres Erwerbskriterium verfehlt, Schranken für stille Tochterzellen |
 | [`LR-0078`](LR-0078.md) | Selektivität im Verlauf und schwache Startkontakte | G0, G2, G4, G5, G20 | `Research.Selectivity` | 50 Sätze geprüft, 1476 Sitzungen abgeglichen, gemeinsamer Erwerb durch Tausch offen |
 | [`LR-0079`](LR-0079.md) | Ortsfeste Entwicklung und Mustertrennung | G0, G1, G2, G4, G5, G6, G13, G20 | `Research.Regulation` | 78 Sätze geprüft, 35.836 Antwortpaare abgeglichen, primäres Hemmungskriterium verfehlt |
+| [`LR-0080`](LR-0080.md) | Fortgesetzter Erwerb und gleichzeitiger Abruf | G1, G2, G5, G12 | `Research.Ladder` | 41 Sätze geprüft, 46.080 Maskenzeilen abgeglichen, Gegenbeispiel zur Verkettung |
 
 ## Vorlage
 

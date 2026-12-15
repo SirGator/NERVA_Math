@@ -12,6 +12,14 @@ Die neueren Versuchsberichte nennen die jeweils geprüften Versionen.
 > **Zur Wissenskarte.** Die [aktuelle Zählung](KNOWLEDGE_MAP.md) unterscheidet
 > katalogisierte Aussagen, Hilfssätze, Forschungserkenntnisse und Mechanismen.
 
+## Fortgesetzter Erwerb und gleichzeitiger Abruf
+
+[LR-0080](investigations/LR-0080.md) verknüpft Erwerb, Robustheit und
+Erhalt über vier Motive. Der [Messabgleich](validation/Ladder.md) prüft
+46.080 Maskenzeilen. Die formalen Gegenbeispiele erklären, warum hohe
+Einzelraten und richtige Endwerte allein den gemeinsamen Abruf oder
+die korrekte Verkettung zweier Schritte offenlassen.
+
 ## Ortsfeste Entwicklung und Mustertrennung
 
 [LR-0079](investigations/LR-0079.md) untersucht Wachstum an festen

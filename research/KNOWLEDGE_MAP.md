@@ -26,7 +26,7 @@ Diese Karte trennt deshalb streng:
 
 | Frage | Beantwortet durch |
 |---|---|
-| **Was wissen wir?** | §5 — alle 1370 katalogisierten Aussagen mit Geltungsbereich |
+| **Was wissen wir?** | §5 — alle 1404 katalogisierten Aussagen mit Geltungsbereich |
 | **Woher wissen wir es?** | §5 (*Lean:*-Feld) — jeder Eintrag nennt den bewiesenen Satz |
 | **Unter welchen Bedingungen gilt es?** | §5 (*Geltung:*- und *Annahmen:*-Feld) |
 | **Was folgt daraus?** | §6 — die Abhängigkeitsketten von Definition zu Mechanismus |
@@ -56,12 +56,12 @@ eine eigene Frage und stützt sich auf die darunterliegende.
 |---|---|---|---|---|
 | 1 | **Mathematische Grundlagen** | Was ist ein System, ein Zustand, ein Übergang, eine lokale Regel? | `Research.Framework` | 9 |
 | 2 | **Funktionale Sollzustände** | Was bedeutet Gedächtnis, Lernen, Vorhersage, Generalisierung? | `Research.Goals`, `Research.GoalsStrong`, `Research.Cognitive.*` | 37 |
-| 3 | **Allgemeine Systemgesetze** | Welche Eigenschaften folgen unabhängig von einer konkreten Implementierung? | `Research.Necessary`, `Research.Dependencies`, `Research.Counterexamples`, `Research.Scaling.*`, `Research.Temporal.*`, `Research.Allometry.*`, `Research.AESM.*`, `Research.Selectivity.*`, `Research.Regulation.*`, `Research.Integration.*` | 322 |
+| 3 | **Allgemeine Systemgesetze** | Welche Eigenschaften folgen unabhängig von einer konkreten Implementierung? | `Research.Necessary`, `Research.Dependencies`, `Research.Counterexamples`, `Research.Scaling.*`, `Research.Temporal.*`, `Research.Allometry.*`, `Research.AESM.*`, `Research.Selectivity.*`, `Research.Regulation.*`, `Research.Ladder.*`, `Research.Integration.*` | 356 |
 | 4 | **Mathematische Systemmodelle** | Wie verhalten sich konkrete Kombinationen von Regeln? | `Research.Model.*`, `Research.Cognitive.*`, `Research.Integration.*`, `Research.Generalization.*`, `Research.Tissue.*`, `Research.Perception.*` | 976 |
 | 5 | **Forschungserkenntnisse** | Was ist möglich, was ist unmöglich, was ist notwendig? | — (dokumentarisch) | 11 |
 | 6 | **Neue Mechanismen** | Was müssen wir entwickeln, damit das System seine Ziele erreicht? | — (dokumentarisch) | 15 |
 
-**Summe: 1370 Einträge.**
+**Summe: 1404 Einträge.**
 
 Die Ebenen 5 und 6 haben bewusst kein eigenes Lean-Modul: sie sind Verdichtungen
 der Ebenen 1–4 zu benannten, referenzierbaren Aussagen. Ebene 5 verdichtet zu
@@ -84,17 +84,17 @@ Nachweis dieser Voraussetzungen.
 Die Zahlen des Forschungsbereichs dürfen nicht miteinander verwechselt werden:
 
 ```text
- 1869  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
+ 1910  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
       ├── 123  in der Bibliotheksverifikation (NERVA/)
-      └── 1746  im Forschungsbereich (research/lean/)
-              ├── 1295  in der Wissenskarte zitierte Lean-Sätze
-              └── 451  Hilfssätze (LEM)
- 1370  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
+      └── 1787  im Forschungsbereich (research/lean/)
+              ├── 1329  in der Wissenskarte zitierte Lean-Sätze
+              └── 458  Hilfssätze (LEM)
+ 1404  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
   11  Forschungserkenntnisse (F-1 … F-11)
   11  Mechanismen (M-1 … M-11)
 ```
 
-Die 451 Hilfssätze werden nicht einzeln im Katalog geführt. Die Prüfung
+Die 458 Hilfssätze werden nicht einzeln im Katalog geführt. Die Prüfung
 `check_catalog.py` zählt Deklarationen mit `theorem` oder `lemma` in den
 Lean-Quellen und gleicht sie mit dem Katalog ab.
 
@@ -315,7 +315,13 @@ Lean-Quellen und gleicht sie mit dem Katalog ab.
 | `Research.Regulation.Stationarity` | 8 | 8 | 0 |
 | `Research.Regulation.Study` | 5 | 4 | 1 |
 | `Research.Regulation.TemporalStability` | 6 | 6 | 0 |
-| **Summe** | **1746** | **1295** | **451** |
+| `Research.Ladder.Composition` | 4 | 4 | 0 |
+| `Research.Ladder.Controls` | 8 | 8 | 0 |
+| `Research.Ladder.Exclusivity` | 10 | 10 | 0 |
+| `Research.Ladder.Masks` | 6 | 0 | 6 |
+| `Research.Ladder.Retention` | 8 | 8 | 0 |
+| `Research.Ladder.Timing` | 5 | 4 | 1 |
+| **Summe** | **1787** | **1329** | **458** |
 
 ---
 
@@ -334,7 +340,7 @@ Frage, *was für eine Art von Aussage* das ist — nicht, in welcher Datei sie s
 | **IMP** | Unmöglichkeitsnachweis | Was kann *nicht* gelten? | Ist der Widerlegungsgegenstand präzise benannt? | `KM-078` TAM speichert A nicht dauerhaft |
 | **HYP** | Offene Hypothese | Was vermutet, aber unbewiesen ist? | Ist die Widerlegungsschwelle angebbar? | `KM-131` Kanalzuordnung kann emergieren |
 | **MEC** | Mechanismus | Welche konkrete lokale Regel erfüllt eine notwendige Bedingung? | Ist die notwendige Bedingung referenziert? | `KM-121` Spurenerhaltung |
-| **LEM** | Hilfssatz | Welcher Zwischenschritt trägt eine Aussage? | Wird er je einzeln geführt? **Nein** — je Modul gezählt. | 451 Stück |
+| **LEM** | Hilfssatz | Welcher Zwischenschritt trägt eine Aussage? | Wird er je einzeln geführt? **Nein** — je Modul gezählt. | 458 Stück |
 
 ### Die Nichtentartung der Kategorien
 
@@ -356,7 +362,7 @@ Damit die Karte keine neuen trivialen Aussagen aufnimmt, gilt je Kategorie:
 
 ## 5 Die Einträge Ebene für Ebene
 
-Die folgenden Abschnitte listen alle 1370 Einträge. Die Reihenfolge innerhalb einer
+Die folgenden Abschnitte listen alle 1404 Einträge. Die Reihenfolge innerhalb einer
 Ebene ist thematisch, nicht alphabetisch; die Ebene selbst ist die
 Gliederung, weil sie den Erkenntnisstand von unten nach oben abbildet.
 
@@ -760,7 +766,7 @@ Jeder Eintrag nennt:
 
 *Welche Eigenschaften folgen unabhängig von einer konkreten Implementierung?*
 
-**Lean-Module:** `Research.Necessary`, `Research.Dependencies`, `Research.Counterexamples`, `Research.Scaling.*`, `Research.Temporal.*`, `Research.Allometry.*`, `Research.AESM.*`, `Research.Selectivity.*`, `Research.Regulation.*`, `Research.Integration.CognitiveDependencies`, `Research.Integration.MechanismNecessity`
+**Lean-Module:** `Research.Necessary`, `Research.Dependencies`, `Research.Counterexamples`, `Research.Scaling.*`, `Research.Temporal.*`, `Research.Allometry.*`, `Research.AESM.*`, `Research.Selectivity.*`, `Research.Regulation.*`, `Research.Ladder.*`, `Research.Integration.CognitiveDependencies`, `Research.Integration.MechanismNecessity`
 
 **Quellen:** `research/lean/Research/Necessary.lean`, `research/lean/Research/Dependencies.lean`, `research/lean/Research/Counterexamples.lean`
 
@@ -3339,6 +3345,278 @@ Jeder Eintrag nennt:
 *Lean:* `Research.Regulation.PathEconomy.single_point` · *Geltung:* Zwei Potenzmodelle und ein gemeinsamer Referenzpunkt. · *Annahmen:* — · *Ziele:* G0 Stabilität, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
 
 *NERVA:* Eine Einzelmessung bestimmt kein Skalierungsgesetz.
+
+**KM-1432 · LAW · Eindeutiger Träger**
+
+> Exklusivität verlangt eine Antwort nur auf den eigenen Reiz.
+
+*Lean:* `Research.Ladder.Exclusivity.exclusive_iff` · *Geltung:* Endliche Rivalenmenge. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Masken aufteilen.
+
+**KM-1433 · LAW · Getrennte Träger**
+
+> Verschiedene Motive haben disjunkte exklusive Träger.
+
+*Lean:* `Research.Ladder.Exclusivity.rivals` · *Geltung:* Gemeinsame Vergleichsmenge. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Doppelzählung ausschließen.
+
+**KM-1434 · LAW · Weitere Konkurrenten**
+
+> Zusätzliche Konkurrenten können Exklusivität nur beschneiden.
+
+*Lean:* `Research.Ladder.Exclusivity.add_rivals` · *Geltung:* Feste Antworten. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Prüfumfang fixieren.
+
+**KM-1435 · LAW · Strengerer Erwerb**
+
+> Mehr Konkurrenten vergrößern den Neuerwerb nicht.
+
+*Lean:* `Research.Ladder.Exclusivity.harder_gain` · *Geltung:* Identische Antwortdaten vor und nach dem Block. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Vergleichsmenge fixieren.
+
+**KM-1436 · LAW · Robuster Zugang**
+
+> Neue Träger sind in beiden Darstellungen exklusiv und vorher bei beiden abwesend.
+
+*Lean:* `Research.Ladder.Exclusivity.gain_iff` · *Geltung:* Derselbe Zielreiz. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Erwerb operationalisieren.
+
+**KM-1437 · IMP · Keine Änderung**
+
+> Unveränderte Antworten lassen keinen neuen Träger zu.
+
+*Lean:* `Research.Ladder.Exclusivity.unchanged` · *Geltung:* Beide Proben identisch zur Vorstufe. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Vorherwert beachten.
+
+**KM-1438 · IMP · Getrennte Kennungen**
+
+> Gleich große Antwortmengen können disjunkt sein.
+
+*Lean:* `Research.Ladder.Exclusivity.no_common_witness` · *Geltung:* Endliches Beispiel. · *Annahmen:* — · *Ziele:* G2 Gedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Träger vergleichen.
+
+**KM-1439 · IMP · Wiederverwendung**
+
+> Ein Neuerwerb kann einen früher bei anderen Reizen aktiven Träger nutzen.
+
+*Lean:* `Research.Ladder.Exclusivity.reuse` · *Geltung:* Reizspezifischer Ausschluss. · *Annahmen:* — · *Ziele:* G2 Gedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Strenge Vorgeschichte getrennt prüfen.
+
+**KM-1440 · LAW · Gemeinsamer Merkmalsraum**
+
+> Die Summe exklusiver Träger ist durch das Merkmalsbudget beschränkt.
+
+*Lean:* `Research.Ladder.Exclusivity.feature_budget` · *Geltung:* Gleiche Auslese und disjunkte Zuweisung. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Kapazität begrenzen.
+
+**KM-1441 · NEC · Mindestzahl an Merkmalen**
+
+> Je m Träger für k Motive erfordern mindestens k mal m Merkmale.
+
+*Lean:* `Research.Ladder.Exclusivity.simultaneous_limit` · *Geltung:* Gleichzeitig exklusive Antworten. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Nutzbarkeit separat prüfen.
+
+**KM-1442 · LAW · Lückenloser Erhalt**
+
+> Jeder verbleibende Träger bestand alle geforderten Proben.
+
+*Lean:* `Research.Ladder.Retention.follow_iff` · *Geltung:* Endliche Prüfliste. · *Annahmen:* — · *Ziele:* G2 Gedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Kennungen fortschreiben.
+
+**KM-1443 · LAW · Verlängerter Horizont**
+
+> Zusätzliche Proben können den erhaltenen Bestand nur verkleinern.
+
+*Lean:* `Research.Ladder.Retention.extension` · *Geltung:* Identische Vorgeschichte. · *Annahmen:* — · *Ziele:* G2 Gedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Verlust von Erholung trennen.
+
+**KM-1444 · LAW · Nächster Schnitt**
+
+> Eine weitere Probe schneidet den Bestand mit ihrer Trägermenge.
+
+*Lean:* `Research.Ladder.Retention.next_probe` · *Geltung:* Fortgesetzte Prüfung. · *Annahmen:* — · *Ziele:* G2 Gedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Replay validieren.
+
+**KM-1445 · LAW · Verlustbilanz**
+
+> Der bisherige Bestand zerfällt in erhaltene und verlorene Kennungen.
+
+*Lean:* `Research.Ladder.Retention.loss_balance` · *Geltung:* Feste Merkmalskennungen. · *Annahmen:* — · *Ziele:* G2 Gedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Verlust quantifizieren.
+
+**KM-1446 · IMP · Verdeckte Unterbrechung**
+
+> Ausgelassene Proben können zwischenzeitlichen Verlust verbergen.
+
+*Lean:* `Research.Ladder.Retention.interrupted` · *Geltung:* Endliches Gegenbeispiel. · *Annahmen:* — · *Ziele:* G2 Gedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Prüfdichte angeben.
+
+**KM-1447 · NEC · Erfolgreiche Vorstufe**
+
+> Ein später Erfolg erfordert bestandene Vorstufen.
+
+*Lean:* `Research.Ladder.Retention.earlier_level` · *Geltung:* Geschachtelte Anforderungen und schrumpfende alte Mengen. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Schwierigkeit ordnen.
+
+**KM-1448 · SUF · Gleicher Anfang**
+
+> Identische Präfixe ergeben identische Zwischenzustände.
+
+*Lean:* `Research.Ladder.Retention.crossed_prefix` · *Geltung:* Gleicher Start und deterministische Aktualisierung. · *Annahmen:* — · *Ziele:* G12 Kausaler Wissenserwerb · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Kontrollarme paaren.
+
+**KM-1449 · IMP · Späteres Vergessen**
+
+> Jeder endliche Erfolg ist mit späterem Vergessen vereinbar.
+
+*Lean:* `Research.Ladder.Retention.finite_horizon` · *Geltung:* Unbeschränkte Fortsetzung. · *Annahmen:* — · *Ziele:* G2 Gedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Dauer begrenzen.
+
+**KM-1450 · LAW · Zeitkennung**
+
+> Zeitfach und Zellnummer sind aus dem Schlüssel eindeutig bestimmbar.
+
+*Lean:* `Research.Ladder.Timing.key_injective` · *Geltung:* Zellnummer unter der Breite. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Masken vergleichen.
+
+**KM-1451 · IMP · Zeitliche Trennung**
+
+> Eine einzelne Zelle kann in zwei Zeitfächern trennen.
+
+*Lean:* `Research.Ladder.Timing.one_cell_two_bins` · *Geltung:* Diskrete Fächer. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Zellen und Zeit getrennt zählen.
+
+**KM-1452 · IMP · Zeitversatz**
+
+> Ein stabiler Zellträger kann bei Zeitverschiebung ausfallen.
+
+*Lean:* `Research.Ladder.Timing.timing_jitter` · *Geltung:* Exakter Zeitabgleich. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Robustheit pro Code prüfen.
+
+**KM-1453 · IMP · Neues Zeitfach**
+
+> Ein neues Zeitmerkmal erfordert keine neu reagierende Zelle.
+
+*Lean:* `Research.Ladder.Timing.temporal_novelty` · *Geltung:* Gleiche Zellnummer. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Erwerb begrenzen.
+
+**KM-1454 · LAW · Paarbilanz**
+
+> Mehr Erfolge entsprechen einem Überschuss einseitiger Siege.
+
+*Lean:* `Research.Ladder.Controls.paired_gain` · *Geltung:* Gemeinsame Sitzungskennungen. · *Annahmen:* — · *Ziele:* G12 Kausaler Wissenserwerb · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Kontrollen paaren.
+
+**KM-1455 · LAW · Gemeinsame Siege**
+
+> Der Überschuss gegenüber der Summe beider Kontrollen begrenzt alleinige Siege nach unten.
+
+*Lean:* `Research.Ladder.Controls.common_wins` · *Geltung:* Gepaarte Fälle. · *Annahmen:* — · *Ziele:* G12 Kausaler Wissenserwerb · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Gemeinsame Erfolge prüfen.
+
+**KM-1456 · IMP · Getrennte Vorteile**
+
+> Zwei Einzelvorteile garantieren keinen gemeinsamen Sieg.
+
+*Lean:* `Research.Ladder.Controls.separate_advantages` · *Geltung:* Zwei gepaarte Fälle. · *Annahmen:* — · *Ziele:* G12 Kausaler Wissenserwerb · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Gemeinsame Kontrolle einfordern.
+
+**KM-1457 · IMP · Hohe Einzelraten**
+
+> Vier Einzelraten von je drei Vierteln erlauben null gemeinsame Erfolge.
+
+*Lean:* `Research.Ladder.Controls.marginal_trap` · *Geltung:* Vier Sitzungen. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Schnitt je Sitzung zählen.
+
+**KM-1458 · IMP · Austausch der Träger**
+
+> Zwei bestandene Prüfungen garantieren keine gemeinsame Kennung.
+
+*Lean:* `Research.Ladder.Controls.displaced_carrier` · *Geltung:* Vier Motive. · *Annahmen:* — · *Ziele:* G2 Gedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Träger verfolgen.
+
+**KM-1459 · NEC · Unterschiedliche Erfahrungen**
+
+> Verschiedene Ausgaben verlangen verschiedene Folgen und Endzustände.
+
+*Lean:* `Research.Ladder.Controls.exposure_witness` · *Geltung:* Gleiche feste Funktionen und Startzustände. · *Annahmen:* — · *Ziele:* G12 Kausaler Wissenserwerb · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ursachen eingrenzen.
+
+**KM-1460 · IMP · Flüchtiger Unterschied**
+
+> Ein festes Speicherregister erlaubt kurzzeitig verschiedene Ausgaben.
+
+*Lean:* `Research.Ladder.Controls.transient_only` · *Geltung:* Zustand mit flüchtiger Komponente. · *Annahmen:* — · *Ziele:* G2 Gedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Speicherwirkung getrennt testen.
+
+**KM-1461 · LAW · Strengere Vorgeschichte**
+
+> Mehr ausgeschlossene Kennungen vergrößern den Erwerb nicht.
+
+*Lean:* `Research.Ladder.Controls.stricter_history` · *Geltung:* Feste Endantwort. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Vorgeschichte auswerten.
+
+**KM-1462 · LAW · Zwei korrekte Schritte**
+
+> Bei korrektem Zwischenwert ist die Zielprüfung die Prüfung des zweiten Schritts am Sollwert.
+
+*Lean:* `Research.Ladder.Composition.correct_chain` · *Geltung:* Deterministische Verkettung. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Zwischenantwort erfassen.
+
+**KM-1463 · SUF · Rückschluss vom Ziel**
+
+> Korrektes Ende erzwingt korrekten Zwischenwert bei treuer zweiter Stufe und injektivem Soll.
+
+*Lean:* `Research.Ladder.Composition.faithful_second` · *Geltung:* Keine Umgehung. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Voraussetzungen prüfen.
+
+**KM-1464 · LAW · Vertauschte Zwischenwerte**
+
+> Gegenläufige Permutationen lassen alle Endwerte unverändert.
+
+*Lean:* `Research.Ladder.Composition.relabeling` · *Geltung:* Zwei verkettete Funktionen. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Zwischenstufe intervenieren.
+
+**KM-1465 · IMP · Doppelfehler**
+
+> Zwei durchgehend falsche Teilantworten können jedes Endziel erreichen.
+
+*Lean:* `Research.Ladder.Composition.double_error` · *Geltung:* Zweifache Negation bei identischem Soll. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Enderfolg begrenzen.
 
 ### 5.4 Mathematische Systemmodelle
 
