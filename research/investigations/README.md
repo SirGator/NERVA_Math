@@ -91,6 +91,7 @@ enthalten die formalen Aussagen und Beweise.
 | [`LR-0083`](LR-0083.md) | Streuung der Leitungszeiten und Auslesefenster | G1, G5 | `Research.LinkStudy` | 25 Sätze geprüft, Zeitgrenzen und Fehlerfortpflanzung |
 | [`LR-0084`](LR-0084.md) | Lokale Stabilisierung und sensorimotorische Exploration | G0–G5, G12–G14, G18 | `Research.LocalDynamics` | 103 Sätze, 25 Kleinsttests und 903 gültige Kontaktlisten geprüft |
 | [`LR-0085`](LR-0085.md) | NDM-0 im fortgesetzten Lauf | G0–G3, G5, G12, G14 | `Research.Integrated` | 18 Sätze und 14 Kleinsttests geprüft |
+| [`LR-0086`](LR-0086.md) | Erfahrungsabhängige Handlungsauswahl und Baby-0 | G0–G5, G12–G14, G18 | `Research.ActionChoice` | 82 Sätze und 34 Kleinsttests geprüft |
 
 ## Vorlage
 

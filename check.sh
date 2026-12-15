@@ -38,6 +38,8 @@ lake env lean -DwarningAsError=true research/validation/CheckLadder.lean
 lake env lean -DwarningAsError=true research/validation/CheckLinkStudy.lean
 lake env lean -DwarningAsError=true research/validation/CheckLocalDynamics.lean
 lake env lean -DwarningAsError=true research/validation/CheckIntegrated.lean
+lake env lean -DwarningAsError=true research/validation/CheckActionChoice.lean
+lake env lean -DwarningAsError=true research/validation/CheckChoiceData.lean
 python3 research/validation/check_local_dynamics.py
 python3 -c 'print(256,*([0]*16),1,1,1,1,*([0]*12),*([1,1,0,1]+[0]*12)*4)' |
   lake env lean -DwarningAsError=true --run research/validation/ReplayLadder.lean

@@ -18,6 +18,14 @@ maschinell nachprüfbar.
 > * [`STATUS.md`](STATUS.md) — der aktuelle Forschungsstand
 > * [`ROADMAP.md`](ROADMAP.md) — priorisierte Aufgaben und Meilensteine
 
+## Erfahrungsabhängige Handlungsauswahl
+
+[LR-0086](investigations/LR-0086.md) untersucht NDM-1 und Baby-0.
+Die [82 Sätze und 34 Kleinsttests](validation/ActionChoice.md)
+grenzen Effekte lokaler Erwartungen, motorischer Adaptation und
+nachwirkender Hemmung ein. Die Größenstudie prüft einen gesonderten
+Aufbau mit begrenzter Zahl innerer Kontakte.
+
 ## NDM-0 im fortgesetzten Lauf
 
 [LR-0085](investigations/LR-0085.md) prüft, welche Aussagen sich aus
@@ -291,6 +299,7 @@ der Bericht. Alle in den Berichten genannten Namen lassen sich mit
 | `Research.Scaling.*` | Kapazitäts-, Reichweiten- und Ausdrucksgrenzen | geprüft |
 | `Research.Temporal.*` | Zeitliche Integration, Paarung und neuerworbene Fälle | geprüft |
 | `Research.Allometry.*` | Räumliche Skalierung und optionale Regionsbeziehungen | geprüft |
+| `Research.ActionChoice.*` | NDM-1 und Baby-0, lokale Handlungsauswahl und Größenkontrollen | geprüft |
 | `Research.Integrated.*` | NDM-0, gemeinsame Befunde und Kontrollpaare | geprüft |
 | `Research.LocalDynamics.*` | Lokale Gewichtsbudgets, Aktivitätsregulation und Exploration | geprüft |
 | `Research.LinkStudy.*` | Grad, private Träger, Zeitfenster und Verkettung | geprüft |

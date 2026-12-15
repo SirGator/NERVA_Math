@@ -26,7 +26,7 @@ Diese Karte trennt deshalb streng:
 
 | Frage | Beantwortet durch |
 |---|---|
-| **Was wissen wir?** | §5 — alle 1571 katalogisierten Aussagen mit Geltungsbereich |
+| **Was wissen wir?** | §5 — alle 1632 katalogisierten Aussagen mit Geltungsbereich |
 | **Woher wissen wir es?** | §5 (*Lean:*-Feld) — jeder Eintrag nennt den bewiesenen Satz |
 | **Unter welchen Bedingungen gilt es?** | §5 (*Geltung:*- und *Annahmen:*-Feld) |
 | **Was folgt daraus?** | §6 — die Abhängigkeitsketten von Definition zu Mechanismus |
@@ -56,12 +56,12 @@ eine eigene Frage und stützt sich auf die darunterliegende.
 |---|---|---|---|---|
 | 1 | **Mathematische Grundlagen** | Was ist ein System, ein Zustand, ein Übergang, eine lokale Regel? | `Research.Framework` | 9 |
 | 2 | **Funktionale Sollzustände** | Was bedeutet Gedächtnis, Lernen, Vorhersage, Generalisierung? | `Research.Goals`, `Research.GoalsStrong`, `Research.Cognitive.*` | 37 |
-| 3 | **Allgemeine Systemgesetze** | Welche Eigenschaften folgen unabhängig von einer konkreten Implementierung? | `Research.Necessary`, `Research.Dependencies`, `Research.Counterexamples`, `Research.Scaling.*`, `Research.Temporal.*`, `Research.Allometry.*`, `Research.AESM.*`, `Research.Selectivity.*`, `Research.Regulation.*`, `Research.Ladder.*`, `Research.LinkStudy.*`, `Research.LocalDynamics.*`, `Research.Integrated.*`, `Research.Integration.*` | 523 |
+| 3 | **Allgemeine Systemgesetze** | Welche Eigenschaften folgen unabhängig von einer konkreten Implementierung? | `Research.Necessary`, `Research.Dependencies`, `Research.Counterexamples`, `Research.Scaling.*`, `Research.Temporal.*`, `Research.Allometry.*`, `Research.AESM.*`, `Research.Selectivity.*`, `Research.Regulation.*`, `Research.Ladder.*`, `Research.LinkStudy.*`, `Research.LocalDynamics.*`, `Research.Integrated.*`, `Research.ActionChoice.*`, `Research.Integration.*` | 584 |
 | 4 | **Mathematische Systemmodelle** | Wie verhalten sich konkrete Kombinationen von Regeln? | `Research.Model.*`, `Research.Cognitive.*`, `Research.Integration.*`, `Research.Generalization.*`, `Research.Tissue.*`, `Research.Perception.*` | 976 |
 | 5 | **Forschungserkenntnisse** | Was ist möglich, was ist unmöglich, was ist notwendig? | — (dokumentarisch) | 11 |
 | 6 | **Neue Mechanismen** | Was müssen wir entwickeln, damit das System seine Ziele erreicht? | — (dokumentarisch) | 15 |
 
-**Summe: 1571 Einträge.**
+**Summe: 1632 Einträge.**
 
 Die Ebenen 5 und 6 haben bewusst kein eigenes Lean-Modul: sie sind Verdichtungen
 der Ebenen 1–4 zu benannten, referenzierbaren Aussagen. Ebene 5 verdichtet zu
@@ -84,17 +84,17 @@ Nachweis dieser Voraussetzungen.
 Die Zahlen des Forschungsbereichs dürfen nicht miteinander verwechselt werden:
 
 ```text
- 2115  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
+ 2197  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
       ├── 123  in der Bibliotheksverifikation (NERVA/)
-      └── 1992  im Forschungsbereich (research/lean/)
-              ├── 1496  in der Wissenskarte zitierte Lean-Sätze
-              └── 496  Hilfssätze (LEM)
- 1571  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
+      └── 2074  im Forschungsbereich (research/lean/)
+              ├── 1557  in der Wissenskarte zitierte Lean-Sätze
+              └── 517  Hilfssätze (LEM)
+ 1632  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
   11  Forschungserkenntnisse (F-1 … F-11)
   11  Mechanismen (M-1 … M-11)
 ```
 
-Die 496 Hilfssätze werden nicht einzeln im Katalog geführt. Die Prüfung
+Die 517 Hilfssätze werden nicht einzeln im Katalog geführt. Die Prüfung
 `check_catalog.py` zählt Deklarationen mit `theorem` oder `lemma` in den
 Lean-Quellen und gleicht sie mit dem Katalog ab.
 
@@ -346,7 +346,18 @@ Lean-Quellen und gleicht sie mit dem Katalog ab.
 | `Research.Integrated.Continuity` | 7 | 7 | 0 |
 | `Research.Integrated.Exploration` | 4 | 4 | 0 |
 | `Research.Integrated.Joint` | 7 | 7 | 0 |
-| **Summe** | **1992** | **1496** | **496** |
+| `Research.ActionChoice.Comparison` | 8 | 3 | 5 |
+| `Research.ActionChoice.Controls` | 9 | 5 | 4 |
+| `Research.ActionChoice.Current` | 14 | 9 | 5 |
+| `Research.ActionChoice.Dendrite` | 11 | 7 | 4 |
+| `Research.ActionChoice.Gates` | 4 | 4 | 0 |
+| `Research.ActionChoice.History` | 5 | 5 | 0 |
+| `Research.ActionChoice.Pilot` | 8 | 7 | 1 |
+| `Research.ActionChoice.Relay` | 5 | 5 | 0 |
+| `Research.ActionChoice.Scale` | 7 | 6 | 1 |
+| `Research.ActionChoice.Slow` | 10 | 9 | 1 |
+| `Research.ActionChoice.Triples` | 1 | 1 | 0 |
+| **Summe** | **2074** | **1557** | **517** |
 
 ---
 
@@ -365,7 +376,7 @@ Frage, *was für eine Art von Aussage* das ist — nicht, in welcher Datei sie s
 | **IMP** | Unmöglichkeitsnachweis | Was kann *nicht* gelten? | Ist der Widerlegungsgegenstand präzise benannt? | `KM-078` TAM speichert A nicht dauerhaft |
 | **HYP** | Offene Hypothese | Was vermutet, aber unbewiesen ist? | Ist die Widerlegungsschwelle angebbar? | `KM-131` Kanalzuordnung kann emergieren |
 | **MEC** | Mechanismus | Welche konkrete lokale Regel erfüllt eine notwendige Bedingung? | Ist die notwendige Bedingung referenziert? | `KM-121` Spurenerhaltung |
-| **LEM** | Hilfssatz | Welcher Zwischenschritt trägt eine Aussage? | Wird er je einzeln geführt? **Nein** — je Modul gezählt. | 496 Stück |
+| **LEM** | Hilfssatz | Welcher Zwischenschritt trägt eine Aussage? | Wird er je einzeln geführt? **Nein** — je Modul gezählt. | 517 Stück |
 
 ### Die Nichtentartung der Kategorien
 
@@ -387,7 +398,7 @@ Damit die Karte keine neuen trivialen Aussagen aufnimmt, gilt je Kategorie:
 
 ## 5 Die Einträge Ebene für Ebene
 
-Die folgenden Abschnitte listen alle 1571 Einträge. Die Reihenfolge innerhalb einer
+Die folgenden Abschnitte listen alle 1632 Einträge. Die Reihenfolge innerhalb einer
 Ebene ist thematisch, nicht alphabetisch; die Ebene selbst ist die
 Gliederung, weil sie den Erkenntnisstand von unten nach oben abbildet.
 
@@ -791,7 +802,7 @@ Jeder Eintrag nennt:
 
 *Welche Eigenschaften folgen unabhängig von einer konkreten Implementierung?*
 
-**Lean-Module:** `Research.Necessary`, `Research.Dependencies`, `Research.Counterexamples`, `Research.Scaling.*`, `Research.Temporal.*`, `Research.Allometry.*`, `Research.AESM.*`, `Research.Selectivity.*`, `Research.Regulation.*`, `Research.Ladder.*`, `Research.LinkStudy.*`, `Research.LocalDynamics.*`, `Research.Integrated.*`, `Research.Integration.CognitiveDependencies`, `Research.Integration.MechanismNecessity`
+**Lean-Module:** `Research.Necessary`, `Research.Dependencies`, `Research.Counterexamples`, `Research.Scaling.*`, `Research.Temporal.*`, `Research.Allometry.*`, `Research.AESM.*`, `Research.Selectivity.*`, `Research.Regulation.*`, `Research.Ladder.*`, `Research.LinkStudy.*`, `Research.LocalDynamics.*`, `Research.Integrated.*`, `Research.ActionChoice.*`, `Research.Integration.CognitiveDependencies`, `Research.Integration.MechanismNecessity`
 
 **Quellen:** `research/lean/Research/Necessary.lean`, `research/lean/Research/Dependencies.lean`, `research/lean/Research/Counterexamples.lean`
 
@@ -4978,6 +4989,494 @@ Jeder Eintrag nennt:
 *Lean:* `Research.Integrated.Exploration.crossed_seeds` · *Geltung:* Zwei binäre Startfaktoren, je zwei Kombinationen. · *Annahmen:* — · *Ziele:* G12 Kausaler Wissenserwerb, G14 Intrinsische Exploration · *Hängt ab von:* — · *Status:* bewiesen
 
 *NERVA:* Beide Seeds zusammen mit Wiederholungsnummer und Versuchsbedingung prüfen.
+
+**KM-1633 · SUF · Gleicher beschrittener Weg**
+
+> Stimmen die Rückreize auf dem tatsächlich beschrittenen Weg überein, bleibt der Zustand gleich.
+
+*Lean:* `Research.ActionChoice.History.observed_path` · *Geltung:* Deterministische Wahl und Aktualisierung, gleicher Start, Umweltantwort als Funktion aus Takt und Aktion. · *Annahmen:* — · *Ziele:* G12 Kausaler Wissenserwerb, G14 Intrinsische Exploration · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Nur erfahrene Unterschiede können die betrachtete Wahl verändern.
+
+**KM-1634 · NEC · Voraussetzung verschiedener Entscheidungen**
+
+> Unterschiedliche Entscheidungen aus gleichem Start erfordern eine frühere abweichende Rückmeldung auf dem ersten Verlauf.
+
+*Lean:* `Research.ActionChoice.History.prior_discrepancy` · *Geltung:* Gleiche deterministische Regel, auch gleicher Zufallszustand. · *Annahmen:* — · *Ziele:* G12 Kausaler Wissenserwerb, G14 Intrinsische Exploration · *Hängt ab von:* KM-1633 · *Status:* bewiesen
+
+*NERVA:* Ersten abweichenden Rückreiz suchen.
+
+**KM-1635 · IMP · Unbemerkte Alternative**
+
+> Zwei Umwelten können sich in der Antwort auf eine ungewählte Alternative unterscheiden und dennoch denselben Verlauf erzeugen.
+
+*Lean:* `Research.ActionChoice.History.hidden_alternative` · *Geltung:* Zwei Entscheidungen und binäre Reize. · *Annahmen:* — · *Ziele:* G12 Kausaler Wissenserwerb · *Hängt ab von:* KM-1633 · *Status:* bewiesen
+
+*NERVA:* Nicht ausgeführte Handlungen gesondert untersuchen.
+
+**KM-1636 · IMP · Kurzfristige Wahlumkehr**
+
+> Eine vom vorigen Zustand unabhängige Reaktion kann bei Wechsel des Reizes umkehren.
+
+*Lean:* `Research.ActionChoice.History.transient_reversal` · *Geltung:* Binäres Modell mit unmittelbarer Reaktion. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G14 Intrinsische Exploration · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Gemeinsamen Folgereiz nach verschiedener Erfahrung verwenden.
+
+**KM-1637 · NEC · Übertragene Zustandsanteile**
+
+> Unterschiedliche Antworten nach Übertragung eines Teilzustands in dieselbe Fortsetzung erfordern verschiedene übertragene Werte.
+
+*Lean:* `Research.ActionChoice.History.transfer_requires_state` · *Geltung:* Fortsetzung und Auslese deterministisch, nur der extrahierte Anteil wird übertragen. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Lokal gespeicherte Anteile durch getrennte Übertragung eingrenzen.
+
+**KM-1638 · LAW · Begrenzte Kontakterwartung**
+
+> Bei lokaler Aktualisierung um ein Achtel des Fehlers bleiben Erwartungswerte im Einheitsintervall.
+
+*Lean:* `Research.ActionChoice.Dendrite.bounded` · *Geltung:* Vorwert und Reiz sind normiert. Ohne Kopie bleibt der Vorwert bestehen. · *Annahmen:* — · *Ziele:* G0 Stabilität, G3 Assoziation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Rezeptoranregung vor der Aktualisierung normieren.
+
+**KM-1639 · LAW · Fixpunkt bei Kopie**
+
+> Bei vorliegender Kopie bleibt die Erwartung genau dann gleich, wenn sie den Eingang trifft.
+
+*Lean:* `Research.ActionChoice.Dendrite.fixed_iff` · *Geltung:* Exakte reelle Arithmetik. · *Annahmen:* — · *Ziele:* G3 Assoziation, G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Stillstand bei fehlender Kopie ist kein Beleg für richtige Vorhersage.
+
+**KM-1640 · LAW · Erst messen, dann anpassen**
+
+> Nach der Aktualisierung sind beide gleichgerichteten Fehlerbeträge auf sieben Achtel des vorherigen Werts gefallen.
+
+*Lean:* `Research.ActionChoice.Dendrite.after_update` · *Geltung:* Eine Kopie, gleicher Eingang und Vergleich an demselben Kontakt. · *Annahmen:* — · *Ziele:* G3 Assoziation, G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Reihenfolge der Messung und Aktualisierung festhalten.
+
+**KM-1641 · LAW · Erwartung nach mehreren Kopien**
+
+> Bei gleichbleibendem Eingang ist die Abweichung vom Eingang nach k Kopien das (7/8) hoch k-Fache der anfänglichen Abweichung.
+
+*Lean:* `Research.ActionChoice.Dendrite.copy_count` · *Geltung:* Andere Takte enthalten keine Kopie für diese Zelle. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G3 Assoziation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ausführungshäufigkeit und Zeitablauf auseinanderhalten.
+
+**KM-1642 · IMP · Reihenfolge zweier Folgen**
+
+> Zwei vertauschte binäre Folgen gleicher Häufigkeit liefern um ein Vierundsechzigstel verschiedene Erwartungen.
+
+*Lean:* `Research.ActionChoice.Dendrite.alternating_order` · *Geltung:* Start bei null, zwei Kopien mit Rückreizen null und eins. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G3 Assoziation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Häufigkeiten allein bestimmen den lokalen Zustand nicht.
+
+**KM-1643 · LAW · Ausbleibender Eingang**
+
+> Bei Stille nach einer Kopie entspricht der fehlende Anteil der bisherigen Erwartung, der neue Anteil ist null und die Erwartung fällt auf sieben Achtel.
+
+*Lean:* `Research.ActionChoice.Dendrite.omission` · *Geltung:* Nichtnegative Erwartung, Eingang null. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G18 Selbstständige Fehlerkorrektur · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Bei anfänglich fehlender Erwartung entsteht keine spezifische Auslassungshemmung.
+
+**KM-1644 · LAW · Wiederkehr nach Auslassungen**
+
+> Bei vorher voller Erwartung hat die Wiederkehr eines vollen Signals nach n stillen Kopien einen Neuheitsanteil von eins minus (7/8) hoch n.
+
+*Lean:* `Research.ActionChoice.Dendrite.novelty_after_silence` · *Geltung:* Volle Amplitude eins, stiller Rückreiz null. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G14 Intrinsische Exploration · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ein vertrauter Reiz kann erneut den Neuheitsstrom auslösen.
+
+**KM-1645 · LAW · Begrenzte motorische Adaptation**
+
+> Der lokale Belastungswert bleibt unter der Aktualisierung zwischen null und vier.
+
+*Lean:* `Research.ActionChoice.Current.adapt_bound` · *Geltung:* Pro Takt bleibt drei Viertel des Werts erhalten und höchstens eine Kopie kommt hinzu. · *Annahmen:* — · *Ziele:* G0 Stabilität, G14 Intrinsische Exploration · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Wiederholungen und Ruhe mit identischer Uhr vergleichen.
+
+**KM-1646 · LAW · Wiederholungsbelastung**
+
+> Ab null ist die Belastung nach n aufeinanderfolgenden Kopien viermal eins minus viermal (3/4) hoch n.
+
+*Lean:* `Research.ActionChoice.Current.repeated_load` · *Geltung:* Derselbe motorische Ausgang erhält in jedem Takt eine Kopie. · *Annahmen:* — · *Ziele:* G0 Stabilität, G14 Intrinsische Exploration · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Hohe lokale Ermüdung kann auch bei unverändertem Gewicht entstehen.
+
+**KM-1647 · LAW · Zeit der letzten Kopie**
+
+> Eine Kopie am zweiten statt am ersten von zwei Takten erhöht den Endwert der Adaptation um ein Viertel.
+
+*Lean:* `Research.ActionChoice.Current.load_order` · *Geltung:* Ein gemeinsamer beliebiger Startwert und genau eine Kopie. · *Annahmen:* — · *Ziele:* G14 Intrinsische Exploration · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Wiederholungsmuster zusätzlich zu Häufigkeiten prüfen.
+
+**KM-1648 · LAW · Fallender Zusatzbeitrag**
+
+> Derselbe positive Zuwachs erzeugt bei höherem Vorwert einen kleineren Zuwachs nach Sättigung.
+
+*Lean:* `Research.ActionChoice.Current.decreasing_gain` · *Geltung:* Nichtnegative Summen, Sättigung s geteilt durch eins plus s. · *Annahmen:* — · *Ziele:* G0 Stabilität, G13 Selektive Aufmerksamkeit · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Große Unterschiede der Eingangssumme können nur kleine Stromunterschiede bewirken.
+
+**KM-1649 · SUF · Hemmung bei fehlendem Reiz**
+
+> Ein positiver Fehlbetrag ohne Neuheitsanteil liefert unter erregungsfreier Rückkehr einen strikt negativen Zusatzstrom.
+
+*Lean:* `Research.ActionChoice.Current.silent_inhibition` · *Geltung:* Positiver Hemmfaktor und nichtnegative Ermüdung. · *Annahmen:* — · *Ziele:* G3 Assoziation, G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Aussage betrifft den Strom vor der nächsten Reaktion.
+
+**KM-1650 · SUF · Ermüdung begrenzt Neuheit**
+
+> Erreicht die Ermüdungshemmung die maximale Erregungsstärke, kann selbst ein rein neuer Reiz keinen positiven Zusatzstrom erzeugen.
+
+*Lean:* `Research.ActionChoice.Current.surprise_blocked` · *Geltung:* Ohne langsame Nachwirkung, nichtnegative Erregungsstärke. · *Annahmen:* — · *Ziele:* G0 Stabilität, G14 Intrinsische Exploration · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Signalerkennung und Wiederholung voneinander trennen.
+
+**KM-1651 · LAW · Räumliche Vertauschung**
+
+> Bei zwei vertauschten vollen und leeren Kontakten sind die Fehlersummen gleich und die Stromänderung gegenüber einem Treffer ist negativ.
+
+*Lean:* `Research.ActionChoice.Current.spatial_swap` · *Geltung:* Die Hemmung ist stärker als die Erregung. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Gleiche Gesamtaktivität schließt einen lokal wirksamen Unterschied nicht aus.
+
+**KM-1652 · LAW · Abstand zur Auslöseschwelle**
+
+> Das Verschwinden einer vorherigen statischen Schwellenüberschreitung erfordert und genügt einer Absenkung über den bisherigen Überschuss hinaus.
+
+*Lean:* `Research.ActionChoice.Current.suppressed_iff` · *Geltung:* Einzelne additive Schwelle ohne Zeitintegration. · *Annahmen:* — · *Ziele:* G0 Stabilität, G14 Intrinsische Exploration · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Vor und nach dem Zusatzstrom verbleibenden Abstand messen.
+
+**KM-1653 · IMP · Trotz Hemmung weiter aktiv**
+
+> Ein negativer Zusatzstrom kann die Aktivität oberhalb der Schwelle belassen.
+
+*Lean:* `Research.ActionChoice.Current.unchanged_choice` · *Geltung:* Einzelne Schwelle eins bei vorherigem Eingang vier. · *Annahmen:* — · *Ziele:* G14 Intrinsische Exploration · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ein negativer Strom beweist keine geänderte Handlung.
+
+**KM-1654 · LAW · Bilanz lokaler Unterschiede**
+
+> Die Differenz beider Fehlersummen ist der Gesamtüberschuss, ihre Summe ist die Summe der absoluten Kontaktfehler.
+
+*Lean:* `Research.ActionChoice.Comparison.balance` · *Geltung:* Endliche Menge gleicher Rezeptoradressen. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Räumliche und mengenbezogene Fehler getrennt beobachten.
+
+**KM-1655 · LAW · Kontaktweise stärkere Erwartung**
+
+> Bei identischem Eingang kann eine an keiner Stelle kleinere Erwartung den direkten Zusatzstrom nicht erhöhen.
+
+*Lean:* `Research.ActionChoice.Comparison.higher_expectation` · *Geltung:* Nichtnegative Erregungs- und Hemmungsfaktoren, identische motorische Belastung. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G14 Intrinsische Exploration · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Bei Erwartungsvergleich die Stromhöhe als mögliche Erklärung kontrollieren.
+
+**KM-1656 · SUF · Drei aufeinanderfolgende Kopien**
+
+> Spätestens bei der dritten direkt aufeinanderfolgenden Kopie ist der Zusatzstrom negativ.
+
+*Lean:* `Research.ActionChoice.Comparison.triple_copy` · *Geltung:* Nichtnegative vorherige Belastung, direkte Faktoren 0,24 und 0,85, Ermüdungsfaktor 0,12. · *Annahmen:* — · *Ziele:* G0 Stabilität, G14 Intrinsische Exploration · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Eine zusätzliche hemmende Spur kann diese Schranke nur verstärken.
+
+**KM-1657 · LAW · Langsame lokale Hemmung**
+
+> Die geglättete gesättigte Fehlersumme bleibt im Einheitsintervall.
+
+*Lean:* `Research.ActionChoice.Slow.slow_bound` · *Geltung:* Anfangsspur im Einheitsintervall, Fehlbetrag nichtnegativ. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Den alten und den aktuellen Wert im selben Takt unterscheiden.
+
+**KM-1658 · LAW · Unmittelbarer und späterer Anteil**
+
+> Im gemeinsamen Arm beträgt der wirksame Faktor der aktuellen gesättigten Fehlersumme 1,05, der Faktor der alten langsamen Spur 1,4.
+
+*Lean:* `Research.ActionChoice.Slow.effective` · *Geltung:* Aktualisierung der langsamen Spur vor dem Strom mit den kalibrierten Faktoren. · *Annahmen:* — · *Ziele:* G0 Stabilität, G14 Intrinsische Exploration · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Beim Vergleich mit dem kurzen Arm ändert sich auch die momentane Hemmung.
+
+**KM-1659 · LAW · Nachwirkung ohne Kopie**
+
+> Ohne Kopie beträgt der Zusatzstrom minus 0,09 mal alte Belastung minus 1,4 mal alte Hemmspur.
+
+*Lean:* `Research.ActionChoice.Slow.no_copy` · *Geltung:* Beide unmittelbaren Fehlersummen sind ohne Kopie null. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G14 Intrinsische Exploration · *Hängt ab von:* KM-1658 · *Status:* bewiesen
+
+*NERVA:* Inaktive Motorpole können weiter gehemmt werden.
+
+**KM-1660 · LAW · Abklingen nach einer Auslassung**
+
+> Ohne weitere fehlende Anteile bleibt nach k Takten der Faktor (7/8) hoch k der langsamen Spur.
+
+*Lean:* `Research.ActionChoice.Slow.persistence` · *Geltung:* Keine weitere Zuführung und exakte Arithmetik. · *Annahmen:* — · *Ziele:* G2 Gedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die ältere Erwartung q und die nachwirkende Hemmung tragen verschiedene Informationen.
+
+**KM-1661 · LAW · Stromgrenzen bei Kopie**
+
+> Der kalibrierte Zusatzstrom des gemeinsamen Arms liegt strikt zwischen minus 2,93 und 0,12.
+
+*Lean:* `Research.ActionChoice.Slow.current_range` · *Geltung:* Aktuelle Belastung zwischen eins und vier, alte langsame Spur im Einheitsintervall, endliche nichtnegative Fehlersummen. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* KM-1658 · *Status:* bewiesen
+
+*NERVA:* Die Grenzen gelten für den lokalen Strom, nicht für das Membranpotential.
+
+**KM-1662 · LAW · Eingriff mit Erwartung null**
+
+> Das Ausschalten der Erwartung kann bei festgehaltenen übrigen Variablen den motorischen Zusatzstrom nur erhöhen oder gleich lassen.
+
+*Lean:* `Research.ActionChoice.Slow.fresh_upper` · *Geltung:* Nichtnegative Erwartungen, gleiches Bild, gleiche alte Hemmspur und gleiche aktuelle Belastung. · *Annahmen:* — · *Ziele:* G12 Kausaler Wissenserwerb, G14 Intrinsische Exploration · *Hängt ab von:* KM-1658, KM-1655 · *Status:* bewiesen
+
+*NERVA:* Ein Wahlwechsel kann auf der allgemeinen Stromhöhe beruhen.
+
+**KM-1663 · LAW · Gleiche Erwartungssumme**
+
+> Bei erhaltener Erwartungssumme ändern sich fehlende und zusätzliche Anteile um denselben Betrag.
+
+*Lean:* `Research.ActionChoice.Slow.equal_mass` · *Geltung:* Ein gemeinsames Eingangsbild und zwei Erwartungsfelder auf denselben Stellen. · *Annahmen:* — · *Ziele:* G4 Vorhersage · *Hängt ab von:* KM-1654 · *Status:* bewiesen
+
+*NERVA:* Permutation und Nullsetzung der Erwartung getrennt prüfen.
+
+**KM-1664 · LAW · Permutation bei Stille**
+
+> Bleibt der gesamte Eingang aus, ist der momentane Zusatzstrom für jede nichtnegative Erwartung gleicher Summe identisch.
+
+*Lean:* `Research.ActionChoice.Slow.blank_rotation` · *Geltung:* Exakte Summen, gleiche Kopie, gleiche alte Spuren. · *Annahmen:* — · *Ziele:* G12 Kausaler Wissenserwerb · *Hängt ab von:* KM-1658 · *Status:* bewiesen
+
+*NERVA:* Stille kann die örtliche Anordnung der Erwartung in dieser Probe nicht testen.
+
+**KM-1665 · IMP · Vorzeichen der Adressrotation**
+
+> Der Zuwachs beider Fehlersummen um dieselbe Einheit kann den Strom je nach Ausgangslage erhöhen oder senken.
+
+*Lean:* `Research.ActionChoice.Slow.rotation_reversal` · *Geltung:* Die konkreten Summenpaare beginnen bei (0,0) oder (0,16). · *Annahmen:* — · *Ziele:* G12 Kausaler Wissenserwerb, G13 Selektive Aufmerksamkeit · *Hängt ab von:* KM-1658 · *Status:* bewiesen
+
+*NERVA:* Das Vorzeichen einer Umordnung erst mit den Ausgangssummen auswerten.
+
+**KM-1666 · LAW · Fehlende Gelegenheit**
+
+> Der Anteilswert ist genau bei leerem Nenner undefiniert.
+
+*Lean:* `Research.ActionChoice.Controls.undefined_iff_zero` · *Geltung:* Nichtnegative ganzzahlige Beobachtungen. · *Annahmen:* — · *Ziele:* G14 Intrinsische Exploration · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Keine Aktion und kein blockierter Versuch bei vorhandenen Aktionen auseinanderhalten.
+
+**KM-1667 · IMP · Umgekehrte Rangfolge bei anderem Nenner**
+
+> Drei statt vier Treffer in zehn Takten können bei vier gegenüber acht Befehlen einen höheren Anteil je Befehl ergeben.
+
+*Lean:* `Research.ActionChoice.Controls.denominator_reversal` · *Geltung:* Gleiche Frist, unterschiedliche Zahl abgegebener Befehle. · *Annahmen:* — · *Ziele:* G14 Intrinsische Exploration · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Beide Anteile messen.
+
+**KM-1668 · LAW · Gekreuzter Wahlvergleich**
+
+> Ein Kontrast aus entgegengesetzten Zuordnungen entfernt additive Einflüsse je Alternative und je Phase.
+
+*Lean:* `Research.ActionChoice.Controls.bias_cancels` · *Geltung:* Zwei mal zwei reelle Messungen in rationaler Darstellung mit separaten additiven Effekten. · *Annahmen:* — · *Ziele:* G12 Kausaler Wissenserwerb, G14 Intrinsische Exploration · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Wechselwirkungen und zeitliche Überträge können erhalten bleiben.
+
+**KM-1669 · IMP · Positiver Kontrast ohne Präferenzumkehr**
+
+> Eine Abschwächung derselben Präferenz kann einen positiven gekreuzten Kontrast erzeugen.
+
+*Lean:* `Research.ActionChoice.Controls.positive_without_reversal` · *Geltung:* Zwei alternative Entscheidungen und zwei Belegungen. · *Annahmen:* — · *Ziele:* G12 Kausaler Wissenserwerb, G14 Intrinsische Exploration · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Beide Richtungen einzeln prüfen.
+
+**KM-1670 · SUF · Fehlergrenze einer Präferenz**
+
+> Ein Vorsprung über zwei Fehlergrenzen erhält die strikte Reihenfolge bei beidseitiger Störung.
+
+*Lean:* `Research.ActionChoice.Controls.robust_preference` · *Geltung:* Beschränkte additive Fehler auf gleicher Skala. · *Annahmen:* — · *Ziele:* G14 Intrinsische Exploration · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Störungsradien begründen, bevor robuste Wahl behauptet wird.
+
+**KM-1671 · LAW · Drei Prozentpunkte je 400 Takte**
+
+> Die geforderte Senkung entspricht bei gleich langen Reihen mindestens zwölf weniger blockierten Befehlen.
+
+*Lean:* `Research.ActionChoice.Gates.block_threshold` · *Geltung:* Exakte Anteile mit je 400 Takten, ohne Stichprobenintervall. · *Annahmen:* — · *Ziele:* G14 Intrinsische Exploration · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Rohzählungen neben Differenzen aufbewahren.
+
+**KM-1672 · IMP · Nur seltener handeln**
+
+> 108 statt 120 Blockaden erfüllen die absolute Differenz und 360 von 400 Ausgaben die Aktivitätsgrenze, obwohl der Blockadeanteil je Befehl gleich bleibt.
+
+*Lean:* `Research.ActionChoice.Gates.waits_alone` · *Geltung:* 400 Takte, 360 gegenüber 400 Befehlen. · *Annahmen:* — · *Ziele:* G14 Intrinsische Exploration · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Zusätzlich die Anteile je abgegebenem Befehl vergleichen.
+
+**KM-1673 · NEC · Mindestanteil bei reinem Warteeffekt**
+
+> Bei gleicher bedingter Quote erfordert eine Senkung um zwölf durch höchstens vierzig zusätzliche Pausen einen Anteil blockierter Ausgaben von mindestens drei Zehnteln.
+
+*Lean:* `Research.ActionChoice.Gates.waiting_floor` · *Geltung:* Die Referenz gibt in allen 400 Takten einen Befehl ab. · *Annahmen:* — · *Ziele:* G14 Intrinsische Exploration · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Reinen Warteeffekt unter diesen Annahmen überprüfen.
+
+**KM-1674 · LAW · Obergrenze erreichbarer Kachelzustände**
+
+> Bei unveränderlichen blockierten Bits sind höchstens 32 Darstellungen der fünf freien Bits möglich.
+
+*Lean:* `Research.ActionChoice.Gates.scene_bound` · *Geltung:* Ein fester Phasenstart, ausschließlich fünf binäre Veränderungen und deterministische Darstellung. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G14 Intrinsische Exploration · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ein größeres Gewebe hebt die Bildgrenze dieser Phase nicht auf.
+
+**KM-1675 · LAW · Kosten lokaler Erwartungsregister**
+
+> Bei k Kontakten je Motorzelle benötigen Erwartungen und jeweils ein Adaptationswert zusammen k plus eins Werte je Zelle.
+
+*Lean:* `Research.ActionChoice.Scale.regular_registers` · *Geltung:* Die zusätzliche langsame Spur und Verwaltungsdaten sind getrennt zu zählen. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Registerkosten und synaptische Kontakte unterscheiden.
+
+**KM-1676 · NEC · Grad bei festem Budget**
+
+> Ein größeres Netz muss bei gleichbleibendem bisher ausgeschöpftem Kontaktbudget wenigstens ein Ziel unter dem alten positiven Regelgrad haben.
+
+*Lean:* `Research.ActionChoice.Scale.fixed_cost` · *Geltung:* Innere gerichtete Kontakte und bisher einheitlicher Grad. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Unterschiede in der Gradverteilung ausweisen.
+
+**KM-1677 · NEC · Begrenzte direkte Reichweite**
+
+> Übersteigt die Zahl der Eingangskanäle das Produkt aus Polzahl und Kontaktgrenze, ist wenigstens ein Kanal ohne direkten Kontakt zu diesen Polen.
+
+*Lean:* `Research.ActionChoice.Scale.limited_access` · *Geltung:* Feste endliche Kontaktmengen, indirekte Wege bleiben frei. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G3 Assoziation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Mögliche sensorische Ausfälle vor Interpretation der Adaptation prüfen.
+
+**KM-1678 · IMP · Überlappende Kontaktlisten**
+
+> Zwei Listen mit je zwei Kontakten können gemeinsam weniger als vier Adressen erreichen.
+
+*Lean:* `Research.ActionChoice.Scale.same_targets` · *Geltung:* Listen mit gemeinsamen Zielen. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Kontaktzahl und Adressabdeckung getrennt zählen.
+
+**KM-1679 · NEC · Erforderliche Zahl von Takten**
+
+> Bei höchstens einer Kopie pro Takt erfordern k beobachtete Kopien je Kanal mindestens k mal die Zahl der Kanäle an Takten.
+
+*Lean:* `Research.ActionChoice.Scale.exposure_budget` · *Geltung:* Feste Kanalmenge und vollständig beobachtete Kopien. · *Annahmen:* — · *Ziele:* G14 Intrinsische Exploration · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Versuchszeit muss mit der Zahl erforderlicher Wiederholungen wachsen.
+
+**KM-1680 · NEC · Unversuchte Ausgabe**
+
+> Gibt es mehr Kanäle als verfügbare Takte, fehlt bei höchstens einer Kopie je Takt wenigstens ein Kanal.
+
+*Lean:* `Research.ActionChoice.Scale.untried` · *Geltung:* Eine endliche Sitzung ohne parallele Kopien. · *Annahmen:* — · *Ziele:* G14 Intrinsische Exploration · *Hängt ab von:* KM-1679 · *Status:* bewiesen
+
+*NERVA:* Zusätzliche interne Zellen ersetzen keine fehlende Exposition.
+
+**KM-1681 · LAW · Rundung der Dichtevariante**
+
+> Bei der vorgegebenen Kantendichte weicht die realisierte ganzzahlige Sollzahl um weniger als eine halbe Kante ab.
+
+*Lean:* `Research.ActionChoice.Pilot.rounded` · *Geltung:* Innere gerichtete Paare ohne Schleifen, Anteil 64 geteilt durch 65521. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Kleine Populationen separat auf ausbleibende Eingänge prüfen.
+
+**KM-1682 · NEC · Ziele ohne inneren Eingang**
+
+> Mindestens die positive Differenz aus innerer Zellzahl und innerer Kontaktzahl hat keinen inneren Eingang.
+
+*Lean:* `Research.ActionChoice.Pilot.no_input` · *Geltung:* Gerichteter Graph über den inneren Zellen, externe Reize separat. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ein fehlender innerer Eingang schließt einen direkten Reiz nicht aus.
+
+**KM-1683 · NEC · Feste Kontaktzahl bei 65536 Zellen**
+
+> Bei 65522 inneren Zellen und 15488 inneren Kontakten bleiben mindestens 50034 innere Ziele ohne solchen Eingang.
+
+*Lean:* `Research.ActionChoice.Pilot.fixed_empty` · *Geltung:* Sieben Motor- und sieben Kopiezellen außerhalb des inneren Graphen. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* KM-1682 · *Status:* bewiesen
+
+*NERVA:* Den Rückgang innerer Reichweite von einer reinen Massenwirkung trennen.
+
+**KM-1684 · NEC · Fester Dichteanteil bei 256 Zellen**
+
+> Bei 242 inneren Zellen und 57 inneren Kontakten bleiben mindestens 185 Ziele ohne solchen Eingang.
+
+*Lean:* `Research.ActionChoice.Pilot.sparse_small` · *Geltung:* Nächstgelegene ganze Kontaktzahl bei Dichte 64 geteilt durch 65521. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* KM-1682, KM-1681 · *Status:* bewiesen
+
+*NERVA:* Eine stille Probe bei kleiner Masse kann strukturell bedingt sein.
+
+**KM-1685 · LAW · Geteilter Rezeptorstrom**
+
+> Gleichmäßige Teilung erhält die Summe, erhöht aber die zur Einzelauslösung nötige Gesamtstärke proportional zur Zahl der Kopien.
+
+*Lean:* `Research.ActionChoice.Pilot.split_threshold` · *Geltung:* Direkte additive Anregung ohne weitere Beiträge, positive Zahl von Empfängern. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Pro Zelle ankommende Dosis zusätzlich zur Summe berichten.
+
+**KM-1686 · IMP · Ein geteilter Puls unter der Schwelle**
+
+> Bei mindestens zwei Empfängern liegt jeder gleichmäßige Anteil eines Pulses von höchstens 1,95 unter eins.
+
+*Lean:* `Research.ActionChoice.Pilot.single_pulse_limit` · *Geltung:* Einzelpuls aus Ruhe, Schwelle eins, keine weiteren Beiträge. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Rekurrente Verstärkung bleibt gesondert möglich.
+
+**KM-1687 · LAW · Wiederholung erhöht die Dosis**
+
+> Das ungeteilte Wiederholen eines positiven Stroms auf zwei oder mehr Kopien erhöht die Gesamtdosis auch mit einer Grenze von 16.
+
+*Lean:* `Research.ActionChoice.Pilot.repeat_dose` · *Geltung:* Gleiche lokale Stromstärke jeder gereizten Kopie. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Dosisänderungen und Masse nicht verwechseln.
+
+**KM-1688 · NEC · Drei innere Kontakte zur Auslösung**
+
+> Bei Schwelle mindestens eins, Restanregung strikt unter 0,12 und höchstens 0,44 je Ankunft sind mindestens drei innerlich beitragende Kontakte nötig.
+
+*Lean:* `Research.ActionChoice.Relay.three_contacts` · *Geltung:* Positive Zeitkonstante, nichtnegative Impulsalter, höchstens eine Ankunft je Kontakt im betrachteten Summenmodell. · *Annahmen:* — · *Ziele:* G0 Stabilität, G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Direktreize, Kopien und Vorgeschichte vor Anwendung ausschließen oder begrenzen.
+
+**KM-1689 · IMP · Gleichheit an der Restgrenze**
+
+> Bei Restanregung genau 0,12 genügen im Summenmodell zwei gleichzeitige Ankünfte mit jeweils 0,44.
+
+*Lean:* `Research.ActionChoice.Relay.residual_boundary` · *Geltung:* Schwelle eins und keine weitere Dämpfung nach den gemessenen Ankünften. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die strikte Grenze der Restanregung beachten.
+
+**KM-1690 · IMP · Drei Kontakte allein genügen nicht**
+
+> Drei gleichzeitige Eingänge von je 0,3 verfehlen aus Ruhe die Schwelle eins.
+
+*Lean:* `Research.ActionChoice.Relay.three_insufficient` · *Geltung:* Unverzögerte Summation an einer Zelle. · *Annahmen:* — · *Ziele:* G0 Stabilität, G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Realisierte Amplituden trotz genügend vieler Kontakte prüfen.
+
+**KM-1691 · LAW · Zahl möglicher Empfänger**
+
+> Braucht jede aktive Zielzelle mindestens drei innere Kontakte, ist die dreifache Zahl solcher Ziele höchstens so groß wie die Zahl innerer Kontakte.
+
+*Lean:* `Research.ActionChoice.Relay.response_cap` · *Geltung:* Pro Ziel gezählte Kontakte und ein fester Prüfzeitpunkt. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Eine Obergrenze ist kein Nachweis funktionaler Erreichbarkeit.
+
+**KM-1692 · IMP · Stille bei höchstens zwei inneren Kontakten**
+
+> Bei maximal zwei Kontakten je innerem Ziel bleibt die Menge ausschließlich über mindestens drei innere Kontakte möglicher Reaktionen leer.
+
+*Lean:* `Research.ActionChoice.Relay.balanced_silence` · *Geltung:* Alle betrachteten Ziele benötigen drei innere Kontakte, etwa unter den Bedingungen des Summenmodells. · *Annahmen:* — · *Ziele:* G0 Stabilität, G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Für reale Antworten Resteingänge und direkte Wege kontrollieren.
+
+**KM-1693 · LAW · Schranke durch aktive Tripel**
+
+> Der Anteil von Quellenstichproben mit mindestens drei aktiven Quellen ist höchstens die Zahl der aktiven Tripel mal die Zahl der Stichprobentripel geteilt durch die Zahl möglicher Tripel.
+
+*Lean:* `Research.ActionChoice.Triples.triple_bound` · *Geltung:* Feste aktive Teilmenge, gleichverteilte einfache Stichprobe ohne Zurücklegen, mindestens drei mögliche Quellen und positive Stichprobenzahl für die Quotientenform. · *Annahmen:* — · *Ziele:* G0 Stabilität, G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Auswahl nach Beobachtung des Graphen kann die Voraussetzung verletzen.
 
 ### 5.4 Mathematische Systemmodelle
 

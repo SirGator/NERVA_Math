@@ -19,6 +19,7 @@ Lean-Modul. Dieses Wurzelmodul führt alle Forschungsteile zusammen, damit
 | `Research.LinkStudy.*` | Grad, Überlappung, Laufzeit und verkettete Zuordnungen |
 | `Research.LocalDynamics.*` | Lokale Budgets, Aktivitätsregulation und sensorimotorische Exploration |
 | `Research.Integrated.*` | NDM-0, fortgesetzte Sitzungen, gemeinsame Kriterien und Exploration |
+| `Research.ActionChoice.*` | NDM-1 und Baby-0, lokale Spuren, Handlungsauswahl und Größenkontrollen |
 | `Research.Selectivity.*` | Lokale Konkurrenz, Identitätserhalt, Eingriffe und schwache Eingänge |
 | `Research.Scaling.*` | Kapazität, Eingangsgrad, Entwicklungszeit und Ausdrucksgrenzen |
 | `Research.Tissue.*` | Gewebestabilität, strukturelle Plastizität, Aktivitätsgruppen, Kommunikation und Erhalt |
@@ -92,6 +93,7 @@ import Research.Ladder
 import Research.LinkStudy
 import Research.LocalDynamics
 import Research.Integrated
+import Research.ActionChoice
 import Research.Necessary
 import Research.Counterexamples
 import Research.Model.TwoAssociation

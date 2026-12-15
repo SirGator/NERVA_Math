@@ -34,13 +34,13 @@
 
 meta:
   version: 1
-  theorem_total: 2115          # 123 (Bibliothek) + 1992 (Forschungsbereich)
-  research_theorems: 1992
+  theorem_total: 2197          # 123 (Bibliothek) + 2074 (Forschungsbereich)
+  research_theorems: 2074
   library_theorems: 123
   findings: 11
   note: >-
-    Von den 1992 Sätzen des Forschungsbereichs sind 1496 in der Wissenskarte
-    katalogisiert. Die übrigen 496 werden als Hilfssätze (LEM) gezählt.
+    Von den 2074 Sätzen des Forschungsbereichs sind 1557 in der Wissenskarte
+    katalogisiert. Die übrigen 517 werden als Hilfssätze (LEM) gezählt.
     Die Karte enthält 11 dokumentierte Forschungserkenntnisse (F-1 bis F-11)
     und 11 Mechanismen.
 
@@ -1024,6 +1024,50 @@ lemma_accounting:
     theorems: 7
     cited: 7
     helper: 0
+  - module: "Research.ActionChoice.Comparison"
+    theorems: 8
+    cited: 3
+    helper: 5
+  - module: "Research.ActionChoice.Controls"
+    theorems: 9
+    cited: 5
+    helper: 4
+  - module: "Research.ActionChoice.Current"
+    theorems: 14
+    cited: 9
+    helper: 5
+  - module: "Research.ActionChoice.Dendrite"
+    theorems: 11
+    cited: 7
+    helper: 4
+  - module: "Research.ActionChoice.Gates"
+    theorems: 4
+    cited: 4
+    helper: 0
+  - module: "Research.ActionChoice.History"
+    theorems: 5
+    cited: 5
+    helper: 0
+  - module: "Research.ActionChoice.Pilot"
+    theorems: 8
+    cited: 7
+    helper: 1
+  - module: "Research.ActionChoice.Relay"
+    theorems: 5
+    cited: 5
+    helper: 0
+  - module: "Research.ActionChoice.Scale"
+    theorems: 7
+    cited: 6
+    helper: 1
+  - module: "Research.ActionChoice.Slow"
+    theorems: 10
+    cited: 9
+    helper: 1
+  - module: "Research.ActionChoice.Triples"
+    theorems: 1
+    cited: 1
+    helper: 0
 
 levels:
   1:
@@ -1039,7 +1083,7 @@ levels:
   3:
     name: "Allgemeine Systemgesetze"
     question: "Welche Eigenschaften folgen unabhängig von einer konkreten Implementierung?"
-    modules: ["Research.Necessary", "Research.Dependencies", "Research.Counterexamples", "Research.Scaling.*", "Research.Temporal.*", "Research.Allometry.*", "Research.AESM.*", "Research.Selectivity.*", "Research.Regulation.*", "Research.Ladder.*", "Research.LinkStudy.*", "Research.LocalDynamics.*", "Research.Integrated.*", "Research.Integration.CognitiveDependencies", "Research.Integration.MechanismNecessity"]
+    modules: ["Research.Necessary", "Research.Dependencies", "Research.Counterexamples", "Research.Scaling.*", "Research.Temporal.*", "Research.Allometry.*", "Research.AESM.*", "Research.Selectivity.*", "Research.Regulation.*", "Research.Ladder.*", "Research.LinkStudy.*", "Research.LocalDynamics.*", "Research.Integrated.*", "Research.ActionChoice.*", "Research.Integration.CognitiveDependencies", "Research.Integration.MechanismNecessity"]
     sources:
       - "research/lean/Research/Necessary.lean"
       - "research/lean/Research/Dependencies.lean"
@@ -21822,4 +21866,797 @@ entries:
     goals: [G12, G14]
     depends_on: []
     nerva: "Beide Seeds zusammen mit Wiederholungsnummer und Versuchsbedingung prüfen."
+    status: proved
+
+  - id: KM-1633
+    level: 3
+    category: SUF
+    title: "Gleicher beschrittener Weg"
+    claim: "Stimmen die Rückreize auf dem tatsächlich beschrittenen Weg überein, bleibt der Zustand gleich."
+    lean: "Research.ActionChoice.History.observed_path"
+    scope: "Deterministische Wahl und Aktualisierung, gleicher Start, Umweltantwort als Funktion aus Takt und Aktion."
+    assumptions: []
+    goals: [G12, G14]
+    depends_on: []
+    nerva: "Nur erfahrene Unterschiede können die betrachtete Wahl verändern."
+    status: proved
+
+  - id: KM-1634
+    level: 3
+    category: NEC
+    title: "Voraussetzung verschiedener Entscheidungen"
+    claim: "Unterschiedliche Entscheidungen aus gleichem Start erfordern eine frühere abweichende Rückmeldung auf dem ersten Verlauf."
+    lean: "Research.ActionChoice.History.prior_discrepancy"
+    scope: "Gleiche deterministische Regel, auch gleicher Zufallszustand."
+    assumptions: []
+    goals: [G12, G14]
+    depends_on: [KM-1633]
+    nerva: "Ersten abweichenden Rückreiz suchen."
+    status: proved
+
+  - id: KM-1635
+    level: 3
+    category: IMP
+    title: "Unbemerkte Alternative"
+    claim: "Zwei Umwelten können sich in der Antwort auf eine ungewählte Alternative unterscheiden und dennoch denselben Verlauf erzeugen."
+    lean: "Research.ActionChoice.History.hidden_alternative"
+    scope: "Zwei Entscheidungen und binäre Reize."
+    assumptions: []
+    goals: [G12]
+    depends_on: [KM-1633]
+    nerva: "Nicht ausgeführte Handlungen gesondert untersuchen."
+    status: proved
+
+  - id: KM-1636
+    level: 3
+    category: IMP
+    title: "Kurzfristige Wahlumkehr"
+    claim: "Eine vom vorigen Zustand unabhängige Reaktion kann bei Wechsel des Reizes umkehren."
+    lean: "Research.ActionChoice.History.transient_reversal"
+    scope: "Binäres Modell mit unmittelbarer Reaktion."
+    assumptions: []
+    goals: [G2, G14]
+    depends_on: []
+    nerva: "Gemeinsamen Folgereiz nach verschiedener Erfahrung verwenden."
+    status: proved
+
+  - id: KM-1637
+    level: 3
+    category: NEC
+    title: "Übertragene Zustandsanteile"
+    claim: "Unterschiedliche Antworten nach Übertragung eines Teilzustands in dieselbe Fortsetzung erfordern verschiedene übertragene Werte."
+    lean: "Research.ActionChoice.History.transfer_requires_state"
+    scope: "Fortsetzung und Auslese deterministisch, nur der extrahierte Anteil wird übertragen."
+    assumptions: []
+    goals: [G2, G5]
+    depends_on: []
+    nerva: "Lokal gespeicherte Anteile durch getrennte Übertragung eingrenzen."
+    status: proved
+
+  - id: KM-1638
+    level: 3
+    category: LAW
+    title: "Begrenzte Kontakterwartung"
+    claim: "Bei lokaler Aktualisierung um ein Achtel des Fehlers bleiben Erwartungswerte im Einheitsintervall."
+    lean: "Research.ActionChoice.Dendrite.bounded"
+    scope: "Vorwert und Reiz sind normiert. Ohne Kopie bleibt der Vorwert bestehen."
+    assumptions: []
+    goals: [G0, G3]
+    depends_on: []
+    nerva: "Rezeptoranregung vor der Aktualisierung normieren."
+    status: proved
+
+  - id: KM-1639
+    level: 3
+    category: LAW
+    title: "Fixpunkt bei Kopie"
+    claim: "Bei vorliegender Kopie bleibt die Erwartung genau dann gleich, wenn sie den Eingang trifft."
+    lean: "Research.ActionChoice.Dendrite.fixed_iff"
+    scope: "Exakte reelle Arithmetik."
+    assumptions: []
+    goals: [G3, G4]
+    depends_on: []
+    nerva: "Stillstand bei fehlender Kopie ist kein Beleg für richtige Vorhersage."
+    status: proved
+
+  - id: KM-1640
+    level: 3
+    category: LAW
+    title: "Erst messen, dann anpassen"
+    claim: "Nach der Aktualisierung sind beide gleichgerichteten Fehlerbeträge auf sieben Achtel des vorherigen Werts gefallen."
+    lean: "Research.ActionChoice.Dendrite.after_update"
+    scope: "Eine Kopie, gleicher Eingang und Vergleich an demselben Kontakt."
+    assumptions: []
+    goals: [G3, G4]
+    depends_on: []
+    nerva: "Reihenfolge der Messung und Aktualisierung festhalten."
+    status: proved
+
+  - id: KM-1641
+    level: 3
+    category: LAW
+    title: "Erwartung nach mehreren Kopien"
+    claim: "Bei gleichbleibendem Eingang ist die Abweichung vom Eingang nach k Kopien das (7/8) hoch k-Fache der anfänglichen Abweichung."
+    lean: "Research.ActionChoice.Dendrite.copy_count"
+    scope: "Andere Takte enthalten keine Kopie für diese Zelle."
+    assumptions: []
+    goals: [G2, G3]
+    depends_on: []
+    nerva: "Ausführungshäufigkeit und Zeitablauf auseinanderhalten."
+    status: proved
+
+  - id: KM-1642
+    level: 3
+    category: IMP
+    title: "Reihenfolge zweier Folgen"
+    claim: "Zwei vertauschte binäre Folgen gleicher Häufigkeit liefern um ein Vierundsechzigstel verschiedene Erwartungen."
+    lean: "Research.ActionChoice.Dendrite.alternating_order"
+    scope: "Start bei null, zwei Kopien mit Rückreizen null und eins."
+    assumptions: []
+    goals: [G2, G3]
+    depends_on: []
+    nerva: "Häufigkeiten allein bestimmen den lokalen Zustand nicht."
+    status: proved
+
+  - id: KM-1643
+    level: 3
+    category: LAW
+    title: "Ausbleibender Eingang"
+    claim: "Bei Stille nach einer Kopie entspricht der fehlende Anteil der bisherigen Erwartung, der neue Anteil ist null und die Erwartung fällt auf sieben Achtel."
+    lean: "Research.ActionChoice.Dendrite.omission"
+    scope: "Nichtnegative Erwartung, Eingang null."
+    assumptions: []
+    goals: [G4, G18]
+    depends_on: []
+    nerva: "Bei anfänglich fehlender Erwartung entsteht keine spezifische Auslassungshemmung."
+    status: proved
+
+  - id: KM-1644
+    level: 3
+    category: LAW
+    title: "Wiederkehr nach Auslassungen"
+    claim: "Bei vorher voller Erwartung hat die Wiederkehr eines vollen Signals nach n stillen Kopien einen Neuheitsanteil von eins minus (7/8) hoch n."
+    lean: "Research.ActionChoice.Dendrite.novelty_after_silence"
+    scope: "Volle Amplitude eins, stiller Rückreiz null."
+    assumptions: []
+    goals: [G4, G14]
+    depends_on: []
+    nerva: "Ein vertrauter Reiz kann erneut den Neuheitsstrom auslösen."
+    status: proved
+
+  - id: KM-1645
+    level: 3
+    category: LAW
+    title: "Begrenzte motorische Adaptation"
+    claim: "Der lokale Belastungswert bleibt unter der Aktualisierung zwischen null und vier."
+    lean: "Research.ActionChoice.Current.adapt_bound"
+    scope: "Pro Takt bleibt drei Viertel des Werts erhalten und höchstens eine Kopie kommt hinzu."
+    assumptions: []
+    goals: [G0, G14]
+    depends_on: []
+    nerva: "Wiederholungen und Ruhe mit identischer Uhr vergleichen."
+    status: proved
+
+  - id: KM-1646
+    level: 3
+    category: LAW
+    title: "Wiederholungsbelastung"
+    claim: "Ab null ist die Belastung nach n aufeinanderfolgenden Kopien viermal eins minus viermal (3/4) hoch n."
+    lean: "Research.ActionChoice.Current.repeated_load"
+    scope: "Derselbe motorische Ausgang erhält in jedem Takt eine Kopie."
+    assumptions: []
+    goals: [G0, G14]
+    depends_on: []
+    nerva: "Hohe lokale Ermüdung kann auch bei unverändertem Gewicht entstehen."
+    status: proved
+
+  - id: KM-1647
+    level: 3
+    category: LAW
+    title: "Zeit der letzten Kopie"
+    claim: "Eine Kopie am zweiten statt am ersten von zwei Takten erhöht den Endwert der Adaptation um ein Viertel."
+    lean: "Research.ActionChoice.Current.load_order"
+    scope: "Ein gemeinsamer beliebiger Startwert und genau eine Kopie."
+    assumptions: []
+    goals: [G14]
+    depends_on: []
+    nerva: "Wiederholungsmuster zusätzlich zu Häufigkeiten prüfen."
+    status: proved
+
+  - id: KM-1648
+    level: 3
+    category: LAW
+    title: "Fallender Zusatzbeitrag"
+    claim: "Derselbe positive Zuwachs erzeugt bei höherem Vorwert einen kleineren Zuwachs nach Sättigung."
+    lean: "Research.ActionChoice.Current.decreasing_gain"
+    scope: "Nichtnegative Summen, Sättigung s geteilt durch eins plus s."
+    assumptions: []
+    goals: [G0, G13]
+    depends_on: []
+    nerva: "Große Unterschiede der Eingangssumme können nur kleine Stromunterschiede bewirken."
+    status: proved
+
+  - id: KM-1649
+    level: 3
+    category: SUF
+    title: "Hemmung bei fehlendem Reiz"
+    claim: "Ein positiver Fehlbetrag ohne Neuheitsanteil liefert unter erregungsfreier Rückkehr einen strikt negativen Zusatzstrom."
+    lean: "Research.ActionChoice.Current.silent_inhibition"
+    scope: "Positiver Hemmfaktor und nichtnegative Ermüdung."
+    assumptions: []
+    goals: [G3, G4]
+    depends_on: []
+    nerva: "Die Aussage betrifft den Strom vor der nächsten Reaktion."
+    status: proved
+
+  - id: KM-1650
+    level: 3
+    category: SUF
+    title: "Ermüdung begrenzt Neuheit"
+    claim: "Erreicht die Ermüdungshemmung die maximale Erregungsstärke, kann selbst ein rein neuer Reiz keinen positiven Zusatzstrom erzeugen."
+    lean: "Research.ActionChoice.Current.surprise_blocked"
+    scope: "Ohne langsame Nachwirkung, nichtnegative Erregungsstärke."
+    assumptions: []
+    goals: [G0, G14]
+    depends_on: []
+    nerva: "Signalerkennung und Wiederholung voneinander trennen."
+    status: proved
+
+  - id: KM-1651
+    level: 3
+    category: LAW
+    title: "Räumliche Vertauschung"
+    claim: "Bei zwei vertauschten vollen und leeren Kontakten sind die Fehlersummen gleich und die Stromänderung gegenüber einem Treffer ist negativ."
+    lean: "Research.ActionChoice.Current.spatial_swap"
+    scope: "Die Hemmung ist stärker als die Erregung."
+    assumptions: []
+    goals: [G1, G4]
+    depends_on: []
+    nerva: "Gleiche Gesamtaktivität schließt einen lokal wirksamen Unterschied nicht aus."
+    status: proved
+
+  - id: KM-1652
+    level: 3
+    category: LAW
+    title: "Abstand zur Auslöseschwelle"
+    claim: "Das Verschwinden einer vorherigen statischen Schwellenüberschreitung erfordert und genügt einer Absenkung über den bisherigen Überschuss hinaus."
+    lean: "Research.ActionChoice.Current.suppressed_iff"
+    scope: "Einzelne additive Schwelle ohne Zeitintegration."
+    assumptions: []
+    goals: [G0, G14]
+    depends_on: []
+    nerva: "Vor und nach dem Zusatzstrom verbleibenden Abstand messen."
+    status: proved
+
+  - id: KM-1653
+    level: 3
+    category: IMP
+    title: "Trotz Hemmung weiter aktiv"
+    claim: "Ein negativer Zusatzstrom kann die Aktivität oberhalb der Schwelle belassen."
+    lean: "Research.ActionChoice.Current.unchanged_choice"
+    scope: "Einzelne Schwelle eins bei vorherigem Eingang vier."
+    assumptions: []
+    goals: [G14]
+    depends_on: []
+    nerva: "Ein negativer Strom beweist keine geänderte Handlung."
+    status: proved
+
+  - id: KM-1654
+    level: 3
+    category: LAW
+    title: "Bilanz lokaler Unterschiede"
+    claim: "Die Differenz beider Fehlersummen ist der Gesamtüberschuss, ihre Summe ist die Summe der absoluten Kontaktfehler."
+    lean: "Research.ActionChoice.Comparison.balance"
+    scope: "Endliche Menge gleicher Rezeptoradressen."
+    assumptions: []
+    goals: [G1, G4]
+    depends_on: []
+    nerva: "Räumliche und mengenbezogene Fehler getrennt beobachten."
+    status: proved
+
+  - id: KM-1655
+    level: 3
+    category: LAW
+    title: "Kontaktweise stärkere Erwartung"
+    claim: "Bei identischem Eingang kann eine an keiner Stelle kleinere Erwartung den direkten Zusatzstrom nicht erhöhen."
+    lean: "Research.ActionChoice.Comparison.higher_expectation"
+    scope: "Nichtnegative Erregungs- und Hemmungsfaktoren, identische motorische Belastung."
+    assumptions: []
+    goals: [G4, G14]
+    depends_on: []
+    nerva: "Bei Erwartungsvergleich die Stromhöhe als mögliche Erklärung kontrollieren."
+    status: proved
+
+  - id: KM-1656
+    level: 3
+    category: SUF
+    title: "Drei aufeinanderfolgende Kopien"
+    claim: "Spätestens bei der dritten direkt aufeinanderfolgenden Kopie ist der Zusatzstrom negativ."
+    lean: "Research.ActionChoice.Comparison.triple_copy"
+    scope: "Nichtnegative vorherige Belastung, direkte Faktoren 0,24 und 0,85, Ermüdungsfaktor 0,12."
+    assumptions: []
+    goals: [G0, G14]
+    depends_on: []
+    nerva: "Eine zusätzliche hemmende Spur kann diese Schranke nur verstärken."
+    status: proved
+
+  - id: KM-1657
+    level: 3
+    category: LAW
+    title: "Langsame lokale Hemmung"
+    claim: "Die geglättete gesättigte Fehlersumme bleibt im Einheitsintervall."
+    lean: "Research.ActionChoice.Slow.slow_bound"
+    scope: "Anfangsspur im Einheitsintervall, Fehlbetrag nichtnegativ."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Den alten und den aktuellen Wert im selben Takt unterscheiden."
+    status: proved
+
+  - id: KM-1658
+    level: 3
+    category: LAW
+    title: "Unmittelbarer und späterer Anteil"
+    claim: "Im gemeinsamen Arm beträgt der wirksame Faktor der aktuellen gesättigten Fehlersumme 1,05, der Faktor der alten langsamen Spur 1,4."
+    lean: "Research.ActionChoice.Slow.effective"
+    scope: "Aktualisierung der langsamen Spur vor dem Strom mit den kalibrierten Faktoren."
+    assumptions: []
+    goals: [G0, G14]
+    depends_on: []
+    nerva: "Beim Vergleich mit dem kurzen Arm ändert sich auch die momentane Hemmung."
+    status: proved
+
+  - id: KM-1659
+    level: 3
+    category: LAW
+    title: "Nachwirkung ohne Kopie"
+    claim: "Ohne Kopie beträgt der Zusatzstrom minus 0,09 mal alte Belastung minus 1,4 mal alte Hemmspur."
+    lean: "Research.ActionChoice.Slow.no_copy"
+    scope: "Beide unmittelbaren Fehlersummen sind ohne Kopie null."
+    assumptions: []
+    goals: [G2, G14]
+    depends_on: [KM-1658]
+    nerva: "Inaktive Motorpole können weiter gehemmt werden."
+    status: proved
+
+  - id: KM-1660
+    level: 3
+    category: LAW
+    title: "Abklingen nach einer Auslassung"
+    claim: "Ohne weitere fehlende Anteile bleibt nach k Takten der Faktor (7/8) hoch k der langsamen Spur."
+    lean: "Research.ActionChoice.Slow.persistence"
+    scope: "Keine weitere Zuführung und exakte Arithmetik."
+    assumptions: []
+    goals: [G2]
+    depends_on: []
+    nerva: "Die ältere Erwartung q und die nachwirkende Hemmung tragen verschiedene Informationen."
+    status: proved
+
+  - id: KM-1661
+    level: 3
+    category: LAW
+    title: "Stromgrenzen bei Kopie"
+    claim: "Der kalibrierte Zusatzstrom des gemeinsamen Arms liegt strikt zwischen minus 2,93 und 0,12."
+    lean: "Research.ActionChoice.Slow.current_range"
+    scope: "Aktuelle Belastung zwischen eins und vier, alte langsame Spur im Einheitsintervall, endliche nichtnegative Fehlersummen."
+    assumptions: []
+    goals: [G0]
+    depends_on: [KM-1658]
+    nerva: "Die Grenzen gelten für den lokalen Strom, nicht für das Membranpotential."
+    status: proved
+
+  - id: KM-1662
+    level: 3
+    category: LAW
+    title: "Eingriff mit Erwartung null"
+    claim: "Das Ausschalten der Erwartung kann bei festgehaltenen übrigen Variablen den motorischen Zusatzstrom nur erhöhen oder gleich lassen."
+    lean: "Research.ActionChoice.Slow.fresh_upper"
+    scope: "Nichtnegative Erwartungen, gleiches Bild, gleiche alte Hemmspur und gleiche aktuelle Belastung."
+    assumptions: []
+    goals: [G12, G14]
+    depends_on: [KM-1658, KM-1655]
+    nerva: "Ein Wahlwechsel kann auf der allgemeinen Stromhöhe beruhen."
+    status: proved
+
+  - id: KM-1663
+    level: 3
+    category: LAW
+    title: "Gleiche Erwartungssumme"
+    claim: "Bei erhaltener Erwartungssumme ändern sich fehlende und zusätzliche Anteile um denselben Betrag."
+    lean: "Research.ActionChoice.Slow.equal_mass"
+    scope: "Ein gemeinsames Eingangsbild und zwei Erwartungsfelder auf denselben Stellen."
+    assumptions: []
+    goals: [G4]
+    depends_on: [KM-1654]
+    nerva: "Permutation und Nullsetzung der Erwartung getrennt prüfen."
+    status: proved
+
+  - id: KM-1664
+    level: 3
+    category: LAW
+    title: "Permutation bei Stille"
+    claim: "Bleibt der gesamte Eingang aus, ist der momentane Zusatzstrom für jede nichtnegative Erwartung gleicher Summe identisch."
+    lean: "Research.ActionChoice.Slow.blank_rotation"
+    scope: "Exakte Summen, gleiche Kopie, gleiche alte Spuren."
+    assumptions: []
+    goals: [G12]
+    depends_on: [KM-1658]
+    nerva: "Stille kann die örtliche Anordnung der Erwartung in dieser Probe nicht testen."
+    status: proved
+
+  - id: KM-1665
+    level: 3
+    category: IMP
+    title: "Vorzeichen der Adressrotation"
+    claim: "Der Zuwachs beider Fehlersummen um dieselbe Einheit kann den Strom je nach Ausgangslage erhöhen oder senken."
+    lean: "Research.ActionChoice.Slow.rotation_reversal"
+    scope: "Die konkreten Summenpaare beginnen bei (0,0) oder (0,16)."
+    assumptions: []
+    goals: [G12, G13]
+    depends_on: [KM-1658]
+    nerva: "Das Vorzeichen einer Umordnung erst mit den Ausgangssummen auswerten."
+    status: proved
+
+  - id: KM-1666
+    level: 3
+    category: LAW
+    title: "Fehlende Gelegenheit"
+    claim: "Der Anteilswert ist genau bei leerem Nenner undefiniert."
+    lean: "Research.ActionChoice.Controls.undefined_iff_zero"
+    scope: "Nichtnegative ganzzahlige Beobachtungen."
+    assumptions: []
+    goals: [G14]
+    depends_on: []
+    nerva: "Keine Aktion und kein blockierter Versuch bei vorhandenen Aktionen auseinanderhalten."
+    status: proved
+
+  - id: KM-1667
+    level: 3
+    category: IMP
+    title: "Umgekehrte Rangfolge bei anderem Nenner"
+    claim: "Drei statt vier Treffer in zehn Takten können bei vier gegenüber acht Befehlen einen höheren Anteil je Befehl ergeben."
+    lean: "Research.ActionChoice.Controls.denominator_reversal"
+    scope: "Gleiche Frist, unterschiedliche Zahl abgegebener Befehle."
+    assumptions: []
+    goals: [G14]
+    depends_on: []
+    nerva: "Beide Anteile messen."
+    status: proved
+
+  - id: KM-1668
+    level: 3
+    category: LAW
+    title: "Gekreuzter Wahlvergleich"
+    claim: "Ein Kontrast aus entgegengesetzten Zuordnungen entfernt additive Einflüsse je Alternative und je Phase."
+    lean: "Research.ActionChoice.Controls.bias_cancels"
+    scope: "Zwei mal zwei reelle Messungen in rationaler Darstellung mit separaten additiven Effekten."
+    assumptions: []
+    goals: [G12, G14]
+    depends_on: []
+    nerva: "Wechselwirkungen und zeitliche Überträge können erhalten bleiben."
+    status: proved
+
+  - id: KM-1669
+    level: 3
+    category: IMP
+    title: "Positiver Kontrast ohne Präferenzumkehr"
+    claim: "Eine Abschwächung derselben Präferenz kann einen positiven gekreuzten Kontrast erzeugen."
+    lean: "Research.ActionChoice.Controls.positive_without_reversal"
+    scope: "Zwei alternative Entscheidungen und zwei Belegungen."
+    assumptions: []
+    goals: [G12, G14]
+    depends_on: []
+    nerva: "Beide Richtungen einzeln prüfen."
+    status: proved
+
+  - id: KM-1670
+    level: 3
+    category: SUF
+    title: "Fehlergrenze einer Präferenz"
+    claim: "Ein Vorsprung über zwei Fehlergrenzen erhält die strikte Reihenfolge bei beidseitiger Störung."
+    lean: "Research.ActionChoice.Controls.robust_preference"
+    scope: "Beschränkte additive Fehler auf gleicher Skala."
+    assumptions: []
+    goals: [G14]
+    depends_on: []
+    nerva: "Störungsradien begründen, bevor robuste Wahl behauptet wird."
+    status: proved
+
+  - id: KM-1671
+    level: 3
+    category: LAW
+    title: "Drei Prozentpunkte je 400 Takte"
+    claim: "Die geforderte Senkung entspricht bei gleich langen Reihen mindestens zwölf weniger blockierten Befehlen."
+    lean: "Research.ActionChoice.Gates.block_threshold"
+    scope: "Exakte Anteile mit je 400 Takten, ohne Stichprobenintervall."
+    assumptions: []
+    goals: [G14]
+    depends_on: []
+    nerva: "Rohzählungen neben Differenzen aufbewahren."
+    status: proved
+
+  - id: KM-1672
+    level: 3
+    category: IMP
+    title: "Nur seltener handeln"
+    claim: "108 statt 120 Blockaden erfüllen die absolute Differenz und 360 von 400 Ausgaben die Aktivitätsgrenze, obwohl der Blockadeanteil je Befehl gleich bleibt."
+    lean: "Research.ActionChoice.Gates.waits_alone"
+    scope: "400 Takte, 360 gegenüber 400 Befehlen."
+    assumptions: []
+    goals: [G14]
+    depends_on: []
+    nerva: "Zusätzlich die Anteile je abgegebenem Befehl vergleichen."
+    status: proved
+
+  - id: KM-1673
+    level: 3
+    category: NEC
+    title: "Mindestanteil bei reinem Warteeffekt"
+    claim: "Bei gleicher bedingter Quote erfordert eine Senkung um zwölf durch höchstens vierzig zusätzliche Pausen einen Anteil blockierter Ausgaben von mindestens drei Zehnteln."
+    lean: "Research.ActionChoice.Gates.waiting_floor"
+    scope: "Die Referenz gibt in allen 400 Takten einen Befehl ab."
+    assumptions: []
+    goals: [G14]
+    depends_on: []
+    nerva: "Reinen Warteeffekt unter diesen Annahmen überprüfen."
+    status: proved
+
+  - id: KM-1674
+    level: 3
+    category: LAW
+    title: "Obergrenze erreichbarer Kachelzustände"
+    claim: "Bei unveränderlichen blockierten Bits sind höchstens 32 Darstellungen der fünf freien Bits möglich."
+    lean: "Research.ActionChoice.Gates.scene_bound"
+    scope: "Ein fester Phasenstart, ausschließlich fünf binäre Veränderungen und deterministische Darstellung."
+    assumptions: []
+    goals: [G1, G14]
+    depends_on: []
+    nerva: "Ein größeres Gewebe hebt die Bildgrenze dieser Phase nicht auf."
+    status: proved
+
+  - id: KM-1675
+    level: 3
+    category: LAW
+    title: "Kosten lokaler Erwartungsregister"
+    claim: "Bei k Kontakten je Motorzelle benötigen Erwartungen und jeweils ein Adaptationswert zusammen k plus eins Werte je Zelle."
+    lean: "Research.ActionChoice.Scale.regular_registers"
+    scope: "Die zusätzliche langsame Spur und Verwaltungsdaten sind getrennt zu zählen."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Registerkosten und synaptische Kontakte unterscheiden."
+    status: proved
+
+  - id: KM-1676
+    level: 3
+    category: NEC
+    title: "Grad bei festem Budget"
+    claim: "Ein größeres Netz muss bei gleichbleibendem bisher ausgeschöpftem Kontaktbudget wenigstens ein Ziel unter dem alten positiven Regelgrad haben."
+    lean: "Research.ActionChoice.Scale.fixed_cost"
+    scope: "Innere gerichtete Kontakte und bisher einheitlicher Grad."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Unterschiede in der Gradverteilung ausweisen."
+    status: proved
+
+  - id: KM-1677
+    level: 3
+    category: NEC
+    title: "Begrenzte direkte Reichweite"
+    claim: "Übersteigt die Zahl der Eingangskanäle das Produkt aus Polzahl und Kontaktgrenze, ist wenigstens ein Kanal ohne direkten Kontakt zu diesen Polen."
+    lean: "Research.ActionChoice.Scale.limited_access"
+    scope: "Feste endliche Kontaktmengen, indirekte Wege bleiben frei."
+    assumptions: []
+    goals: [G1, G3]
+    depends_on: []
+    nerva: "Mögliche sensorische Ausfälle vor Interpretation der Adaptation prüfen."
+    status: proved
+
+  - id: KM-1678
+    level: 3
+    category: IMP
+    title: "Überlappende Kontaktlisten"
+    claim: "Zwei Listen mit je zwei Kontakten können gemeinsam weniger als vier Adressen erreichen."
+    lean: "Research.ActionChoice.Scale.same_targets"
+    scope: "Listen mit gemeinsamen Zielen."
+    assumptions: []
+    goals: [G1]
+    depends_on: []
+    nerva: "Kontaktzahl und Adressabdeckung getrennt zählen."
+    status: proved
+
+  - id: KM-1679
+    level: 3
+    category: NEC
+    title: "Erforderliche Zahl von Takten"
+    claim: "Bei höchstens einer Kopie pro Takt erfordern k beobachtete Kopien je Kanal mindestens k mal die Zahl der Kanäle an Takten."
+    lean: "Research.ActionChoice.Scale.exposure_budget"
+    scope: "Feste Kanalmenge und vollständig beobachtete Kopien."
+    assumptions: []
+    goals: [G14]
+    depends_on: []
+    nerva: "Die Versuchszeit muss mit der Zahl erforderlicher Wiederholungen wachsen."
+    status: proved
+
+  - id: KM-1680
+    level: 3
+    category: NEC
+    title: "Unversuchte Ausgabe"
+    claim: "Gibt es mehr Kanäle als verfügbare Takte, fehlt bei höchstens einer Kopie je Takt wenigstens ein Kanal."
+    lean: "Research.ActionChoice.Scale.untried"
+    scope: "Eine endliche Sitzung ohne parallele Kopien."
+    assumptions: []
+    goals: [G14]
+    depends_on: [KM-1679]
+    nerva: "Zusätzliche interne Zellen ersetzen keine fehlende Exposition."
+    status: proved
+
+  - id: KM-1681
+    level: 3
+    category: LAW
+    title: "Rundung der Dichtevariante"
+    claim: "Bei der vorgegebenen Kantendichte weicht die realisierte ganzzahlige Sollzahl um weniger als eine halbe Kante ab."
+    lean: "Research.ActionChoice.Pilot.rounded"
+    scope: "Innere gerichtete Paare ohne Schleifen, Anteil 64 geteilt durch 65521."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Kleine Populationen separat auf ausbleibende Eingänge prüfen."
+    status: proved
+
+  - id: KM-1682
+    level: 3
+    category: NEC
+    title: "Ziele ohne inneren Eingang"
+    claim: "Mindestens die positive Differenz aus innerer Zellzahl und innerer Kontaktzahl hat keinen inneren Eingang."
+    lean: "Research.ActionChoice.Pilot.no_input"
+    scope: "Gerichteter Graph über den inneren Zellen, externe Reize separat."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Ein fehlender innerer Eingang schließt einen direkten Reiz nicht aus."
+    status: proved
+
+  - id: KM-1683
+    level: 3
+    category: NEC
+    title: "Feste Kontaktzahl bei 65536 Zellen"
+    claim: "Bei 65522 inneren Zellen und 15488 inneren Kontakten bleiben mindestens 50034 innere Ziele ohne solchen Eingang."
+    lean: "Research.ActionChoice.Pilot.fixed_empty"
+    scope: "Sieben Motor- und sieben Kopiezellen außerhalb des inneren Graphen."
+    assumptions: []
+    goals: [G0]
+    depends_on: [KM-1682]
+    nerva: "Den Rückgang innerer Reichweite von einer reinen Massenwirkung trennen."
+    status: proved
+
+  - id: KM-1684
+    level: 3
+    category: NEC
+    title: "Fester Dichteanteil bei 256 Zellen"
+    claim: "Bei 242 inneren Zellen und 57 inneren Kontakten bleiben mindestens 185 Ziele ohne solchen Eingang."
+    lean: "Research.ActionChoice.Pilot.sparse_small"
+    scope: "Nächstgelegene ganze Kontaktzahl bei Dichte 64 geteilt durch 65521."
+    assumptions: []
+    goals: [G0]
+    depends_on: [KM-1682, KM-1681]
+    nerva: "Eine stille Probe bei kleiner Masse kann strukturell bedingt sein."
+    status: proved
+
+  - id: KM-1685
+    level: 3
+    category: LAW
+    title: "Geteilter Rezeptorstrom"
+    claim: "Gleichmäßige Teilung erhält die Summe, erhöht aber die zur Einzelauslösung nötige Gesamtstärke proportional zur Zahl der Kopien."
+    lean: "Research.ActionChoice.Pilot.split_threshold"
+    scope: "Direkte additive Anregung ohne weitere Beiträge, positive Zahl von Empfängern."
+    assumptions: []
+    goals: [G1]
+    depends_on: []
+    nerva: "Pro Zelle ankommende Dosis zusätzlich zur Summe berichten."
+    status: proved
+
+  - id: KM-1686
+    level: 3
+    category: IMP
+    title: "Ein geteilter Puls unter der Schwelle"
+    claim: "Bei mindestens zwei Empfängern liegt jeder gleichmäßige Anteil eines Pulses von höchstens 1,95 unter eins."
+    lean: "Research.ActionChoice.Pilot.single_pulse_limit"
+    scope: "Einzelpuls aus Ruhe, Schwelle eins, keine weiteren Beiträge."
+    assumptions: []
+    goals: [G1]
+    depends_on: []
+    nerva: "Rekurrente Verstärkung bleibt gesondert möglich."
+    status: proved
+
+  - id: KM-1687
+    level: 3
+    category: LAW
+    title: "Wiederholung erhöht die Dosis"
+    claim: "Das ungeteilte Wiederholen eines positiven Stroms auf zwei oder mehr Kopien erhöht die Gesamtdosis auch mit einer Grenze von 16."
+    lean: "Research.ActionChoice.Pilot.repeat_dose"
+    scope: "Gleiche lokale Stromstärke jeder gereizten Kopie."
+    assumptions: []
+    goals: [G1]
+    depends_on: []
+    nerva: "Dosisänderungen und Masse nicht verwechseln."
+    status: proved
+
+  - id: KM-1688
+    level: 3
+    category: NEC
+    title: "Drei innere Kontakte zur Auslösung"
+    claim: "Bei Schwelle mindestens eins, Restanregung strikt unter 0,12 und höchstens 0,44 je Ankunft sind mindestens drei innerlich beitragende Kontakte nötig."
+    lean: "Research.ActionChoice.Relay.three_contacts"
+    scope: "Positive Zeitkonstante, nichtnegative Impulsalter, höchstens eine Ankunft je Kontakt im betrachteten Summenmodell."
+    assumptions: []
+    goals: [G0, G1]
+    depends_on: []
+    nerva: "Direktreize, Kopien und Vorgeschichte vor Anwendung ausschließen oder begrenzen."
+    status: proved
+
+  - id: KM-1689
+    level: 3
+    category: IMP
+    title: "Gleichheit an der Restgrenze"
+    claim: "Bei Restanregung genau 0,12 genügen im Summenmodell zwei gleichzeitige Ankünfte mit jeweils 0,44."
+    lean: "Research.ActionChoice.Relay.residual_boundary"
+    scope: "Schwelle eins und keine weitere Dämpfung nach den gemessenen Ankünften."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Die strikte Grenze der Restanregung beachten."
+    status: proved
+
+  - id: KM-1690
+    level: 3
+    category: IMP
+    title: "Drei Kontakte allein genügen nicht"
+    claim: "Drei gleichzeitige Eingänge von je 0,3 verfehlen aus Ruhe die Schwelle eins."
+    lean: "Research.ActionChoice.Relay.three_insufficient"
+    scope: "Unverzögerte Summation an einer Zelle."
+    assumptions: []
+    goals: [G0, G1]
+    depends_on: []
+    nerva: "Realisierte Amplituden trotz genügend vieler Kontakte prüfen."
+    status: proved
+
+  - id: KM-1691
+    level: 3
+    category: LAW
+    title: "Zahl möglicher Empfänger"
+    claim: "Braucht jede aktive Zielzelle mindestens drei innere Kontakte, ist die dreifache Zahl solcher Ziele höchstens so groß wie die Zahl innerer Kontakte."
+    lean: "Research.ActionChoice.Relay.response_cap"
+    scope: "Pro Ziel gezählte Kontakte und ein fester Prüfzeitpunkt."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Eine Obergrenze ist kein Nachweis funktionaler Erreichbarkeit."
+    status: proved
+
+  - id: KM-1692
+    level: 3
+    category: IMP
+    title: "Stille bei höchstens zwei inneren Kontakten"
+    claim: "Bei maximal zwei Kontakten je innerem Ziel bleibt die Menge ausschließlich über mindestens drei innere Kontakte möglicher Reaktionen leer."
+    lean: "Research.ActionChoice.Relay.balanced_silence"
+    scope: "Alle betrachteten Ziele benötigen drei innere Kontakte, etwa unter den Bedingungen des Summenmodells."
+    assumptions: []
+    goals: [G0, G1]
+    depends_on: []
+    nerva: "Für reale Antworten Resteingänge und direkte Wege kontrollieren."
+    status: proved
+
+  - id: KM-1693
+    level: 3
+    category: LAW
+    title: "Schranke durch aktive Tripel"
+    claim: "Der Anteil von Quellenstichproben mit mindestens drei aktiven Quellen ist höchstens die Zahl der aktiven Tripel mal die Zahl der Stichprobentripel geteilt durch die Zahl möglicher Tripel."
+    lean: "Research.ActionChoice.Triples.triple_bound"
+    scope: "Feste aktive Teilmenge, gleichverteilte einfache Stichprobe ohne Zurücklegen, mindestens drei mögliche Quellen und positive Stichprobenzahl für die Quotientenform."
+    assumptions: []
+    goals: [G0, G1]
+    depends_on: []
+    nerva: "Die Auswahl nach Beobachtung des Graphen kann die Voraussetzung verletzen."
     status: proved

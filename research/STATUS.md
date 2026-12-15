@@ -12,6 +12,16 @@ Die neueren Versuchsberichte nennen die jeweils geprüften Versionen.
 > **Zur Wissenskarte.** Die [aktuelle Zählung](KNOWLEDGE_MAP.md) unterscheidet
 > katalogisierte Aussagen, Hilfssätze, Forschungserkenntnisse und Mechanismen.
 
+## Erfahrungsabhängige Handlungsauswahl
+
+[LR-0086](investigations/LR-0086.md) trennt einen lokalen Zusatzstrom
+von der tatsächlichen Handlung. [Formal geprüft](validation/ActionChoice.md)
+ist unter anderem, dass eine Permutation der Erwartung bei vollständig
+ausbleibender Aktivität den momentanen Zusatzstrom unverändert lässt.
+Die räumliche Anordnung kann in dieser Probe nur bei nichtleerem Reiz
+getestet werden. Die 82 Sätze enthalten auch Grenzen für geteilte
+Rezeptorströme und spärliche Konnektivität.
+
 ## NDM-0 im fortgesetzten Lauf
 
 [LR-0085](investigations/LR-0085.md) führt die Befunde zu Betrieb,
