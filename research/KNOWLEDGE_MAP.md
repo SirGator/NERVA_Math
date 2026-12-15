@@ -26,7 +26,7 @@ Diese Karte trennt deshalb streng:
 
 | Frage | Beantwortet durch |
 |---|---|
-| **Was wissen wir?** | §5 — alle 1469 katalogisierten Aussagen mit Geltungsbereich |
+| **Was wissen wir?** | §5 — alle 1553 katalogisierten Aussagen mit Geltungsbereich |
 | **Woher wissen wir es?** | §5 (*Lean:*-Feld) — jeder Eintrag nennt den bewiesenen Satz |
 | **Unter welchen Bedingungen gilt es?** | §5 (*Geltung:*- und *Annahmen:*-Feld) |
 | **Was folgt daraus?** | §6 — die Abhängigkeitsketten von Definition zu Mechanismus |
@@ -56,12 +56,12 @@ eine eigene Frage und stützt sich auf die darunterliegende.
 |---|---|---|---|---|
 | 1 | **Mathematische Grundlagen** | Was ist ein System, ein Zustand, ein Übergang, eine lokale Regel? | `Research.Framework` | 9 |
 | 2 | **Funktionale Sollzustände** | Was bedeutet Gedächtnis, Lernen, Vorhersage, Generalisierung? | `Research.Goals`, `Research.GoalsStrong`, `Research.Cognitive.*` | 37 |
-| 3 | **Allgemeine Systemgesetze** | Welche Eigenschaften folgen unabhängig von einer konkreten Implementierung? | `Research.Necessary`, `Research.Dependencies`, `Research.Counterexamples`, `Research.Scaling.*`, `Research.Temporal.*`, `Research.Allometry.*`, `Research.AESM.*`, `Research.Selectivity.*`, `Research.Regulation.*`, `Research.Ladder.*`, `Research.LinkStudy.*`, `Research.Integration.*` | 421 |
+| 3 | **Allgemeine Systemgesetze** | Welche Eigenschaften folgen unabhängig von einer konkreten Implementierung? | `Research.Necessary`, `Research.Dependencies`, `Research.Counterexamples`, `Research.Scaling.*`, `Research.Temporal.*`, `Research.Allometry.*`, `Research.AESM.*`, `Research.Selectivity.*`, `Research.Regulation.*`, `Research.Ladder.*`, `Research.LinkStudy.*`, `Research.LocalDynamics.*`, `Research.Integration.*` | 505 |
 | 4 | **Mathematische Systemmodelle** | Wie verhalten sich konkrete Kombinationen von Regeln? | `Research.Model.*`, `Research.Cognitive.*`, `Research.Integration.*`, `Research.Generalization.*`, `Research.Tissue.*`, `Research.Perception.*` | 976 |
 | 5 | **Forschungserkenntnisse** | Was ist möglich, was ist unmöglich, was ist notwendig? | — (dokumentarisch) | 11 |
 | 6 | **Neue Mechanismen** | Was müssen wir entwickeln, damit das System seine Ziele erreicht? | — (dokumentarisch) | 15 |
 
-**Summe: 1469 Einträge.**
+**Summe: 1553 Einträge.**
 
 Die Ebenen 5 und 6 haben bewusst kein eigenes Lean-Modul: sie sind Verdichtungen
 der Ebenen 1–4 zu benannten, referenzierbaren Aussagen. Ebene 5 verdichtet zu
@@ -84,17 +84,17 @@ Nachweis dieser Voraussetzungen.
 Die Zahlen des Forschungsbereichs dürfen nicht miteinander verwechselt werden:
 
 ```text
- 1994  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
+ 2097  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
       ├── 123  in der Bibliotheksverifikation (NERVA/)
-      └── 1871  im Forschungsbereich (research/lean/)
-              ├── 1394  in der Wissenskarte zitierte Lean-Sätze
-              └── 477  Hilfssätze (LEM)
- 1469  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
+      └── 1974  im Forschungsbereich (research/lean/)
+              ├── 1478  in der Wissenskarte zitierte Lean-Sätze
+              └── 496  Hilfssätze (LEM)
+ 1553  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
   11  Forschungserkenntnisse (F-1 … F-11)
   11  Mechanismen (M-1 … M-11)
 ```
 
-Die 477 Hilfssätze werden nicht einzeln im Katalog geführt. Die Prüfung
+Die 496 Hilfssätze werden nicht einzeln im Katalog geführt. Die Prüfung
 `check_catalog.py` zählt Deklarationen mit `theorem` oder `lemma` in den
 Lean-Quellen und gleicht sie mit dem Katalog ab.
 
@@ -332,7 +332,18 @@ Lean-Quellen und gleicht sie mit dem Katalog ab.
 | `Research.LinkStudy.Shared` | 10 | 6 | 4 |
 | `Research.LinkStudy.Timing` | 9 | 5 | 4 |
 | `Research.LinkStudy.Waves` | 5 | 4 | 1 |
-| **Summe** | **1871** | **1394** | **477** |
+| `Research.LocalDynamics.Association` | 12 | 9 | 3 |
+| `Research.LocalDynamics.Budget` | 19 | 14 | 5 |
+| `Research.LocalDynamics.Competition` | 8 | 8 | 0 |
+| `Research.LocalDynamics.Dendrites` | 6 | 5 | 1 |
+| `Research.LocalDynamics.Exploration` | 8 | 4 | 4 |
+| `Research.LocalDynamics.Flow` | 11 | 10 | 1 |
+| `Research.LocalDynamics.Habituation` | 8 | 6 | 2 |
+| `Research.LocalDynamics.Homeostasis` | 11 | 10 | 1 |
+| `Research.LocalDynamics.Motor` | 7 | 7 | 0 |
+| `Research.LocalDynamics.Relay` | 6 | 6 | 0 |
+| `Research.LocalDynamics.Replay` | 7 | 5 | 2 |
+| **Summe** | **1974** | **1478** | **496** |
 
 ---
 
@@ -351,7 +362,7 @@ Frage, *was für eine Art von Aussage* das ist — nicht, in welcher Datei sie s
 | **IMP** | Unmöglichkeitsnachweis | Was kann *nicht* gelten? | Ist der Widerlegungsgegenstand präzise benannt? | `KM-078` TAM speichert A nicht dauerhaft |
 | **HYP** | Offene Hypothese | Was vermutet, aber unbewiesen ist? | Ist die Widerlegungsschwelle angebbar? | `KM-131` Kanalzuordnung kann emergieren |
 | **MEC** | Mechanismus | Welche konkrete lokale Regel erfüllt eine notwendige Bedingung? | Ist die notwendige Bedingung referenziert? | `KM-121` Spurenerhaltung |
-| **LEM** | Hilfssatz | Welcher Zwischenschritt trägt eine Aussage? | Wird er je einzeln geführt? **Nein** — je Modul gezählt. | 477 Stück |
+| **LEM** | Hilfssatz | Welcher Zwischenschritt trägt eine Aussage? | Wird er je einzeln geführt? **Nein** — je Modul gezählt. | 496 Stück |
 
 ### Die Nichtentartung der Kategorien
 
@@ -373,7 +384,7 @@ Damit die Karte keine neuen trivialen Aussagen aufnimmt, gilt je Kategorie:
 
 ## 5 Die Einträge Ebene für Ebene
 
-Die folgenden Abschnitte listen alle 1469 Einträge. Die Reihenfolge innerhalb einer
+Die folgenden Abschnitte listen alle 1553 Einträge. Die Reihenfolge innerhalb einer
 Ebene ist thematisch, nicht alphabetisch; die Ebene selbst ist die
 Gliederung, weil sie den Erkenntnisstand von unten nach oben abbildet.
 
@@ -777,7 +788,7 @@ Jeder Eintrag nennt:
 
 *Welche Eigenschaften folgen unabhängig von einer konkreten Implementierung?*
 
-**Lean-Module:** `Research.Necessary`, `Research.Dependencies`, `Research.Counterexamples`, `Research.Scaling.*`, `Research.Temporal.*`, `Research.Allometry.*`, `Research.AESM.*`, `Research.Selectivity.*`, `Research.Regulation.*`, `Research.Ladder.*`, `Research.LinkStudy.*`, `Research.Integration.CognitiveDependencies`, `Research.Integration.MechanismNecessity`
+**Lean-Module:** `Research.Necessary`, `Research.Dependencies`, `Research.Counterexamples`, `Research.Scaling.*`, `Research.Temporal.*`, `Research.Allometry.*`, `Research.AESM.*`, `Research.Selectivity.*`, `Research.Regulation.*`, `Research.Ladder.*`, `Research.LinkStudy.*`, `Research.LocalDynamics.*`, `Research.Integration.CognitiveDependencies`, `Research.Integration.MechanismNecessity`
 
 **Quellen:** `research/lean/Research/Necessary.lean`, `research/lean/Research/Dependencies.lean`, `research/lean/Research/Counterexamples.lean`
 
@@ -4148,6 +4159,678 @@ Jeder Eintrag nennt:
 *Lean:* `Research.LinkStudy.Composition.different_alignment` · *Geltung:* Fehler einmal deckungsgleich und einmal disjunkt. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
 
 *NERVA:* Produkte der Raten vermeiden.
+
+**KM-1531 · SUF · Gekappte Reserve**
+
+> Das Minimum aus aktuellem Betrag und nichtnegativer Anforderung liefert eine zulässige Reserve, wenn ihre Summe ins Budget passt.
+
+*Lean:* `Research.LocalDynamics.Budget.feasible` · *Geltung:* Eine aktuelle Kontaktliste. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Schutz nach jeder Änderung neu prüfen.
+
+**KM-1532 · SUF · Anteil der Anfangsstärke**
+
+> Ein bezahlbarer Anteil aller Startbeträge bleibt auch nach Kappung an den aktuellen Beträgen bezahlbar.
+
+*Lean:* `Research.LocalDynamics.Budget.start_fraction` · *Geltung:* Identitäten der aktuell berücksichtigten Kontakte, nichtnegativer Anteil. · *Annahmen:* — · *Ziele:* G0 Stabilität, G2 Gedächtnis · *Hängt ab von:* KM-1531 · *Status:* bewiesen
+
+*NERVA:* Kosten neuer Kontakte einbeziehen.
+
+**KM-1533 · IMP · Zu hohe Reserve**
+
+> Überschreitet die Summe geschützter Beträge das Budget, ist keine gleichzeitige Einhaltung möglich.
+
+*Lean:* `Research.LocalDynamics.Budget.impossible` · *Geltung:* Dieselbe Kontaktmenge und Einheit. · *Annahmen:* — · *Ziele:* G0 Stabilität, G2 Gedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Widersprüchliche Vorgaben erkennen.
+
+**KM-1534 · LAW · Unveränderte Zeile**
+
+> Bei ausreichendem Budget bleibt jedes Gewicht erhalten.
+
+*Lean:* `Research.LocalDynamics.Budget.identity` · *Geltung:* Endliche Liste, Kürzung nur bei Überschuss. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Drift ohne Anlass ausschließen.
+
+**KM-1535 · LAW · Proportionaler Abbau**
+
+> Bei Überschuss wird nur der ungeschützte Anteil mit dem Verhältnis der freien Budgets multipliziert.
+
+*Lean:* `Research.LocalDynamics.Budget.proportional` · *Geltung:* Zulässige Reserven, exakte Arithmetik. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Kürzungsfaktoren prüfen.
+
+**KM-1536 · LAW · Kürzungsfaktor**
+
+> Der Faktor liegt bei Überschuss zwischen null einschließlich und eins ausschließlich.
+
+*Lean:* `Research.LocalDynamics.Budget.factor` · *Geltung:* Die Reserven passen ins Budget. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Grenzfälle dokumentieren.
+
+**KM-1537 · LAW · Garantierter Rest**
+
+> Nach Kürzung bleibt jeder Betrag mindestens auf seiner aktuellen Reserve.
+
+*Lean:* `Research.LocalDynamics.Budget.protected_floor` · *Geltung:* Zulässige Reserve zum Prüfzeitpunkt. · *Annahmen:* — · *Ziele:* G0 Stabilität, G2 Gedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Lokalen Schutz nachweisen.
+
+**KM-1538 · LAW · Kontaktweise Begrenzung**
+
+> Kein Gewicht wächst im Betrag durch die Kürzung.
+
+*Lean:* `Research.LocalDynamics.Budget.nonincreasing` · *Geltung:* Zulässige Reserven je Kontakt. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* KM-1535, KM-1536 · *Status:* bewiesen
+
+*NERVA:* Potenzierung separat messen.
+
+**KM-1539 · LAW · Keine Wiederbelebung**
+
+> Ein Kontakt mit Stärke null bleibt bei der Kürzung null.
+
+*Lean:* `Research.LocalDynamics.Budget.no_creation` · *Geltung:* Zulässige Reserve. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* KM-1538 · *Status:* bewiesen
+
+*NERVA:* Reaktivierung gesondert untersuchen.
+
+**KM-1540 · LAW · Polarität**
+
+> Das Produkt des alten und neuen Gewichts bleibt nichtnegativ.
+
+*Lean:* `Research.LocalDynamics.Budget.polarity` · *Geltung:* Zulässige Reserven, Vorzeichen des Vorschlags. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Erregende und hemmende Beiträge unterscheiden.
+
+**KM-1541 · LAW · Exakte Endsumme**
+
+> Die Summe absoluter Gewichte nach der Kürzung entspricht dem Minimum aus vorgeschlagener Summe und Budget.
+
+*Lean:* `Research.LocalDynamics.Budget.exact_mass` · *Geltung:* Zulässige Reserven, ein Fensterende. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* KM-1535, KM-1534 · *Status:* bewiesen
+
+*NERVA:* Kontaktbilanz prüfen.
+
+**KM-1542 · LAW · Fixpunkte der Kürzung**
+
+> Genau die zulässigen Gewichtssummen lassen die Zeile unverändert.
+
+*Lean:* `Research.LocalDynamics.Homeostasis.fixed_iff` · *Geltung:* Feste Vorschläge und gültige Reserve. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* KM-1534, KM-1541 · *Status:* bewiesen
+
+*NERVA:* Fixpunkte des Einzelschritts kennzeichnen.
+
+**KM-1543 · LAW · Wiederholte Kürzung**
+
+> Ein zweiter Schritt mit identischem Budget und ohne weitere Änderung lässt die erste Ausgabe unverändert.
+
+*Lean:* `Research.LocalDynamics.Budget.idempotent` · *Geltung:* Dieselben Kontakte. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* KM-1534, KM-1541 · *Status:* bewiesen
+
+*NERVA:* Doppelte Anwendung testen.
+
+**KM-1544 · LAW · Nullbudget**
+
+> Das Budget null setzt alle eingeschlossenen Kontakte auf null.
+
+*Lean:* `Research.LocalDynamics.Budget.zero_budget` · *Geltung:* Zulässige Reserve. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* KM-1541 · *Status:* bewiesen
+
+*NERVA:* Ausfallkontrolle begründen.
+
+**KM-1545 · LAW · Rangfolge freier Anteile**
+
+> Ein positives Restbudget erhält die strikte Rangfolge der ungeschützten Beträge.
+
+*Lean:* `Research.LocalDynamics.Budget.rank_of_excess` · *Geltung:* Beträge abzüglich der jeweiligen Reserve. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Rangfolge der Gesamtbeträge getrennt messen.
+
+**KM-1546 · LAW · Kritischer Zielbetrag**
+
+> Die Bedingung für einen Mindestbetrag nach Kürzung lässt sich ohne Division durch den freien Gesamtbetrag prüfen.
+
+*Lean:* `Research.LocalDynamics.Competition.crossing` · *Geltung:* Vorschlag über Budget und zulässige Reserve. · *Annahmen:* — · *Ziele:* G0 Stabilität, G1 Repräsentation · *Hängt ab von:* KM-1535 · *Status:* bewiesen
+
+*NERVA:* Signalverlust eingrenzen.
+
+**KM-1547 · SUF · Geschütztes Signal**
+
+> Eine hinreichend hohe aktuelle Reserve erhält den benötigten Kontaktbetrag.
+
+*Lean:* `Research.LocalDynamics.Competition.floor_sufficient` · *Geltung:* Gültige Reserve ohne anschließenden Eingriff. · *Annahmen:* — · *Ziele:* G2 Gedächtnis · *Hängt ab von:* KM-1537 · *Status:* bewiesen
+
+*NERVA:* Betrag vom Abruf trennen.
+
+**KM-1548 · LAW · Bilanz des Verlustes**
+
+> Die Summe der Kontaktverluste entspricht dem positiven Budgetüberschuss.
+
+*Lean:* `Research.LocalDynamics.Competition.loss_budget` · *Geltung:* Absolute Beträge ohne weitere Änderungen. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* KM-1541 · *Status:* bewiesen
+
+*NERVA:* Gesamte Kürzung gegenprüfen.
+
+**KM-1549 · IMP · Unterdrückter Kontakt**
+
+> Zwei Einheitskontakte fallen bei Budget eins ohne Reserve auf die Hälfte. Eine gezielte Reserve kann einen Kontakt erhalten.
+
+*Lean:* `Research.LocalDynamics.Competition.suppressed` · *Geltung:* Rechenbeispiel mit zwei Ausgängen. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G2 Gedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Signalverlust prüfen.
+
+**KM-1550 · IMP · Verlust der Rangfolge**
+
+> Verschiedene Beträge können bei Nullbudget gleich werden.
+
+*Lean:* `Research.LocalDynamics.Competition.collapsed` · *Geltung:* Zwei positive Kontakte. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* KM-1544 · *Status:* bewiesen
+
+*NERVA:* Positives Restbudget voraussetzen.
+
+**KM-1551 · IMP · Gegensätzliche Gewichte**
+
+> Eine vorzeichenbehaftete Summe null kann die Betragssumme zwei verbergen.
+
+*Lean:* `Research.LocalDynamics.Competition.signed_cancellation` · *Geltung:* Ein positiver und ein negativer Kontakt. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Beträge bilanzieren.
+
+**KM-1552 · IMP · Enthemmung durch Kürzung**
+
+> Die Begrenzung hemmender Ausgänge kann am nachgeschalteten Ziel einen Schwellenübertritt ermöglichen.
+
+*Lean:* `Research.LocalDynamics.Competition.disinhibition` · *Geltung:* Fester erregender Beitrag und zwei hemmende Ausgänge derselben Quelle. · *Annahmen:* — · *Ziele:* G0 Stabilität, G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Nettoantrieb zusätzlich messen.
+
+**KM-1553 · IMP · Zwischenzeitlicher Überschuss**
+
+> Ein Endbudget eins erlaubt zuvor beliebig große vorgeschlagene Beträge.
+
+*Lean:* `Research.LocalDynamics.Competition.within_window` · *Geltung:* Eine einzelne Fenstergrenze. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* KM-1541 · *Status:* bewiesen
+
+*NERVA:* Verlauf getrennt prüfen.
+
+**KM-1554 · LAW · Ausgangsbudget**
+
+> Jede Quelle hält nach eigener Kürzung die individuelle Betragssumme ein.
+
+*Lean:* `Research.LocalDynamics.Flow.projected` · *Geltung:* Gültige Reserven je Quelle, Matrix mit Zielindex zuerst. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* KM-1541 · *Status:* bewiesen
+
+*NERVA:* Matrixrichtung prüfen.
+
+**KM-1555 · LAW · Wechselnde Kontaktmengen**
+
+> Auch bei wechselnder Zahl der Kontakte gilt die Budgetgrenze an jedem geprüften Ende.
+
+*Lean:* `Research.LocalDynamics.Flow.variable_topology` · *Geltung:* Jeweils neu erfüllte Reservebedingungen. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* KM-1541 · *Status:* bewiesen
+
+*NERVA:* Gültigkeit nach Wachstum prüfen.
+
+**KM-1556 · LAW · Gesamter Signalfluss**
+
+> Die absolute Ausgabesumme ist höchstens die Summe der mit lokalen Ausgangsbudgets gewichteten Eingangsbeträge.
+
+*Lean:* `Research.LocalDynamics.Flow.weighted_total` · *Geltung:* Lineare Übertragung auf endlich vielen Zellen. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Quellbeiträge abschätzen.
+
+**KM-1557 · LAW · Exakte Gesamtverstärkung**
+
+> Ein einheitliches Ausgangsbudget entspricht genau der oberen Schranke für die Verstärkung der Betragssumme über alle Eingänge.
+
+*Lean:* `Research.LocalDynamics.Flow.total_iff` · *Geltung:* Lineare Matrix, alle Testanregungen zulässig. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* KM-1556 · *Status:* bewiesen
+
+*NERVA:* Einzelquellen getrennt anregen.
+
+**KM-1558 · LAW · Einzelne Zielspitze**
+
+> Das Eingangsbudget begrenzt genau den größten Zielbetrag bei Eingängen bis Betrag eins.
+
+*Lean:* `Research.LocalDynamics.Flow.target_iff` · *Geltung:* Lineares Einzelschrittmodell. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Zielspitzen getrennt messen.
+
+**KM-1559 · LAW · Veränderliche Kopplung**
+
+> Nach n linearen Schritten ist die Betragssumme durch die Anfangssumme mal q hoch n begrenzt.
+
+*Lean:* `Research.LocalDynamics.Flow.switched` · *Geltung:* Einheitliches Ausgangsbudget q, keine Zusatzanregung. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* KM-1556 · *Status:* bewiesen
+
+*NERVA:* Stabilitätsbereich kennzeichnen.
+
+**KM-1560 · SUF · Abklingen ohne Zusatzantrieb**
+
+> Ein durchgängig gemeinsames Ausgangsbudget kleiner eins erzwingt Abklingen der Betragssumme.
+
+*Lean:* `Research.LocalDynamics.Flow.decay` · *Geltung:* Nichtnegatives Budget, wechselnde lineare Kopplungen auf fester Zellmenge. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* KM-1556 · *Status:* bewiesen
+
+*NERVA:* Stille als möglichen Nebeneffekt prüfen.
+
+**KM-1561 · IMP · Konzentrierte Anregung**
+
+> Zwei getrennte Quellen mit Ausgangsbudget eins können eine Zelle mit Betrag zwei anregen.
+
+*Lean:* `Research.LocalDynamics.Flow.convergence` · *Geltung:* Drei Zellen ohne Selbstkontakte. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Einströmende Ladung messen.
+
+**KM-1562 · IMP · Verteilte Anregung**
+
+> Ein Eingangsbudget eins schließt größere Ausgangssummen einer Quelle nicht aus.
+
+*Lean:* `Research.LocalDynamics.Flow.divergence` · *Geltung:* Transponiertes Dreizellbeispiel. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* KM-1561 · *Status:* bewiesen
+
+*NERVA:* Beide Budgetrichtungen vergleichen.
+
+**KM-1563 · IMP · Pendelnde Aktivität**
+
+> Gleichzeitige Eingangs- und Ausgangsgrenzen eins erlauben einen Zweierzyklus.
+
+*Lean:* `Research.LocalDynamics.Flow.bounded_cycle` · *Geltung:* Zwei wechselseitig gekoppelte lineare Zellen. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Beschränkung und Konvergenz trennen.
+
+**KM-1564 · LAW · Lokale Beobachtung**
+
+> Gleiche Werte auf allen beobachteten Stellen genügen für gleiche lokale Aktivität.
+
+*Lean:* `Research.LocalDynamics.Homeostasis.local_observation` · *Geltung:* Endlicher gewichteter Ausschnitt. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Räumliche Lokalität prüfen.
+
+**KM-1565 · LAW · Bereich des Mittels**
+
+> Ein normiertes nichtnegatives Aktivitätsmittel bleibt im gemeinsamen Wertebereich.
+
+*Lean:* `Research.LocalDynamics.Homeostasis.band` · *Geltung:* Gewichte summieren sich zu eins. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Einheiten und Grenzen erhalten.
+
+**KM-1566 · LAW · Lokaler Messfehler**
+
+> Eine einheitliche obere Fehlergrenze gilt auch für das lokale Aktivitätsmittel.
+
+*Lean:* `Research.LocalDynamics.Homeostasis.robust` · *Geltung:* Derselbe normierte nichtnegative Kern. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* KM-1565 · *Status:* bewiesen
+
+*NERVA:* Schwellenabstand prüfen.
+
+**KM-1567 · LAW · Beschränkte Schwelle**
+
+> Jede Aktualisierung endet innerhalb der vorgegebenen Schwellenwerte.
+
+*Lean:* `Research.LocalDynamics.Homeostasis.clipped` · *Geltung:* Geordnete Grenzwerte. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Numerische Grenzen prüfen.
+
+**KM-1568 · LAW · Starke Aktivität**
+
+> Bei Aktivität über dem Band steigt die Schwelle genau unterhalb der Obergrenze streng.
+
+*Lean:* `Research.LocalDynamics.Homeostasis.overactive` · *Geltung:* Positive Schrittweite, zulässige alte Schwelle. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Sättigung der Regel messen.
+
+**KM-1569 · LAW · Schwache Aktivität**
+
+> Bei Aktivität unter dem Band sinkt die Schwelle genau oberhalb der Untergrenze streng.
+
+*Lean:* `Research.LocalDynamics.Homeostasis.underactive` · *Geltung:* Positive Schrittweite, geordnetes Band. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Regulation in Stille prüfen.
+
+**KM-1570 · IMP · Stille trotz Anpassung**
+
+> Ein Antrieb unterhalb der niedrigsten zulässigen Schwelle erreicht auch die angepasste Schwelle nicht.
+
+*Lean:* `Research.LocalDynamics.Homeostasis.inactive_floor` · *Geltung:* Gleichbleibender Antrieb, kein weiterer Beitrag. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* KM-1567 · *Status:* bewiesen
+
+*NERVA:* Ursachen von Stille trennen.
+
+**KM-1571 · IMP · Verdeckte Extreme**
+
+> Ein mittlerer Wert von einer Hälfte ist mit einer stillen und einer maximal aktiven Zelle vereinbar.
+
+*Lean:* `Research.LocalDynamics.Homeostasis.hidden_extremes` · *Geltung:* Gleichgewichtetes Zweizellmodell. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Einzelaktivitäten mitliefern.
+
+**KM-1572 · IMP · Pendelnde Schwelle**
+
+> Zwei Schwellenwerte können sich trotz eines neutralen Aktivitätsbands abwechseln.
+
+*Lean:* `Research.LocalDynamics.Homeostasis.oscillation` · *Geltung:* Binäre Antwort bei konstantem Antrieb. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Schrittweite und Bandbreite vergleichen.
+
+**KM-1573 · LAW · Zusätzlich erfasste Paare**
+
+> Die längere Paarungszeit erfasst genau die neu eingeschlossenen positiven Zeitdifferenzen.
+
+*Lean:* `Research.LocalDynamics.Association.extra_pairs` · *Geltung:* Offene zeitliche Obergrenze. · *Annahmen:* — · *Ziele:* G3 Assoziation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Zufallspaarungen mitmessen.
+
+**KM-1574 · IMP · Untrennbare Paarzeiten**
+
+> Ein Fenster ab der Ankunft kann einen späteren Effekt nicht allein von einem näheren positiven Effekt trennen.
+
+*Lean:* `Research.LocalDynamics.Association.no_timing_separation` · *Geltung:* Beide Ereignisse nach derselben Ankunft. · *Annahmen:* — · *Ziele:* G3 Assoziation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Zeitselektivität begrenzen.
+
+**KM-1575 · LAW · Beschränkte Konsolidierung**
+
+> Die Mischung zweier Werte im selben Intervall bleibt dort.
+
+*Lean:* `Research.LocalDynamics.Association.invariant` · *Geltung:* Mischfaktor von null bis eins. · *Annahmen:* — · *Ziele:* G0 Stabilität, G2 Gedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Spurenbereiche prüfen.
+
+**KM-1576 · LAW · Konstanter lokaler Antrieb**
+
+> Die Differenz zur konstanten Eingabe sinkt mit der n-ten Potenz des Behaltefaktors im Betrag bei einem Faktor unter eins und mindestens null.
+
+*Lean:* `Research.LocalDynamics.Association.closed` · *Geltung:* Lineare Spur und konstanter Antrieb. · *Annahmen:* — · *Ziele:* G2 Gedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Wirksame Zeitskalen berechnen.
+
+**KM-1577 · LAW · Gemeinsame Gedächtnisquote**
+
+> Alte und neue Mindestanteile a und b werden genau für eine Restspur zwischen a und 1−b erreicht.
+
+*Lean:* `Research.LocalDynamics.Association.joint_iff` · *Geltung:* Gleiche Behaltefaktoren, entgegengesetzte Antriebe. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* KM-1576 · *Status:* bewiesen
+
+*NERVA:* Erwerb und Erhalt gemeinsam ausweisen.
+
+**KM-1578 · IMP · Zu hohe gemeinsame Anforderung**
+
+> Mindestanteile mit Summe größer eins sind im symmetrischen Zweispurmodell unerfüllbar.
+
+*Lean:* `Research.LocalDynamics.Association.incompatibility` · *Geltung:* Gleicher Behaltefaktor, komplementäre Spurwerte. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* KM-1577 · *Status:* bewiesen
+
+*NERVA:* Reichweite des Modells begrenzen.
+
+**KM-1579 · SUF · Verschiedene Zeitskalen**
+
+> Nach vier Schritten erlauben 0,99 und 0,5 in getrennten Spuren zugleich mindestens neun Zehntel Erhalt und Erwerb.
+
+*Lean:* `Research.LocalDynamics.Association.different_clocks` · *Geltung:* Vorgegebene Trennung und Zuweisung. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Autonome Zuweisung gesondert prüfen.
+
+**KM-1580 · LAW · Geschwindigkeit und Erhalt**
+
+> Kleinerer Behaltefaktor beschleunigt den Neuerwerb und vermindert bei gleicher Zeit den alten Rest.
+
+*Lean:* `Research.LocalDynamics.Association.faster_forgets` · *Geltung:* Konstante gegensätzliche Antriebe über positive Dauer. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* KM-1576 · *Status:* bewiesen
+
+*NERVA:* Beide Spuren messen.
+
+**KM-1581 · LAW · Abklingende Lernspur**
+
+> Bei ausschließlich abklingendem Antrieb begrenzt eine endliche geometrische Summe den langsamen Registerwert.
+
+*Lean:* `Research.LocalDynamics.Association.transient_ceiling` · *Geltung:* Langsames Register anfangs null, schneller Faktor unter eins. · *Annahmen:* — · *Ziele:* G2 Gedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Unzureichende Übertragung erkennen.
+
+**KM-1582 · NEC · Erforderliche Zweigladung**
+
+> Mindestens m aktive Teilzweige erfordern Gesamtladung mindestens m mal Zweigschwelle.
+
+*Lean:* `Research.LocalDynamics.Dendrites.required` · *Geltung:* Nichtnegative Beiträge und Zweigschwelle. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Lokale Summationsbedingungen prüfen.
+
+**KM-1583 · SUF · Paarung im Teilzweig**
+
+> Zwei lokale Schwellen trennen gleiche von verschiedenen binären Eingängen.
+
+*Lean:* `Research.LocalDynamics.Dendrites.pair_detector` · *Geltung:* Vorgegebene Kontaktverteilung und Schwellen. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G3 Assoziation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Nichtlineare Integration isolieren.
+
+**KM-1584 · IMP · Grenze einer Summenschwelle**
+
+> Die Gleichheit zweier binärer Eingänge lässt sich mit getrennten Beiträgen und einer einzigen Summenschwelle nicht erkennen.
+
+*Lean:* `Research.LocalDynamics.Dendrites.no_linear_detector` · *Geltung:* Beliebige reelle Einzelbeiträge, gemeinsame Schwelle. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G3 Assoziation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Vergleichsmodell definieren.
+
+**KM-1585 · IMP · Räumliche Verteilung**
+
+> Gleiche positive Gesamtladung kann je nach Verteilung eine oder keine Teilzweigschwelle erreichen.
+
+*Lean:* `Research.LocalDynamics.Dendrites.spread_loses` · *Geltung:* Zwei Summationsorte. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Kontaktverteilung variieren.
+
+**KM-1586 · LAW · Zeitliche Koinzidenz**
+
+> Bei beschränkter Zeitstreuung entscheidet der größte zulässige Abstand über sicheren Schwellenübertritt.
+
+*Lean:* `Research.LocalDynamics.Dendrites.robust_gap` · *Geltung:* Zwei Beiträge, exponentieller Zerfall, zweiter Beitrag unterschwellig. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Streuungsgrenze bestimmen.
+
+**KM-1587 · SUF · Stille eines isolierten Modells**
+
+> Ein anfangs unterschwelliges Signal mit reinem Zerfall überschreitet die positive Schwelle nie.
+
+*Lean:* `Research.LocalDynamics.Replay.isolated_quiet` · *Geltung:* Positiver Zerfallsfaktor unter eins. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Zusätzlichen Antrieb identifizieren.
+
+**KM-1588 · LAW · Selektive Wiederkehr**
+
+> Bei gleichem Zerfall trennt der kritische konstante Antrieb das spätere Erreichen vom dauerhaften Ausbleiben.
+
+*Lean:* `Research.LocalDynamics.Replay.selective_crossing` · *Geltung:* Zwei anfangs unterschwellige skalare Verläufe. · *Annahmen:* — · *Ziele:* G2 Gedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Zeitpunkt und Identität weiter prüfen.
+
+**KM-1589 · IMP · Veränderte Reihenfolge**
+
+> Gleich häufige Ereignisse lassen verschiedene erste Ereignisse zu.
+
+*Lean:* `Research.LocalDynamics.Replay.same_counts` · *Geltung:* Zwei vertauschte Kennungen. · *Annahmen:* — · *Ziele:* G2 Gedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Reihenfolge protokollieren.
+
+**KM-1590 · IMP · Zeitlich gestreckte Wiederholung**
+
+> Dieselbe Ereignisfolge mit einem zusätzlichen Leerschritt kann eine Paaränderung verlieren.
+
+*Lean:* `Research.LocalDynamics.Replay.same_order_different_update` · *Geltung:* Endliches offenes Paarfenster. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G3 Assoziation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Abstände zusätzlich prüfen.
+
+**KM-1591 · LAW · Mindestzahl an Paarungen**
+
+> Eine Mindeststärke verlangt eine hinreichende Obergrenze und genügend aufsummierte positive Paaränderungen.
+
+*Lean:* `Research.LocalDynamics.Replay.enough_pairs` · *Geltung:* Konstante nichtnegative Zunahmen ohne andere Eingriffe. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G3 Assoziation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Wirkung der Wiederholung eingrenzen.
+
+**KM-1592 · LAW · Gemeinsame Verstärkung**
+
+> Ein gemeinsamer positiver Faktor verschiebt die wirksame Schwelle und erhält die Rangfolge.
+
+*Lean:* `Research.LocalDynamics.Relay.shared_gain` · *Geltung:* Zwei lineare Kanäle. · *Annahmen:* — · *Ziele:* G13 Selektive Aufmerksamkeit · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Lautstärke von Selektion trennen.
+
+**KM-1593 · LAW · Doppelte Kontextumkehr**
+
+> Gegensätzliche Kontexte müssen die Schwelle erreichen und den jeweiligen Rangabstand überwinden.
+
+*Lean:* `Research.LocalDynamics.Relay.reversal` · *Geltung:* Gleiche Reize und additive gegensinnige Einflüsse. · *Annahmen:* — · *Ziele:* G13 Selektive Aufmerksamkeit · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Kontextbedingungen paaren.
+
+**KM-1594 · LAW · Robuste Weiterleitung**
+
+> Ein sicherer Sieg verlangt Schwellenreserve mindestens ε und Rangabstand strikt größer als 2ε.
+
+*Lean:* `Research.LocalDynamics.Relay.robust_iff` · *Geltung:* Unabhängig zulässige Fehler bis ε in beiden Kanälen. · *Annahmen:* — · *Ziele:* G13 Selektive Aufmerksamkeit · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Gleichstände als Verlust zählen.
+
+**KM-1595 · IMP · Sättigung der Weiterleitung**
+
+> Eine gemeinsame Kappung kann einen strikten Sieg in Gleichstand verwandeln.
+
+*Lean:* `Research.LocalDynamics.Relay.masking` · *Geltung:* Zwei begrenzte Antworten. · *Annahmen:* — · *Ziele:* G13 Selektive Aufmerksamkeit · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Kappung gesondert kontrollieren.
+
+**KM-1596 · IMP · Kontext ohne Reiz**
+
+> Gegensätzliche Kontextantriebe können ohne sensorischen Beitrag beide gewünschten Rangfolgen erzeugen.
+
+*Lean:* `Research.LocalDynamics.Relay.context_only` · *Geltung:* Zwei additiv angeregte Kanäle. · *Annahmen:* — · *Ziele:* G13 Selektive Aufmerksamkeit · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Unbegleiteten Kontext prüfen.
+
+**KM-1597 · LAW · Gemeinsame Hemmung**
+
+> Ein gleich großer Abzug entspricht einer erhöhten Schwelle bei erhaltener Rangordnung.
+
+*Lean:* `Research.LocalDynamics.Relay.common_inhibition` · *Geltung:* Kein zusätzlicher nichtlinearer Eingriff. · *Annahmen:* — · *Ziele:* G13 Selektive Aufmerksamkeit · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Selektive Hemmung getrennt testen.
+
+**KM-1598 · LAW · Vorhersagbare Wirkung**
+
+> Die Wirkung ist aus der Aktionskopie genau dann rekonstruierbar, wenn gleiche Kopien gleiche Sollwirkungen verlangen.
+
+*Lean:* `Research.LocalDynamics.Motor.predicts_iff` · *Geltung:* Deterministische Abbildungen der Absicht. · *Annahmen:* — · *Ziele:* G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Verfügbarkeit und Erwerb unterscheiden.
+
+**KM-1599 · NEC · Unterscheidbare Absichten**
+
+> Verschiedene Sollwirkungen erfordern verschiedene Kopien.
+
+*Lean:* `Research.LocalDynamics.Motor.faithful_copy` · *Geltung:* Injektive Wirkungszuordnung. · *Annahmen:* — · *Ziele:* G4 Vorhersage · *Hängt ab von:* KM-1598 · *Status:* bewiesen
+
+*NERVA:* Informationsverlust prüfen.
+
+**KM-1600 · LAW · Ersetzungsdiagnose**
+
+> Bei bekannter Absicht lässt sich korrekte Zustellung aus der Antwort genau für injektive Wirkungen immer erkennen.
+
+*Lean:* `Research.LocalDynamics.Motor.replacement` · *Geltung:* Jede Ersetzung möglich und eindeutige Beobachtung. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G18 Selbstständige Fehlerkorrektur · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Kollidierende Effekte erfassen.
+
+**KM-1601 · IMP · Fehlender Zustellungsbeleg**
+
+> Dieselbe Kopie allein kann Erfolg und Ausfall nicht unterscheiden.
+
+*Lean:* `Research.LocalDynamics.Motor.copy_only` · *Geltung:* Fixierte Kopie ohne Folgesignal. · *Annahmen:* — · *Ziele:* G18 Selbstständige Fehlerkorrektur · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ausführung separat beobachten.
+
+**KM-1602 · IMP · Verspätet oder ausgefallen**
+
+> Ein später einmaliger Effekt fehlt in jedem früheren Messzeitpunkt.
+
+*Lean:* `Research.LocalDynamics.Motor.omitted_or_late` · *Geltung:* Endliche Beobachtungsfrist. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G18 Selbstständige Fehlerkorrektur · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Fehlende von verspäteten Wirkungen trennen.
+
+**KM-1603 · LAW · Erkennbarer Wirkungsabstand**
+
+> Zwei geordnete skalare Effekte erlauben sichere Abweichungserkennung genau bei Abstand größer als der doppelte Fehlerradius.
+
+*Lean:* `Research.LocalDynamics.Motor.robust_detection` · *Geltung:* Geschlossene Fehlerintervalle und symmetrischer Detektor. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G18 Selbstständige Fehlerkorrektur · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Grenzwerte kontrollieren.
+
+**KM-1604 · IMP · Mehrdeutige Ursache**
+
+> Eine identische Beobachtung kann von einer eigenen Handlung oder einem externen Ereignis stammen.
+
+*Lean:* `Research.LocalDynamics.Motor.indistinguishable_origins` · *Geltung:* Binäre Verknüpfung ohne Herkunftsmerkmal. · *Annahmen:* — · *Ziele:* G12 Kausaler Wissenserwerb · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Aktionsunterbrechung und Fremdreiz vergleichen.
+
+**KM-1605 · LAW · Gewöhnung bei Wiederholung**
+
+> Bei fortgesetzter Einheitsanregung entspricht der wirksame Antrieb der n-ten Potenz des Behaltefaktors.
+
+*Lean:* `Research.LocalDynamics.Habituation.repeated` · *Geltung:* Anfangsspur null und komplementäre Neuheitsantwort. · *Annahmen:* — · *Ziele:* G14 Intrinsische Exploration · *Hängt ab von:* KM-1576 · *Status:* bewiesen
+
+*NERVA:* Abnahme im Verlauf messen.
+
+**KM-1606 · LAW · Abnehmende Antwort**
+
+> Bei einem Faktor strikt zwischen null und eins sinkt die direkte Antwort von Wiederholung zu Wiederholung.
+
+*Lean:* `Research.LocalDynamics.Habituation.attenuated` · *Geltung:* Gleicher positiver Einheitsreiz. · *Annahmen:* — · *Ziele:* G14 Intrinsische Exploration · *Hängt ab von:* KM-1605 · *Status:* bewiesen
+
+*NERVA:* Abnahme nicht als Lernerfolg zählen.
+
+**KM-1607 · LAW · Erholung nach Pause**
+
+> Eine positive Pause erhöht die erneute Antwort nach mindestens einer Erfahrung.
+
+*Lean:* `Research.LocalDynamics.Habituation.rebound` · *Geltung:* Behaltefaktor zwischen null einschließlich und eins ausschließlich. · *Annahmen:* — · *Ziele:* G14 Intrinsische Exploration · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Pausendauer kontrollieren.
+
+**KM-1608 · LAW · Kein Reiz**
+
+> Fehlende Eingabe führt im multiplikativen Modell zu keinem direkten Antrieb.
+
+*Lean:* `Research.LocalDynamics.Habituation.no_drive` · *Geltung:* Keine Eigenaktivität im Eingangsterm. · *Annahmen:* — · *Ziele:* G14 Intrinsische Exploration · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Reaktivierung unabhängig messen.
+
+**KM-1609 · IMP · Vertrauter stärkerer Reiz**
+
+> Ein vertrauter Reiz kann nach Ruhe eine größere Antwort auslösen als ein neuer schwächerer Reiz.
+
+*Lean:* `Research.LocalDynamics.Habituation.false_novelty` · *Geltung:* Unterschiedliche Amplituden bei lokaler Gewöhnung. · *Annahmen:* — · *Ziele:* G14 Intrinsische Exploration · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Dosisangleichung prüfen.
+
+**KM-1610 · IMP · Geteilte Gewöhnung**
+
+> Verschiedene Reize mit gleichem Code können dieselbe reduzierte Antwort erhalten.
+
+*Lean:* `Research.LocalDynamics.Habituation.alias_collision` · *Geltung:* Gemeinsame lokale Spur. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G14 Intrinsische Exploration · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Eingangskollisionen prüfen.
+
+**KM-1611 · SUF · Endliche Abdeckung**
+
+> Bei jeder Wahl einer bisher ungenutzten Aktion werden alle verfügbaren Aktionen spätestens nach ihrer Anzahl gewählt.
+
+*Lean:* `Research.LocalDynamics.Exploration.coverage` · *Geltung:* Feste endliche Aktionsmenge. · *Annahmen:* — · *Ziele:* G14 Intrinsische Exploration · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Abdeckung messen.
+
+**KM-1612 · SUF · Vorrang ungenutzter Aktionen**
+
+> Ein strikt höherer Antrieb jeder ungenutzten Aktion genügt bei Maximalwahl für vollständige Abdeckung.
+
+*Lean:* `Research.LocalDynamics.Exploration.coverage_of_margin` · *Geltung:* Alle Aktionen verfügbar, strikte lokale Rangfolge. · *Annahmen:* — · *Ziele:* G14 Intrinsische Exploration · *Hängt ab von:* KM-1611 · *Status:* bewiesen
+
+*NERVA:* Entstehung des Vorrangs prüfen.
+
+**KM-1613 · IMP · Wechselnde Folge derselben Aktion**
+
+> Fortlaufend wechselnde Rückmeldung ist trotz dauernder Wiederholung derselben Aktion möglich.
+
+*Lean:* `Research.LocalDynamics.Exploration.distraction` · *Geltung:* Zwei Aktionen, eine davon ungenutzt. · *Annahmen:* — · *Ziele:* G14 Intrinsische Exploration · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Neuheit von Exploration trennen.
+
+**KM-1614 · LAW · Ausbleibende Wahl**
+
+> Bei bedingter Mindestchance p ist der verbleibende Anteil ohne Besuch nach n Schritten höchstens (1−p) hoch n.
+
+*Lean:* `Research.LocalDynamics.Exploration.miss_bound` · *Geltung:* Explizite rekursive Schranke und Startanteil eins. · *Annahmen:* — · *Ziele:* G14 Intrinsische Exploration · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Abhängige Wiederholungen getrennt prüfen.
 
 ### 5.4 Mathematische Systemmodelle
 

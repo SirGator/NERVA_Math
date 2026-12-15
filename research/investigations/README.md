@@ -89,6 +89,7 @@ enthalten die formalen Aussagen und Beweise.
 | [`LR-0081`](LR-0081.md) | Zellzahl, Eingangsgrad und Verkettungstiefe | G0, G1 | `Research.LinkStudy` | 39 Sätze geprüft, exakte Stichproben und Schwellengrenzen |
 | [`LR-0082`](LR-0082.md) | Überlappung, private Träger und Stimulationsstärke | G1, G6 | `Research.LinkStudy` | 20 Sätze geprüft, scharfe Auslassungsgrenze und Gegenbeispiele |
 | [`LR-0083`](LR-0083.md) | Streuung der Leitungszeiten und Auslesefenster | G1, G5 | `Research.LinkStudy` | 25 Sätze geprüft, Zeitgrenzen und Fehlerfortpflanzung |
+| [`LR-0084`](LR-0084.md) | Lokale Stabilisierung und sensorimotorische Exploration | G0–G5, G12–G14, G18 | `Research.LocalDynamics` | 103 Sätze, 25 Kleinsttests und 903 gültige Kontaktlisten geprüft |
 
 ## Vorlage
 

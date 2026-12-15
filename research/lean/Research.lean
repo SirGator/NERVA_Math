@@ -17,6 +17,7 @@ Lean-Modul. Dieses Wurzelmodul führt alle Forschungsteile zusammen, damit
 | `Research.Regulation.*` | Ortsfeste Entwicklung, Mustertrennung und kontrollierte Eingriffe |
 | `Research.Ladder.*` | Fortgesetzter Erwerb, zeitliche Exklusivität und Kontrollarme |
 | `Research.LinkStudy.*` | Grad, Überlappung, Laufzeit und verkettete Zuordnungen |
+| `Research.LocalDynamics.*` | Lokale Budgets, Aktivitätsregulation und sensorimotorische Exploration |
 | `Research.Selectivity.*` | Lokale Konkurrenz, Identitätserhalt, Eingriffe und schwache Eingänge |
 | `Research.Scaling.*` | Kapazität, Eingangsgrad, Entwicklungszeit und Ausdrucksgrenzen |
 | `Research.Tissue.*` | Gewebestabilität, strukturelle Plastizität, Aktivitätsgruppen, Kommunikation und Erhalt |
@@ -88,6 +89,7 @@ import Research.Selectivity
 import Research.Regulation
 import Research.Ladder
 import Research.LinkStudy
+import Research.LocalDynamics
 import Research.Necessary
 import Research.Counterexamples
 import Research.Model.TwoAssociation

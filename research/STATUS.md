@@ -12,6 +12,15 @@ Die neueren Versuchsberichte nennen die jeweils geprüften Versionen.
 > **Zur Wissenskarte.** Die [aktuelle Zählung](KNOWLEDGE_MAP.md) unterscheidet
 > katalogisierte Aussagen, Hilfssätze, Forschungserkenntnisse und Mechanismen.
 
+## Lokale Stabilisierung und Exploration
+
+[LR-0084](investigations/LR-0084.md) trennt ausgehende und eingehende
+Gewichtsbudgets, begrenzte Schwellen und die Bedingungen für einen
+erhaltenen Einzelbeitrag. Die [Referenzmodelle und Prüfungen](validation/LocalDynamics.md)
+untersuchen außerdem Konsolidierung, dendritische Integration, Wiederkehr,
+selektive Weiterleitung, Aktionskopien und Gewöhnung. Eine begrenzte
+Gewichtssumme kann mit Stille, Pendeln oder Enthemmung einhergehen.
+
 ## Verdrahtung, Überlappung und Zeitfenster
 
 [LR-0081](investigations/LR-0081.md) untersucht Eingangsgrade und

@@ -34,13 +34,13 @@
 
 meta:
   version: 1
-  theorem_total: 1994          # 123 (Bibliothek) + 1871 (Forschungsbereich)
-  research_theorems: 1871
+  theorem_total: 2097          # 123 (Bibliothek) + 1974 (Forschungsbereich)
+  research_theorems: 1974
   library_theorems: 123
   findings: 11
   note: >-
-    Von den 1871 Sätzen des Forschungsbereichs sind 1394 in der Wissenskarte
-    katalogisiert. Die übrigen 477 werden als Hilfssätze (LEM) gezählt.
+    Von den 1974 Sätzen des Forschungsbereichs sind 1478 in der Wissenskarte
+    katalogisiert. Die übrigen 496 werden als Hilfssätze (LEM) gezählt.
     Die Karte enthält 11 dokumentierte Forschungserkenntnisse (F-1 bis F-11)
     und 11 Mechanismen.
 
@@ -968,6 +968,50 @@ lemma_accounting:
     theorems: 5
     cited: 4
     helper: 1
+  - module: "Research.LocalDynamics.Association"
+    theorems: 12
+    cited: 9
+    helper: 3
+  - module: "Research.LocalDynamics.Budget"
+    theorems: 19
+    cited: 14
+    helper: 5
+  - module: "Research.LocalDynamics.Competition"
+    theorems: 8
+    cited: 8
+    helper: 0
+  - module: "Research.LocalDynamics.Dendrites"
+    theorems: 6
+    cited: 5
+    helper: 1
+  - module: "Research.LocalDynamics.Exploration"
+    theorems: 8
+    cited: 4
+    helper: 4
+  - module: "Research.LocalDynamics.Flow"
+    theorems: 11
+    cited: 10
+    helper: 1
+  - module: "Research.LocalDynamics.Habituation"
+    theorems: 8
+    cited: 6
+    helper: 2
+  - module: "Research.LocalDynamics.Homeostasis"
+    theorems: 11
+    cited: 10
+    helper: 1
+  - module: "Research.LocalDynamics.Motor"
+    theorems: 7
+    cited: 7
+    helper: 0
+  - module: "Research.LocalDynamics.Relay"
+    theorems: 6
+    cited: 6
+    helper: 0
+  - module: "Research.LocalDynamics.Replay"
+    theorems: 7
+    cited: 5
+    helper: 2
 
 levels:
   1:
@@ -983,7 +1027,7 @@ levels:
   3:
     name: "Allgemeine Systemgesetze"
     question: "Welche Eigenschaften folgen unabhängig von einer konkreten Implementierung?"
-    modules: ["Research.Necessary", "Research.Dependencies", "Research.Counterexamples", "Research.Scaling.*", "Research.Temporal.*", "Research.Allometry.*", "Research.AESM.*", "Research.Selectivity.*", "Research.Regulation.*", "Research.Ladder.*", "Research.LinkStudy.*", "Research.Integration.CognitiveDependencies", "Research.Integration.MechanismNecessity"]
+    modules: ["Research.Necessary", "Research.Dependencies", "Research.Counterexamples", "Research.Scaling.*", "Research.Temporal.*", "Research.Allometry.*", "Research.AESM.*", "Research.Selectivity.*", "Research.Regulation.*", "Research.Ladder.*", "Research.LinkStudy.*", "Research.LocalDynamics.*", "Research.Integration.CognitiveDependencies", "Research.Integration.MechanismNecessity"]
     sources:
       - "research/lean/Research/Necessary.lean"
       - "research/lean/Research/Dependencies.lean"
@@ -20440,4 +20484,1096 @@ entries:
     goals: [G1]
     depends_on: []
     nerva: "Produkte der Raten vermeiden."
+    status: proved
+
+  - id: KM-1531
+    level: 3
+    category: SUF
+    title: "Gekappte Reserve"
+    claim: "Das Minimum aus aktuellem Betrag und nichtnegativer Anforderung liefert eine zulässige Reserve, wenn ihre Summe ins Budget passt."
+    lean: "Research.LocalDynamics.Budget.feasible"
+    scope: "Eine aktuelle Kontaktliste."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Schutz nach jeder Änderung neu prüfen."
+    status: proved
+
+  - id: KM-1532
+    level: 3
+    category: SUF
+    title: "Anteil der Anfangsstärke"
+    claim: "Ein bezahlbarer Anteil aller Startbeträge bleibt auch nach Kappung an den aktuellen Beträgen bezahlbar."
+    lean: "Research.LocalDynamics.Budget.start_fraction"
+    scope: "Identitäten der aktuell berücksichtigten Kontakte, nichtnegativer Anteil."
+    assumptions: []
+    goals: [G0, G2]
+    depends_on: [KM-1531]
+    nerva: "Kosten neuer Kontakte einbeziehen."
+    status: proved
+
+  - id: KM-1533
+    level: 3
+    category: IMP
+    title: "Zu hohe Reserve"
+    claim: "Überschreitet die Summe geschützter Beträge das Budget, ist keine gleichzeitige Einhaltung möglich."
+    lean: "Research.LocalDynamics.Budget.impossible"
+    scope: "Dieselbe Kontaktmenge und Einheit."
+    assumptions: []
+    goals: [G0, G2]
+    depends_on: []
+    nerva: "Widersprüchliche Vorgaben erkennen."
+    status: proved
+
+  - id: KM-1534
+    level: 3
+    category: LAW
+    title: "Unveränderte Zeile"
+    claim: "Bei ausreichendem Budget bleibt jedes Gewicht erhalten."
+    lean: "Research.LocalDynamics.Budget.identity"
+    scope: "Endliche Liste, Kürzung nur bei Überschuss."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Drift ohne Anlass ausschließen."
+    status: proved
+
+  - id: KM-1535
+    level: 3
+    category: LAW
+    title: "Proportionaler Abbau"
+    claim: "Bei Überschuss wird nur der ungeschützte Anteil mit dem Verhältnis der freien Budgets multipliziert."
+    lean: "Research.LocalDynamics.Budget.proportional"
+    scope: "Zulässige Reserven, exakte Arithmetik."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Kürzungsfaktoren prüfen."
+    status: proved
+
+  - id: KM-1536
+    level: 3
+    category: LAW
+    title: "Kürzungsfaktor"
+    claim: "Der Faktor liegt bei Überschuss zwischen null einschließlich und eins ausschließlich."
+    lean: "Research.LocalDynamics.Budget.factor"
+    scope: "Die Reserven passen ins Budget."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Grenzfälle dokumentieren."
+    status: proved
+
+  - id: KM-1537
+    level: 3
+    category: LAW
+    title: "Garantierter Rest"
+    claim: "Nach Kürzung bleibt jeder Betrag mindestens auf seiner aktuellen Reserve."
+    lean: "Research.LocalDynamics.Budget.protected_floor"
+    scope: "Zulässige Reserve zum Prüfzeitpunkt."
+    assumptions: []
+    goals: [G0, G2]
+    depends_on: []
+    nerva: "Lokalen Schutz nachweisen."
+    status: proved
+
+  - id: KM-1538
+    level: 3
+    category: LAW
+    title: "Kontaktweise Begrenzung"
+    claim: "Kein Gewicht wächst im Betrag durch die Kürzung."
+    lean: "Research.LocalDynamics.Budget.nonincreasing"
+    scope: "Zulässige Reserven je Kontakt."
+    assumptions: []
+    goals: [G0]
+    depends_on: [KM-1535, KM-1536]
+    nerva: "Potenzierung separat messen."
+    status: proved
+
+  - id: KM-1539
+    level: 3
+    category: LAW
+    title: "Keine Wiederbelebung"
+    claim: "Ein Kontakt mit Stärke null bleibt bei der Kürzung null."
+    lean: "Research.LocalDynamics.Budget.no_creation"
+    scope: "Zulässige Reserve."
+    assumptions: []
+    goals: [G0]
+    depends_on: [KM-1538]
+    nerva: "Reaktivierung gesondert untersuchen."
+    status: proved
+
+  - id: KM-1540
+    level: 3
+    category: LAW
+    title: "Polarität"
+    claim: "Das Produkt des alten und neuen Gewichts bleibt nichtnegativ."
+    lean: "Research.LocalDynamics.Budget.polarity"
+    scope: "Zulässige Reserven, Vorzeichen des Vorschlags."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Erregende und hemmende Beiträge unterscheiden."
+    status: proved
+
+  - id: KM-1541
+    level: 3
+    category: LAW
+    title: "Exakte Endsumme"
+    claim: "Die Summe absoluter Gewichte nach der Kürzung entspricht dem Minimum aus vorgeschlagener Summe und Budget."
+    lean: "Research.LocalDynamics.Budget.exact_mass"
+    scope: "Zulässige Reserven, ein Fensterende."
+    assumptions: []
+    goals: [G0]
+    depends_on: [KM-1535, KM-1534]
+    nerva: "Kontaktbilanz prüfen."
+    status: proved
+
+  - id: KM-1542
+    level: 3
+    category: LAW
+    title: "Fixpunkte der Kürzung"
+    claim: "Genau die zulässigen Gewichtssummen lassen die Zeile unverändert."
+    lean: "Research.LocalDynamics.Homeostasis.fixed_iff"
+    scope: "Feste Vorschläge und gültige Reserve."
+    assumptions: []
+    goals: [G0]
+    depends_on: [KM-1534, KM-1541]
+    nerva: "Fixpunkte des Einzelschritts kennzeichnen."
+    status: proved
+
+  - id: KM-1543
+    level: 3
+    category: LAW
+    title: "Wiederholte Kürzung"
+    claim: "Ein zweiter Schritt mit identischem Budget und ohne weitere Änderung lässt die erste Ausgabe unverändert."
+    lean: "Research.LocalDynamics.Budget.idempotent"
+    scope: "Dieselben Kontakte."
+    assumptions: []
+    goals: [G0]
+    depends_on: [KM-1534, KM-1541]
+    nerva: "Doppelte Anwendung testen."
+    status: proved
+
+  - id: KM-1544
+    level: 3
+    category: LAW
+    title: "Nullbudget"
+    claim: "Das Budget null setzt alle eingeschlossenen Kontakte auf null."
+    lean: "Research.LocalDynamics.Budget.zero_budget"
+    scope: "Zulässige Reserve."
+    assumptions: []
+    goals: [G0]
+    depends_on: [KM-1541]
+    nerva: "Ausfallkontrolle begründen."
+    status: proved
+
+  - id: KM-1545
+    level: 3
+    category: LAW
+    title: "Rangfolge freier Anteile"
+    claim: "Ein positives Restbudget erhält die strikte Rangfolge der ungeschützten Beträge."
+    lean: "Research.LocalDynamics.Budget.rank_of_excess"
+    scope: "Beträge abzüglich der jeweiligen Reserve."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Rangfolge der Gesamtbeträge getrennt messen."
+    status: proved
+
+  - id: KM-1546
+    level: 3
+    category: LAW
+    title: "Kritischer Zielbetrag"
+    claim: "Die Bedingung für einen Mindestbetrag nach Kürzung lässt sich ohne Division durch den freien Gesamtbetrag prüfen."
+    lean: "Research.LocalDynamics.Competition.crossing"
+    scope: "Vorschlag über Budget und zulässige Reserve."
+    assumptions: []
+    goals: [G0, G1]
+    depends_on: [KM-1535]
+    nerva: "Signalverlust eingrenzen."
+    status: proved
+
+  - id: KM-1547
+    level: 3
+    category: SUF
+    title: "Geschütztes Signal"
+    claim: "Eine hinreichend hohe aktuelle Reserve erhält den benötigten Kontaktbetrag."
+    lean: "Research.LocalDynamics.Competition.floor_sufficient"
+    scope: "Gültige Reserve ohne anschließenden Eingriff."
+    assumptions: []
+    goals: [G2]
+    depends_on: [KM-1537]
+    nerva: "Betrag vom Abruf trennen."
+    status: proved
+
+  - id: KM-1548
+    level: 3
+    category: LAW
+    title: "Bilanz des Verlustes"
+    claim: "Die Summe der Kontaktverluste entspricht dem positiven Budgetüberschuss."
+    lean: "Research.LocalDynamics.Competition.loss_budget"
+    scope: "Absolute Beträge ohne weitere Änderungen."
+    assumptions: []
+    goals: [G0]
+    depends_on: [KM-1541]
+    nerva: "Gesamte Kürzung gegenprüfen."
+    status: proved
+
+  - id: KM-1549
+    level: 3
+    category: IMP
+    title: "Unterdrückter Kontakt"
+    claim: "Zwei Einheitskontakte fallen bei Budget eins ohne Reserve auf die Hälfte. Eine gezielte Reserve kann einen Kontakt erhalten."
+    lean: "Research.LocalDynamics.Competition.suppressed"
+    scope: "Rechenbeispiel mit zwei Ausgängen."
+    assumptions: []
+    goals: [G1, G2]
+    depends_on: []
+    nerva: "Signalverlust prüfen."
+    status: proved
+
+  - id: KM-1550
+    level: 3
+    category: IMP
+    title: "Verlust der Rangfolge"
+    claim: "Verschiedene Beträge können bei Nullbudget gleich werden."
+    lean: "Research.LocalDynamics.Competition.collapsed"
+    scope: "Zwei positive Kontakte."
+    assumptions: []
+    goals: [G1]
+    depends_on: [KM-1544]
+    nerva: "Positives Restbudget voraussetzen."
+    status: proved
+
+  - id: KM-1551
+    level: 3
+    category: IMP
+    title: "Gegensätzliche Gewichte"
+    claim: "Eine vorzeichenbehaftete Summe null kann die Betragssumme zwei verbergen."
+    lean: "Research.LocalDynamics.Competition.signed_cancellation"
+    scope: "Ein positiver und ein negativer Kontakt."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Beträge bilanzieren."
+    status: proved
+
+  - id: KM-1552
+    level: 3
+    category: IMP
+    title: "Enthemmung durch Kürzung"
+    claim: "Die Begrenzung hemmender Ausgänge kann am nachgeschalteten Ziel einen Schwellenübertritt ermöglichen."
+    lean: "Research.LocalDynamics.Competition.disinhibition"
+    scope: "Fester erregender Beitrag und zwei hemmende Ausgänge derselben Quelle."
+    assumptions: []
+    goals: [G0, G1]
+    depends_on: []
+    nerva: "Nettoantrieb zusätzlich messen."
+    status: proved
+
+  - id: KM-1553
+    level: 3
+    category: IMP
+    title: "Zwischenzeitlicher Überschuss"
+    claim: "Ein Endbudget eins erlaubt zuvor beliebig große vorgeschlagene Beträge."
+    lean: "Research.LocalDynamics.Competition.within_window"
+    scope: "Eine einzelne Fenstergrenze."
+    assumptions: []
+    goals: [G0]
+    depends_on: [KM-1541]
+    nerva: "Verlauf getrennt prüfen."
+    status: proved
+
+  - id: KM-1554
+    level: 3
+    category: LAW
+    title: "Ausgangsbudget"
+    claim: "Jede Quelle hält nach eigener Kürzung die individuelle Betragssumme ein."
+    lean: "Research.LocalDynamics.Flow.projected"
+    scope: "Gültige Reserven je Quelle, Matrix mit Zielindex zuerst."
+    assumptions: []
+    goals: [G0]
+    depends_on: [KM-1541]
+    nerva: "Matrixrichtung prüfen."
+    status: proved
+
+  - id: KM-1555
+    level: 3
+    category: LAW
+    title: "Wechselnde Kontaktmengen"
+    claim: "Auch bei wechselnder Zahl der Kontakte gilt die Budgetgrenze an jedem geprüften Ende."
+    lean: "Research.LocalDynamics.Flow.variable_topology"
+    scope: "Jeweils neu erfüllte Reservebedingungen."
+    assumptions: []
+    goals: [G0]
+    depends_on: [KM-1541]
+    nerva: "Gültigkeit nach Wachstum prüfen."
+    status: proved
+
+  - id: KM-1556
+    level: 3
+    category: LAW
+    title: "Gesamter Signalfluss"
+    claim: "Die absolute Ausgabesumme ist höchstens die Summe der mit lokalen Ausgangsbudgets gewichteten Eingangsbeträge."
+    lean: "Research.LocalDynamics.Flow.weighted_total"
+    scope: "Lineare Übertragung auf endlich vielen Zellen."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Quellbeiträge abschätzen."
+    status: proved
+
+  - id: KM-1557
+    level: 3
+    category: LAW
+    title: "Exakte Gesamtverstärkung"
+    claim: "Ein einheitliches Ausgangsbudget entspricht genau der oberen Schranke für die Verstärkung der Betragssumme über alle Eingänge."
+    lean: "Research.LocalDynamics.Flow.total_iff"
+    scope: "Lineare Matrix, alle Testanregungen zulässig."
+    assumptions: []
+    goals: [G0]
+    depends_on: [KM-1556]
+    nerva: "Einzelquellen getrennt anregen."
+    status: proved
+
+  - id: KM-1558
+    level: 3
+    category: LAW
+    title: "Einzelne Zielspitze"
+    claim: "Das Eingangsbudget begrenzt genau den größten Zielbetrag bei Eingängen bis Betrag eins."
+    lean: "Research.LocalDynamics.Flow.target_iff"
+    scope: "Lineares Einzelschrittmodell."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Zielspitzen getrennt messen."
+    status: proved
+
+  - id: KM-1559
+    level: 3
+    category: LAW
+    title: "Veränderliche Kopplung"
+    claim: "Nach n linearen Schritten ist die Betragssumme durch die Anfangssumme mal q hoch n begrenzt."
+    lean: "Research.LocalDynamics.Flow.switched"
+    scope: "Einheitliches Ausgangsbudget q, keine Zusatzanregung."
+    assumptions: []
+    goals: [G0]
+    depends_on: [KM-1556]
+    nerva: "Stabilitätsbereich kennzeichnen."
+    status: proved
+
+  - id: KM-1560
+    level: 3
+    category: SUF
+    title: "Abklingen ohne Zusatzantrieb"
+    claim: "Ein durchgängig gemeinsames Ausgangsbudget kleiner eins erzwingt Abklingen der Betragssumme."
+    lean: "Research.LocalDynamics.Flow.decay"
+    scope: "Nichtnegatives Budget, wechselnde lineare Kopplungen auf fester Zellmenge."
+    assumptions: []
+    goals: [G0]
+    depends_on: [KM-1556]
+    nerva: "Stille als möglichen Nebeneffekt prüfen."
+    status: proved
+
+  - id: KM-1561
+    level: 3
+    category: IMP
+    title: "Konzentrierte Anregung"
+    claim: "Zwei getrennte Quellen mit Ausgangsbudget eins können eine Zelle mit Betrag zwei anregen."
+    lean: "Research.LocalDynamics.Flow.convergence"
+    scope: "Drei Zellen ohne Selbstkontakte."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Einströmende Ladung messen."
+    status: proved
+
+  - id: KM-1562
+    level: 3
+    category: IMP
+    title: "Verteilte Anregung"
+    claim: "Ein Eingangsbudget eins schließt größere Ausgangssummen einer Quelle nicht aus."
+    lean: "Research.LocalDynamics.Flow.divergence"
+    scope: "Transponiertes Dreizellbeispiel."
+    assumptions: []
+    goals: [G0]
+    depends_on: [KM-1561]
+    nerva: "Beide Budgetrichtungen vergleichen."
+    status: proved
+
+  - id: KM-1563
+    level: 3
+    category: IMP
+    title: "Pendelnde Aktivität"
+    claim: "Gleichzeitige Eingangs- und Ausgangsgrenzen eins erlauben einen Zweierzyklus."
+    lean: "Research.LocalDynamics.Flow.bounded_cycle"
+    scope: "Zwei wechselseitig gekoppelte lineare Zellen."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Beschränkung und Konvergenz trennen."
+    status: proved
+
+  - id: KM-1564
+    level: 3
+    category: LAW
+    title: "Lokale Beobachtung"
+    claim: "Gleiche Werte auf allen beobachteten Stellen genügen für gleiche lokale Aktivität."
+    lean: "Research.LocalDynamics.Homeostasis.local_observation"
+    scope: "Endlicher gewichteter Ausschnitt."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Räumliche Lokalität prüfen."
+    status: proved
+
+  - id: KM-1565
+    level: 3
+    category: LAW
+    title: "Bereich des Mittels"
+    claim: "Ein normiertes nichtnegatives Aktivitätsmittel bleibt im gemeinsamen Wertebereich."
+    lean: "Research.LocalDynamics.Homeostasis.band"
+    scope: "Gewichte summieren sich zu eins."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Einheiten und Grenzen erhalten."
+    status: proved
+
+  - id: KM-1566
+    level: 3
+    category: LAW
+    title: "Lokaler Messfehler"
+    claim: "Eine einheitliche obere Fehlergrenze gilt auch für das lokale Aktivitätsmittel."
+    lean: "Research.LocalDynamics.Homeostasis.robust"
+    scope: "Derselbe normierte nichtnegative Kern."
+    assumptions: []
+    goals: [G0]
+    depends_on: [KM-1565]
+    nerva: "Schwellenabstand prüfen."
+    status: proved
+
+  - id: KM-1567
+    level: 3
+    category: LAW
+    title: "Beschränkte Schwelle"
+    claim: "Jede Aktualisierung endet innerhalb der vorgegebenen Schwellenwerte."
+    lean: "Research.LocalDynamics.Homeostasis.clipped"
+    scope: "Geordnete Grenzwerte."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Numerische Grenzen prüfen."
+    status: proved
+
+  - id: KM-1568
+    level: 3
+    category: LAW
+    title: "Starke Aktivität"
+    claim: "Bei Aktivität über dem Band steigt die Schwelle genau unterhalb der Obergrenze streng."
+    lean: "Research.LocalDynamics.Homeostasis.overactive"
+    scope: "Positive Schrittweite, zulässige alte Schwelle."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Sättigung der Regel messen."
+    status: proved
+
+  - id: KM-1569
+    level: 3
+    category: LAW
+    title: "Schwache Aktivität"
+    claim: "Bei Aktivität unter dem Band sinkt die Schwelle genau oberhalb der Untergrenze streng."
+    lean: "Research.LocalDynamics.Homeostasis.underactive"
+    scope: "Positive Schrittweite, geordnetes Band."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Regulation in Stille prüfen."
+    status: proved
+
+  - id: KM-1570
+    level: 3
+    category: IMP
+    title: "Stille trotz Anpassung"
+    claim: "Ein Antrieb unterhalb der niedrigsten zulässigen Schwelle erreicht auch die angepasste Schwelle nicht."
+    lean: "Research.LocalDynamics.Homeostasis.inactive_floor"
+    scope: "Gleichbleibender Antrieb, kein weiterer Beitrag."
+    assumptions: []
+    goals: [G0]
+    depends_on: [KM-1567]
+    nerva: "Ursachen von Stille trennen."
+    status: proved
+
+  - id: KM-1571
+    level: 3
+    category: IMP
+    title: "Verdeckte Extreme"
+    claim: "Ein mittlerer Wert von einer Hälfte ist mit einer stillen und einer maximal aktiven Zelle vereinbar."
+    lean: "Research.LocalDynamics.Homeostasis.hidden_extremes"
+    scope: "Gleichgewichtetes Zweizellmodell."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Einzelaktivitäten mitliefern."
+    status: proved
+
+  - id: KM-1572
+    level: 3
+    category: IMP
+    title: "Pendelnde Schwelle"
+    claim: "Zwei Schwellenwerte können sich trotz eines neutralen Aktivitätsbands abwechseln."
+    lean: "Research.LocalDynamics.Homeostasis.oscillation"
+    scope: "Binäre Antwort bei konstantem Antrieb."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Schrittweite und Bandbreite vergleichen."
+    status: proved
+
+  - id: KM-1573
+    level: 3
+    category: LAW
+    title: "Zusätzlich erfasste Paare"
+    claim: "Die längere Paarungszeit erfasst genau die neu eingeschlossenen positiven Zeitdifferenzen."
+    lean: "Research.LocalDynamics.Association.extra_pairs"
+    scope: "Offene zeitliche Obergrenze."
+    assumptions: []
+    goals: [G3]
+    depends_on: []
+    nerva: "Zufallspaarungen mitmessen."
+    status: proved
+
+  - id: KM-1574
+    level: 3
+    category: IMP
+    title: "Untrennbare Paarzeiten"
+    claim: "Ein Fenster ab der Ankunft kann einen späteren Effekt nicht allein von einem näheren positiven Effekt trennen."
+    lean: "Research.LocalDynamics.Association.no_timing_separation"
+    scope: "Beide Ereignisse nach derselben Ankunft."
+    assumptions: []
+    goals: [G3]
+    depends_on: []
+    nerva: "Zeitselektivität begrenzen."
+    status: proved
+
+  - id: KM-1575
+    level: 3
+    category: LAW
+    title: "Beschränkte Konsolidierung"
+    claim: "Die Mischung zweier Werte im selben Intervall bleibt dort."
+    lean: "Research.LocalDynamics.Association.invariant"
+    scope: "Mischfaktor von null bis eins."
+    assumptions: []
+    goals: [G0, G2]
+    depends_on: []
+    nerva: "Spurenbereiche prüfen."
+    status: proved
+
+  - id: KM-1576
+    level: 3
+    category: LAW
+    title: "Konstanter lokaler Antrieb"
+    claim: "Die Differenz zur konstanten Eingabe sinkt mit der n-ten Potenz des Behaltefaktors im Betrag bei einem Faktor unter eins und mindestens null."
+    lean: "Research.LocalDynamics.Association.closed"
+    scope: "Lineare Spur und konstanter Antrieb."
+    assumptions: []
+    goals: [G2]
+    depends_on: []
+    nerva: "Wirksame Zeitskalen berechnen."
+    status: proved
+
+  - id: KM-1577
+    level: 3
+    category: LAW
+    title: "Gemeinsame Gedächtnisquote"
+    claim: "Alte und neue Mindestanteile a und b werden genau für eine Restspur zwischen a und 1−b erreicht."
+    lean: "Research.LocalDynamics.Association.joint_iff"
+    scope: "Gleiche Behaltefaktoren, entgegengesetzte Antriebe."
+    assumptions: []
+    goals: [G2, G5]
+    depends_on: [KM-1576]
+    nerva: "Erwerb und Erhalt gemeinsam ausweisen."
+    status: proved
+
+  - id: KM-1578
+    level: 3
+    category: IMP
+    title: "Zu hohe gemeinsame Anforderung"
+    claim: "Mindestanteile mit Summe größer eins sind im symmetrischen Zweispurmodell unerfüllbar."
+    lean: "Research.LocalDynamics.Association.incompatibility"
+    scope: "Gleicher Behaltefaktor, komplementäre Spurwerte."
+    assumptions: []
+    goals: [G2, G5]
+    depends_on: [KM-1577]
+    nerva: "Reichweite des Modells begrenzen."
+    status: proved
+
+  - id: KM-1579
+    level: 3
+    category: SUF
+    title: "Verschiedene Zeitskalen"
+    claim: "Nach vier Schritten erlauben 0,99 und 0,5 in getrennten Spuren zugleich mindestens neun Zehntel Erhalt und Erwerb."
+    lean: "Research.LocalDynamics.Association.different_clocks"
+    scope: "Vorgegebene Trennung und Zuweisung."
+    assumptions: []
+    goals: [G2, G5]
+    depends_on: []
+    nerva: "Autonome Zuweisung gesondert prüfen."
+    status: proved
+
+  - id: KM-1580
+    level: 3
+    category: LAW
+    title: "Geschwindigkeit und Erhalt"
+    claim: "Kleinerer Behaltefaktor beschleunigt den Neuerwerb und vermindert bei gleicher Zeit den alten Rest."
+    lean: "Research.LocalDynamics.Association.faster_forgets"
+    scope: "Konstante gegensätzliche Antriebe über positive Dauer."
+    assumptions: []
+    goals: [G2, G5]
+    depends_on: [KM-1576]
+    nerva: "Beide Spuren messen."
+    status: proved
+
+  - id: KM-1581
+    level: 3
+    category: LAW
+    title: "Abklingende Lernspur"
+    claim: "Bei ausschließlich abklingendem Antrieb begrenzt eine endliche geometrische Summe den langsamen Registerwert."
+    lean: "Research.LocalDynamics.Association.transient_ceiling"
+    scope: "Langsames Register anfangs null, schneller Faktor unter eins."
+    assumptions: []
+    goals: [G2]
+    depends_on: []
+    nerva: "Unzureichende Übertragung erkennen."
+    status: proved
+
+  - id: KM-1582
+    level: 3
+    category: NEC
+    title: "Erforderliche Zweigladung"
+    claim: "Mindestens m aktive Teilzweige erfordern Gesamtladung mindestens m mal Zweigschwelle."
+    lean: "Research.LocalDynamics.Dendrites.required"
+    scope: "Nichtnegative Beiträge und Zweigschwelle."
+    assumptions: []
+    goals: [G1]
+    depends_on: []
+    nerva: "Lokale Summationsbedingungen prüfen."
+    status: proved
+
+  - id: KM-1583
+    level: 3
+    category: SUF
+    title: "Paarung im Teilzweig"
+    claim: "Zwei lokale Schwellen trennen gleiche von verschiedenen binären Eingängen."
+    lean: "Research.LocalDynamics.Dendrites.pair_detector"
+    scope: "Vorgegebene Kontaktverteilung und Schwellen."
+    assumptions: []
+    goals: [G1, G3]
+    depends_on: []
+    nerva: "Nichtlineare Integration isolieren."
+    status: proved
+
+  - id: KM-1584
+    level: 3
+    category: IMP
+    title: "Grenze einer Summenschwelle"
+    claim: "Die Gleichheit zweier binärer Eingänge lässt sich mit getrennten Beiträgen und einer einzigen Summenschwelle nicht erkennen."
+    lean: "Research.LocalDynamics.Dendrites.no_linear_detector"
+    scope: "Beliebige reelle Einzelbeiträge, gemeinsame Schwelle."
+    assumptions: []
+    goals: [G1, G3]
+    depends_on: []
+    nerva: "Vergleichsmodell definieren."
+    status: proved
+
+  - id: KM-1585
+    level: 3
+    category: IMP
+    title: "Räumliche Verteilung"
+    claim: "Gleiche positive Gesamtladung kann je nach Verteilung eine oder keine Teilzweigschwelle erreichen."
+    lean: "Research.LocalDynamics.Dendrites.spread_loses"
+    scope: "Zwei Summationsorte."
+    assumptions: []
+    goals: [G1]
+    depends_on: []
+    nerva: "Kontaktverteilung variieren."
+    status: proved
+
+  - id: KM-1586
+    level: 3
+    category: LAW
+    title: "Zeitliche Koinzidenz"
+    claim: "Bei beschränkter Zeitstreuung entscheidet der größte zulässige Abstand über sicheren Schwellenübertritt."
+    lean: "Research.LocalDynamics.Dendrites.robust_gap"
+    scope: "Zwei Beiträge, exponentieller Zerfall, zweiter Beitrag unterschwellig."
+    assumptions: []
+    goals: [G1]
+    depends_on: []
+    nerva: "Streuungsgrenze bestimmen."
+    status: proved
+
+  - id: KM-1587
+    level: 3
+    category: SUF
+    title: "Stille eines isolierten Modells"
+    claim: "Ein anfangs unterschwelliges Signal mit reinem Zerfall überschreitet die positive Schwelle nie."
+    lean: "Research.LocalDynamics.Replay.isolated_quiet"
+    scope: "Positiver Zerfallsfaktor unter eins."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Zusätzlichen Antrieb identifizieren."
+    status: proved
+
+  - id: KM-1588
+    level: 3
+    category: LAW
+    title: "Selektive Wiederkehr"
+    claim: "Bei gleichem Zerfall trennt der kritische konstante Antrieb das spätere Erreichen vom dauerhaften Ausbleiben."
+    lean: "Research.LocalDynamics.Replay.selective_crossing"
+    scope: "Zwei anfangs unterschwellige skalare Verläufe."
+    assumptions: []
+    goals: [G2]
+    depends_on: []
+    nerva: "Zeitpunkt und Identität weiter prüfen."
+    status: proved
+
+  - id: KM-1589
+    level: 3
+    category: IMP
+    title: "Veränderte Reihenfolge"
+    claim: "Gleich häufige Ereignisse lassen verschiedene erste Ereignisse zu."
+    lean: "Research.LocalDynamics.Replay.same_counts"
+    scope: "Zwei vertauschte Kennungen."
+    assumptions: []
+    goals: [G2]
+    depends_on: []
+    nerva: "Reihenfolge protokollieren."
+    status: proved
+
+  - id: KM-1590
+    level: 3
+    category: IMP
+    title: "Zeitlich gestreckte Wiederholung"
+    claim: "Dieselbe Ereignisfolge mit einem zusätzlichen Leerschritt kann eine Paaränderung verlieren."
+    lean: "Research.LocalDynamics.Replay.same_order_different_update"
+    scope: "Endliches offenes Paarfenster."
+    assumptions: []
+    goals: [G2, G3]
+    depends_on: []
+    nerva: "Abstände zusätzlich prüfen."
+    status: proved
+
+  - id: KM-1591
+    level: 3
+    category: LAW
+    title: "Mindestzahl an Paarungen"
+    claim: "Eine Mindeststärke verlangt eine hinreichende Obergrenze und genügend aufsummierte positive Paaränderungen."
+    lean: "Research.LocalDynamics.Replay.enough_pairs"
+    scope: "Konstante nichtnegative Zunahmen ohne andere Eingriffe."
+    assumptions: []
+    goals: [G2, G3]
+    depends_on: []
+    nerva: "Wirkung der Wiederholung eingrenzen."
+    status: proved
+
+  - id: KM-1592
+    level: 3
+    category: LAW
+    title: "Gemeinsame Verstärkung"
+    claim: "Ein gemeinsamer positiver Faktor verschiebt die wirksame Schwelle und erhält die Rangfolge."
+    lean: "Research.LocalDynamics.Relay.shared_gain"
+    scope: "Zwei lineare Kanäle."
+    assumptions: []
+    goals: [G13]
+    depends_on: []
+    nerva: "Lautstärke von Selektion trennen."
+    status: proved
+
+  - id: KM-1593
+    level: 3
+    category: LAW
+    title: "Doppelte Kontextumkehr"
+    claim: "Gegensätzliche Kontexte müssen die Schwelle erreichen und den jeweiligen Rangabstand überwinden."
+    lean: "Research.LocalDynamics.Relay.reversal"
+    scope: "Gleiche Reize und additive gegensinnige Einflüsse."
+    assumptions: []
+    goals: [G13]
+    depends_on: []
+    nerva: "Kontextbedingungen paaren."
+    status: proved
+
+  - id: KM-1594
+    level: 3
+    category: LAW
+    title: "Robuste Weiterleitung"
+    claim: "Ein sicherer Sieg verlangt Schwellenreserve mindestens ε und Rangabstand strikt größer als 2ε."
+    lean: "Research.LocalDynamics.Relay.robust_iff"
+    scope: "Unabhängig zulässige Fehler bis ε in beiden Kanälen."
+    assumptions: []
+    goals: [G13]
+    depends_on: []
+    nerva: "Gleichstände als Verlust zählen."
+    status: proved
+
+  - id: KM-1595
+    level: 3
+    category: IMP
+    title: "Sättigung der Weiterleitung"
+    claim: "Eine gemeinsame Kappung kann einen strikten Sieg in Gleichstand verwandeln."
+    lean: "Research.LocalDynamics.Relay.masking"
+    scope: "Zwei begrenzte Antworten."
+    assumptions: []
+    goals: [G13]
+    depends_on: []
+    nerva: "Kappung gesondert kontrollieren."
+    status: proved
+
+  - id: KM-1596
+    level: 3
+    category: IMP
+    title: "Kontext ohne Reiz"
+    claim: "Gegensätzliche Kontextantriebe können ohne sensorischen Beitrag beide gewünschten Rangfolgen erzeugen."
+    lean: "Research.LocalDynamics.Relay.context_only"
+    scope: "Zwei additiv angeregte Kanäle."
+    assumptions: []
+    goals: [G13]
+    depends_on: []
+    nerva: "Unbegleiteten Kontext prüfen."
+    status: proved
+
+  - id: KM-1597
+    level: 3
+    category: LAW
+    title: "Gemeinsame Hemmung"
+    claim: "Ein gleich großer Abzug entspricht einer erhöhten Schwelle bei erhaltener Rangordnung."
+    lean: "Research.LocalDynamics.Relay.common_inhibition"
+    scope: "Kein zusätzlicher nichtlinearer Eingriff."
+    assumptions: []
+    goals: [G13]
+    depends_on: []
+    nerva: "Selektive Hemmung getrennt testen."
+    status: proved
+
+  - id: KM-1598
+    level: 3
+    category: LAW
+    title: "Vorhersagbare Wirkung"
+    claim: "Die Wirkung ist aus der Aktionskopie genau dann rekonstruierbar, wenn gleiche Kopien gleiche Sollwirkungen verlangen."
+    lean: "Research.LocalDynamics.Motor.predicts_iff"
+    scope: "Deterministische Abbildungen der Absicht."
+    assumptions: []
+    goals: [G4]
+    depends_on: []
+    nerva: "Verfügbarkeit und Erwerb unterscheiden."
+    status: proved
+
+  - id: KM-1599
+    level: 3
+    category: NEC
+    title: "Unterscheidbare Absichten"
+    claim: "Verschiedene Sollwirkungen erfordern verschiedene Kopien."
+    lean: "Research.LocalDynamics.Motor.faithful_copy"
+    scope: "Injektive Wirkungszuordnung."
+    assumptions: []
+    goals: [G4]
+    depends_on: [KM-1598]
+    nerva: "Informationsverlust prüfen."
+    status: proved
+
+  - id: KM-1600
+    level: 3
+    category: LAW
+    title: "Ersetzungsdiagnose"
+    claim: "Bei bekannter Absicht lässt sich korrekte Zustellung aus der Antwort genau für injektive Wirkungen immer erkennen."
+    lean: "Research.LocalDynamics.Motor.replacement"
+    scope: "Jede Ersetzung möglich und eindeutige Beobachtung."
+    assumptions: []
+    goals: [G4, G18]
+    depends_on: []
+    nerva: "Kollidierende Effekte erfassen."
+    status: proved
+
+  - id: KM-1601
+    level: 3
+    category: IMP
+    title: "Fehlender Zustellungsbeleg"
+    claim: "Dieselbe Kopie allein kann Erfolg und Ausfall nicht unterscheiden."
+    lean: "Research.LocalDynamics.Motor.copy_only"
+    scope: "Fixierte Kopie ohne Folgesignal."
+    assumptions: []
+    goals: [G18]
+    depends_on: []
+    nerva: "Ausführung separat beobachten."
+    status: proved
+
+  - id: KM-1602
+    level: 3
+    category: IMP
+    title: "Verspätet oder ausgefallen"
+    claim: "Ein später einmaliger Effekt fehlt in jedem früheren Messzeitpunkt."
+    lean: "Research.LocalDynamics.Motor.omitted_or_late"
+    scope: "Endliche Beobachtungsfrist."
+    assumptions: []
+    goals: [G4, G18]
+    depends_on: []
+    nerva: "Fehlende von verspäteten Wirkungen trennen."
+    status: proved
+
+  - id: KM-1603
+    level: 3
+    category: LAW
+    title: "Erkennbarer Wirkungsabstand"
+    claim: "Zwei geordnete skalare Effekte erlauben sichere Abweichungserkennung genau bei Abstand größer als der doppelte Fehlerradius."
+    lean: "Research.LocalDynamics.Motor.robust_detection"
+    scope: "Geschlossene Fehlerintervalle und symmetrischer Detektor."
+    assumptions: []
+    goals: [G4, G18]
+    depends_on: []
+    nerva: "Grenzwerte kontrollieren."
+    status: proved
+
+  - id: KM-1604
+    level: 3
+    category: IMP
+    title: "Mehrdeutige Ursache"
+    claim: "Eine identische Beobachtung kann von einer eigenen Handlung oder einem externen Ereignis stammen."
+    lean: "Research.LocalDynamics.Motor.indistinguishable_origins"
+    scope: "Binäre Verknüpfung ohne Herkunftsmerkmal."
+    assumptions: []
+    goals: [G12]
+    depends_on: []
+    nerva: "Aktionsunterbrechung und Fremdreiz vergleichen."
+    status: proved
+
+  - id: KM-1605
+    level: 3
+    category: LAW
+    title: "Gewöhnung bei Wiederholung"
+    claim: "Bei fortgesetzter Einheitsanregung entspricht der wirksame Antrieb der n-ten Potenz des Behaltefaktors."
+    lean: "Research.LocalDynamics.Habituation.repeated"
+    scope: "Anfangsspur null und komplementäre Neuheitsantwort."
+    assumptions: []
+    goals: [G14]
+    depends_on: [KM-1576]
+    nerva: "Abnahme im Verlauf messen."
+    status: proved
+
+  - id: KM-1606
+    level: 3
+    category: LAW
+    title: "Abnehmende Antwort"
+    claim: "Bei einem Faktor strikt zwischen null und eins sinkt die direkte Antwort von Wiederholung zu Wiederholung."
+    lean: "Research.LocalDynamics.Habituation.attenuated"
+    scope: "Gleicher positiver Einheitsreiz."
+    assumptions: []
+    goals: [G14]
+    depends_on: [KM-1605]
+    nerva: "Abnahme nicht als Lernerfolg zählen."
+    status: proved
+
+  - id: KM-1607
+    level: 3
+    category: LAW
+    title: "Erholung nach Pause"
+    claim: "Eine positive Pause erhöht die erneute Antwort nach mindestens einer Erfahrung."
+    lean: "Research.LocalDynamics.Habituation.rebound"
+    scope: "Behaltefaktor zwischen null einschließlich und eins ausschließlich."
+    assumptions: []
+    goals: [G14]
+    depends_on: []
+    nerva: "Pausendauer kontrollieren."
+    status: proved
+
+  - id: KM-1608
+    level: 3
+    category: LAW
+    title: "Kein Reiz"
+    claim: "Fehlende Eingabe führt im multiplikativen Modell zu keinem direkten Antrieb."
+    lean: "Research.LocalDynamics.Habituation.no_drive"
+    scope: "Keine Eigenaktivität im Eingangsterm."
+    assumptions: []
+    goals: [G14]
+    depends_on: []
+    nerva: "Reaktivierung unabhängig messen."
+    status: proved
+
+  - id: KM-1609
+    level: 3
+    category: IMP
+    title: "Vertrauter stärkerer Reiz"
+    claim: "Ein vertrauter Reiz kann nach Ruhe eine größere Antwort auslösen als ein neuer schwächerer Reiz."
+    lean: "Research.LocalDynamics.Habituation.false_novelty"
+    scope: "Unterschiedliche Amplituden bei lokaler Gewöhnung."
+    assumptions: []
+    goals: [G14]
+    depends_on: []
+    nerva: "Dosisangleichung prüfen."
+    status: proved
+
+  - id: KM-1610
+    level: 3
+    category: IMP
+    title: "Geteilte Gewöhnung"
+    claim: "Verschiedene Reize mit gleichem Code können dieselbe reduzierte Antwort erhalten."
+    lean: "Research.LocalDynamics.Habituation.alias_collision"
+    scope: "Gemeinsame lokale Spur."
+    assumptions: []
+    goals: [G1, G14]
+    depends_on: []
+    nerva: "Eingangskollisionen prüfen."
+    status: proved
+
+  - id: KM-1611
+    level: 3
+    category: SUF
+    title: "Endliche Abdeckung"
+    claim: "Bei jeder Wahl einer bisher ungenutzten Aktion werden alle verfügbaren Aktionen spätestens nach ihrer Anzahl gewählt."
+    lean: "Research.LocalDynamics.Exploration.coverage"
+    scope: "Feste endliche Aktionsmenge."
+    assumptions: []
+    goals: [G14]
+    depends_on: []
+    nerva: "Abdeckung messen."
+    status: proved
+
+  - id: KM-1612
+    level: 3
+    category: SUF
+    title: "Vorrang ungenutzter Aktionen"
+    claim: "Ein strikt höherer Antrieb jeder ungenutzten Aktion genügt bei Maximalwahl für vollständige Abdeckung."
+    lean: "Research.LocalDynamics.Exploration.coverage_of_margin"
+    scope: "Alle Aktionen verfügbar, strikte lokale Rangfolge."
+    assumptions: []
+    goals: [G14]
+    depends_on: [KM-1611]
+    nerva: "Entstehung des Vorrangs prüfen."
+    status: proved
+
+  - id: KM-1613
+    level: 3
+    category: IMP
+    title: "Wechselnde Folge derselben Aktion"
+    claim: "Fortlaufend wechselnde Rückmeldung ist trotz dauernder Wiederholung derselben Aktion möglich."
+    lean: "Research.LocalDynamics.Exploration.distraction"
+    scope: "Zwei Aktionen, eine davon ungenutzt."
+    assumptions: []
+    goals: [G14]
+    depends_on: []
+    nerva: "Neuheit von Exploration trennen."
+    status: proved
+
+  - id: KM-1614
+    level: 3
+    category: LAW
+    title: "Ausbleibende Wahl"
+    claim: "Bei bedingter Mindestchance p ist der verbleibende Anteil ohne Besuch nach n Schritten höchstens (1−p) hoch n."
+    lean: "Research.LocalDynamics.Exploration.miss_bound"
+    scope: "Explizite rekursive Schranke und Startanteil eins."
+    assumptions: []
+    goals: [G14]
+    depends_on: []
+    nerva: "Abhängige Wiederholungen getrennt prüfen."
     status: proved

@@ -18,6 +18,15 @@ maschinell nachprüfbar.
 > * [`STATUS.md`](STATUS.md) — der aktuelle Forschungsstand
 > * [`ROADMAP.md`](ROADMAP.md) — priorisierte Aufgaben und Meilensteine
 
+## Lokale Stabilisierung und Exploration
+
+[LR-0084](investigations/LR-0084.md) trennt ausgehende und eingehende
+Gewichtsbudgets, begrenzte Schwellen und die Bedingungen für einen
+erhaltenen Einzelbeitrag. Die [Referenzmodelle und Prüfungen](validation/LocalDynamics.md)
+untersuchen außerdem Konsolidierung, dendritische Integration, Wiederkehr,
+selektive Weiterleitung, Aktionskopien und Gewöhnung. Eine begrenzte
+Gewichtssumme kann mit Stille, Pendeln oder Enthemmung einhergehen.
+
 ## Verdrahtung, Überlappung und Zeitfenster
 
 [LR-0081](investigations/LR-0081.md) untersucht Eingangsgrade und
@@ -274,6 +283,7 @@ der Bericht. Alle in den Berichten genannten Namen lassen sich mit
 | `Research.Scaling.*` | Kapazitäts-, Reichweiten- und Ausdrucksgrenzen | geprüft |
 | `Research.Temporal.*` | Zeitliche Integration, Paarung und neuerworbene Fälle | geprüft |
 | `Research.Allometry.*` | Räumliche Skalierung und optionale Regionsbeziehungen | geprüft |
+| `Research.LocalDynamics.*` | Lokale Gewichtsbudgets, Aktivitätsregulation und Exploration | geprüft |
 | `Research.LinkStudy.*` | Grad, private Träger, Zeitfenster und Verkettung | geprüft |
 | `Research.Ladder.*` | Robuster Erwerb, fortgesetzte Träger und verkettete Zuordnungen | geprüft |
 | `Research.Regulation.*` | Ortsfeste Entwicklung, Mustertrennung, Zeit und lokale Budgets | geprüft |
