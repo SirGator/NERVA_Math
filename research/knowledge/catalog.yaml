@@ -34,13 +34,13 @@
 
 meta:
   version: 1
-  theorem_total: 1671          # 123 (Bibliothek) + 1548 (Forschungsbereich)
-  research_theorems: 1548
+  theorem_total: 1791          # 123 (Bibliothek) + 1668 (Forschungsbereich)
+  research_theorems: 1668
   library_theorems: 123
   findings: 11
   note: >-
-    Von den 1548 Sätzen des Forschungsbereichs sind 1120 in der Wissenskarte
-    katalogisiert. Die übrigen 428 werden als Hilfssätze (LEM) gezählt.
+    Von den 1668 Sätzen des Forschungsbereichs sind 1223 in der Wissenskarte
+    katalogisiert. Die übrigen 445 werden als Hilfssätze (LEM) gezählt.
     Die Karte enthält 11 dokumentierte Forschungserkenntnisse (F-1 bis F-11)
     und 11 Mechanismen.
 
@@ -792,6 +792,66 @@ lemma_accounting:
     theorems: 6
     cited: 5
     helper: 1
+  - module: "Research.AESM.ConductionPlasticity"
+    theorems: 10
+    cited: 8
+    helper: 2
+  - module: "Research.AESM.DynamicGeometry"
+    theorems: 4
+    cited: 3
+    helper: 1
+  - module: "Research.AESM.EnergeticStability"
+    theorems: 8
+    cited: 7
+    helper: 1
+  - module: "Research.AESM.GrowthEfficiency"
+    theorems: 6
+    cited: 5
+    helper: 1
+  - module: "Research.AESM.MemoryProtection"
+    theorems: 6
+    cited: 5
+    helper: 1
+  - module: "Research.AESM.PathSelfOrganization"
+    theorems: 12
+    cited: 12
+    helper: 0
+  - module: "Research.AESM.ResourceDynamics"
+    theorems: 13
+    cited: 10
+    helper: 3
+  - module: "Research.AESM.StructuralPlasticity"
+    theorems: 5
+    cited: 5
+    helper: 0
+  - module: "Research.AESM.WiringEconomy"
+    theorems: 6
+    cited: 5
+    helper: 1
+  - module: "Research.Selectivity.ContactExchange"
+    theorems: 12
+    cited: 11
+    helper: 1
+  - module: "Research.Selectivity.Interventions"
+    theorems: 10
+    cited: 9
+    helper: 1
+  - module: "Research.Selectivity.LocalCompetition"
+    theorems: 6
+    cited: 6
+    helper: 0
+  - module: "Research.Selectivity.ResponseHistory"
+    theorems: 11
+    cited: 9
+    helper: 2
+  - module: "Research.Selectivity.Transfer"
+    theorems: 5
+    cited: 3
+    helper: 2
+  - module: "Research.Selectivity.WeakInputs"
+    theorems: 6
+    cited: 5
+    helper: 1
 
 levels:
   1:
@@ -807,7 +867,7 @@ levels:
   3:
     name: "Allgemeine Systemgesetze"
     question: "Welche Eigenschaften folgen unabhängig von einer konkreten Implementierung?"
-    modules: ["Research.Necessary", "Research.Dependencies", "Research.Counterexamples", "Research.Scaling.*", "Research.Temporal.*", "Research.Allometry.*", "Research.Integration.CognitiveDependencies", "Research.Integration.MechanismNecessity"]
+    modules: ["Research.Necessary", "Research.Dependencies", "Research.Counterexamples", "Research.Scaling.*", "Research.Temporal.*", "Research.Allometry.*", "Research.AESM.*", "Research.Selectivity.*", "Research.Integration.CognitiveDependencies", "Research.Integration.MechanismNecessity"]
     sources:
       - "research/lean/Research/Necessary.lean"
       - "research/lean/Research/Dependencies.lean"
@@ -16702,4 +16762,1343 @@ entries:
     goals: [G0]
     depends_on: []
     nerva: "Die Existenz einer Lösung und die Laufzeitdynamik getrennt prüfen."
+    status: proved
+
+  - id: KM-1257
+    level: 3
+    category: LAW
+    title: "Änderung einer Kantenlänge"
+    claim: "Der Betrag der Abstandsänderung ist höchstens die Summe der beiden Ortsänderungen."
+    lean: "Research.AESM.DynamicGeometry.displacement"
+    scope: "Euklidische Positionen zweier fester Identitäten in drei Dimensionen."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Längenänderung und Wechsel der Endpunkte auseinanderhalten."
+    status: proved
+
+  - id: KM-1258
+    level: 3
+    category: SUF
+    title: "Geometrische Reserve"
+    claim: "Eine Distanzreserve von zwei maximalen Einzelbewegungen erhält die Reichweite."
+    lean: "Research.AESM.DynamicGeometry.retained_radius"
+    scope: "Gleiche beiden Endpunkte, obere Schranke pro Ortsänderung."
+    assumptions: []
+    goals: [G0, G20]
+    depends_on: [KM-1257]
+    nerva: "Die Stabilität von Kandidatenmengen gegen Bewegung prüfen."
+    status: proved
+
+  - id: KM-1259
+    level: 3
+    category: NEC
+    title: "Entfernung einer Zelle"
+    claim: "Eine nicht mehr lebende Zelle kann in einem gültigen Graphen an keinem aktiven Kontakt beteiligt sein."
+    lean: "Research.AESM.DynamicGeometry.endpoints_live"
+    scope: "Beide Kontaktenden müssen zur aktuellen Zellmenge gehören."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Bei Stilllegung alle betroffenen Kontakte bilanzieren."
+    status: proved
+
+  - id: KM-1260
+    level: 3
+    category: LAW
+    title: "Kontaktumsatz"
+    claim: "Neue und verbleibende Kontaktzahlen folgen einer exakten Bestandsbilanz."
+    lean: "Research.AESM.StructuralPlasticity.turnover"
+    scope: "Nur aktive Kontakte werden entfernt, neue Identitäten sind frisch."
+    assumptions: []
+    goals: [G0, G20]
+    depends_on: []
+    nerva: "Abbau und Bildung zusätzlich zum Nettowachstum ausweisen."
+    status: proved
+
+  - id: KM-1261
+    level: 3
+    category: LAW
+    title: "Zulässige Neuanlage"
+    claim: "Die Zahl neuer Kontakte passt genau in die freien und die durch Abbau frei werdenden Plätze."
+    lean: "Research.AESM.StructuralPlasticity.local_capacity"
+    scope: "Endliche Menge mit eindeutigen Kontaktkennungen, kein paralleles Wiederverwenden einer Kennung."
+    assumptions: []
+    goals: [G0, G20]
+    depends_on: [KM-1260]
+    nerva: "Lokale Gradgrenzen auch bei gleichzeitigen Änderungen prüfen."
+    status: proved
+
+  - id: KM-1262
+    level: 3
+    category: LAW
+    title: "Ortsbezogene Kontaktbilanz"
+    claim: "Die Einschränkung auf ein Ziel und die Erneuerung der Kontaktmenge sind vertauschbar."
+    lean: "Research.AESM.StructuralPlasticity.local_turnover"
+    scope: "Gleiche Zielabbildung auf unveränderten Identitäten."
+    assumptions: []
+    goals: [G0, G20]
+    depends_on: []
+    nerva: "Zellweise Eingangsgrade aus getrennten Änderungen rekonstruieren."
+    status: proved
+
+  - id: KM-1263
+    level: 3
+    category: SUF
+    title: "Gültigkeit nach Strukturänderung"
+    claim: "Bei unveränderten übrigen Daten bleiben die Endpunkte lebend und die Verzögerungen positiv, wenn jeder neue Kontakt diese Bedingungen erfüllt."
+    lean: "Research.AESM.StructuralPlasticity.valid_after"
+    scope: "Gültiger Ausgangsgraph und Änderung nur der Kontaktmenge."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Nach jedem Entwicklungsschritt die neuen Kontakte prüfen."
+    status: proved
+
+  - id: KM-1264
+    level: 3
+    category: IMP
+    title: "Verdeckter Strukturverlust"
+    claim: "Die Zahl der Kontakte kann erhalten bleiben, obwohl alle ursprünglichen Kontakte verschwunden sind."
+    lean: "Research.AESM.StructuralPlasticity.identical_count"
+    scope: "Austausch einer einzigen Kontaktidentität."
+    assumptions: []
+    goals: [G2, G5]
+    depends_on: []
+    nerva: "Bei Gedächtnisprüfungen individuelle Strukturen verfolgen."
+    status: proved
+
+  - id: KM-1265
+    level: 3
+    category: SUF
+    title: "Zulässige Laufzeiten"
+    claim: "Ein begrenzter Schritt in Richtung eines lokalen zulässigen Werts verlässt das gemeinsame Intervall nicht."
+    lean: "Research.AESM.ConductionPlasticity.delay_box"
+    scope: "Ganzzahlige Verzögerungen und Schrittweite, kein Überschreiten des Zielwerts."
+    assumptions: []
+    goals: [G0, G4]
+    depends_on: []
+    nerva: "Eine positive Untergrenze auch nach Anpassung erhalten."
+    status: proved
+
+  - id: KM-1266
+    level: 3
+    category: LAW
+    title: "Abstand nach Anpassung"
+    claim: "Der neue Laufzeitabstand entspricht dem alten Abstand abzüglich Schrittweite, mindestens null."
+    lean: "Research.AESM.ConductionPlasticity.gap_after"
+    scope: "Ganzzahlige Anpassung ohne Überschreiten."
+    assumptions: []
+    goals: [G4]
+    depends_on: []
+    nerva: "Verbleibende zeitliche Fehlanpassung im Vergleichsmodell berechnen."
+    status: proved
+
+  - id: KM-1267
+    level: 3
+    category: LAW
+    title: "Fester Zeitbezug"
+    claim: "Bei unverändertem Ziel und konstanter Schrittweite sinkt die Lücke nach n Schritten um bis zu n Schrittweiten bis auf null."
+    lean: "Research.AESM.ConductionPlasticity.fixed_target"
+    scope: "Tatsächlich ausgeführte Anpassungen und unveränderter Bezug."
+    assumptions: []
+    goals: [G4]
+    depends_on: [KM-1266]
+    nerva: "Wechselnde lokale Zeitbezüge oder abgelehnte Anpassungen gesondert untersuchen."
+    status: proved
+
+  - id: KM-1268
+    level: 3
+    category: LAW
+    title: "Festlegung beim Senden"
+    claim: "Übereinstimmende Zustände beim Senden erzeugen denselben Zielort, Ankunftszeitpunkt und dieselbe Amplitude, auch wenn spätere Graphen differieren."
+    lean: "Research.AESM.ConductionPlasticity.frozen_packet"
+    scope: "Die Paketbildung verwendet ausschließlich den Sendezustand und dieselbe lokale Verstärkungsfunktion."
+    assumptions: []
+    goals: [G0, G4]
+    depends_on: []
+    nerva: "Rückwirkende Änderungen an bereits laufenden Ereignissen ausschließen."
+    status: proved
+
+  - id: KM-1269
+    level: 3
+    category: NEC
+    title: "Kausale Paketlaufzeit"
+    claim: "Ein auf einem aktiven Kontakt erzeugtes Paket hat einen strikt späteren Ankunftszeitpunkt."
+    lean: "Research.AESM.ConductionPlasticity.strictly_later"
+    scope: "Positiver ganzzahliger Aufschub in einem gültigen Graphen."
+    assumptions: []
+    goals: [G4]
+    depends_on: []
+    nerva: "Null-Laufzeiten in der Ausführung ausschließen."
+    status: proved
+
+  - id: KM-1270
+    level: 3
+    category: LAW
+    title: "Überholen im selben Kanal"
+    claim: "Eine spätere Sendung kommt genau dann früher an, wenn ihre Laufzeit plus Sendeabstand kleiner als die frühere Laufzeit ist."
+    lean: "Research.AESM.ConductionPlasticity.overtaking"
+    scope: "Die Laufzeit steht beim jeweiligen Senden fest."
+    assumptions: []
+    goals: [G4]
+    depends_on: []
+    nerva: "Ereignisse nach Ankunftstermin verarbeiten."
+    status: proved
+
+  - id: KM-1271
+    level: 3
+    category: NEC
+    title: "Finanzierbare Masse"
+    claim: "Bei positiver Mindestwartung je Einheit ist ihre gleichzeitig vollständig bezahlte Zahl höchstens Speicherkapazität geteilt durch Mindestwartung."
+    lean: "Research.AESM.EnergeticStability.paid_mass"
+    scope: "Ein gedeckelter lokaler Vorrat und tatsächlich bezahlte Wartung."
+    assumptions: []
+    goals: [G0, G20]
+    depends_on: []
+    nerva: "Ungedeckte Aktivität nicht als finanzierte Masse zählen."
+    status: proved
+
+  - id: KM-1272
+    level: 3
+    category: NEC
+    title: "Kumulierte Entwicklungskosten"
+    claim: "Die Zahl bezahlter Ereignisse ist durch Anfangsvorrat plus gesamten Zufluss geteilt durch Mindestkosten beschränkt."
+    lean: "Research.AESM.EnergeticStability.cumulative_events"
+    scope: "Positive Mindestkosten und tatsächlich gedeckte Ereignisse im endlichen Horizont."
+    assumptions: []
+    goals: [G0, G20]
+    depends_on: []
+    nerva: "Wachstum bei erneuerbaren Ressourcen zeitbezogen ausweisen."
+    status: proved
+
+  - id: KM-1273
+    level: 3
+    category: NEC
+    title: "Grenze eines Dauermangels"
+    claim: "Ein positiver Mindestüberschuss der Ausgaben über den Zufluss ist höchstens Anfangsvorrat geteilt durch diesen Überschuss viele Fenster lang finanzierbar."
+    lean: "Research.AESM.EnergeticStability.deficit_horizon"
+    scope: "Lokale nichtnegative Bilanz ohne Kredit."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Fehlende Kostendeckung von physiologischer Stille unterscheiden."
+    status: proved
+
+  - id: KM-1274
+    level: 3
+    category: SUF
+    title: "Gleichgewicht mit Überlauf"
+    claim: "Bei konstantem Zufluss ab Höhe der bezahlbaren Ausgaben bleibt der Zustand Kapazität minus Ausgaben konstant."
+    lean: "Research.AESM.EnergeticStability.saturated_step"
+    scope: "Gleichbleibender Nachschub und Ausgaben, passender Anfangszustand."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Den Gleichgewichtswert eines isolierten Vorrats prüfen."
+    status: proved
+
+  - id: KM-1275
+    level: 3
+    category: IMP
+    title: "Unbegrenzte Zahl finanzierter Geburten"
+    claim: "Ein Vorrat von höchstens eins kann bei Erneuerung pro Fenster dauerhaft eine weitere bezahlte Einheit ermöglichen."
+    lean: "Research.AESM.EnergeticStability.renewable_unbounded"
+    scope: "Eine Einheit Nachschub und eine Einheit Ausgabe je Fenster, keine laufende Wartung."
+    assumptions: []
+    goals: [G0, G20]
+    depends_on: []
+    nerva: "Wachstumsgrenzen erfordern weitere Voraussetzungen."
+    status: proved
+
+  - id: KM-1276
+    level: 3
+    category: IMP
+    title: "Zyklus trotz Speichergrenze"
+    claim: "Ein zulässiger Vorrat kann bei konstantem Zufluss in einem Zweierzyklus zwischen null und eins wechseln."
+    lean: "Research.AESM.EnergeticStability.recharge_cycle"
+    scope: "Zahlung hängt vom vorherigen Vorrat ab."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Beschränktheit und Beruhigung getrennt prüfen."
+    status: proved
+
+  - id: KM-1277
+    level: 3
+    category: LAW
+    title: "Nichtnegative lokale Bilanz"
+    claim: "Der Vorrat bleibt zwischen null und Kapazität."
+    lean: "Research.AESM.ResourceDynamics.store_box"
+    scope: "Start im Intervall und Ausgaben höchstens in Höhe des nach Auffüllung verfügbaren Vorrats."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Jeden lokalen Kontostand überprüfen."
+    status: proved
+
+  - id: KM-1278
+    level: 3
+    category: LAW
+    title: "Bilanz über mehrere Fenster"
+    claim: "Endvorrat plus bezahlte Ausgaben und Überlauf entsprechen Anfangsvorrat plus Zuflüssen."
+    lean: "Research.AESM.ResourceDynamics.balance"
+    scope: "Fester Speicher mit Auffüllung vor der Zahlung und getrenntem Überlauf."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Ausgaben und nicht angenommene Zufuhr getrennt protokollieren."
+    status: proved
+
+  - id: KM-1279
+    level: 3
+    category: IMP
+    title: "Globale Deckung ohne lokale Deckung"
+    claim: "Die Summe der Vorräte kann den Preis decken, während der zahlende Ort zu wenig besitzt."
+    lean: "Research.AESM.ResourceDynamics.global_not_local"
+    scope: "Zwei getrennte lokale Konten ohne Übertragung."
+    assumptions: []
+    goals: [G0, G20]
+    depends_on: []
+    nerva: "Lokale Ablehnungen trotz globaler Reserve zulassen."
+    status: proved
+
+  - id: KM-1280
+    level: 3
+    category: LAW
+    title: "Teildeckung einer Pflichtausgabe"
+    claim: "Zahlung plus Restvorrat entspricht dem Vorrat und Zahlung plus Fehlbetrag der Anforderung."
+    lean: "Research.AESM.ResourceDynamics.partial_payment"
+    scope: "Ganzzahlige positive oder verschwindende Mittel und Forderungen, Mindestwert als Zahlung."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Pflichtkosten ohne fiktiven Kredit führen."
+    status: proved
+
+  - id: KM-1281
+    level: 3
+    category: LAW
+    title: "Optionale Ausgabe nach Wartung"
+    claim: "Eine positive Entwicklungsausgabe passt nach einer Pflichtausgabe genau bei gemeinsamer Deckung."
+    lean: "Research.AESM.ResourceDynamics.optional_after"
+    scope: "Sättigende Abbuchung der vorherigen Pflichtausgabe."
+    assumptions: []
+    goals: [G0, G20]
+    depends_on: []
+    nerva: "Reihenfolge der Zahlungen festhalten."
+    status: proved
+
+  - id: KM-1282
+    level: 3
+    category: NEC
+    title: "Begrenzte gemeinsame Versorgung"
+    claim: "Die Summe aller empfangenen Übertragungen übersteigt die Summe der Reservoirbudgets nicht."
+    lean: "Research.AESM.ResourceDynamics.shared_reservoir"
+    scope: "Jedes Reservoir verteilt höchstens seine Mittel, endliche Zell- und Quellenmengen."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Übertragungen nicht als zusätzliche Energiequellen buchen."
+    status: proved
+
+  - id: KM-1283
+    level: 3
+    category: LAW
+    title: "Erhalt bei Übertragung"
+    claim: "Die Übertragung des Minimums aus Vorrat, Freiraum und lokalem Limit erhält die Summe beider Konten und die Empfängergrenze."
+    lean: "Research.AESM.ResourceDynamics.exchange"
+    scope: "Ganzzahlige Ressourcen und gültiger Ausgangsbestand."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Gemeinsame Quellen ohne Vermehrung modellieren."
+    status: proved
+
+  - id: KM-1284
+    level: 3
+    category: LAW
+    title: "Ausbleibender Transfer"
+    claim: "Die Übertragung ist genau bei leerer Quelle, verschwindendem Limit oder fehlendem Freiraum null."
+    lean: "Research.AESM.ResourceDynamics.excluded_or_full"
+    scope: "Wahl der maximal zulässigen Übertragung."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Räumliche Begrenzung, Erschöpfung und volle Empfänger unterscheiden."
+    status: proved
+
+  - id: KM-1285
+    level: 3
+    category: SUF
+    title: "Abgelehnte Strukturänderung"
+    claim: "Nach einer vollständig abgelehnten optionalen Zahlung bleibt ein günstigerer bezahlbarer Antrag finanzierbar."
+    lean: "Research.AESM.ResourceDynamics.rejection_preserves"
+    scope: "Keine Reservierung, keine weiteren Ausgaben dazwischen."
+    assumptions: []
+    goals: [G0, G20]
+    depends_on: []
+    nerva: "Ablehnung und teilbezahlte Pflichtleistung unterschiedlich behandeln."
+    status: proved
+
+  - id: KM-1286
+    level: 3
+    category: LAW
+    title: "Kosten eines Signalwegs"
+    claim: "Die Summe der Bau- und Wartungskosten zerfällt in Beiträge der Kontaktzahl und der summierten gerundeten Längen zuzüglich weiterer Kosten."
+    lean: "Research.AESM.WiringEconomy.path_bill"
+    scope: "Gleich viele Wartungsfenster pro Kontakt, feste Modellpreise."
+    assumptions: []
+    goals: [G0, G4]
+    depends_on: []
+    nerva: "Länge, Grad und Einsatzdauer getrennt vergleichen."
+    status: proved
+
+  - id: KM-1287
+    level: 3
+    category: SUF
+    title: "Möglicher Vorteil der Fernverbindung"
+    claim: "Ein direkter Kontakt spart gegenüber zwei Kontakten über einen Zwischenpunkt mindestens einen festen Bau- und Wartungsanteil."
+    lean: "Research.AESM.WiringEconomy.direct_saving"
+    scope: "Euklidische Länge, Aufrundung pro Kontakt und gleiche Wartungsdauer, keine Zusatzkosten."
+    assumptions: []
+    goals: [G0, G4]
+    depends_on: []
+    nerva: "Lange Kontakte im Vergleich zum gesamten alternativen Weg bewerten."
+    status: proved
+
+  - id: KM-1288
+    level: 3
+    category: LAW
+    title: "Umkehr des Kostenvorteils"
+    claim: "Bei gleicher gerundeter Summenlänge kehren zusätzliche direkte Kosten oberhalb des eingesparten Festanteils den Vergleich um."
+    lean: "Research.AESM.WiringEconomy.reversed_saving"
+    scope: "Gleiche Wartungsdauer und getrennte sonstige Kosten."
+    assumptions: []
+    goals: [G0, G4]
+    depends_on: []
+    nerva: "Verkehr, Leitungsänderungen und Verstärkung als mögliche Belastungen erfassen."
+    status: proved
+
+  - id: KM-1289
+    level: 3
+    category: LAW
+    title: "Relativer Ertrag"
+    claim: "Für positive Nenner entscheidet der Vergleich der Kreuzprodukte über die Rangfolge zweier Erträge je Kosteneinheit."
+    lean: "Research.AESM.WiringEconomy.break_even"
+    scope: "Getrennt beobachtete Erträge und vergleichbare Kosten."
+    assumptions: []
+    goals: [G0, G5]
+    depends_on: []
+    nerva: "Externe Bewertung von der lokalen Lernregel trennen."
+    status: proved
+
+  - id: KM-1290
+    level: 3
+    category: IMP
+    title: "Teurer und dennoch effizienter"
+    claim: "Eine teurere Variante kann mehr beobachteten Ertrag pro Einheit liefern."
+    lean: "Research.AESM.WiringEconomy.costly_preferred"
+    scope: "Konkrete positive Zahlen ohne Annahme eines Wirkmechanismus."
+    assumptions: []
+    goals: [G0, G5]
+    depends_on: []
+    nerva: "Die günstigste Variante nicht von vornherein bevorzugen."
+    status: proved
+
+  - id: KM-1291
+    level: 3
+    category: LAW
+    title: "Getrennte neue Antwortzellen"
+    claim: "Neue A- und neue B-Fälle besitzen disjunkte Zellidentitäten."
+    lean: "Research.AESM.GrowthEfficiency.new_disjoint"
+    scope: "B verlangt vorherige Stille bei beiden Reizen auch nach dem ersten Erwerb."
+    assumptions: []
+    goals: [G2, G5]
+    depends_on: []
+    nerva: "Die Zählung des zweiten Erwerbs vor Wiederverwendung einer A-Zelle schützen."
+    status: proved
+
+  - id: KM-1292
+    level: 3
+    category: LAW
+    title: "Gemeinsamer robuster Erwerb"
+    claim: "Das Minimum der robusten Zellzahlen ist genau dann positiv, wenn beide Richtungen mindestens eine robuste Antwort besitzen."
+    lean: "Research.AESM.GrowthEfficiency.joint_iff"
+    scope: "Gemeinsame Sitzung mit selektiven Identitäten bis zur Störung und Ausfallprobe."
+    assumptions: []
+    goals: [G2, G5, G6]
+    depends_on: []
+    nerva: "Den gemeinsamen Endpunkt je Sitzung auswerten."
+    status: proved
+
+  - id: KM-1293
+    level: 3
+    category: NEC
+    title: "Mindestzahl getesteter Zellen"
+    claim: "Das Doppelte der kleineren robusten Gruppe ist höchstens die Zahl der geprüften Identitäten."
+    lean: "Research.AESM.GrowthEfficiency.recruitment_budget"
+    scope: "Beide Gruppen stammen aus derselben endlichen Auswertungsmenge und haben disjunkten Neuerwerb."
+    assumptions: []
+    goals: [G1, G5]
+    depends_on: [KM-1291]
+    nerva: "Zählgrenzen bei verschiedenen Zellzahlen prüfen."
+    status: proved
+
+  - id: KM-1294
+    level: 3
+    category: LAW
+    title: "Produktivität eines Zuwachses"
+    claim: "Ertrag pro Masse steigt genau dann, wenn Ertragsänderung mal Anfangsmasse größer ist als Massenzuwachs mal Anfangsertrag."
+    lean: "Research.AESM.GrowthEfficiency.marginal_gain"
+    scope: "Positive Anfangs- und Endmasse und identische Ertragsdefinition."
+    assumptions: []
+    goals: [G0, G5]
+    depends_on: [KM-1289]
+    nerva: "Mehr Treffer und verbesserte Effizienz auseinanderhalten."
+    status: proved
+
+  - id: KM-1295
+    level: 3
+    category: IMP
+    title: "Rangwechsel bei Unterdeckung"
+    claim: "Ertrag je angeforderter und je bezahlter Einheit können zwei Varianten entgegengesetzt ordnen."
+    lean: "Research.AESM.GrowthEfficiency.demand_not_spent"
+    scope: "Positive Forderungen und teilweise ungedeckte Zahlungen."
+    assumptions: []
+    goals: [G0, G5]
+    depends_on: []
+    nerva: "Beide Nenner und die Unterdeckung separat ausweisen."
+    status: proved
+
+  - id: KM-1296
+    level: 3
+    category: LAW
+    title: "Lokale Bestätigungen"
+    claim: "Bei freiem Platz und ausreichenden Mitteln genügen genau so viele weitere bestätigte Ereignisse wie bis zur Schwelle fehlen."
+    lean: "Research.AESM.PathSelfOrganization.delayed_admission"
+    scope: "Einzelner zulässiger Kandidat ohne Abklingen und konkurrierende Gewinner."
+    assumptions: []
+    goals: [G3, G20]
+    depends_on: []
+    nerva: "Bestätigungszeit und Wartezeit auf Mittel trennen."
+    status: proved
+
+  - id: KM-1297
+    level: 3
+    category: SUF
+    title: "Entstehender Anschluss"
+    claim: "Eine erste Kante bei Absendung und eine zweite zum Zeitpunkt der ersten Ankunft genügen für eine zweistufige nominale Route."
+    lean: "Research.AESM.PathSelfOrganization.two_stage"
+    scope: "Gültige dynamische Graphen und passende Endpunkte."
+    assumptions: []
+    goals: [G4, G20]
+    depends_on: []
+    nerva: "Die Kontaktzeitpunkte auf einem mutmaßlichen Pfad prüfen."
+    status: proved
+
+  - id: KM-1298
+    level: 3
+    category: IMP
+    title: "Geschlossener Ausgangsbereich"
+    claim: "Ohne austretende Kante in jedem Zeitschritt erreicht keine Ankunft von innen ein äußeres Ziel."
+    lean: "Research.AESM.PathSelfOrganization.closed_cut"
+    scope: "Zeitabhängiger Graph und fester Schnitt, nur die betrachtete Quelle."
+    assumptions: []
+    goals: [G4, G20]
+    depends_on: []
+    nerva: "Umgehungswege bei kausalen Eingriffen ausschließen."
+    status: proved
+
+  - id: KM-1299
+    level: 3
+    category: LAW
+    title: "Reichweite des Laufzeitintervalls"
+    claim: "Zwei Sendezeiten lassen sich genau bei einem Abstand höchstens der Breite des Laufzeitintervalls exakt ausrichten."
+    lean: "Research.AESM.PathSelfOrganization.synchronizable"
+    scope: "Frei wählbare ganzzahlige Verzögerungen im geordneten Intervall."
+    assumptions: []
+    goals: [G3, G4]
+    depends_on: []
+    nerva: "Zwischen geometrischer Möglichkeit und tatsächlicher Anpassung unterscheiden."
+    status: proved
+
+  - id: KM-1300
+    level: 3
+    category: NEC
+    title: "Gitter für gemeinsame Ankünfte"
+    claim: "Unterschiedliche Reste der Sendezeiten modulo der Schrittweite verhindern Gleichzeitigkeit durch Verzögerungen aus diesem Gitter."
+    lean: "Research.AESM.PathSelfOrganization.grid_obstruction"
+    scope: "Beide Verzögerungen sind ganzzahlige Vielfache desselben Schritts."
+    assumptions: []
+    goals: [G3, G4]
+    depends_on: []
+    nerva: "Verbleibende Zeitabweichungen auch innerhalb der Intervallbreite prüfen."
+    status: proved
+
+  - id: KM-1301
+    level: 3
+    category: SUF
+    title: "Vom zeitlichen Abstand zur Antwort"
+    claim: "Eine Pause ab einer Zeitkonstante verhindert die Entladung, simultane Ankunft ermöglicht sie."
+    lean: "Research.AESM.PathSelfOrganization.threshold_switch"
+    scope: "Zwei isolierte Impulse mit Summe ab eins, einzeln höchstens 0,6, exponentielles Leck und positive Zeitkonstante."
+    assumptions: []
+    goals: [G1, G3]
+    depends_on: []
+    nerva: "Ein mögliches Wirkprinzip einer Laufzeitänderung prüfen."
+    status: proved
+
+  - id: KM-1302
+    level: 3
+    category: LAW
+    title: "Frühester Abbauzeitpunkt"
+    claim: "Das Maximum aus Ende des Schutzes und Ende der Inaktivitätsfrist ist der erste zulässige Zeitpunkt."
+    lean: "Research.AESM.MemoryProtection.first_eligible"
+    scope: "Zwei feste Fristen, keine zwischenzeitliche Erneuerung."
+    assumptions: []
+    goals: [G2, G5]
+    depends_on: []
+    nerva: "Schutzfenster und letzte Nutzung getrennt festhalten."
+    status: proved
+
+  - id: KM-1303
+    level: 3
+    category: SUF
+    title: "Erhalt einer Kennung"
+    claim: "Eine ursprünglich aktive Kennung bleibt bei beliebig vielen Erneuerungen erhalten, wenn sie nie entfernt wird."
+    lean: "Research.AESM.MemoryProtection.survives"
+    scope: "Feste Kontaktnamen und dokumentierte Übergänge."
+    assumptions: []
+    goals: [G2, G5]
+    depends_on: []
+    nerva: "Den Schnitt der tatsächlich überlebenden Kontakte prüfen."
+    status: proved
+
+  - id: KM-1304
+    level: 3
+    category: NEC
+    title: "Platzbedarf geschützter Strukturen"
+    claim: "Geschützte und neue Kontakte zusammen müssen in die verfügbare Kapazität passen."
+    lean: "Research.AESM.MemoryProtection.protected_load"
+    scope: "Schutz verhindert Entfernung, alle neuen Kennungen sind frisch."
+    assumptions: []
+    goals: [G2, G5]
+    depends_on: []
+    nerva: "Blockierten Neuerwerb bei langen Schutzfristen messen."
+    status: proved
+
+  - id: KM-1305
+    level: 3
+    category: IMP
+    title: "Erhaltene Aktivität ohne Spezifität"
+    claim: "Bei unveränderter Antwort auf A kann eine zusätzliche Entladung bei B die A-Selektivität vollständig löschen."
+    lean: "Research.AESM.MemoryProtection.lost_specificity"
+    scope: "Ein einzelner Probeort und zwei Reize."
+    assumptions: []
+    goals: [G2, G5]
+    depends_on: []
+    nerva: "Erhalt nur mit Vergleichsreiz beurteilen."
+    status: proved
+
+  - id: KM-1306
+    level: 3
+    category: LAW
+    title: "Zulässige Zeitkorrektur"
+    claim: "Der Schritt in Richtung der beobachteten Postzeit bleibt im zulässigen Intervall und innerhalb der Schrittgrenze."
+    lean: "Research.AESM.ConductionPlasticity.observed_step"
+    scope: "Aktuelle Laufzeit zulässig und ganzzahlige Zeitstempel."
+    assumptions: []
+    goals: [G0, G4]
+    depends_on: []
+    nerva: "Einzelne genehmigte Änderungen im Laufzeitprotokoll prüfen."
+    status: proved
+
+  - id: KM-1307
+    level: 3
+    category: SUF
+    title: "Voraussetzung der festen Zeitreferenz"
+    claim: "Bei passender Sendezeit und zulässiger Differenz zur Postzeit entspricht die Zeitkorrektur einem Schritt auf diese Differenz zu."
+    lean: "Research.AESM.ConductionPlasticity.target_equivalence"
+    scope: "Ankunft gehört zur aktuellen Verzögerung desselben Pakets, Zielzeit bezogen auf dessen Sendung."
+    assumptions: []
+    goals: [G4]
+    depends_on: []
+    nerva: "Veraltete oder wechselnde Zeitbezüge vom Festzielmodell unterscheiden."
+    status: proved
+
+  - id: KM-1308
+    level: 3
+    category: LAW
+    title: "Gesamtbilanz mit Zellabbau"
+    claim: "Anfangsbestand plus angenommener Zufluss ergibt den Endbestand zuzüglich Ausgaben und beim Abbau verworfener Restmittel."
+    lean: "Research.AESM.ResourceDynamics.population_balance"
+    scope: "Ganzzahlige Fensterbilanz, interne Transfers heben sich auf und neu angelegte Konten sind leer."
+    assumptions: []
+    goals: [G0, G20]
+    depends_on: []
+    nerva: "Vorräte bei Geburt und Entfernung einschließlich Reservoirs summieren."
+    status: proved
+
+  - id: KM-1309
+    level: 3
+    category: NEC
+    title: "Doppelte Geburtsgrenze"
+    claim: "Die Zahl der Geburten ist durch das Minimum aus lebenslangen Gründerplätzen und durch die finanzierbare Zahl begrenzt."
+    lean: "Research.AESM.EnergeticStability.combined_birth_limit"
+    scope: "Eindeutiger Platz je Geburt, positive Mindestkosten und vollständig gedeckte Kosten im betrachteten Konto."
+    assumptions: []
+    goals: [G0, G20]
+    depends_on: []
+    nerva: "Eine harte Gründergrenze von einer Ressourcenwirkung unterscheiden."
+    status: proved
+
+  - id: KM-1310
+    level: 3
+    category: LAW
+    title: "Ablauf eines Schutzfensters"
+    claim: "Ohne Bestätigung endet der Schutz genau nach der anfänglichen Zahl geschützter Fenster."
+    lean: "Research.AESM.MemoryProtection.countdown"
+    scope: "Prüfung des alten Zählerstands, sättigender Abzug einer Einheit pro Fenster."
+    assumptions: []
+    goals: [G2, G5]
+    depends_on: []
+    nerva: "Das erste wieder ungeschützte Fenster korrekt messen."
+    status: proved
+
+  - id: KM-1311
+    level: 3
+    category: LAW
+    title: "Restladung des einzelnen Startpfads"
+    claim: "Nach mindestens 6000 µs verbleibt höchstens ein Viertel der anfänglichen Spannung als Multiplikationsfaktor."
+    lean: "Research.AESM.PathSelfOrganization.parent_decay"
+    scope: "Exponentielles Leck mit Zeitkonstante 4000 µs, exakte reelle Arithmetik."
+    assumptions: []
+    goals: [G0, G20]
+    depends_on: []
+    nerva: "Ankunftsabstand und Elternsperre miteinander abgleichen."
+    status: proved
+
+  - id: KM-1312
+    level: 3
+    category: SUF
+    title: "Barriere vor der ersten Entladung"
+    claim: "Für eine Schranke h unter eins genügen Startwert höchstens h und Restfaktorgrenze mal h plus Impulsgrenze höchstens h, um ein Überschreiten an allen Ankünften auszuschließen."
+    lean: "Research.AESM.PathSelfOrganization.subthreshold_invariant"
+    scope: "Nichtnegative Schranke h, Restfaktor nichtnegativ und beschränkt, Rekursion nur bis zur ersten Entladung."
+    assumptions: []
+    goals: [G0, G20]
+    depends_on: []
+    nerva: "Eine mögliche Blockade der Entwicklung bereits vor der ersten wirksamen Paarung erkennen."
+    status: proved
+
+  - id: KM-1313
+    level: 3
+    category: IMP
+    title: "Unerreichbare erste Entladung"
+    claim: "Aus Ruhe bleibt das Potential bei jeder Ankunft höchstens 8/15 und strikt unter eins."
+    lean: "Research.AESM.PathSelfOrganization.silent_child"
+    scope: "Bis zur ersten Entladung nur Impulse bis 0,4, Abstand mindestens 6000 µs und reines Leck mit Zeitkonstante 4000 µs."
+    assumptions: []
+    goals: [G0, G20]
+    depends_on: [KM-1311, KM-1312]
+    nerva: "Stille neuer Zellen bei nur einem Startkontakt vorhersagen."
+    status: proved
+
+  - id: KM-1314
+    level: 3
+    category: LAW
+    title: "Reichweite der Viertelschranke"
+    claim: "Eine konstante nichtnegative Schranke h unter eins mit h/4 plus Impulsgrenze höchstens h existiert genau für Impulsgrenzen unter 3/4."
+    lean: "Research.AESM.PathSelfOrganization.admissible_dose"
+    scope: "Nichtnegative Obergrenze des Impulses und pauschaler Restfaktor bis ein Viertel."
+    assumptions: []
+    goals: [G0, G20]
+    depends_on: []
+    nerva: "Aus dem Versagen der Schranke bei 0,8 folgt keine Entladung."
+    status: proved
+
+  - id: KM-1315
+    level: 3
+    category: LAW
+    title: "Längerer Abstand zwischen Zustellungen"
+    claim: "Nach mindestens 8000 µs beträgt der Restfaktor höchstens ein Sechstel."
+    lean: "Research.AESM.PathSelfOrganization.long_gap_decay"
+    scope: "Exponentielles Leck mit Zeitkonstante 4000 µs, reelle Rechnung."
+    assumptions: []
+    goals: [G0, G20]
+    depends_on: []
+    nerva: "Aus den gemessenen Mindestabständen nachträglich eine engere Schranke ableiten."
+    status: proved
+
+  - id: KM-1316
+    level: 3
+    category: IMP
+    title: "Stille trotz stärkerer Anregung"
+    claim: "Bei mindestens 8000 µs Abstand und Impulsen bis 0,8 bleibt die Spannung aus Ruhe an jeder Ankunft höchstens 24/25 und unter eins."
+    lean: "Research.AESM.PathSelfOrganization.long_gap_child"
+    scope: "Bis zur ersten Entladung additive Impulse und reines Leck mit Zeitkonstante 4000 µs."
+    assumptions: []
+    goals: [G0, G20]
+    depends_on: [KM-1315, KM-1312]
+    nerva: "Für die zweite Startstärke die Messannahmen getrennt prüfen."
+    status: proved
+
+  - id: KM-1317
+    level: 3
+    category: LAW
+    title: "Vier Zustände einer A-Kennung"
+    claim: "Die Anzahlen weiterhin selektiver, mitaktiver, stiller und umgekehrt selektiver Zellen ergeben zusammen die Ausgangszahl."
+    lean: "Research.Selectivity.ResponseHistory.partition"
+    scope: "Zwei binäre Aktivitätsmengen auf denselben Kennungen."
+    assumptions: []
+    goals: [G2, G5]
+    depends_on: []
+    nerva: "Stille und Umkehr getrennt bilanzieren."
+    status: proved
+
+  - id: KM-1318
+    level: 3
+    category: LAW
+    title: "Durchgehende Selektivität"
+    claim: "Eine Kennung überlebt die Messfolge genau bei Ausgangszugehörigkeit und Selektivität in allen Proben."
+    lean: "Research.Selectivity.ResponseHistory.survivor_iff"
+    scope: "Endliche Folge von Proben ohne Kennungswechsel."
+    assumptions: []
+    goals: [G2, G5]
+    depends_on: []
+    nerva: "Die Aussage beschränkt sich auf die Messzeitpunkte."
+    status: proved
+
+  - id: KM-1319
+    level: 3
+    category: LAW
+    title: "Verknüpfung von Messfolgen"
+    claim: "Für durchgehende Selektivität im zweiten Teil genügt die Übergabe der Überlebenden des ersten Teils als Anfangsmenge."
+    lean: "Research.Selectivity.ResponseHistory.concatenate"
+    scope: "Gleiche Bedeutung der Richtung über beide Teile."
+    assumptions: []
+    goals: [G2, G5]
+    depends_on: []
+    nerva: "Einen längeren Abrufversuch abschnittsweise auswerten."
+    status: proved
+
+  - id: KM-1320
+    level: 3
+    category: LAW
+    title: "Bilanz der ersten Abweichungen"
+    claim: "Überlebende und die drei nach Art getrennten Erstverluste summieren sich zur Ausgangszahl."
+    lean: "Research.Selectivity.ResponseHistory.first_loss_balance"
+    scope: "Folge von Binärproben mit identischen Zellkennungen."
+    assumptions: []
+    goals: [G2, G5]
+    depends_on: [KM-1317]
+    nerva: "Erste Mitaktivierung gegenüber erstmaliger Stille und Umkehr abgrenzen."
+    status: proved
+
+  - id: KM-1321
+    level: 3
+    category: LAW
+    title: "Erholung derselben Zelle"
+    claim: "Eine erholte Kennung ist am Ende selektiv und war bei mindestens einer früheren Probe unselektiv."
+    lean: "Research.Selectivity.ResponseHistory.recovery_iff"
+    scope: "Feste Ausgangsmenge und getrennte Endprobe."
+    assumptions: []
+    goals: [G2, G5]
+    depends_on: [KM-1318]
+    nerva: "Ersatz durch andere Zellen ausschließen."
+    status: proved
+
+  - id: KM-1322
+    level: 3
+    category: LAW
+    title: "Zusammensetzung des Enderfolgs"
+    claim: "Enderfolg ist die Summe aus unterbrechungsfreiem Erhalt und Erholung."
+    lean: "Research.Selectivity.ResponseHistory.endpoint_balance"
+    scope: "Identische Ausgangsmenge und Endprobe."
+    assumptions: []
+    goals: [G2, G5]
+    depends_on: []
+    nerva: "Abruf und Erhalt im Verlauf unterscheiden."
+    status: proved
+
+  - id: KM-1323
+    level: 3
+    category: IMP
+    title: "Unbeobachtete Unterbrechung"
+    claim: "Dieselbe Endselektivität ist auch nach vorübergehendem Ausfall möglich."
+    lean: "Research.Selectivity.ResponseHistory.missed_interruption"
+    scope: "Zwei Messfolgen mit gleichem Endpunkt."
+    assumptions: []
+    goals: [G2, G5]
+    depends_on: []
+    nerva: "Zusätzliche Diagnosekopien während des zweiten Erwerbs vorsehen."
+    status: proved
+
+  - id: KM-1324
+    level: 3
+    category: LAW
+    title: "Verschiedene Erstverluste"
+    claim: "Die Zahl der betroffenen Kennungen stimmt mit der Summe der Erstverluste einer Fehlerart überein."
+    lean: "Research.Selectivity.ResponseHistory.no_double_count"
+    scope: "Fehler betreffen nur noch nicht ausgeschiedene Zellen und schließen Fortbestand aus."
+    assumptions: []
+    goals: [G2, G5]
+    depends_on: []
+    nerva: "Wiederholte Ereignisse derselben Zelle nicht mehrfach zählen."
+    status: proved
+
+  - id: KM-1325
+    level: 3
+    category: LAW
+    title: "Verlauf bei später robusten Zellen"
+    claim: "Jede robuste A-Kennung gehört entweder zu den durchgehend erhaltenen oder zu den bis zum Ende von B erholten Zellen."
+    lean: "Research.Selectivity.ResponseHistory.robust_split"
+    scope: "Robustheit verlangt erneute Selektivität am Ende von B und in späteren Kontrollen."
+    assumptions: []
+    goals: [G2, G5]
+    depends_on: []
+    nerva: "Auch robuste Kennungen auf zwischenzeitliche Ausfälle prüfen."
+    status: proved
+
+  - id: KM-1326
+    level: 3
+    category: LAW
+    title: "Lokale Schwellenreserven"
+    claim: "Die gewünschte Antwort verträgt höchstens den Schwellenüberschuss als Abzug, die konkurrierende benötigt strikt mehr als ihren Überschuss."
+    lean: "Research.Selectivity.LocalCompetition.margins"
+    scope: "Reelle Potentiale mit inklusiver Auslöseschwelle."
+    assumptions: []
+    goals: [G0, G2]
+    depends_on: []
+    nerva: "Gleichheit an der Ablehnungsgrenze zählt als Aktivierung."
+    status: proved
+
+  - id: KM-1327
+    level: 3
+    category: LAW
+    title: "Hemmung in zwei Situationen"
+    claim: "Ein gemeinsamer nichtnegativer Abzug trennt zwei Potentiale genau dann, wenn das erwünschte mindestens die Schwelle erreicht und strikt größer ist."
+    lean: "Research.Selectivity.LocalCompetition.shared_inhibition"
+    scope: "Ein fester Schwellenvergleich je Situation."
+    assumptions: []
+    goals: [G0, G2]
+    depends_on: [KM-1326]
+    nerva: "Erforderliche Rangfolge vor einer Hemmung prüfen."
+    status: proved
+
+  - id: KM-1328
+    level: 3
+    category: LAW
+    title: "Erhalt und Neuerwerb bei gemeinsamer Hemmung"
+    claim: "Ein gemeinsamer Abzug existiert genau dann, wenn die kleinere gewünschte Antwort die Schwelle erreicht und beide unerwünschten Antworten übertrifft."
+    lean: "Research.Selectivity.LocalCompetition.retention_and_acquisition"
+    scope: "Zwei Zellen, vier festgehaltene Potentiale und ein nichtnegativer Abzug."
+    assumptions: []
+    goals: [G2, G5]
+    depends_on: [KM-1326]
+    nerva: "Zellübergreifende Verträglichkeit der Schwellenreserven bestimmen."
+    status: proved
+
+  - id: KM-1329
+    level: 3
+    category: IMP
+    title: "Unvereinbare Hemmungsbereiche"
+    claim: "Zwei einzeln trennbare Antwortpaare können einen gemeinsamen Hemmwert ausschließen."
+    lean: "Research.Selectivity.LocalCompetition.separate_only"
+    scope: "Konstruktives Beispiel bei Schwelle eins."
+    assumptions: []
+    goals: [G2, G5]
+    depends_on: [KM-1328, KM-1327]
+    nerva: "Lokale Unterschiede bei der Regulation berücksichtigen."
+    status: proved
+
+  - id: KM-1330
+    level: 3
+    category: IMP
+    title: "Grenze reiner Unterdrückung"
+    claim: "Ein nichtnegativer Abzug erzeugt aus einer unterschwelligen Zielantwort keine selektive Entladung."
+    lean: "Research.Selectivity.LocalCompetition.suppression_only"
+    scope: "Additive Wirkung auf ein festgehaltenes Potential."
+    assumptions: []
+    goals: [G0, G2]
+    depends_on: []
+    nerva: "Neurekrutierung getrennt von Mitaktivierung prüfen."
+    status: proved
+
+  - id: KM-1331
+    level: 3
+    category: IMP
+    title: "Gemeinsame Obergrenze"
+    claim: "Bei bereits aktiver Konkurrenz kann gleiches Abschneiden beider Potentiale keine Selektivität erzeugen."
+    lean: "Research.Selectivity.LocalCompetition.uniform_ceiling"
+    scope: "Einzelne Schwellenentscheidung mit festem Höchstwert."
+    assumptions: []
+    goals: [G0, G2]
+    depends_on: []
+    nerva: "Potentialdeckel und Austausch einzelner Kontakte unterscheiden."
+    status: proved
+
+  - id: KM-1332
+    level: 3
+    category: LAW
+    title: "Impuls nach Austausch"
+    claim: "Ein neuer effektiver Impuls liegt zwischen null und dem Minimum aus 0,4 und alter effektiver Stärke."
+    lean: "Research.Selectivity.ContactExchange.contact_cap"
+    scope: "Erregender Eingang und exponentielle Dämpfung über nichtnegative Distanz."
+    assumptions: []
+    goals: [G0, G20]
+    depends_on: []
+    nerva: "Die erste Zustellung von späteren Anpassungen trennen."
+    status: proved
+
+  - id: KM-1333
+    level: 3
+    category: LAW
+    title: "Nominelles Budget am Ziel"
+    claim: "Ein einzelner Austausch erhält den Grad und erhöht weder die Summe der Impulsstärken noch deren Maximum."
+    lean: "Research.Selectivity.ContactExchange.incident_bound"
+    scope: "Unveränderte sonstige Kontakte und begrenzte Ersatzstärke."
+    assumptions: []
+    goals: [G0, G20]
+    depends_on: [KM-1332]
+    nerva: "Das Budget gilt für eine Zustellung je Kontakt."
+    status: proved
+
+  - id: KM-1334
+    level: 3
+    category: SUF
+    title: "Reserven beim Kontakttausch"
+    claim: "Eine unveränderte Zielantwort bleibt selektiv, wenn das Gegenpotential selbst mit der zulässigen Höchststärke unter der Schwelle bleibt."
+    lean: "Research.Selectivity.ContactExchange.idle_safety"
+    scope: "Bisher stummer Beitrag und ein erregender Ersatzimpuls."
+    assumptions: []
+    goals: [G0, G2]
+    depends_on: [KM-1332]
+    nerva: "Zusätzliche Mitaktivierung über die Restreserve eingrenzen."
+    status: proved
+
+  - id: KM-1335
+    level: 3
+    category: IMP
+    title: "Stummer Altpfad und aktiver Ersatz"
+    claim: "Ein Ersatzimpuls von 0,4 kann bei gleicher maximaler Stärke ein Gegenpotential von 0,75 über die Schwelle eins heben."
+    lean: "Research.Selectivity.ContactExchange.stale_counterexample"
+    scope: "Bisheriger Kontakt liefert keinen Impuls."
+    assumptions: []
+    goals: [G0, G2]
+    depends_on: []
+    nerva: "Gleicher Eingangsgrad und Impulsdeckel gewährleisten keinen Erhalt."
+    status: proved
+
+  - id: KM-1336
+    level: 3
+    category: LAW
+    title: "Zulässige gemeinsame Anregung"
+    claim: "Die zur Rekrutierung benötigte Stärke muss unterhalb der Mitaktivierungsgrenze und höchstens beim zulässigen Maximum liegen. Diese Bedingungen reichen aus."
+    lean: "Research.Selectivity.ContactExchange.recruitment_window"
+    scope: "Zwei lineare positive Wirkungen und zunächst unterschwellige neue Zielantwort."
+    assumptions: []
+    goals: [G2, G5]
+    depends_on: []
+    nerva: "Die Existenz einer verträglichen Stärke von ihrer lokalen Auswahl trennen."
+    status: proved
+
+  - id: KM-1337
+    level: 3
+    category: SUF
+    title: "Stabile Kontaktreihenfolge"
+    claim: "Ein Abstand größer als das Doppelte der maximalen Störung bewahrt die Reihenfolge zweier Zeitfehler."
+    lean: "Research.Selectivity.ContactExchange.timing_margin"
+    scope: "Ganzzahlige Zeitfehler mit beidseitig beschränkter Änderung."
+    assumptions: []
+    goals: [G0, G4]
+    depends_on: []
+    nerva: "Zeitliche Quellwahl auf nahe Gleichstände untersuchen."
+    status: proved
+
+  - id: KM-1338
+    level: 3
+    category: IMP
+    title: "Wechsel des Zeitfavoriten"
+    claim: "Eine verschobene Zielentladung kann die Rangfolge zweier unveränderter Quellzeiten vertauschen."
+    lean: "Research.Selectivity.ContactExchange.ranking_reversal"
+    scope: "Beispiel mit 1500 µs Zusatzlaufzeit."
+    assumptions: []
+    goals: [G0, G4]
+    depends_on: []
+    nerva: "Zeitliche Rangfolge nur für das aktuelle Fenster interpretieren."
+    status: proved
+
+  - id: KM-1339
+    level: 3
+    category: LAW
+    title: "Reihenfolge fester Kontaktentscheidungen"
+    claim: "Bei disjunkten festen Zugangs- und Abgangsmengen stimmen beide Reihenfolgen im Endbestand überein."
+    lean: "Research.Selectivity.Interventions.order_irrelevant"
+    scope: "Keine erneute Prüfung während der Operationen."
+    assumptions: []
+    goals: [G0, G20]
+    depends_on: []
+    nerva: "Zustandsabhängige Auswahl getrennt testen."
+    status: proved
+
+  - id: KM-1340
+    level: 3
+    category: IMP
+    title: "Vorübergehender Platzmangel"
+    claim: "Ein zulässiger Tausch kann bei vorgezogener Bildung vorübergehend das Gradbudget überschreiten."
+    lean: "Research.Selectivity.Interventions.no_free_slot"
+    scope: "Ein Platz und zwei verschiedene Kennungen."
+    assumptions: []
+    goals: [G0, G20]
+    depends_on: []
+    nerva: "Einzelne Schritte von gekoppeltem Austausch unterscheiden."
+    status: proved
+
+  - id: KM-1341
+    level: 3
+    category: LAW
+    title: "Bilanz des Strukturkontrasts"
+    claim: "Der Effekt beider Schalter gegenüber der Referenz ist die Summe der beiden Einzelkontraste und ihrer Wechselwirkung."
+    lean: "Research.Selectivity.Interventions.decomposition"
+    scope: "Vier Messwerte auf derselben additiven Skala."
+    assumptions: []
+    goals: [G0, G20]
+    depends_on: []
+    nerva: "Bildung und Abbau getrennt und gemeinsam untersuchen."
+    status: proved
+
+  - id: KM-1342
+    level: 3
+    category: LAW
+    title: "Prüfung der Additivität"
+    claim: "Keine Wechselwirkung ist gleichbedeutend mit gleichem Abbaukontrast bei offener und geschlossener Bildung."
+    lean: "Research.Selectivity.Interventions.no_interaction"
+    scope: "Vier gemeinsam definierte Messwerte."
+    assumptions: []
+    goals: [G0, G20]
+    depends_on: []
+    nerva: "Additivität hängt von der jeweiligen Messskala ab."
+    status: proved
+
+  - id: KM-1343
+    level: 3
+    category: IMP
+    title: "Nicht identifizierte Wechselwirkung"
+    claim: "Identische Ergebnisse für feste und vollständig veränderliche Struktur erlauben beide Vorzeichen der Wechselwirkung."
+    lean: "Research.Selectivity.Interventions.same_endpoints"
+    scope: "Vier Erfolgsanteile mit unbekannten Einzelarmen."
+    assumptions: []
+    goals: [G0, G20]
+    depends_on: []
+    nerva: "Die beiden Einzelarme sind für die Bestimmung nötig."
+    status: proved
+
+  - id: KM-1344
+    level: 3
+    category: LAW
+    title: "Zerlegung gepaarter Erhaltung"
+    claim: "Der Unterschied am Endpunkt setzt sich exakt aus Unterschieden in fortlaufender Selektivität und Erholung zusammen."
+    lean: "Research.Selectivity.Interventions.recovery_contrast"
+    scope: "Beide Arme beginnen mit derselben Kennungsmenge."
+    assumptions: []
+    goals: [G2, G5]
+    depends_on: [KM-1322]
+    nerva: "Den A-Vorlauf vor dem Vergleich prüfen."
+    status: proved
+
+  - id: KM-1345
+    level: 3
+    category: NEC
+    title: "Signalnachweis durch Unterbrechung"
+    claim: "Bei geänderter Ausgabe nach Entfernen eines Nachrichtenstroms muss dieser mindestens eine Nachricht enthalten haben."
+    lean: "Research.Selectivity.Interventions.cut_witness"
+    scope: "Identische deterministische Abbildung aller sonstigen Zustände und Nachrichten."
+    assumptions: []
+    goals: [G0, G4]
+    depends_on: []
+    nerva: "Laufende Impulse in beiden Kopien gleich behandeln."
+    status: proved
+
+  - id: KM-1346
+    level: 3
+    category: IMP
+    title: "Aktivitätsänderung ohne Selektivität"
+    claim: "Beide Aktivitätsmengen können sich nach einem Eingriff ändern und beide Selektivitätsmengen gleich bleiben."
+    lean: "Research.Selectivity.Interventions.difference_without_selection"
+    scope: "Explizite binäre Probe."
+    assumptions: []
+    goals: [G2, G4]
+    depends_on: []
+    nerva: "Änderungen an Gründerzellen auf Richtungsspezifität prüfen."
+    status: proved
+
+  - id: KM-1347
+    level: 3
+    category: IMP
+    title: "Umbesetzung nach Eingriff"
+    claim: "Bei unveränderter Anzahl selektiver Zellen können vor und nach dem Eingriff disjunkte Kennungen antworten."
+    lean: "Research.Selectivity.Interventions.cut_ambiguity"
+    scope: "Endliche binäre Antwortmengen."
+    assumptions: []
+    goals: [G2, G4]
+    depends_on: []
+    nerva: "Verluste und Zugewinne separat ausweisen."
+    status: proved
+
+  - id: KM-1348
+    level: 3
+    category: NEC
+    title: "Mindestzahl schwacher Beiträge"
+    claim: "Bei höchstens 0,4 pro Beitrag erfordert eine Summe von mindestens eins wenigstens drei Beiträge."
+    lean: "Research.Selectivity.WeakInputs.three_required"
+    scope: "Vollständige additive Bilanz aus Ruhe."
+    assumptions: []
+    goals: [G0, G20]
+    depends_on: []
+    nerva: "Mehrere Beiträge können von derselben Quelle stammen."
+    status: proved
+
+  - id: KM-1349
+    level: 3
+    category: SUF
+    title: "Hinreichendes Dreierfenster"
+    claim: "Drei Beiträge von je mindestens 0,36 erreichen bei höchstens 400 µs Spreizung die Schwelle eins."
+    lean: "Research.Selectivity.WeakInputs.sufficient"
+    scope: "Exponentieller Abfall mit 4000 µs Zeitkonstante ohne Reset und ohne Gegensignal."
+    assumptions: []
+    goals: [G0, G20]
+    depends_on: []
+    nerva: "Bei ersten Entladungen die tatsächlichen Zustellzeiten und Amplituden prüfen."
+    status: proved
+
+  - id: KM-1350
+    level: 3
+    category: SUF
+    title: "Räumliche Bedingung für drei Gründer"
+    claim: "Drei Impulse mit Gewicht 0,4 genügen bei Entfernungen bis 0,5 und Spreizung bis 400 µs."
+    lean: "Research.Selectivity.WeakInputs.spatial_triplet"
+    scope: "Dämpfungslänge fünf und Membranzeit 4000 µs im reduzierten Summenmodell."
+    assumptions: []
+    goals: [G0, G20]
+    depends_on: [KM-1349]
+    nerva: "Räumliche Nähe zusammen mit Laufzeiten erfassen."
+    status: proved
+
+  - id: KM-1351
+    level: 3
+    category: IMP
+    title: "Gleiche Impulszahl bei ungleicher Wirkung"
+    claim: "Drei Impulse der Stärke 0,4 erreichen gemeinsam die Schwelle, nach Vorziehen der ersten beiden um 4000 µs jedoch nicht."
+    lean: "Research.Selectivity.WeakInputs.synchronous_only"
+    scope: "Exponentieller Abfall aus Ruhe."
+    assumptions: []
+    goals: [G0, G20]
+    depends_on: []
+    nerva: "Gleiche Quellanzahl sichert keine Auslösung."
+    status: proved
+
+  - id: KM-1352
+    level: 3
+    category: IMP
+    title: "Redundante Gründer"
+    claim: "Bei vier gleichzeitigen Impulsen zu je 0,4 bleibt die Schwelle nach beliebigem Einzelausfall erreicht."
+    lean: "Research.Selectivity.WeakInputs.no_individual_necessity"
+    scope: "Additive Beiträge und Schwelle eins."
+    assumptions: []
+    goals: [G0, G20]
+    depends_on: []
+    nerva: "Ein erfolgloser Einzeleingriff schließt einen gemeinsamen Beitrag nicht aus."
+    status: proved
+
+  - id: KM-1353
+    level: 3
+    category: LAW
+    title: "Erhalt in zwei Übertragungsproben"
+    claim: "Gemeinsamer Erhalt ist mindestens die Summe beider Einzelerfolge abzüglich der Ausgangsgröße und höchstens der kleinere Einzelerfolg."
+    lean: "Research.Selectivity.Transfer.transfer_bounds"
+    scope: "Gleiche Ausgangskennungen in beiden Proben."
+    assumptions: []
+    goals: [G2, G5]
+    depends_on: []
+    nerva: "Gezoomte und verschobene Aufnahmen anhand identischer Zellen auswerten."
+    status: proved
+
+  - id: KM-1354
+    level: 3
+    category: IMP
+    title: "Verschiedene Übertragungsträger"
+    claim: "Beide Bildvarianten können jeweils Erfolge zeigen und keine gemeinsame selektive Kennung besitzen."
+    lean: "Research.Selectivity.Transfer.separate_success"
+    scope: "Zwei Proben mit getrennter Belegung."
+    assumptions: []
+    goals: [G2, G5]
+    depends_on: []
+    nerva: "Gemeinsamen Transfer über Schnittmengen prüfen."
+    status: proved
+
+  - id: KM-1355
+    level: 3
+    category: LAW
+    title: "Reproduzierte Eingänge"
+    claim: "Bei gleichem Zustand und gleicher Eingabe liefert eine feste Abbildung dieselbe Ausgabe."
+    lean: "Research.Selectivity.Transfer.repeated_input"
+    scope: "Vollständiger Anfangszustand einschließlich Zufall und wartender Impulse."
+    assumptions: []
+    goals: [G0, G5]
+    depends_on: []
+    nerva: "Frische Aufnahme und neuer Reizinhalt getrennt dokumentieren."
+    status: proved
+
+  - id: KM-1356
+    level: 3
+    category: LAW
+    title: "Schwächung je aktivem Kontakt"
+    claim: "Bei festem nichtnegativem Beitrag wächst der durch eins plus Kontaktzahl dividierte Wert mit zunehmender Last nie."
+    lean: "Research.Selectivity.ContactExchange.load_antitone"
+    scope: "Anzahl unterschiedlicher positiver Eingangskontakte im Messfenster, sonst gleiche Bedingungen."
+    assumptions: []
+    goals: [G0, G20]
+    depends_on: []
+    nerva: "Lokale Dosis und mögliche Folgeaktivität getrennt prüfen."
+    status: proved
+
+  - id: KM-1357
+    level: 3
+    category: LAW
+    title: "Vergleich mit konstantem Viertel"
+    claim: "Der abgeschwächte Beitrag beträgt genau ab drei Kontakten höchstens ein Viertel der Ausgangsstärke."
+    lean: "Research.Selectivity.ContactExchange.fixed_four"
+    scope: "Positiver Beitrag und ganzzahlige Kontaktzahl."
+    assumptions: []
+    goals: [G0, G20]
+    depends_on: []
+    nerva: "Lokale Schwächung mit fester Dosis bei gleichem Ausgangsimpuls vergleichen."
+    status: proved
+
+  - id: KM-1358
+    level: 3
+    category: LAW
+    title: "Schwächung und Restreserve"
+    claim: "Die Gegenantwort bleibt genau dann unterschwellig, wenn die Ausgangsstärke kleiner als die mit eins plus Kontaktzahl multiplizierte Restreserve ist."
+    lean: "Research.Selectivity.ContactExchange.protected_margin"
+    scope: "Ein zusätzlicher Impuls bei festem Hintergrundpotential."
+    assumptions: []
+    goals: [G2, G5]
+    depends_on: []
+    nerva: "Schwellenreserven und lokale Last getrennt messen."
+    status: proved
+
+  - id: KM-1359
+    level: 3
+    category: IMP
+    title: "Endliche Last ohne Schutzgarantie"
+    claim: "Zu jeder endlichen Kontaktzahl gibt es ein zuvor unterschwelliges Potential, das ein abgeschwächter Beitrag aus 0,4 aktiviert."
+    lean: "Research.Selectivity.ContactExchange.finite_load_counterexample"
+    scope: "Inklusive Schwelle eins und reelle Potentiale."
+    assumptions: []
+    goals: [G2, G5]
+    depends_on: [KM-1356]
+    nerva: "Ohne garantierte Mindestreserve kann jede positive Dosis Mitaktivierung auslösen."
     status: proved

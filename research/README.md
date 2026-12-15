@@ -18,6 +18,23 @@ maschinell nachprüfbar.
 > * [`STATUS.md`](STATUS.md) — der aktuelle Forschungsstand
 > * [`ROADMAP.md`](ROADMAP.md) — priorisierte Aufgaben und Meilensteine
 
+## Selektivität und Kontakttausch
+
+[LR-0078](investigations/LR-0078.md) verfolgt den ersten Verlust
+einer selektiven Antwort und ihre spätere Erholung. Bildung erhöht
+in beiden Serien die Mitaktivierung. Abbau führt häufiger zu Stille.
+Der geprüfte Tausch verfehlt das Erwerbskriterium.
+[Die mathematischen Grenzen](validation/Selectivity.md) verbinden
+Impulsstärken, zeitliche Summation und Erhalt derselben Zellkennungen.
+
+## Räumliche Entwicklung mit begrenzten lokalen Ressourcen
+
+[LR-0077](investigations/LR-0077.md) vergleicht lokale Kontakt- und
+Zeitänderungen mit einer festen Schaltung. In beiden Serien verfehlte
+die kombinierte Entwicklung das gemeinsame Erwerbskriterium. Eine
+[bedingte Schranke](validation/AESM.md) erklärt, warum eine neue Zelle
+mit einem einzigen schwachen Startkontakt dauerhaft stumm bleiben kann.
+
 ## Zeit, Neuerwerb und räumliche Allometrie
 
 [LR-0075](investigations/LR-0075.md) prüft zeitliche Übertragung und
@@ -230,6 +247,8 @@ der Bericht. Alle in den Berichten genannten Namen lassen sich mit
 | `Research.Scaling.*` | Kapazitäts-, Reichweiten- und Ausdrucksgrenzen | geprüft |
 | `Research.Temporal.*` | Zeitliche Integration, Paarung und neuerworbene Fälle | geprüft |
 | `Research.Allometry.*` | Räumliche Skalierung und optionale Regionsbeziehungen | geprüft |
+| `Research.Selectivity.*` | Lokale Konkurrenz, Erhalt im Verlauf, Eingriffe und zeitliche Summation | geprüft |
+| `Research.AESM.*` | Lokale Ressourcen, Umbau, Laufzeiten und Gedächtnisschutz | geprüft |
 | `Research.Integration.*` | Gemeinsamer Erwerb, Regelvergleich und Abhängigkeitskarte | Kriterien geprüft |
 | `Research.Goals` | die Sollzustände G0–G7 und die Meilenstein-Prädikate | abgeschlossen |
 | `Research.Dependencies` | bewiesene Abhängigkeiten zwischen den Sollzuständen | abgeschlossen |

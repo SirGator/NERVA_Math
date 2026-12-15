@@ -12,6 +12,23 @@ Die neueren Versuchsberichte nennen die jeweils geprüften Versionen.
 > **Zur Wissenskarte.** Die [aktuelle Zählung](KNOWLEDGE_MAP.md) unterscheidet
 > katalogisierte Aussagen, Hilfssätze, Forschungserkenntnisse und Mechanismen.
 
+## Selektivität und Kontakttausch
+
+[LR-0078](investigations/LR-0078.md) verfolgt den ersten Verlust
+einer selektiven Antwort und ihre spätere Erholung. Bildung erhöht
+in beiden Serien die Mitaktivierung. Abbau führt häufiger zu Stille.
+Der geprüfte Tausch verfehlt das Erwerbskriterium.
+[Die mathematischen Grenzen](validation/Selectivity.md) verbinden
+Impulsstärken, zeitliche Summation und Erhalt derselben Zellkennungen.
+
+## Räumliche Entwicklung mit begrenzten lokalen Ressourcen
+
+[LR-0077](investigations/LR-0077.md) vergleicht lokale Kontakt- und
+Zeitänderungen mit einer festen Schaltung. In beiden Serien verfehlte
+die kombinierte Entwicklung das gemeinsame Erwerbskriterium. Eine
+[bedingte Schranke](validation/AESM.md) erklärt, warum eine neue Zelle
+mit einem einzigen schwachen Startkontakt dauerhaft stumm bleiben kann.
+
 ## Zeit, Neuerwerb und räumliche Allometrie
 
 [LR-0075](investigations/LR-0075.md) prüft zeitliche Übertragung und

@@ -26,7 +26,7 @@ Diese Karte trennt deshalb streng:
 
 | Frage | Beantwortet durch |
 |---|---|
-| **Was wissen wir?** | §5 — alle 1195 katalogisierten Aussagen mit Geltungsbereich |
+| **Was wissen wir?** | §5 — alle 1298 katalogisierten Aussagen mit Geltungsbereich |
 | **Woher wissen wir es?** | §5 (*Lean:*-Feld) — jeder Eintrag nennt den bewiesenen Satz |
 | **Unter welchen Bedingungen gilt es?** | §5 (*Geltung:*- und *Annahmen:*-Feld) |
 | **Was folgt daraus?** | §6 — die Abhängigkeitsketten von Definition zu Mechanismus |
@@ -56,12 +56,12 @@ eine eigene Frage und stützt sich auf die darunterliegende.
 |---|---|---|---|---|
 | 1 | **Mathematische Grundlagen** | Was ist ein System, ein Zustand, ein Übergang, eine lokale Regel? | `Research.Framework` | 9 |
 | 2 | **Funktionale Sollzustände** | Was bedeutet Gedächtnis, Lernen, Vorhersage, Generalisierung? | `Research.Goals`, `Research.GoalsStrong`, `Research.Cognitive.*` | 37 |
-| 3 | **Allgemeine Systemgesetze** | Welche Eigenschaften folgen unabhängig von einer konkreten Implementierung? | `Research.Necessary`, `Research.Dependencies`, `Research.Counterexamples`, `Research.Scaling.*`, `Research.Temporal.*`, `Research.Allometry.*`, `Research.Integration.*` | 147 |
+| 3 | **Allgemeine Systemgesetze** | Welche Eigenschaften folgen unabhängig von einer konkreten Implementierung? | `Research.Necessary`, `Research.Dependencies`, `Research.Counterexamples`, `Research.Scaling.*`, `Research.Temporal.*`, `Research.Allometry.*`, `Research.AESM.*`, `Research.Selectivity.*`, `Research.Integration.*` | 250 |
 | 4 | **Mathematische Systemmodelle** | Wie verhalten sich konkrete Kombinationen von Regeln? | `Research.Model.*`, `Research.Cognitive.*`, `Research.Integration.*`, `Research.Generalization.*`, `Research.Tissue.*`, `Research.Perception.*` | 976 |
 | 5 | **Forschungserkenntnisse** | Was ist möglich, was ist unmöglich, was ist notwendig? | — (dokumentarisch) | 11 |
 | 6 | **Neue Mechanismen** | Was müssen wir entwickeln, damit das System seine Ziele erreicht? | — (dokumentarisch) | 15 |
 
-**Summe: 1195 Einträge.**
+**Summe: 1298 Einträge.**
 
 Die Ebenen 5 und 6 haben bewusst kein eigenes Lean-Modul: sie sind Verdichtungen
 der Ebenen 1–4 zu benannten, referenzierbaren Aussagen. Ebene 5 verdichtet zu
@@ -70,11 +70,12 @@ der Ebenen 1–4 zu benannten, referenzierbaren Aussagen. Ebene 5 verdichtet zu
 
 ### Warum die Ebene 3 wichtig ist
 
-Ebene 3 ist der Ort, an dem *nicht* über eine konkrete Implementierung
-gesprochen wird. Aussagen dort gelten für **jedes** `Research.System` und sind
-damit die eigentliche mathematische Theorie von NERVA. Sie sind zugleich das,
-was eine zukünftige Implementation ändern darf, ohne die Theorie zu verlieren —
-und umgekehrt das, was eine neue Implementation erfüllen *muss*.
+Ebene 3 sammelt allgemeine Systemgesetze und bedingte Sätze für
+ausdrücklich angegebene Modellklassen. Für jeden Eintrag sind die
+jeweiligen Annahmen maßgeblich. Eine Aussage über einen isolierten
+Kontakttausch setzt etwa unveränderte übrige Eingänge voraus.
+Die Übertragung auf eine Implementierung erfordert den gesonderten
+Nachweis dieser Voraussetzungen.
 
 ---
 
@@ -83,17 +84,17 @@ und umgekehrt das, was eine neue Implementation erfüllen *muss*.
 Die Zahlen des Forschungsbereichs dürfen nicht miteinander verwechselt werden:
 
 ```text
- 1671  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
+ 1791  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
       ├── 123  in der Bibliotheksverifikation (NERVA/)
-      └── 1548  im Forschungsbereich (research/lean/)
-              ├── 1120  in der Wissenskarte zitierte Lean-Sätze
-              └── 428  Hilfssätze (LEM)
- 1195  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
+      └── 1668  im Forschungsbereich (research/lean/)
+              ├── 1223  in der Wissenskarte zitierte Lean-Sätze
+              └── 445  Hilfssätze (LEM)
+ 1298  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
   11  Forschungserkenntnisse (F-1 … F-11)
   11  Mechanismen (M-1 … M-11)
 ```
 
-Die 428 Hilfssätze werden nicht einzeln im Katalog geführt. Die Prüfung
+Die 445 Hilfssätze werden nicht einzeln im Katalog geführt. Die Prüfung
 `check_catalog.py` zählt Deklarationen mit `theorem` oder `lemma` in den
 Lean-Quellen und gleicht sie mit dem Katalog ab.
 
@@ -287,7 +288,22 @@ Lean-Quellen und gleicht sie mit dem Katalog ab.
 | `Research.Temporal.Acquisition` | 6 | 5 | 1 |
 | `Research.Temporal.Integration` | 7 | 7 | 0 |
 | `Research.Temporal.Plasticity` | 6 | 5 | 1 |
-| **Summe** | **1548** | **1120** | **428** |
+| `Research.AESM.ConductionPlasticity` | 10 | 8 | 2 |
+| `Research.AESM.DynamicGeometry` | 4 | 3 | 1 |
+| `Research.AESM.EnergeticStability` | 8 | 7 | 1 |
+| `Research.AESM.GrowthEfficiency` | 6 | 5 | 1 |
+| `Research.AESM.MemoryProtection` | 6 | 5 | 1 |
+| `Research.AESM.PathSelfOrganization` | 12 | 12 | 0 |
+| `Research.AESM.ResourceDynamics` | 13 | 10 | 3 |
+| `Research.AESM.StructuralPlasticity` | 5 | 5 | 0 |
+| `Research.AESM.WiringEconomy` | 6 | 5 | 1 |
+| `Research.Selectivity.ContactExchange` | 12 | 11 | 1 |
+| `Research.Selectivity.Interventions` | 10 | 9 | 1 |
+| `Research.Selectivity.LocalCompetition` | 6 | 6 | 0 |
+| `Research.Selectivity.ResponseHistory` | 11 | 9 | 2 |
+| `Research.Selectivity.Transfer` | 5 | 3 | 2 |
+| `Research.Selectivity.WeakInputs` | 6 | 5 | 1 |
+| **Summe** | **1668** | **1223** | **445** |
 
 ---
 
@@ -306,7 +322,7 @@ Frage, *was für eine Art von Aussage* das ist — nicht, in welcher Datei sie s
 | **IMP** | Unmöglichkeitsnachweis | Was kann *nicht* gelten? | Ist der Widerlegungsgegenstand präzise benannt? | `KM-078` TAM speichert A nicht dauerhaft |
 | **HYP** | Offene Hypothese | Was vermutet, aber unbewiesen ist? | Ist die Widerlegungsschwelle angebbar? | `KM-131` Kanalzuordnung kann emergieren |
 | **MEC** | Mechanismus | Welche konkrete lokale Regel erfüllt eine notwendige Bedingung? | Ist die notwendige Bedingung referenziert? | `KM-121` Spurenerhaltung |
-| **LEM** | Hilfssatz | Welcher Zwischenschritt trägt eine Aussage? | Wird er je einzeln geführt? **Nein** — je Modul gezählt. | 428 Stück |
+| **LEM** | Hilfssatz | Welcher Zwischenschritt trägt eine Aussage? | Wird er je einzeln geführt? **Nein** — je Modul gezählt. | 445 Stück |
 
 ### Die Nichtentartung der Kategorien
 
@@ -328,7 +344,7 @@ Damit die Karte keine neuen trivialen Aussagen aufnimmt, gilt je Kategorie:
 
 ## 5 Die Einträge Ebene für Ebene
 
-Die folgenden Abschnitte listen alle 1195 Einträge. Die Reihenfolge innerhalb einer
+Die folgenden Abschnitte listen alle 1298 Einträge. Die Reihenfolge innerhalb einer
 Ebene ist thematisch, nicht alphabetisch; die Ebene selbst ist die
 Gliederung, weil sie den Erkenntnisstand von unten nach oben abbildet.
 
@@ -732,7 +748,7 @@ Jeder Eintrag nennt:
 
 *Welche Eigenschaften folgen unabhängig von einer konkreten Implementierung?*
 
-**Lean-Module:** `Research.Necessary`, `Research.Dependencies`, `Research.Counterexamples`, `Research.Scaling.*`, `Research.Temporal.*`, `Research.Allometry.*`, `Research.Integration.CognitiveDependencies`, `Research.Integration.MechanismNecessity`
+**Lean-Module:** `Research.Necessary`, `Research.Dependencies`, `Research.Counterexamples`, `Research.Scaling.*`, `Research.Temporal.*`, `Research.Allometry.*`, `Research.AESM.*`, `Research.Selectivity.*`, `Research.Integration.CognitiveDependencies`, `Research.Integration.MechanismNecessity`
 
 **Quellen:** `research/lean/Research/Necessary.lean`, `research/lean/Research/Dependencies.lean`, `research/lean/Research/Counterexamples.lean`
 
@@ -1911,6 +1927,830 @@ Jeder Eintrag nennt:
 *Lean:* `Research.Allometry.Relations.feasible_oscillation` · *Geltung:* Steigung minus eins ohne Versatz. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
 
 *NERVA:* Die Existenz einer Lösung und die Laufzeitdynamik getrennt prüfen.
+
+**KM-1257 · LAW · Änderung einer Kantenlänge**
+
+> Der Betrag der Abstandsänderung ist höchstens die Summe der beiden Ortsänderungen.
+
+*Lean:* `Research.AESM.DynamicGeometry.displacement` · *Geltung:* Euklidische Positionen zweier fester Identitäten in drei Dimensionen. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Längenänderung und Wechsel der Endpunkte auseinanderhalten.
+
+**KM-1258 · SUF · Geometrische Reserve**
+
+> Eine Distanzreserve von zwei maximalen Einzelbewegungen erhält die Reichweite.
+
+*Lean:* `Research.AESM.DynamicGeometry.retained_radius` · *Geltung:* Gleiche beiden Endpunkte, obere Schranke pro Ortsänderung. · *Annahmen:* — · *Ziele:* G0 Stabilität, G20 Funktionale Selbstorganisation · *Hängt ab von:* KM-1257 · *Status:* bewiesen
+
+*NERVA:* Die Stabilität von Kandidatenmengen gegen Bewegung prüfen.
+
+**KM-1259 · NEC · Entfernung einer Zelle**
+
+> Eine nicht mehr lebende Zelle kann in einem gültigen Graphen an keinem aktiven Kontakt beteiligt sein.
+
+*Lean:* `Research.AESM.DynamicGeometry.endpoints_live` · *Geltung:* Beide Kontaktenden müssen zur aktuellen Zellmenge gehören. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Bei Stilllegung alle betroffenen Kontakte bilanzieren.
+
+**KM-1260 · LAW · Kontaktumsatz**
+
+> Neue und verbleibende Kontaktzahlen folgen einer exakten Bestandsbilanz.
+
+*Lean:* `Research.AESM.StructuralPlasticity.turnover` · *Geltung:* Nur aktive Kontakte werden entfernt, neue Identitäten sind frisch. · *Annahmen:* — · *Ziele:* G0 Stabilität, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Abbau und Bildung zusätzlich zum Nettowachstum ausweisen.
+
+**KM-1261 · LAW · Zulässige Neuanlage**
+
+> Die Zahl neuer Kontakte passt genau in die freien und die durch Abbau frei werdenden Plätze.
+
+*Lean:* `Research.AESM.StructuralPlasticity.local_capacity` · *Geltung:* Endliche Menge mit eindeutigen Kontaktkennungen, kein paralleles Wiederverwenden einer Kennung. · *Annahmen:* — · *Ziele:* G0 Stabilität, G20 Funktionale Selbstorganisation · *Hängt ab von:* KM-1260 · *Status:* bewiesen
+
+*NERVA:* Lokale Gradgrenzen auch bei gleichzeitigen Änderungen prüfen.
+
+**KM-1262 · LAW · Ortsbezogene Kontaktbilanz**
+
+> Die Einschränkung auf ein Ziel und die Erneuerung der Kontaktmenge sind vertauschbar.
+
+*Lean:* `Research.AESM.StructuralPlasticity.local_turnover` · *Geltung:* Gleiche Zielabbildung auf unveränderten Identitäten. · *Annahmen:* — · *Ziele:* G0 Stabilität, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Zellweise Eingangsgrade aus getrennten Änderungen rekonstruieren.
+
+**KM-1263 · SUF · Gültigkeit nach Strukturänderung**
+
+> Bei unveränderten übrigen Daten bleiben die Endpunkte lebend und die Verzögerungen positiv, wenn jeder neue Kontakt diese Bedingungen erfüllt.
+
+*Lean:* `Research.AESM.StructuralPlasticity.valid_after` · *Geltung:* Gültiger Ausgangsgraph und Änderung nur der Kontaktmenge. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Nach jedem Entwicklungsschritt die neuen Kontakte prüfen.
+
+**KM-1264 · IMP · Verdeckter Strukturverlust**
+
+> Die Zahl der Kontakte kann erhalten bleiben, obwohl alle ursprünglichen Kontakte verschwunden sind.
+
+*Lean:* `Research.AESM.StructuralPlasticity.identical_count` · *Geltung:* Austausch einer einzigen Kontaktidentität. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Bei Gedächtnisprüfungen individuelle Strukturen verfolgen.
+
+**KM-1265 · SUF · Zulässige Laufzeiten**
+
+> Ein begrenzter Schritt in Richtung eines lokalen zulässigen Werts verlässt das gemeinsame Intervall nicht.
+
+*Lean:* `Research.AESM.ConductionPlasticity.delay_box` · *Geltung:* Ganzzahlige Verzögerungen und Schrittweite, kein Überschreiten des Zielwerts. · *Annahmen:* — · *Ziele:* G0 Stabilität, G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Eine positive Untergrenze auch nach Anpassung erhalten.
+
+**KM-1266 · LAW · Abstand nach Anpassung**
+
+> Der neue Laufzeitabstand entspricht dem alten Abstand abzüglich Schrittweite, mindestens null.
+
+*Lean:* `Research.AESM.ConductionPlasticity.gap_after` · *Geltung:* Ganzzahlige Anpassung ohne Überschreiten. · *Annahmen:* — · *Ziele:* G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Verbleibende zeitliche Fehlanpassung im Vergleichsmodell berechnen.
+
+**KM-1267 · LAW · Fester Zeitbezug**
+
+> Bei unverändertem Ziel und konstanter Schrittweite sinkt die Lücke nach n Schritten um bis zu n Schrittweiten bis auf null.
+
+*Lean:* `Research.AESM.ConductionPlasticity.fixed_target` · *Geltung:* Tatsächlich ausgeführte Anpassungen und unveränderter Bezug. · *Annahmen:* — · *Ziele:* G4 Vorhersage · *Hängt ab von:* KM-1266 · *Status:* bewiesen
+
+*NERVA:* Wechselnde lokale Zeitbezüge oder abgelehnte Anpassungen gesondert untersuchen.
+
+**KM-1268 · LAW · Festlegung beim Senden**
+
+> Übereinstimmende Zustände beim Senden erzeugen denselben Zielort, Ankunftszeitpunkt und dieselbe Amplitude, auch wenn spätere Graphen differieren.
+
+*Lean:* `Research.AESM.ConductionPlasticity.frozen_packet` · *Geltung:* Die Paketbildung verwendet ausschließlich den Sendezustand und dieselbe lokale Verstärkungsfunktion. · *Annahmen:* — · *Ziele:* G0 Stabilität, G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Rückwirkende Änderungen an bereits laufenden Ereignissen ausschließen.
+
+**KM-1269 · NEC · Kausale Paketlaufzeit**
+
+> Ein auf einem aktiven Kontakt erzeugtes Paket hat einen strikt späteren Ankunftszeitpunkt.
+
+*Lean:* `Research.AESM.ConductionPlasticity.strictly_later` · *Geltung:* Positiver ganzzahliger Aufschub in einem gültigen Graphen. · *Annahmen:* — · *Ziele:* G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Null-Laufzeiten in der Ausführung ausschließen.
+
+**KM-1270 · LAW · Überholen im selben Kanal**
+
+> Eine spätere Sendung kommt genau dann früher an, wenn ihre Laufzeit plus Sendeabstand kleiner als die frühere Laufzeit ist.
+
+*Lean:* `Research.AESM.ConductionPlasticity.overtaking` · *Geltung:* Die Laufzeit steht beim jeweiligen Senden fest. · *Annahmen:* — · *Ziele:* G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ereignisse nach Ankunftstermin verarbeiten.
+
+**KM-1271 · NEC · Finanzierbare Masse**
+
+> Bei positiver Mindestwartung je Einheit ist ihre gleichzeitig vollständig bezahlte Zahl höchstens Speicherkapazität geteilt durch Mindestwartung.
+
+*Lean:* `Research.AESM.EnergeticStability.paid_mass` · *Geltung:* Ein gedeckelter lokaler Vorrat und tatsächlich bezahlte Wartung. · *Annahmen:* — · *Ziele:* G0 Stabilität, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ungedeckte Aktivität nicht als finanzierte Masse zählen.
+
+**KM-1272 · NEC · Kumulierte Entwicklungskosten**
+
+> Die Zahl bezahlter Ereignisse ist durch Anfangsvorrat plus gesamten Zufluss geteilt durch Mindestkosten beschränkt.
+
+*Lean:* `Research.AESM.EnergeticStability.cumulative_events` · *Geltung:* Positive Mindestkosten und tatsächlich gedeckte Ereignisse im endlichen Horizont. · *Annahmen:* — · *Ziele:* G0 Stabilität, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Wachstum bei erneuerbaren Ressourcen zeitbezogen ausweisen.
+
+**KM-1273 · NEC · Grenze eines Dauermangels**
+
+> Ein positiver Mindestüberschuss der Ausgaben über den Zufluss ist höchstens Anfangsvorrat geteilt durch diesen Überschuss viele Fenster lang finanzierbar.
+
+*Lean:* `Research.AESM.EnergeticStability.deficit_horizon` · *Geltung:* Lokale nichtnegative Bilanz ohne Kredit. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Fehlende Kostendeckung von physiologischer Stille unterscheiden.
+
+**KM-1274 · SUF · Gleichgewicht mit Überlauf**
+
+> Bei konstantem Zufluss ab Höhe der bezahlbaren Ausgaben bleibt der Zustand Kapazität minus Ausgaben konstant.
+
+*Lean:* `Research.AESM.EnergeticStability.saturated_step` · *Geltung:* Gleichbleibender Nachschub und Ausgaben, passender Anfangszustand. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Den Gleichgewichtswert eines isolierten Vorrats prüfen.
+
+**KM-1275 · IMP · Unbegrenzte Zahl finanzierter Geburten**
+
+> Ein Vorrat von höchstens eins kann bei Erneuerung pro Fenster dauerhaft eine weitere bezahlte Einheit ermöglichen.
+
+*Lean:* `Research.AESM.EnergeticStability.renewable_unbounded` · *Geltung:* Eine Einheit Nachschub und eine Einheit Ausgabe je Fenster, keine laufende Wartung. · *Annahmen:* — · *Ziele:* G0 Stabilität, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Wachstumsgrenzen erfordern weitere Voraussetzungen.
+
+**KM-1276 · IMP · Zyklus trotz Speichergrenze**
+
+> Ein zulässiger Vorrat kann bei konstantem Zufluss in einem Zweierzyklus zwischen null und eins wechseln.
+
+*Lean:* `Research.AESM.EnergeticStability.recharge_cycle` · *Geltung:* Zahlung hängt vom vorherigen Vorrat ab. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Beschränktheit und Beruhigung getrennt prüfen.
+
+**KM-1277 · LAW · Nichtnegative lokale Bilanz**
+
+> Der Vorrat bleibt zwischen null und Kapazität.
+
+*Lean:* `Research.AESM.ResourceDynamics.store_box` · *Geltung:* Start im Intervall und Ausgaben höchstens in Höhe des nach Auffüllung verfügbaren Vorrats. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Jeden lokalen Kontostand überprüfen.
+
+**KM-1278 · LAW · Bilanz über mehrere Fenster**
+
+> Endvorrat plus bezahlte Ausgaben und Überlauf entsprechen Anfangsvorrat plus Zuflüssen.
+
+*Lean:* `Research.AESM.ResourceDynamics.balance` · *Geltung:* Fester Speicher mit Auffüllung vor der Zahlung und getrenntem Überlauf. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ausgaben und nicht angenommene Zufuhr getrennt protokollieren.
+
+**KM-1279 · IMP · Globale Deckung ohne lokale Deckung**
+
+> Die Summe der Vorräte kann den Preis decken, während der zahlende Ort zu wenig besitzt.
+
+*Lean:* `Research.AESM.ResourceDynamics.global_not_local` · *Geltung:* Zwei getrennte lokale Konten ohne Übertragung. · *Annahmen:* — · *Ziele:* G0 Stabilität, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Lokale Ablehnungen trotz globaler Reserve zulassen.
+
+**KM-1280 · LAW · Teildeckung einer Pflichtausgabe**
+
+> Zahlung plus Restvorrat entspricht dem Vorrat und Zahlung plus Fehlbetrag der Anforderung.
+
+*Lean:* `Research.AESM.ResourceDynamics.partial_payment` · *Geltung:* Ganzzahlige positive oder verschwindende Mittel und Forderungen, Mindestwert als Zahlung. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Pflichtkosten ohne fiktiven Kredit führen.
+
+**KM-1281 · LAW · Optionale Ausgabe nach Wartung**
+
+> Eine positive Entwicklungsausgabe passt nach einer Pflichtausgabe genau bei gemeinsamer Deckung.
+
+*Lean:* `Research.AESM.ResourceDynamics.optional_after` · *Geltung:* Sättigende Abbuchung der vorherigen Pflichtausgabe. · *Annahmen:* — · *Ziele:* G0 Stabilität, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Reihenfolge der Zahlungen festhalten.
+
+**KM-1282 · NEC · Begrenzte gemeinsame Versorgung**
+
+> Die Summe aller empfangenen Übertragungen übersteigt die Summe der Reservoirbudgets nicht.
+
+*Lean:* `Research.AESM.ResourceDynamics.shared_reservoir` · *Geltung:* Jedes Reservoir verteilt höchstens seine Mittel, endliche Zell- und Quellenmengen. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Übertragungen nicht als zusätzliche Energiequellen buchen.
+
+**KM-1283 · LAW · Erhalt bei Übertragung**
+
+> Die Übertragung des Minimums aus Vorrat, Freiraum und lokalem Limit erhält die Summe beider Konten und die Empfängergrenze.
+
+*Lean:* `Research.AESM.ResourceDynamics.exchange` · *Geltung:* Ganzzahlige Ressourcen und gültiger Ausgangsbestand. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Gemeinsame Quellen ohne Vermehrung modellieren.
+
+**KM-1284 · LAW · Ausbleibender Transfer**
+
+> Die Übertragung ist genau bei leerer Quelle, verschwindendem Limit oder fehlendem Freiraum null.
+
+*Lean:* `Research.AESM.ResourceDynamics.excluded_or_full` · *Geltung:* Wahl der maximal zulässigen Übertragung. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Räumliche Begrenzung, Erschöpfung und volle Empfänger unterscheiden.
+
+**KM-1285 · SUF · Abgelehnte Strukturänderung**
+
+> Nach einer vollständig abgelehnten optionalen Zahlung bleibt ein günstigerer bezahlbarer Antrag finanzierbar.
+
+*Lean:* `Research.AESM.ResourceDynamics.rejection_preserves` · *Geltung:* Keine Reservierung, keine weiteren Ausgaben dazwischen. · *Annahmen:* — · *Ziele:* G0 Stabilität, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ablehnung und teilbezahlte Pflichtleistung unterschiedlich behandeln.
+
+**KM-1286 · LAW · Kosten eines Signalwegs**
+
+> Die Summe der Bau- und Wartungskosten zerfällt in Beiträge der Kontaktzahl und der summierten gerundeten Längen zuzüglich weiterer Kosten.
+
+*Lean:* `Research.AESM.WiringEconomy.path_bill` · *Geltung:* Gleich viele Wartungsfenster pro Kontakt, feste Modellpreise. · *Annahmen:* — · *Ziele:* G0 Stabilität, G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Länge, Grad und Einsatzdauer getrennt vergleichen.
+
+**KM-1287 · SUF · Möglicher Vorteil der Fernverbindung**
+
+> Ein direkter Kontakt spart gegenüber zwei Kontakten über einen Zwischenpunkt mindestens einen festen Bau- und Wartungsanteil.
+
+*Lean:* `Research.AESM.WiringEconomy.direct_saving` · *Geltung:* Euklidische Länge, Aufrundung pro Kontakt und gleiche Wartungsdauer, keine Zusatzkosten. · *Annahmen:* — · *Ziele:* G0 Stabilität, G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Lange Kontakte im Vergleich zum gesamten alternativen Weg bewerten.
+
+**KM-1288 · LAW · Umkehr des Kostenvorteils**
+
+> Bei gleicher gerundeter Summenlänge kehren zusätzliche direkte Kosten oberhalb des eingesparten Festanteils den Vergleich um.
+
+*Lean:* `Research.AESM.WiringEconomy.reversed_saving` · *Geltung:* Gleiche Wartungsdauer und getrennte sonstige Kosten. · *Annahmen:* — · *Ziele:* G0 Stabilität, G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Verkehr, Leitungsänderungen und Verstärkung als mögliche Belastungen erfassen.
+
+**KM-1289 · LAW · Relativer Ertrag**
+
+> Für positive Nenner entscheidet der Vergleich der Kreuzprodukte über die Rangfolge zweier Erträge je Kosteneinheit.
+
+*Lean:* `Research.AESM.WiringEconomy.break_even` · *Geltung:* Getrennt beobachtete Erträge und vergleichbare Kosten. · *Annahmen:* — · *Ziele:* G0 Stabilität, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Externe Bewertung von der lokalen Lernregel trennen.
+
+**KM-1290 · IMP · Teurer und dennoch effizienter**
+
+> Eine teurere Variante kann mehr beobachteten Ertrag pro Einheit liefern.
+
+*Lean:* `Research.AESM.WiringEconomy.costly_preferred` · *Geltung:* Konkrete positive Zahlen ohne Annahme eines Wirkmechanismus. · *Annahmen:* — · *Ziele:* G0 Stabilität, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die günstigste Variante nicht von vornherein bevorzugen.
+
+**KM-1291 · LAW · Getrennte neue Antwortzellen**
+
+> Neue A- und neue B-Fälle besitzen disjunkte Zellidentitäten.
+
+*Lean:* `Research.AESM.GrowthEfficiency.new_disjoint` · *Geltung:* B verlangt vorherige Stille bei beiden Reizen auch nach dem ersten Erwerb. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Zählung des zweiten Erwerbs vor Wiederverwendung einer A-Zelle schützen.
+
+**KM-1292 · LAW · Gemeinsamer robuster Erwerb**
+
+> Das Minimum der robusten Zellzahlen ist genau dann positiv, wenn beide Richtungen mindestens eine robuste Antwort besitzen.
+
+*Lean:* `Research.AESM.GrowthEfficiency.joint_iff` · *Geltung:* Gemeinsame Sitzung mit selektiven Identitäten bis zur Störung und Ausfallprobe. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen, G6 Generalisierung · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Den gemeinsamen Endpunkt je Sitzung auswerten.
+
+**KM-1293 · NEC · Mindestzahl getesteter Zellen**
+
+> Das Doppelte der kleineren robusten Gruppe ist höchstens die Zahl der geprüften Identitäten.
+
+*Lean:* `Research.AESM.GrowthEfficiency.recruitment_budget` · *Geltung:* Beide Gruppen stammen aus derselben endlichen Auswertungsmenge und haben disjunkten Neuerwerb. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G5 kontinuierliches Lernen · *Hängt ab von:* KM-1291 · *Status:* bewiesen
+
+*NERVA:* Zählgrenzen bei verschiedenen Zellzahlen prüfen.
+
+**KM-1294 · LAW · Produktivität eines Zuwachses**
+
+> Ertrag pro Masse steigt genau dann, wenn Ertragsänderung mal Anfangsmasse größer ist als Massenzuwachs mal Anfangsertrag.
+
+*Lean:* `Research.AESM.GrowthEfficiency.marginal_gain` · *Geltung:* Positive Anfangs- und Endmasse und identische Ertragsdefinition. · *Annahmen:* — · *Ziele:* G0 Stabilität, G5 kontinuierliches Lernen · *Hängt ab von:* KM-1289 · *Status:* bewiesen
+
+*NERVA:* Mehr Treffer und verbesserte Effizienz auseinanderhalten.
+
+**KM-1295 · IMP · Rangwechsel bei Unterdeckung**
+
+> Ertrag je angeforderter und je bezahlter Einheit können zwei Varianten entgegengesetzt ordnen.
+
+*Lean:* `Research.AESM.GrowthEfficiency.demand_not_spent` · *Geltung:* Positive Forderungen und teilweise ungedeckte Zahlungen. · *Annahmen:* — · *Ziele:* G0 Stabilität, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Beide Nenner und die Unterdeckung separat ausweisen.
+
+**KM-1296 · LAW · Lokale Bestätigungen**
+
+> Bei freiem Platz und ausreichenden Mitteln genügen genau so viele weitere bestätigte Ereignisse wie bis zur Schwelle fehlen.
+
+*Lean:* `Research.AESM.PathSelfOrganization.delayed_admission` · *Geltung:* Einzelner zulässiger Kandidat ohne Abklingen und konkurrierende Gewinner. · *Annahmen:* — · *Ziele:* G3 Assoziation, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Bestätigungszeit und Wartezeit auf Mittel trennen.
+
+**KM-1297 · SUF · Entstehender Anschluss**
+
+> Eine erste Kante bei Absendung und eine zweite zum Zeitpunkt der ersten Ankunft genügen für eine zweistufige nominale Route.
+
+*Lean:* `Research.AESM.PathSelfOrganization.two_stage` · *Geltung:* Gültige dynamische Graphen und passende Endpunkte. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Kontaktzeitpunkte auf einem mutmaßlichen Pfad prüfen.
+
+**KM-1298 · IMP · Geschlossener Ausgangsbereich**
+
+> Ohne austretende Kante in jedem Zeitschritt erreicht keine Ankunft von innen ein äußeres Ziel.
+
+*Lean:* `Research.AESM.PathSelfOrganization.closed_cut` · *Geltung:* Zeitabhängiger Graph und fester Schnitt, nur die betrachtete Quelle. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Umgehungswege bei kausalen Eingriffen ausschließen.
+
+**KM-1299 · LAW · Reichweite des Laufzeitintervalls**
+
+> Zwei Sendezeiten lassen sich genau bei einem Abstand höchstens der Breite des Laufzeitintervalls exakt ausrichten.
+
+*Lean:* `Research.AESM.PathSelfOrganization.synchronizable` · *Geltung:* Frei wählbare ganzzahlige Verzögerungen im geordneten Intervall. · *Annahmen:* — · *Ziele:* G3 Assoziation, G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Zwischen geometrischer Möglichkeit und tatsächlicher Anpassung unterscheiden.
+
+**KM-1300 · NEC · Gitter für gemeinsame Ankünfte**
+
+> Unterschiedliche Reste der Sendezeiten modulo der Schrittweite verhindern Gleichzeitigkeit durch Verzögerungen aus diesem Gitter.
+
+*Lean:* `Research.AESM.PathSelfOrganization.grid_obstruction` · *Geltung:* Beide Verzögerungen sind ganzzahlige Vielfache desselben Schritts. · *Annahmen:* — · *Ziele:* G3 Assoziation, G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Verbleibende Zeitabweichungen auch innerhalb der Intervallbreite prüfen.
+
+**KM-1301 · SUF · Vom zeitlichen Abstand zur Antwort**
+
+> Eine Pause ab einer Zeitkonstante verhindert die Entladung, simultane Ankunft ermöglicht sie.
+
+*Lean:* `Research.AESM.PathSelfOrganization.threshold_switch` · *Geltung:* Zwei isolierte Impulse mit Summe ab eins, einzeln höchstens 0,6, exponentielles Leck und positive Zeitkonstante. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G3 Assoziation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ein mögliches Wirkprinzip einer Laufzeitänderung prüfen.
+
+**KM-1302 · LAW · Frühester Abbauzeitpunkt**
+
+> Das Maximum aus Ende des Schutzes und Ende der Inaktivitätsfrist ist der erste zulässige Zeitpunkt.
+
+*Lean:* `Research.AESM.MemoryProtection.first_eligible` · *Geltung:* Zwei feste Fristen, keine zwischenzeitliche Erneuerung. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Schutzfenster und letzte Nutzung getrennt festhalten.
+
+**KM-1303 · SUF · Erhalt einer Kennung**
+
+> Eine ursprünglich aktive Kennung bleibt bei beliebig vielen Erneuerungen erhalten, wenn sie nie entfernt wird.
+
+*Lean:* `Research.AESM.MemoryProtection.survives` · *Geltung:* Feste Kontaktnamen und dokumentierte Übergänge. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Den Schnitt der tatsächlich überlebenden Kontakte prüfen.
+
+**KM-1304 · NEC · Platzbedarf geschützter Strukturen**
+
+> Geschützte und neue Kontakte zusammen müssen in die verfügbare Kapazität passen.
+
+*Lean:* `Research.AESM.MemoryProtection.protected_load` · *Geltung:* Schutz verhindert Entfernung, alle neuen Kennungen sind frisch. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Blockierten Neuerwerb bei langen Schutzfristen messen.
+
+**KM-1305 · IMP · Erhaltene Aktivität ohne Spezifität**
+
+> Bei unveränderter Antwort auf A kann eine zusätzliche Entladung bei B die A-Selektivität vollständig löschen.
+
+*Lean:* `Research.AESM.MemoryProtection.lost_specificity` · *Geltung:* Ein einzelner Probeort und zwei Reize. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Erhalt nur mit Vergleichsreiz beurteilen.
+
+**KM-1306 · LAW · Zulässige Zeitkorrektur**
+
+> Der Schritt in Richtung der beobachteten Postzeit bleibt im zulässigen Intervall und innerhalb der Schrittgrenze.
+
+*Lean:* `Research.AESM.ConductionPlasticity.observed_step` · *Geltung:* Aktuelle Laufzeit zulässig und ganzzahlige Zeitstempel. · *Annahmen:* — · *Ziele:* G0 Stabilität, G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Einzelne genehmigte Änderungen im Laufzeitprotokoll prüfen.
+
+**KM-1307 · SUF · Voraussetzung der festen Zeitreferenz**
+
+> Bei passender Sendezeit und zulässiger Differenz zur Postzeit entspricht die Zeitkorrektur einem Schritt auf diese Differenz zu.
+
+*Lean:* `Research.AESM.ConductionPlasticity.target_equivalence` · *Geltung:* Ankunft gehört zur aktuellen Verzögerung desselben Pakets, Zielzeit bezogen auf dessen Sendung. · *Annahmen:* — · *Ziele:* G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Veraltete oder wechselnde Zeitbezüge vom Festzielmodell unterscheiden.
+
+**KM-1308 · LAW · Gesamtbilanz mit Zellabbau**
+
+> Anfangsbestand plus angenommener Zufluss ergibt den Endbestand zuzüglich Ausgaben und beim Abbau verworfener Restmittel.
+
+*Lean:* `Research.AESM.ResourceDynamics.population_balance` · *Geltung:* Ganzzahlige Fensterbilanz, interne Transfers heben sich auf und neu angelegte Konten sind leer. · *Annahmen:* — · *Ziele:* G0 Stabilität, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Vorräte bei Geburt und Entfernung einschließlich Reservoirs summieren.
+
+**KM-1309 · NEC · Doppelte Geburtsgrenze**
+
+> Die Zahl der Geburten ist durch das Minimum aus lebenslangen Gründerplätzen und durch die finanzierbare Zahl begrenzt.
+
+*Lean:* `Research.AESM.EnergeticStability.combined_birth_limit` · *Geltung:* Eindeutiger Platz je Geburt, positive Mindestkosten und vollständig gedeckte Kosten im betrachteten Konto. · *Annahmen:* — · *Ziele:* G0 Stabilität, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Eine harte Gründergrenze von einer Ressourcenwirkung unterscheiden.
+
+**KM-1310 · LAW · Ablauf eines Schutzfensters**
+
+> Ohne Bestätigung endet der Schutz genau nach der anfänglichen Zahl geschützter Fenster.
+
+*Lean:* `Research.AESM.MemoryProtection.countdown` · *Geltung:* Prüfung des alten Zählerstands, sättigender Abzug einer Einheit pro Fenster. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Das erste wieder ungeschützte Fenster korrekt messen.
+
+**KM-1311 · LAW · Restladung des einzelnen Startpfads**
+
+> Nach mindestens 6000 µs verbleibt höchstens ein Viertel der anfänglichen Spannung als Multiplikationsfaktor.
+
+*Lean:* `Research.AESM.PathSelfOrganization.parent_decay` · *Geltung:* Exponentielles Leck mit Zeitkonstante 4000 µs, exakte reelle Arithmetik. · *Annahmen:* — · *Ziele:* G0 Stabilität, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ankunftsabstand und Elternsperre miteinander abgleichen.
+
+**KM-1312 · SUF · Barriere vor der ersten Entladung**
+
+> Für eine Schranke h unter eins genügen Startwert höchstens h und Restfaktorgrenze mal h plus Impulsgrenze höchstens h, um ein Überschreiten an allen Ankünften auszuschließen.
+
+*Lean:* `Research.AESM.PathSelfOrganization.subthreshold_invariant` · *Geltung:* Nichtnegative Schranke h, Restfaktor nichtnegativ und beschränkt, Rekursion nur bis zur ersten Entladung. · *Annahmen:* — · *Ziele:* G0 Stabilität, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Eine mögliche Blockade der Entwicklung bereits vor der ersten wirksamen Paarung erkennen.
+
+**KM-1313 · IMP · Unerreichbare erste Entladung**
+
+> Aus Ruhe bleibt das Potential bei jeder Ankunft höchstens 8/15 und strikt unter eins.
+
+*Lean:* `Research.AESM.PathSelfOrganization.silent_child` · *Geltung:* Bis zur ersten Entladung nur Impulse bis 0,4, Abstand mindestens 6000 µs und reines Leck mit Zeitkonstante 4000 µs. · *Annahmen:* — · *Ziele:* G0 Stabilität, G20 Funktionale Selbstorganisation · *Hängt ab von:* KM-1311, KM-1312 · *Status:* bewiesen
+
+*NERVA:* Stille neuer Zellen bei nur einem Startkontakt vorhersagen.
+
+**KM-1314 · LAW · Reichweite der Viertelschranke**
+
+> Eine konstante nichtnegative Schranke h unter eins mit h/4 plus Impulsgrenze höchstens h existiert genau für Impulsgrenzen unter 3/4.
+
+*Lean:* `Research.AESM.PathSelfOrganization.admissible_dose` · *Geltung:* Nichtnegative Obergrenze des Impulses und pauschaler Restfaktor bis ein Viertel. · *Annahmen:* — · *Ziele:* G0 Stabilität, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Aus dem Versagen der Schranke bei 0,8 folgt keine Entladung.
+
+**KM-1315 · LAW · Längerer Abstand zwischen Zustellungen**
+
+> Nach mindestens 8000 µs beträgt der Restfaktor höchstens ein Sechstel.
+
+*Lean:* `Research.AESM.PathSelfOrganization.long_gap_decay` · *Geltung:* Exponentielles Leck mit Zeitkonstante 4000 µs, reelle Rechnung. · *Annahmen:* — · *Ziele:* G0 Stabilität, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Aus den gemessenen Mindestabständen nachträglich eine engere Schranke ableiten.
+
+**KM-1316 · IMP · Stille trotz stärkerer Anregung**
+
+> Bei mindestens 8000 µs Abstand und Impulsen bis 0,8 bleibt die Spannung aus Ruhe an jeder Ankunft höchstens 24/25 und unter eins.
+
+*Lean:* `Research.AESM.PathSelfOrganization.long_gap_child` · *Geltung:* Bis zur ersten Entladung additive Impulse und reines Leck mit Zeitkonstante 4000 µs. · *Annahmen:* — · *Ziele:* G0 Stabilität, G20 Funktionale Selbstorganisation · *Hängt ab von:* KM-1315, KM-1312 · *Status:* bewiesen
+
+*NERVA:* Für die zweite Startstärke die Messannahmen getrennt prüfen.
+
+**KM-1317 · LAW · Vier Zustände einer A-Kennung**
+
+> Die Anzahlen weiterhin selektiver, mitaktiver, stiller und umgekehrt selektiver Zellen ergeben zusammen die Ausgangszahl.
+
+*Lean:* `Research.Selectivity.ResponseHistory.partition` · *Geltung:* Zwei binäre Aktivitätsmengen auf denselben Kennungen. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Stille und Umkehr getrennt bilanzieren.
+
+**KM-1318 · LAW · Durchgehende Selektivität**
+
+> Eine Kennung überlebt die Messfolge genau bei Ausgangszugehörigkeit und Selektivität in allen Proben.
+
+*Lean:* `Research.Selectivity.ResponseHistory.survivor_iff` · *Geltung:* Endliche Folge von Proben ohne Kennungswechsel. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Aussage beschränkt sich auf die Messzeitpunkte.
+
+**KM-1319 · LAW · Verknüpfung von Messfolgen**
+
+> Für durchgehende Selektivität im zweiten Teil genügt die Übergabe der Überlebenden des ersten Teils als Anfangsmenge.
+
+*Lean:* `Research.Selectivity.ResponseHistory.concatenate` · *Geltung:* Gleiche Bedeutung der Richtung über beide Teile. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Einen längeren Abrufversuch abschnittsweise auswerten.
+
+**KM-1320 · LAW · Bilanz der ersten Abweichungen**
+
+> Überlebende und die drei nach Art getrennten Erstverluste summieren sich zur Ausgangszahl.
+
+*Lean:* `Research.Selectivity.ResponseHistory.first_loss_balance` · *Geltung:* Folge von Binärproben mit identischen Zellkennungen. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* KM-1317 · *Status:* bewiesen
+
+*NERVA:* Erste Mitaktivierung gegenüber erstmaliger Stille und Umkehr abgrenzen.
+
+**KM-1321 · LAW · Erholung derselben Zelle**
+
+> Eine erholte Kennung ist am Ende selektiv und war bei mindestens einer früheren Probe unselektiv.
+
+*Lean:* `Research.Selectivity.ResponseHistory.recovery_iff` · *Geltung:* Feste Ausgangsmenge und getrennte Endprobe. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* KM-1318 · *Status:* bewiesen
+
+*NERVA:* Ersatz durch andere Zellen ausschließen.
+
+**KM-1322 · LAW · Zusammensetzung des Enderfolgs**
+
+> Enderfolg ist die Summe aus unterbrechungsfreiem Erhalt und Erholung.
+
+*Lean:* `Research.Selectivity.ResponseHistory.endpoint_balance` · *Geltung:* Identische Ausgangsmenge und Endprobe. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Abruf und Erhalt im Verlauf unterscheiden.
+
+**KM-1323 · IMP · Unbeobachtete Unterbrechung**
+
+> Dieselbe Endselektivität ist auch nach vorübergehendem Ausfall möglich.
+
+*Lean:* `Research.Selectivity.ResponseHistory.missed_interruption` · *Geltung:* Zwei Messfolgen mit gleichem Endpunkt. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Zusätzliche Diagnosekopien während des zweiten Erwerbs vorsehen.
+
+**KM-1324 · LAW · Verschiedene Erstverluste**
+
+> Die Zahl der betroffenen Kennungen stimmt mit der Summe der Erstverluste einer Fehlerart überein.
+
+*Lean:* `Research.Selectivity.ResponseHistory.no_double_count` · *Geltung:* Fehler betreffen nur noch nicht ausgeschiedene Zellen und schließen Fortbestand aus. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Wiederholte Ereignisse derselben Zelle nicht mehrfach zählen.
+
+**KM-1325 · LAW · Verlauf bei später robusten Zellen**
+
+> Jede robuste A-Kennung gehört entweder zu den durchgehend erhaltenen oder zu den bis zum Ende von B erholten Zellen.
+
+*Lean:* `Research.Selectivity.ResponseHistory.robust_split` · *Geltung:* Robustheit verlangt erneute Selektivität am Ende von B und in späteren Kontrollen. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Auch robuste Kennungen auf zwischenzeitliche Ausfälle prüfen.
+
+**KM-1326 · LAW · Lokale Schwellenreserven**
+
+> Die gewünschte Antwort verträgt höchstens den Schwellenüberschuss als Abzug, die konkurrierende benötigt strikt mehr als ihren Überschuss.
+
+*Lean:* `Research.Selectivity.LocalCompetition.margins` · *Geltung:* Reelle Potentiale mit inklusiver Auslöseschwelle. · *Annahmen:* — · *Ziele:* G0 Stabilität, G2 Gedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Gleichheit an der Ablehnungsgrenze zählt als Aktivierung.
+
+**KM-1327 · LAW · Hemmung in zwei Situationen**
+
+> Ein gemeinsamer nichtnegativer Abzug trennt zwei Potentiale genau dann, wenn das erwünschte mindestens die Schwelle erreicht und strikt größer ist.
+
+*Lean:* `Research.Selectivity.LocalCompetition.shared_inhibition` · *Geltung:* Ein fester Schwellenvergleich je Situation. · *Annahmen:* — · *Ziele:* G0 Stabilität, G2 Gedächtnis · *Hängt ab von:* KM-1326 · *Status:* bewiesen
+
+*NERVA:* Erforderliche Rangfolge vor einer Hemmung prüfen.
+
+**KM-1328 · LAW · Erhalt und Neuerwerb bei gemeinsamer Hemmung**
+
+> Ein gemeinsamer Abzug existiert genau dann, wenn die kleinere gewünschte Antwort die Schwelle erreicht und beide unerwünschten Antworten übertrifft.
+
+*Lean:* `Research.Selectivity.LocalCompetition.retention_and_acquisition` · *Geltung:* Zwei Zellen, vier festgehaltene Potentiale und ein nichtnegativer Abzug. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* KM-1326 · *Status:* bewiesen
+
+*NERVA:* Zellübergreifende Verträglichkeit der Schwellenreserven bestimmen.
+
+**KM-1329 · IMP · Unvereinbare Hemmungsbereiche**
+
+> Zwei einzeln trennbare Antwortpaare können einen gemeinsamen Hemmwert ausschließen.
+
+*Lean:* `Research.Selectivity.LocalCompetition.separate_only` · *Geltung:* Konstruktives Beispiel bei Schwelle eins. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* KM-1328, KM-1327 · *Status:* bewiesen
+
+*NERVA:* Lokale Unterschiede bei der Regulation berücksichtigen.
+
+**KM-1330 · IMP · Grenze reiner Unterdrückung**
+
+> Ein nichtnegativer Abzug erzeugt aus einer unterschwelligen Zielantwort keine selektive Entladung.
+
+*Lean:* `Research.Selectivity.LocalCompetition.suppression_only` · *Geltung:* Additive Wirkung auf ein festgehaltenes Potential. · *Annahmen:* — · *Ziele:* G0 Stabilität, G2 Gedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Neurekrutierung getrennt von Mitaktivierung prüfen.
+
+**KM-1331 · IMP · Gemeinsame Obergrenze**
+
+> Bei bereits aktiver Konkurrenz kann gleiches Abschneiden beider Potentiale keine Selektivität erzeugen.
+
+*Lean:* `Research.Selectivity.LocalCompetition.uniform_ceiling` · *Geltung:* Einzelne Schwellenentscheidung mit festem Höchstwert. · *Annahmen:* — · *Ziele:* G0 Stabilität, G2 Gedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Potentialdeckel und Austausch einzelner Kontakte unterscheiden.
+
+**KM-1332 · LAW · Impuls nach Austausch**
+
+> Ein neuer effektiver Impuls liegt zwischen null und dem Minimum aus 0,4 und alter effektiver Stärke.
+
+*Lean:* `Research.Selectivity.ContactExchange.contact_cap` · *Geltung:* Erregender Eingang und exponentielle Dämpfung über nichtnegative Distanz. · *Annahmen:* — · *Ziele:* G0 Stabilität, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die erste Zustellung von späteren Anpassungen trennen.
+
+**KM-1333 · LAW · Nominelles Budget am Ziel**
+
+> Ein einzelner Austausch erhält den Grad und erhöht weder die Summe der Impulsstärken noch deren Maximum.
+
+*Lean:* `Research.Selectivity.ContactExchange.incident_bound` · *Geltung:* Unveränderte sonstige Kontakte und begrenzte Ersatzstärke. · *Annahmen:* — · *Ziele:* G0 Stabilität, G20 Funktionale Selbstorganisation · *Hängt ab von:* KM-1332 · *Status:* bewiesen
+
+*NERVA:* Das Budget gilt für eine Zustellung je Kontakt.
+
+**KM-1334 · SUF · Reserven beim Kontakttausch**
+
+> Eine unveränderte Zielantwort bleibt selektiv, wenn das Gegenpotential selbst mit der zulässigen Höchststärke unter der Schwelle bleibt.
+
+*Lean:* `Research.Selectivity.ContactExchange.idle_safety` · *Geltung:* Bisher stummer Beitrag und ein erregender Ersatzimpuls. · *Annahmen:* — · *Ziele:* G0 Stabilität, G2 Gedächtnis · *Hängt ab von:* KM-1332 · *Status:* bewiesen
+
+*NERVA:* Zusätzliche Mitaktivierung über die Restreserve eingrenzen.
+
+**KM-1335 · IMP · Stummer Altpfad und aktiver Ersatz**
+
+> Ein Ersatzimpuls von 0,4 kann bei gleicher maximaler Stärke ein Gegenpotential von 0,75 über die Schwelle eins heben.
+
+*Lean:* `Research.Selectivity.ContactExchange.stale_counterexample` · *Geltung:* Bisheriger Kontakt liefert keinen Impuls. · *Annahmen:* — · *Ziele:* G0 Stabilität, G2 Gedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Gleicher Eingangsgrad und Impulsdeckel gewährleisten keinen Erhalt.
+
+**KM-1336 · LAW · Zulässige gemeinsame Anregung**
+
+> Die zur Rekrutierung benötigte Stärke muss unterhalb der Mitaktivierungsgrenze und höchstens beim zulässigen Maximum liegen. Diese Bedingungen reichen aus.
+
+*Lean:* `Research.Selectivity.ContactExchange.recruitment_window` · *Geltung:* Zwei lineare positive Wirkungen und zunächst unterschwellige neue Zielantwort. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Existenz einer verträglichen Stärke von ihrer lokalen Auswahl trennen.
+
+**KM-1337 · SUF · Stabile Kontaktreihenfolge**
+
+> Ein Abstand größer als das Doppelte der maximalen Störung bewahrt die Reihenfolge zweier Zeitfehler.
+
+*Lean:* `Research.Selectivity.ContactExchange.timing_margin` · *Geltung:* Ganzzahlige Zeitfehler mit beidseitig beschränkter Änderung. · *Annahmen:* — · *Ziele:* G0 Stabilität, G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Zeitliche Quellwahl auf nahe Gleichstände untersuchen.
+
+**KM-1338 · IMP · Wechsel des Zeitfavoriten**
+
+> Eine verschobene Zielentladung kann die Rangfolge zweier unveränderter Quellzeiten vertauschen.
+
+*Lean:* `Research.Selectivity.ContactExchange.ranking_reversal` · *Geltung:* Beispiel mit 1500 µs Zusatzlaufzeit. · *Annahmen:* — · *Ziele:* G0 Stabilität, G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Zeitliche Rangfolge nur für das aktuelle Fenster interpretieren.
+
+**KM-1339 · LAW · Reihenfolge fester Kontaktentscheidungen**
+
+> Bei disjunkten festen Zugangs- und Abgangsmengen stimmen beide Reihenfolgen im Endbestand überein.
+
+*Lean:* `Research.Selectivity.Interventions.order_irrelevant` · *Geltung:* Keine erneute Prüfung während der Operationen. · *Annahmen:* — · *Ziele:* G0 Stabilität, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Zustandsabhängige Auswahl getrennt testen.
+
+**KM-1340 · IMP · Vorübergehender Platzmangel**
+
+> Ein zulässiger Tausch kann bei vorgezogener Bildung vorübergehend das Gradbudget überschreiten.
+
+*Lean:* `Research.Selectivity.Interventions.no_free_slot` · *Geltung:* Ein Platz und zwei verschiedene Kennungen. · *Annahmen:* — · *Ziele:* G0 Stabilität, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Einzelne Schritte von gekoppeltem Austausch unterscheiden.
+
+**KM-1341 · LAW · Bilanz des Strukturkontrasts**
+
+> Der Effekt beider Schalter gegenüber der Referenz ist die Summe der beiden Einzelkontraste und ihrer Wechselwirkung.
+
+*Lean:* `Research.Selectivity.Interventions.decomposition` · *Geltung:* Vier Messwerte auf derselben additiven Skala. · *Annahmen:* — · *Ziele:* G0 Stabilität, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Bildung und Abbau getrennt und gemeinsam untersuchen.
+
+**KM-1342 · LAW · Prüfung der Additivität**
+
+> Keine Wechselwirkung ist gleichbedeutend mit gleichem Abbaukontrast bei offener und geschlossener Bildung.
+
+*Lean:* `Research.Selectivity.Interventions.no_interaction` · *Geltung:* Vier gemeinsam definierte Messwerte. · *Annahmen:* — · *Ziele:* G0 Stabilität, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Additivität hängt von der jeweiligen Messskala ab.
+
+**KM-1343 · IMP · Nicht identifizierte Wechselwirkung**
+
+> Identische Ergebnisse für feste und vollständig veränderliche Struktur erlauben beide Vorzeichen der Wechselwirkung.
+
+*Lean:* `Research.Selectivity.Interventions.same_endpoints` · *Geltung:* Vier Erfolgsanteile mit unbekannten Einzelarmen. · *Annahmen:* — · *Ziele:* G0 Stabilität, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die beiden Einzelarme sind für die Bestimmung nötig.
+
+**KM-1344 · LAW · Zerlegung gepaarter Erhaltung**
+
+> Der Unterschied am Endpunkt setzt sich exakt aus Unterschieden in fortlaufender Selektivität und Erholung zusammen.
+
+*Lean:* `Research.Selectivity.Interventions.recovery_contrast` · *Geltung:* Beide Arme beginnen mit derselben Kennungsmenge. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* KM-1322 · *Status:* bewiesen
+
+*NERVA:* Den A-Vorlauf vor dem Vergleich prüfen.
+
+**KM-1345 · NEC · Signalnachweis durch Unterbrechung**
+
+> Bei geänderter Ausgabe nach Entfernen eines Nachrichtenstroms muss dieser mindestens eine Nachricht enthalten haben.
+
+*Lean:* `Research.Selectivity.Interventions.cut_witness` · *Geltung:* Identische deterministische Abbildung aller sonstigen Zustände und Nachrichten. · *Annahmen:* — · *Ziele:* G0 Stabilität, G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Laufende Impulse in beiden Kopien gleich behandeln.
+
+**KM-1346 · IMP · Aktivitätsänderung ohne Selektivität**
+
+> Beide Aktivitätsmengen können sich nach einem Eingriff ändern und beide Selektivitätsmengen gleich bleiben.
+
+*Lean:* `Research.Selectivity.Interventions.difference_without_selection` · *Geltung:* Explizite binäre Probe. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Änderungen an Gründerzellen auf Richtungsspezifität prüfen.
+
+**KM-1347 · IMP · Umbesetzung nach Eingriff**
+
+> Bei unveränderter Anzahl selektiver Zellen können vor und nach dem Eingriff disjunkte Kennungen antworten.
+
+*Lean:* `Research.Selectivity.Interventions.cut_ambiguity` · *Geltung:* Endliche binäre Antwortmengen. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Verluste und Zugewinne separat ausweisen.
+
+**KM-1348 · NEC · Mindestzahl schwacher Beiträge**
+
+> Bei höchstens 0,4 pro Beitrag erfordert eine Summe von mindestens eins wenigstens drei Beiträge.
+
+*Lean:* `Research.Selectivity.WeakInputs.three_required` · *Geltung:* Vollständige additive Bilanz aus Ruhe. · *Annahmen:* — · *Ziele:* G0 Stabilität, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Mehrere Beiträge können von derselben Quelle stammen.
+
+**KM-1349 · SUF · Hinreichendes Dreierfenster**
+
+> Drei Beiträge von je mindestens 0,36 erreichen bei höchstens 400 µs Spreizung die Schwelle eins.
+
+*Lean:* `Research.Selectivity.WeakInputs.sufficient` · *Geltung:* Exponentieller Abfall mit 4000 µs Zeitkonstante ohne Reset und ohne Gegensignal. · *Annahmen:* — · *Ziele:* G0 Stabilität, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Bei ersten Entladungen die tatsächlichen Zustellzeiten und Amplituden prüfen.
+
+**KM-1350 · SUF · Räumliche Bedingung für drei Gründer**
+
+> Drei Impulse mit Gewicht 0,4 genügen bei Entfernungen bis 0,5 und Spreizung bis 400 µs.
+
+*Lean:* `Research.Selectivity.WeakInputs.spatial_triplet` · *Geltung:* Dämpfungslänge fünf und Membranzeit 4000 µs im reduzierten Summenmodell. · *Annahmen:* — · *Ziele:* G0 Stabilität, G20 Funktionale Selbstorganisation · *Hängt ab von:* KM-1349 · *Status:* bewiesen
+
+*NERVA:* Räumliche Nähe zusammen mit Laufzeiten erfassen.
+
+**KM-1351 · IMP · Gleiche Impulszahl bei ungleicher Wirkung**
+
+> Drei Impulse der Stärke 0,4 erreichen gemeinsam die Schwelle, nach Vorziehen der ersten beiden um 4000 µs jedoch nicht.
+
+*Lean:* `Research.Selectivity.WeakInputs.synchronous_only` · *Geltung:* Exponentieller Abfall aus Ruhe. · *Annahmen:* — · *Ziele:* G0 Stabilität, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Gleiche Quellanzahl sichert keine Auslösung.
+
+**KM-1352 · IMP · Redundante Gründer**
+
+> Bei vier gleichzeitigen Impulsen zu je 0,4 bleibt die Schwelle nach beliebigem Einzelausfall erreicht.
+
+*Lean:* `Research.Selectivity.WeakInputs.no_individual_necessity` · *Geltung:* Additive Beiträge und Schwelle eins. · *Annahmen:* — · *Ziele:* G0 Stabilität, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ein erfolgloser Einzeleingriff schließt einen gemeinsamen Beitrag nicht aus.
+
+**KM-1353 · LAW · Erhalt in zwei Übertragungsproben**
+
+> Gemeinsamer Erhalt ist mindestens die Summe beider Einzelerfolge abzüglich der Ausgangsgröße und höchstens der kleinere Einzelerfolg.
+
+*Lean:* `Research.Selectivity.Transfer.transfer_bounds` · *Geltung:* Gleiche Ausgangskennungen in beiden Proben. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Gezoomte und verschobene Aufnahmen anhand identischer Zellen auswerten.
+
+**KM-1354 · IMP · Verschiedene Übertragungsträger**
+
+> Beide Bildvarianten können jeweils Erfolge zeigen und keine gemeinsame selektive Kennung besitzen.
+
+*Lean:* `Research.Selectivity.Transfer.separate_success` · *Geltung:* Zwei Proben mit getrennter Belegung. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Gemeinsamen Transfer über Schnittmengen prüfen.
+
+**KM-1355 · LAW · Reproduzierte Eingänge**
+
+> Bei gleichem Zustand und gleicher Eingabe liefert eine feste Abbildung dieselbe Ausgabe.
+
+*Lean:* `Research.Selectivity.Transfer.repeated_input` · *Geltung:* Vollständiger Anfangszustand einschließlich Zufall und wartender Impulse. · *Annahmen:* — · *Ziele:* G0 Stabilität, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Frische Aufnahme und neuer Reizinhalt getrennt dokumentieren.
+
+**KM-1356 · LAW · Schwächung je aktivem Kontakt**
+
+> Bei festem nichtnegativem Beitrag wächst der durch eins plus Kontaktzahl dividierte Wert mit zunehmender Last nie.
+
+*Lean:* `Research.Selectivity.ContactExchange.load_antitone` · *Geltung:* Anzahl unterschiedlicher positiver Eingangskontakte im Messfenster, sonst gleiche Bedingungen. · *Annahmen:* — · *Ziele:* G0 Stabilität, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Lokale Dosis und mögliche Folgeaktivität getrennt prüfen.
+
+**KM-1357 · LAW · Vergleich mit konstantem Viertel**
+
+> Der abgeschwächte Beitrag beträgt genau ab drei Kontakten höchstens ein Viertel der Ausgangsstärke.
+
+*Lean:* `Research.Selectivity.ContactExchange.fixed_four` · *Geltung:* Positiver Beitrag und ganzzahlige Kontaktzahl. · *Annahmen:* — · *Ziele:* G0 Stabilität, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Lokale Schwächung mit fester Dosis bei gleichem Ausgangsimpuls vergleichen.
+
+**KM-1358 · LAW · Schwächung und Restreserve**
+
+> Die Gegenantwort bleibt genau dann unterschwellig, wenn die Ausgangsstärke kleiner als die mit eins plus Kontaktzahl multiplizierte Restreserve ist.
+
+*Lean:* `Research.Selectivity.ContactExchange.protected_margin` · *Geltung:* Ein zusätzlicher Impuls bei festem Hintergrundpotential. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Schwellenreserven und lokale Last getrennt messen.
+
+**KM-1359 · IMP · Endliche Last ohne Schutzgarantie**
+
+> Zu jeder endlichen Kontaktzahl gibt es ein zuvor unterschwelliges Potential, das ein abgeschwächter Beitrag aus 0,4 aktiviert.
+
+*Lean:* `Research.Selectivity.ContactExchange.finite_load_counterexample` · *Geltung:* Inklusive Schwelle eins und reelle Potentiale. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* KM-1356 · *Status:* bewiesen
+
+*NERVA:* Ohne garantierte Mindestreserve kann jede positive Dosis Mitaktivierung auslösen.
 
 ### 5.4 Mathematische Systemmodelle
 
