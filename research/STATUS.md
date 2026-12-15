@@ -12,6 +12,13 @@ Die neueren Versuchsberichte nennen die jeweils geprüften Versionen.
 > **Zur Wissenskarte.** Die [aktuelle Zählung](KNOWLEDGE_MAP.md) unterscheidet
 > katalogisierte Aussagen, Hilfssätze, Forschungserkenntnisse und Mechanismen.
 
+## Neuronale Dimensionierung und regionale Abhängigkeit
+
+[LR-0074](investigations/LR-0074.md) verbindet formale Kapazitätsgrenzen
+mit einer vorher festgelegten Zeit- und Größenprognose. Der
+[Abgleich](validation/Scaling.md) ordnet die Modellannahmen und die
+Grenzen der Messung jedem Satz zu.
+
 ## Sensorische Auflösung und Rückkopplung
 
 [LR-0073](investigations/LR-0073.md) untersucht die Rekonstruktion von

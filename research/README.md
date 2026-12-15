@@ -18,6 +18,13 @@ maschinell nachprüfbar.
 > * [`STATUS.md`](STATUS.md) — der aktuelle Forschungsstand
 > * [`ROADMAP.md`](ROADMAP.md) — priorisierte Aufgaben und Meilensteine
 
+## Neuronale Dimensionierung und regionale Abhängigkeit
+
+[LR-0074](investigations/LR-0074.md) verbindet formale Kapazitätsgrenzen
+mit einer vorher festgelegten Zeit- und Größenprognose. Der
+[Abgleich](validation/Scaling.md) ordnet die Modellannahmen und die
+Grenzen der Messung jedem Satz zu.
+
 ## Sensorische Auflösung und Rückkopplung
 
 [LR-0073](investigations/LR-0073.md) untersucht die Rekonstruktion von

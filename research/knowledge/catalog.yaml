@@ -34,13 +34,13 @@
 
 meta:
   version: 1
-  theorem_total: 1536          # 123 (Bibliothek) + 1413 (Forschungsbereich)
-  research_theorems: 1413
+  theorem_total: 1617          # 123 (Bibliothek) + 1494 (Forschungsbereich)
+  research_theorems: 1494
   library_theorems: 123
   findings: 11
   note: >-
-    Von den 1413 Sätzen des Forschungsbereichs sind 1032 in der Wissenskarte
-    katalogisiert. Die übrigen 381 werden als Hilfssätze (LEM) gezählt.
+    Von den 1494 Sätzen des Forschungsbereichs sind 1075 in der Wissenskarte
+    katalogisiert. Die übrigen 419 werden als Hilfssätze (LEM) gezählt.
     Die Karte enthält 11 dokumentierte Forschungserkenntnisse (F-1 bis F-11)
     und 11 Mechanismen.
 
@@ -683,6 +683,82 @@ lemma_accounting:
   - module: "Research.Perception.TemporalSelectivity"
     theorems: 3
     cited: 3
+    helper: 0
+  - module: "Research.Scaling.Activity"
+    theorems: 4
+    cited: 2
+    helper: 2
+  - module: "Research.Scaling.Consolidation"
+    theorems: 4
+    cited: 2
+    helper: 2
+  - module: "Research.Scaling.Counterexamples"
+    theorems: 4
+    cited: 2
+    helper: 2
+  - module: "Research.Scaling.Coverage"
+    theorems: 5
+    cited: 3
+    helper: 2
+  - module: "Research.Scaling.DiscreteCapacity"
+    theorems: 5
+    cited: 2
+    helper: 3
+  - module: "Research.Scaling.Feasibility"
+    theorems: 5
+    cited: 3
+    helper: 2
+  - module: "Research.Scaling.Feedback"
+    theorems: 4
+    cited: 2
+    helper: 2
+  - module: "Research.Scaling.Foundations"
+    theorems: 1
+    cited: 0
+    helper: 1
+  - module: "Research.Scaling.GraphCuts"
+    theorems: 3
+    cited: 2
+    helper: 1
+  - module: "Research.Scaling.Growth"
+    theorems: 7
+    cited: 3
+    helper: 4
+  - module: "Research.Scaling.Locality"
+    theorems: 3
+    cited: 2
+    helper: 1
+  - module: "Research.Scaling.Projection"
+    theorems: 6
+    cited: 3
+    helper: 3
+  - module: "Research.Scaling.ReceptorInformation"
+    theorems: 5
+    cited: 2
+    helper: 3
+  - module: "Research.Scaling.Redundancy"
+    theorems: 2
+    cited: 1
+    helper: 1
+  - module: "Research.Scaling.RegionalCoupling"
+    theorems: 6
+    cited: 3
+    helper: 3
+  - module: "Research.Scaling.RegionalMass"
+    theorems: 4
+    cited: 2
+    helper: 2
+  - module: "Research.Scaling.RobustCapacity"
+    theorems: 4
+    cited: 2
+    helper: 2
+  - module: "Research.Scaling.ScalingLaws"
+    theorems: 5
+    cited: 3
+    helper: 2
+  - module: "Research.Scaling.TemporalCapacity"
+    theorems: 4
+    cited: 4
     helper: 0
 
 levels:
@@ -15450,4 +15526,563 @@ entries:
     goals: [G5, G6]
     depends_on: []
     nerva: "Vor der Schwellenbildung den Verlust der anfänglichen Symmetrie messen."
+    status: proved
+
+  - id: KM-1169
+    level: 3
+    category: LAW
+    title: "Existenz der Mindestgröße"
+    claim: "Eine Menge natürlicher Zellzahlen hat genau dann ein kleinstes Element, wenn sie nicht leer ist."
+    lean: "Research.Scaling.Feasibility.minimum_iff"
+    scope: "Beliebige Zulässigkeitsmenge mit diskreten Größen."
+    assumptions: []
+    goals: [G0, G5]
+    depends_on: []
+    nerva: "Leere Versuchsbereiche gesondert kennzeichnen."
+    status: proved
+
+  - id: KM-1170
+    level: 3
+    category: LAW
+    title: "Verschärfung der Kriterien"
+    claim: "Bei verschärften Kriterien kann die kleinste zulässige Zellzahl nur steigen oder gleich bleiben."
+    lean: "Research.Scaling.Feasibility.minimum_order"
+    scope: "Gleiche Designfamilie und vorhandene Minima."
+    assumptions: []
+    goals: [G0, G5]
+    depends_on: [KM-1169]
+    nerva: "Das kombinierte Gate von der Trefferquote trennen."
+    status: proved
+
+  - id: KM-1171
+    level: 3
+    category: LAW
+    title: "Pareto-Front"
+    claim: "Eine nichtleere endliche Kostenmenge enthält einen nicht dominierten Punkt."
+    lean: "Research.Scaling.Feasibility.frontier_exists"
+    scope: "Vier natürliche Kostenkomponenten."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Mehrere geeignete Ressourcenkombinationen erhalten."
+    status: proved
+
+  - id: KM-1172
+    level: 3
+    category: IMP
+    title: "Lücken im Größenbereich"
+    claim: "Ein Prädikat kann bei 512 und 2048 gelten und dazwischen bei 1024 scheitern."
+    lean: "Research.Scaling.Counterexamples.nonmonotone_size"
+    scope: "Freies Prädikat auf Zellzahlen."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Ohne weitere Annahmen keine binäre Suche nach einer Grenze."
+    status: proved
+
+  - id: KM-1173
+    level: 3
+    category: LAW
+    title: "Rohbildraum"
+    claim: "R Adressen mit b Bits ergeben 2 hoch bR mögliche Tupel."
+    lean: "Research.Scaling.ReceptorInformation.frame_count"
+    scope: "Volles kartesisches Produkt endlicher Pegelmengen."
+    assumptions: []
+    goals: [G1]
+    depends_on: []
+    nerva: "Kombinatorische Obergrenze von empirischer Variation trennen."
+    status: proved
+
+  - id: KM-1174
+    level: 3
+    category: NEC
+    title: "Beschränkte Änderungen"
+    claim: "Die Zahl eindeutig beschreibbarer Fälle ist durch die Summe der nach Trägergröße gewichteten Binomialkoeffizienten begrenzt."
+    lean: "Research.Scaling.ReceptorInformation.bounded_changes"
+    scope: "Injektive Beschreibung durch maximal A Adressen mit je q Wahlmöglichkeiten."
+    assumptions: []
+    goals: [G1]
+    depends_on: []
+    nerva: "Aktive Adressen und Raster getrennt erfassen."
+    status: proved
+
+  - id: KM-1175
+    level: 3
+    category: IMP
+    title: "Unbeobachtetes Zwischenereignis"
+    claim: "Zwei unterschiedliche Folgen können an allen geraden Zeitpunkten übereinstimmen."
+    lean: "Research.Scaling.Counterexamples.sampling_alias"
+    scope: "Binäre Folgen mit Abtastung bei jedem zweiten Schritt."
+    assumptions: []
+    goals: [G1, G4]
+    depends_on: []
+    nerva: "Rekonstruktion nur für beobachtete Bilder versprechen."
+    status: proved
+
+  - id: KM-1176
+    level: 3
+    category: NEC
+    title: "Inhomogene Gradbudgets"
+    claim: "Die Kontaktzahl liegt zwischen dem summierten Mindestbedarf und der Summe der Zielbudgets."
+    lean: "Research.Scaling.Coverage.heterogeneous"
+    scope: "Jede Kontaktidentität hat eine Quelle und ein Ziel."
+    assumptions: []
+    goals: [G1]
+    depends_on: []
+    nerva: "Heterogene Populationen und parallele Kontakte korrekt zählen."
+    status: proved
+
+  - id: KM-1177
+    level: 3
+    category: NEC
+    title: "Direkte Adressabdeckung"
+    claim: "Mindestens die aufgerundete Zahl P mal k geteilt durch d an Zielzellen ist erforderlich."
+    lean: "Research.Scaling.Coverage.target_floor"
+    scope: "Mindestens k Inzidenzen je Adresse und höchstens d je Ziel bei positivem d."
+    assumptions: []
+    goals: [G1]
+    depends_on: [KM-1176]
+    nerva: "Die Formel nur auf die direkte Projektion anwenden."
+    status: proved
+
+  - id: KM-1178
+    level: 3
+    category: NEC
+    title: "Zeitlich geteilte Übertragung"
+    claim: "Im Fenster passt die Gesamtforderung höchstens in die Summe der Kapazitäten aller Zeitschritte."
+    lean: "Research.Scaling.Coverage.multiplex"
+    scope: "Einheitliches Kapazitätsbudget je Zeitschritt und erfüllte Nachfrage."
+    assumptions: []
+    goals: [G1, G4]
+    depends_on: []
+    nerva: "Gleichzeitige Belegung von wiederholter Nutzung unterscheiden."
+    status: proved
+
+  - id: KM-1179
+    level: 3
+    category: NEC
+    title: "Binäre Zellgrenze"
+    claim: "Die aufgerundete Zweierlogarithmusgrenze der Klassenzahl ist bei injektiver Kodierung notwendig."
+    lean: "Research.Scaling.DiscreteCapacity.binary_floor"
+    scope: "Ein Bit je Zelle und keine Seiteninformation."
+    assumptions: []
+    goals: [G1, G8]
+    depends_on: []
+    nerva: "Das verwendete Auslesealphabet benennen."
+    status: proved
+
+  - id: KM-1180
+    level: 3
+    category: NEC
+    title: "Begrenzte Rekrutierung"
+    claim: "Die Zahl getrennt kodierter Fälle ist höchstens die Summe der Binomialkoeffizienten bis zur Aktivitätsgrenze."
+    lean: "Research.Scaling.DiscreteCapacity.sparse_floor"
+    scope: "Aktive Zellmengen von beschränkter Größe."
+    assumptions: []
+    goals: [G1]
+    depends_on: []
+    nerva: "Die Schranke mit realer Rekrutierung vergleichen."
+    status: proved
+
+  - id: KM-1181
+    level: 3
+    category: LAW
+    title: "Zeitliches Raster"
+    claim: "N Zellen mit B binären Zeitabschnitten haben 2 hoch NB mögliche Raster."
+    lean: "Research.Scaling.TemporalCapacity.raster_count"
+    scope: "Alle Bitbelegungen sind als Wörter erlaubt."
+    assumptions: []
+    goals: [G1, G4]
+    depends_on: []
+    nerva: "Fenster und Abschnittsgröße getrennt messen."
+    status: proved
+
+  - id: KM-1182
+    level: 3
+    category: LAW
+    title: "Zeit der ersten Entladung"
+    claim: "Pro Zelle gibt es B mögliche erste Zeitabschnitte und ein eigenes Symbol für Stille."
+    lean: "Research.Scaling.TemporalCapacity.onset_count"
+    scope: "Erste Entladung als einziges Zeitmerkmal."
+    assumptions: []
+    goals: [G1, G4]
+    depends_on: []
+    nerva: "Stille beim Vergleich der Zeitcodes erhalten."
+    status: proved
+
+  - id: KM-1183
+    level: 3
+    category: LAW
+    title: "Ausgeschlossene Zeitcodes"
+    claim: "Die Zahl zulässiger Wörter ist kleiner als die Zahl aller Bitmuster."
+    lean: "Research.Scaling.TemporalCapacity.refractory_strict"
+    scope: "Mindestens zwei Abschnitte und keine unmittelbar benachbarten Entladungen."
+    assumptions: []
+    goals: [G0, G1]
+    depends_on: [KM-1181]
+    nerva: "Physische Refraktärzeit mit der Abschnittslänge abgleichen."
+    status: proved
+
+  - id: KM-1184
+    level: 3
+    category: IMP
+    title: "Gleiche Zahl bei anderer Zeit"
+    claim: "Zwei verschiedene Zeitfolgen können gleich viele Entladungen besitzen."
+    lean: "Research.Scaling.TemporalCapacity.same_count"
+    scope: "Zwei Abschnitte, eine Entladung."
+    assumptions: []
+    goals: [G1, G4]
+    depends_on: []
+    nerva: "Identische Spikes mit mehreren Lesern auswerten."
+    status: proved
+
+  - id: KM-1185
+    level: 3
+    category: SUF
+    title: "Eindeutige Fehlerkorrektur"
+    claim: "Bei Mindestabstand größer als zweimal t gehört jeder Empfang im Radius t zu genau einem gesendeten Wort."
+    lean: "Research.Scaling.RobustCapacity.corrects"
+    scope: "Binärer Hamming-Abstand und höchstens t Fehler."
+    assumptions: []
+    goals: [G1, G18]
+    depends_on: []
+    nerva: "Keine Übertragung auf analoge Störungen ohne eigene Metrik."
+    status: proved
+
+  - id: KM-1186
+    level: 3
+    category: NEC
+    title: "Packungsgrenze"
+    claim: "Die Zahl der Wörter mal Volumen der Fehlerkugel übersteigt den Raum der Bitfolgen nicht."
+    lean: "Research.Scaling.RobustCapacity.packing"
+    scope: "Vollständiger Binärraum mit getrennten Radien."
+    assumptions: []
+    goals: [G1, G18]
+    depends_on: [KM-1185]
+    nerva: "Theoretische Störtoleranz des Ausleserasters begrenzen."
+    status: proved
+
+  - id: KM-1187
+    level: 3
+    category: IMP
+    title: "Projektionskollision"
+    claim: "Identische projizierte Werte bleiben für eine gemeinsame deterministische Fortsetzung identisch."
+    lean: "Research.Scaling.Projection.collision"
+    scope: "Gleicher Zustand einschließlich aller Spuren und Verzögerungen."
+    assumptions: []
+    goals: [G1, G6]
+    depends_on: []
+    nerva: "Früheste Kollision je Stufe bestimmen."
+    status: proved
+
+  - id: KM-1188
+    level: 3
+    category: NEC
+    title: "Unabhängige Achsen"
+    claim: "Eine injektive reelle lineare Projektion benötigt mindestens so viele Ausgänge wie Eingangsachsen."
+    lean: "Research.Scaling.Projection.injective_axes"
+    scope: "Injektivität auf dem gesamten Eingangsraum."
+    assumptions: []
+    goals: [G1]
+    depends_on: []
+    nerva: "Endliche Reizfamilien getrennt betrachten."
+    status: proved
+
+  - id: KM-1189
+    level: 3
+    category: IMP
+    title: "Verlorene Ortsinformation"
+    claim: "Eine Summenauslese kann zwei durch eine Verschiebung verbundene verschiedene Eingaben nicht trennen."
+    lean: "Research.Scaling.Projection.position_loss"
+    scope: "Die Verschiebung permutiert die Komponenten der Antwort."
+    assumptions: []
+    goals: [G1, G6]
+    depends_on: []
+    nerva: "Räumliche Vorstruktur als Quelle von Invarianz kontrollieren."
+    status: proved
+
+  - id: KM-1190
+    level: 3
+    category: NEC
+    title: "Transkript am Schnitt"
+    claim: "Eine ausschließlich aus c Bits lesende Fortsetzung trennt höchstens 2 hoch c Fälle."
+    lean: "Research.Scaling.GraphCuts.bit_cut"
+    scope: "Faktorisierung des gesamten beobachteten Einflusses über den Schnitt."
+    assumptions: []
+    goals: [G1, G12]
+    depends_on: []
+    nerva: "Umgehungswege und Seiteninformation prüfen."
+    status: proved
+
+  - id: KM-1191
+    level: 3
+    category: NEC
+    title: "Einfacher gerichteter Graph"
+    claim: "Bei N Zellen sind höchstens N·(N−1) gerichtete Kanten möglich."
+    lean: "Research.Scaling.GraphCuts.simple_limit"
+    scope: "Keine Schleifen oder mehrfachen Endpunktpaare."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Die Schranke von Multigraphen abgrenzen."
+    status: proved
+
+  - id: KM-1192
+    level: 3
+    category: NEC
+    title: "Kausaler Weg"
+    claim: "Jeder Zustandsunterschied erfordert eine rechtzeitige Kette lokaler Unterschiede."
+    lean: "Research.Scaling.Locality.causal_arrival"
+    scope: "Beim Start nur Quellen verschieden, danach lokale Regel mit positiven Laufzeiten."
+    assumptions: []
+    goals: [G4, G12]
+    depends_on: []
+    nerva: "Den Ausgangszustand bei Eingriffen paaren."
+    status: proved
+
+  - id: KM-1193
+    level: 3
+    category: NEC
+    title: "Früheste mögliche Wirkung"
+    claim: "Die Ankunftszeit liegt über oder auf jeder durch die Kanten respektierten unteren Distanzschranke."
+    lean: "Research.Scaling.Locality.delay_floor"
+    scope: "Nichtnegative ganzzahlige Zeit und Distanz null an den Quellen."
+    assumptions: []
+    goals: [G4, G12]
+    depends_on: [KM-1192]
+    nerva: "Zu kurze Wirkungsfenster identifizieren."
+    status: proved
+
+  - id: KM-1194
+    level: 3
+    category: IMP
+    title: "Vollständige Rekrutierung"
+    claim: "Immer vollständige Rekrutierung lässt genau eine beobachtete Zellmenge zu."
+    lean: "Research.Scaling.Activity.full_recruitment"
+    scope: "Nichtleere Testmenge und rein binäre Zellmengenauslese."
+    assumptions: []
+    goals: [G1]
+    depends_on: []
+    nerva: "Zeitinformation zusätzlich messen."
+    status: proved
+
+  - id: KM-1195
+    level: 3
+    category: LAW
+    title: "Redundante Zellkopien"
+    claim: "Positive Wiederholung desselben Codes erhält die Anzahl der verschiedenen Antworten."
+    lean: "Research.Scaling.Redundancy.copies"
+    scope: "Exakte Kopien und endliche Stichprobe."
+    assumptions: []
+    goals: [G1]
+    depends_on: []
+    nerva: "Mehr Aktivität allein belegt keinen Kapazitätsgewinn."
+    status: proved
+
+  - id: KM-1196
+    level: 3
+    category: LAW
+    title: "Lokale Schwellenbegrenzung"
+    claim: "Eine geklemmte additive Aktualisierung verbleibt im vorgegebenen Intervall."
+    lean: "Research.Scaling.Activity.threshold_interval"
+    scope: "Geordnete Grenzen und reelle Größen."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Schwelleninvariante getrennt von Funktionsfähigkeit prüfen."
+    status: proved
+
+  - id: KM-1197
+    level: 3
+    category: LAW
+    title: "Erhaltung der Zellmasse"
+    claim: "Die Summe der regionalen Massen entspricht der Zellzahl."
+    lean: "Research.Scaling.RegionalMass.vertex_total"
+    scope: "Normierte nichtnegative Anteile jeder Zelle."
+    assumptions: []
+    goals: [G0, G20]
+    depends_on: []
+    nerva: "Überlappende Felder ohne Doppelzählung auswerten."
+    status: proved
+
+  - id: KM-1198
+    level: 3
+    category: LAW
+    title: "Erhaltung der Kontaktmasse"
+    claim: "Die nach beiden Endpunkten gewichtete Übergangsmatrix summiert sich zur Kontaktzahl."
+    lean: "Research.Scaling.RegionalMass.edge_total"
+    scope: "Normierung je Endpunkt und gerichtete Kontaktidentitäten."
+    assumptions: []
+    goals: [G0, G20]
+    depends_on: []
+    nerva: "Regionale Verschaltung trotz Überlappung bilanzieren."
+    status: proved
+
+  - id: KM-1199
+    level: 3
+    category: NEC
+    title: "Gleichzeitige Anforderungen"
+    claim: "Die Summe bedienter Anforderungen überschreitet das gemeinsame Budget nicht."
+    lean: "Research.Scaling.RegionalCoupling.shared_capacity"
+    scope: "Vergleichbare Einheiten und gleichzeitige Zuteilung."
+    assumptions: []
+    goals: [G1, G20]
+    depends_on: []
+    nerva: "Gemeinsame Wege auf konkurrierende Nutzung prüfen."
+    status: proved
+
+  - id: KM-1200
+    level: 3
+    category: IMP
+    title: "Lastabhängiger Bedarf"
+    claim: "Bei multiplikativem Bedarf genügt die Sehmasse allein nicht als Argument einer Bedarfsfunktion."
+    lean: "Research.Scaling.RegionalCoupling.no_single_ratio"
+    scope: "Mindestens zwei mögliche positive Lasten bei gleicher Masse."
+    assumptions: []
+    goals: [G1, G20]
+    depends_on: []
+    nerva: "Kein festes Verhältnis für die Übergangszone vorgeben."
+    status: proved
+
+  - id: KM-1201
+    level: 3
+    category: IMP
+    title: "Fehlende Austauschbarkeit"
+    claim: "In einer einelementigen zulässigen Menge kann kein positiver Massenentzug ausgeglichen werden."
+    lean: "Research.Scaling.RegionalCoupling.compensation_can_fail"
+    scope: "Eine feste zulässige Verteilung."
+    assumptions: []
+    goals: [G20]
+    depends_on: []
+    nerva: "Austauschverhältnisse nur bei beobachteter Substitution schätzen."
+    status: proved
+
+  - id: KM-1202
+    level: 3
+    category: SUF
+    title: "Abklingen von Unterschieden"
+    claim: "Ein nichtnegativer Abstand mit einheitlichem Kontraktionsfaktor unter eins konvergiert gegen null."
+    lean: "Research.Scaling.Feedback.decay"
+    scope: "Skalare Vergleichsungleichung bei jedem Schritt."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Die Voraussetzung für rekurrentes Gewebe separat prüfen."
+    status: proved
+
+  - id: KM-1203
+    level: 3
+    category: IMP
+    title: "Gemeinsame Verstärkung"
+    claim: "Ein positiver gemeinsamer Faktor erhält die strikte Rangfolge."
+    lean: "Research.Scaling.Feedback.no_inversion"
+    scope: "Beide verglichenen Antworten werden gleich multipliziert."
+    assumptions: []
+    goals: [G13]
+    depends_on: []
+    nerva: "Kontextwechsel mit beiden Richtungen prüfen."
+    status: proved
+
+  - id: KM-1204
+    level: 3
+    category: LAW
+    title: "Grenzen des Erhalts"
+    claim: "Die Überlappung liegt zwischen dem abgeschnittenen Überschuss der Erfolgszahlen über die Fallzahl und der kleineren Erfolgszahl."
+    lean: "Research.Scaling.Consolidation.retention"
+    scope: "Zwei Erfolgsmengen über identischen Fällen."
+    assumptions: []
+    goals: [G2, G5]
+    depends_on: []
+    nerva: "Erwerb und erhaltene Identitäten separat archivieren."
+    status: proved
+
+  - id: KM-1205
+    level: 3
+    category: LAW
+    title: "Begrenztes langsames Register"
+    claim: "Konvexe Interpolation erhält die Einheitsgrenzen."
+    lean: "Research.Scaling.Consolidation.weight_box"
+    scope: "Beide Register und Mischrate im Einheitsintervall."
+    assumptions: []
+    goals: [G2, G5]
+    depends_on: []
+    nerva: "Lokale Gewichtsgrenzen von Abrufstabilität trennen."
+    status: proved
+
+  - id: KM-1206
+    level: 3
+    category: NEC
+    title: "Endliches Wachstumsbudget"
+    claim: "Höchstens der abgerundete Quotient von Budget und Mindestkosten an Ereignissen ist möglich."
+    lean: "Research.Scaling.Growth.budget"
+    scope: "Positive Kostenuntergrenze ohne Rückerstattung."
+    assumptions: []
+    goals: [G0, G20]
+    depends_on: []
+    nerva: "Kosten pro neuem Kontakt oder Zellereignis dokumentieren."
+    status: proved
+
+  - id: KM-1207
+    level: 3
+    category: SUF
+    title: "Plateau diskreter Masse"
+    claim: "Eine monoton wachsende beschränkte Folge natürlicher Zahlen wird konstant."
+    lean: "Research.Scaling.Growth.plateau"
+    scope: "Nicht abnehmende ganzzahlige Masse."
+    assumptions: []
+    goals: [G0, G20]
+    depends_on: []
+    nerva: "Eine konstante Zellzahl lässt synaptischen Umbau offen."
+    status: proved
+
+  - id: KM-1208
+    level: 3
+    category: IMP
+    title: "Wiederverwendete Ressource"
+    claim: "Der Wechsel zwischen null und eins hält die Masse beschränkt und erlaubt beliebig viele Zuwächse."
+    lean: "Research.Scaling.Growth.refund_cycle"
+    scope: "Zustandswechsel bei jedem Zeitschritt."
+    assumptions: []
+    goals: [G0, G20]
+    depends_on: []
+    nerva: "Gleichzeitiges Budget von der Ereigniszahl trennen."
+    status: proved
+
+  - id: KM-1209
+    level: 3
+    category: LAW
+    title: "Normierte Potenzfunktion"
+    claim: "Skalierung des Arguments mit dem Faktor k ändert die Modellantwort um den Faktor k hoch Exponent."
+    lean: "Research.Scaling.ScalingLaws.ratio"
+    scope: "Positive Referenz, Basis, Eingabe und Skalierung."
+    assumptions: []
+    goals: [G1]
+    depends_on: []
+    nerva: "Die funktionale Annahme der Fitprüfung offenlegen."
+    status: proved
+
+  - id: KM-1210
+    level: 3
+    category: LAW
+    title: "Mehrere Skalierungsfaktoren"
+    claim: "Das Verhältnis der Produkte ist das Produkt der potenzierten Änderungsfaktoren."
+    lean: "Research.Scaling.ScalingLaws.factors"
+    scope: "Endliche positive Eingänge und Skalierungen mit festen Exponenten."
+    assumptions: []
+    goals: [G1, G6]
+    depends_on: []
+    nerva: "Einzelne Faktoren nur bei kontrollierten übrigen Größen interpretieren."
+    status: proved
+
+  - id: KM-1211
+    level: 3
+    category: IMP
+    title: "Unbestimmte Fortsetzung"
+    claim: "Jede endliche Wertetabelle lässt eine schließlich konstante und eine schließlich linear wachsende Fortsetzung zu."
+    lean: "Research.Scaling.ScalingLaws.unfixed_tail"
+    scope: "Diskrete Argumente ohne zusätzliche Funktionsannahme."
+    assumptions: []
+    goals: [G6]
+    depends_on: []
+    nerva: "Zwischenwerte und größere Stufen vor der Anpassung zurückhalten."
     status: proved

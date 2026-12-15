@@ -79,6 +79,7 @@ enthalten die formalen Aussagen und Beweise.
 | [`LR-0071`](LR-0071.md) | Ansichten, Wirkungskonkurrenz und Erhalt | G0–G8, G10–G12, G16, G18, G20 | `Research.Generalization` | 55 Sätze und Gegenbeispiele, Abgleich mit Debian und homogenem Gewebe |
 | [`LR-0072`](LR-0072.md) | Überlappende Vorräte, Rückwege und Zeitpunkt des Abrufs | G0–G6, G12, G20 | `Research.Tissue` | 32 Sätze geprüft, Abgleich mit wachsenden Geweben und Debian |
 | [`LR-0073`](LR-0073.md) | Sensorische Auflösung, Rückkopplung und Weiterlernen | G0–G7, G10, G12, G13, G18, G20 | `Research.Perception` | 38 Sätze geprüft, Abgleich mit Debian |
+| [`LR-0074`](LR-0074.md) | Neuronale Dimensionierung und regionale Abhängigkeiten | G0–G8, G10, G12, G13, G18, G20 | `Research.Scaling` | 81 Sätze geprüft, Zeitvergleich wiederholt, Größenprognose verfehlt |
 
 ## Vorlage
 

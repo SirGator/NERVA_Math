@@ -26,7 +26,7 @@ Diese Karte trennt deshalb streng:
 
 | Frage | Beantwortet durch |
 |---|---|
-| **Was wissen wir?** | §5 — alle 1107 katalogisierten Aussagen mit Geltungsbereich |
+| **Was wissen wir?** | §5 — alle 1150 katalogisierten Aussagen mit Geltungsbereich |
 | **Woher wissen wir es?** | §5 (*Lean:*-Feld) — jeder Eintrag nennt den bewiesenen Satz |
 | **Unter welchen Bedingungen gilt es?** | §5 (*Geltung:*- und *Annahmen:*-Feld) |
 | **Was folgt daraus?** | §6 — die Abhängigkeitsketten von Definition zu Mechanismus |
@@ -56,12 +56,12 @@ eine eigene Frage und stützt sich auf die darunterliegende.
 |---|---|---|---|---|
 | 1 | **Mathematische Grundlagen** | Was ist ein System, ein Zustand, ein Übergang, eine lokale Regel? | `Research.Framework` | 9 |
 | 2 | **Funktionale Sollzustände** | Was bedeutet Gedächtnis, Lernen, Vorhersage, Generalisierung? | `Research.Goals`, `Research.GoalsStrong`, `Research.Cognitive.*` | 37 |
-| 3 | **Allgemeine Systemgesetze** | Welche Eigenschaften folgen unabhängig von einer konkreten Implementierung? | `Research.Necessary`, `Research.Dependencies`, `Research.Counterexamples`, `Research.Scaling.*`, `Research.Integration.*` | 59 |
+| 3 | **Allgemeine Systemgesetze** | Welche Eigenschaften folgen unabhängig von einer konkreten Implementierung? | `Research.Necessary`, `Research.Dependencies`, `Research.Counterexamples`, `Research.Scaling.*`, `Research.Integration.*` | 102 |
 | 4 | **Mathematische Systemmodelle** | Wie verhalten sich konkrete Kombinationen von Regeln? | `Research.Model.*`, `Research.Cognitive.*`, `Research.Integration.*`, `Research.Generalization.*`, `Research.Tissue.*`, `Research.Perception.*` | 976 |
 | 5 | **Forschungserkenntnisse** | Was ist möglich, was ist unmöglich, was ist notwendig? | — (dokumentarisch) | 11 |
 | 6 | **Neue Mechanismen** | Was müssen wir entwickeln, damit das System seine Ziele erreicht? | — (dokumentarisch) | 15 |
 
-**Summe: 1107 Einträge.**
+**Summe: 1150 Einträge.**
 
 Die Ebenen 5 und 6 haben bewusst kein eigenes Lean-Modul: sie sind Verdichtungen
 der Ebenen 1–4 zu benannten, referenzierbaren Aussagen. Ebene 5 verdichtet zu
@@ -83,17 +83,17 @@ und umgekehrt das, was eine neue Implementation erfüllen *muss*.
 Die Zahlen des Forschungsbereichs dürfen nicht miteinander verwechselt werden:
 
 ```text
- 1536  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
+ 1617  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
       ├── 123  in der Bibliotheksverifikation (NERVA/)
-      └── 1413  im Forschungsbereich (research/lean/)
-              ├── 1032  in der Wissenskarte zitierte Lean-Sätze
-              └── 381  Hilfssätze (LEM)
- 1107  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
+      └── 1494  im Forschungsbereich (research/lean/)
+              ├── 1075  in der Wissenskarte zitierte Lean-Sätze
+              └── 419  Hilfssätze (LEM)
+ 1150  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
   11  Forschungserkenntnisse (F-1 … F-11)
   11  Mechanismen (M-1 … M-11)
 ```
 
-Die 381 Hilfssätze werden nicht einzeln im Katalog geführt. Die Prüfung
+Die 419 Hilfssätze werden nicht einzeln im Katalog geführt. Die Prüfung
 `check_catalog.py` zählt Deklarationen mit `theorem` oder `lemma` in den
 Lean-Quellen und gleicht sie mit dem Katalog ab.
 
@@ -260,7 +260,26 @@ Lean-Quellen und gleicht sie mit dem Katalog ab.
 | `Research.Perception.SensorimotorPrediction` | 4 | 3 | 1 |
 | `Research.Perception.SpontaneousReactivation` | 3 | 2 | 1 |
 | `Research.Perception.TemporalSelectivity` | 3 | 3 | 0 |
-| **Summe** | **1413** | **1032** | **381** |
+| `Research.Scaling.Activity` | 4 | 2 | 2 |
+| `Research.Scaling.Consolidation` | 4 | 2 | 2 |
+| `Research.Scaling.Counterexamples` | 4 | 2 | 2 |
+| `Research.Scaling.Coverage` | 5 | 3 | 2 |
+| `Research.Scaling.DiscreteCapacity` | 5 | 2 | 3 |
+| `Research.Scaling.Feasibility` | 5 | 3 | 2 |
+| `Research.Scaling.Feedback` | 4 | 2 | 2 |
+| `Research.Scaling.Foundations` | 1 | 0 | 1 |
+| `Research.Scaling.GraphCuts` | 3 | 2 | 1 |
+| `Research.Scaling.Growth` | 7 | 3 | 4 |
+| `Research.Scaling.Locality` | 3 | 2 | 1 |
+| `Research.Scaling.Projection` | 6 | 3 | 3 |
+| `Research.Scaling.ReceptorInformation` | 5 | 2 | 3 |
+| `Research.Scaling.Redundancy` | 2 | 1 | 1 |
+| `Research.Scaling.RegionalCoupling` | 6 | 3 | 3 |
+| `Research.Scaling.RegionalMass` | 4 | 2 | 2 |
+| `Research.Scaling.RobustCapacity` | 4 | 2 | 2 |
+| `Research.Scaling.ScalingLaws` | 5 | 3 | 2 |
+| `Research.Scaling.TemporalCapacity` | 4 | 4 | 0 |
+| **Summe** | **1494** | **1075** | **419** |
 
 ---
 
@@ -279,7 +298,7 @@ Frage, *was für eine Art von Aussage* das ist — nicht, in welcher Datei sie s
 | **IMP** | Unmöglichkeitsnachweis | Was kann *nicht* gelten? | Ist der Widerlegungsgegenstand präzise benannt? | `KM-078` TAM speichert A nicht dauerhaft |
 | **HYP** | Offene Hypothese | Was vermutet, aber unbewiesen ist? | Ist die Widerlegungsschwelle angebbar? | `KM-131` Kanalzuordnung kann emergieren |
 | **MEC** | Mechanismus | Welche konkrete lokale Regel erfüllt eine notwendige Bedingung? | Ist die notwendige Bedingung referenziert? | `KM-121` Spurenerhaltung |
-| **LEM** | Hilfssatz | Welcher Zwischenschritt trägt eine Aussage? | Wird er je einzeln geführt? **Nein** — je Modul gezählt. | 381 Stück |
+| **LEM** | Hilfssatz | Welcher Zwischenschritt trägt eine Aussage? | Wird er je einzeln geführt? **Nein** — je Modul gezählt. | 419 Stück |
 
 ### Die Nichtentartung der Kategorien
 
@@ -301,7 +320,7 @@ Damit die Karte keine neuen trivialen Aussagen aufnimmt, gilt je Kategorie:
 
 ## 5 Die Einträge Ebene für Ebene
 
-Die folgenden Abschnitte listen alle 1107 Einträge. Die Reihenfolge innerhalb einer
+Die folgenden Abschnitte listen alle 1150 Einträge. Die Reihenfolge innerhalb einer
 Ebene ist thematisch, nicht alphabetisch; die Ebene selbst ist die
 Gliederung, weil sie den Erkenntnisstand von unten nach oben abbildet.
 
@@ -1180,6 +1199,350 @@ Jeder Eintrag nennt:
 *Lean:* `Research.G20.implies_G1` · *Geltung:* Alle Systeme mit dem angegebenen Test und positiver Marge. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G20 Funktionale Selbstorganisation · *Hängt ab von:* KM-011, KM-539 · *Status:* bewiesen
 
 *NERVA:* Der zugeordnete Ausgang hat einen Vorsprung vor einem anderen Ausgang.
+
+**KM-1169 · LAW · Existenz der Mindestgröße**
+
+> Eine Menge natürlicher Zellzahlen hat genau dann ein kleinstes Element, wenn sie nicht leer ist.
+
+*Lean:* `Research.Scaling.Feasibility.minimum_iff` · *Geltung:* Beliebige Zulässigkeitsmenge mit diskreten Größen. · *Annahmen:* — · *Ziele:* G0 Stabilität, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Leere Versuchsbereiche gesondert kennzeichnen.
+
+**KM-1170 · LAW · Verschärfung der Kriterien**
+
+> Bei verschärften Kriterien kann die kleinste zulässige Zellzahl nur steigen oder gleich bleiben.
+
+*Lean:* `Research.Scaling.Feasibility.minimum_order` · *Geltung:* Gleiche Designfamilie und vorhandene Minima. · *Annahmen:* — · *Ziele:* G0 Stabilität, G5 kontinuierliches Lernen · *Hängt ab von:* KM-1169 · *Status:* bewiesen
+
+*NERVA:* Das kombinierte Gate von der Trefferquote trennen.
+
+**KM-1171 · LAW · Pareto-Front**
+
+> Eine nichtleere endliche Kostenmenge enthält einen nicht dominierten Punkt.
+
+*Lean:* `Research.Scaling.Feasibility.frontier_exists` · *Geltung:* Vier natürliche Kostenkomponenten. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Mehrere geeignete Ressourcenkombinationen erhalten.
+
+**KM-1172 · IMP · Lücken im Größenbereich**
+
+> Ein Prädikat kann bei 512 und 2048 gelten und dazwischen bei 1024 scheitern.
+
+*Lean:* `Research.Scaling.Counterexamples.nonmonotone_size` · *Geltung:* Freies Prädikat auf Zellzahlen. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ohne weitere Annahmen keine binäre Suche nach einer Grenze.
+
+**KM-1173 · LAW · Rohbildraum**
+
+> R Adressen mit b Bits ergeben 2 hoch bR mögliche Tupel.
+
+*Lean:* `Research.Scaling.ReceptorInformation.frame_count` · *Geltung:* Volles kartesisches Produkt endlicher Pegelmengen. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Kombinatorische Obergrenze von empirischer Variation trennen.
+
+**KM-1174 · NEC · Beschränkte Änderungen**
+
+> Die Zahl eindeutig beschreibbarer Fälle ist durch die Summe der nach Trägergröße gewichteten Binomialkoeffizienten begrenzt.
+
+*Lean:* `Research.Scaling.ReceptorInformation.bounded_changes` · *Geltung:* Injektive Beschreibung durch maximal A Adressen mit je q Wahlmöglichkeiten. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Aktive Adressen und Raster getrennt erfassen.
+
+**KM-1175 · IMP · Unbeobachtetes Zwischenereignis**
+
+> Zwei unterschiedliche Folgen können an allen geraden Zeitpunkten übereinstimmen.
+
+*Lean:* `Research.Scaling.Counterexamples.sampling_alias` · *Geltung:* Binäre Folgen mit Abtastung bei jedem zweiten Schritt. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Rekonstruktion nur für beobachtete Bilder versprechen.
+
+**KM-1176 · NEC · Inhomogene Gradbudgets**
+
+> Die Kontaktzahl liegt zwischen dem summierten Mindestbedarf und der Summe der Zielbudgets.
+
+*Lean:* `Research.Scaling.Coverage.heterogeneous` · *Geltung:* Jede Kontaktidentität hat eine Quelle und ein Ziel. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Heterogene Populationen und parallele Kontakte korrekt zählen.
+
+**KM-1177 · NEC · Direkte Adressabdeckung**
+
+> Mindestens die aufgerundete Zahl P mal k geteilt durch d an Zielzellen ist erforderlich.
+
+*Lean:* `Research.Scaling.Coverage.target_floor` · *Geltung:* Mindestens k Inzidenzen je Adresse und höchstens d je Ziel bei positivem d. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* KM-1176 · *Status:* bewiesen
+
+*NERVA:* Die Formel nur auf die direkte Projektion anwenden.
+
+**KM-1178 · NEC · Zeitlich geteilte Übertragung**
+
+> Im Fenster passt die Gesamtforderung höchstens in die Summe der Kapazitäten aller Zeitschritte.
+
+*Lean:* `Research.Scaling.Coverage.multiplex` · *Geltung:* Einheitliches Kapazitätsbudget je Zeitschritt und erfüllte Nachfrage. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Gleichzeitige Belegung von wiederholter Nutzung unterscheiden.
+
+**KM-1179 · NEC · Binäre Zellgrenze**
+
+> Die aufgerundete Zweierlogarithmusgrenze der Klassenzahl ist bei injektiver Kodierung notwendig.
+
+*Lean:* `Research.Scaling.DiscreteCapacity.binary_floor` · *Geltung:* Ein Bit je Zelle und keine Seiteninformation. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G8 Selektives Arbeitsgedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Das verwendete Auslesealphabet benennen.
+
+**KM-1180 · NEC · Begrenzte Rekrutierung**
+
+> Die Zahl getrennt kodierter Fälle ist höchstens die Summe der Binomialkoeffizienten bis zur Aktivitätsgrenze.
+
+*Lean:* `Research.Scaling.DiscreteCapacity.sparse_floor` · *Geltung:* Aktive Zellmengen von beschränkter Größe. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Schranke mit realer Rekrutierung vergleichen.
+
+**KM-1181 · LAW · Zeitliches Raster**
+
+> N Zellen mit B binären Zeitabschnitten haben 2 hoch NB mögliche Raster.
+
+*Lean:* `Research.Scaling.TemporalCapacity.raster_count` · *Geltung:* Alle Bitbelegungen sind als Wörter erlaubt. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Fenster und Abschnittsgröße getrennt messen.
+
+**KM-1182 · LAW · Zeit der ersten Entladung**
+
+> Pro Zelle gibt es B mögliche erste Zeitabschnitte und ein eigenes Symbol für Stille.
+
+*Lean:* `Research.Scaling.TemporalCapacity.onset_count` · *Geltung:* Erste Entladung als einziges Zeitmerkmal. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Stille beim Vergleich der Zeitcodes erhalten.
+
+**KM-1183 · LAW · Ausgeschlossene Zeitcodes**
+
+> Die Zahl zulässiger Wörter ist kleiner als die Zahl aller Bitmuster.
+
+*Lean:* `Research.Scaling.TemporalCapacity.refractory_strict` · *Geltung:* Mindestens zwei Abschnitte und keine unmittelbar benachbarten Entladungen. · *Annahmen:* — · *Ziele:* G0 Stabilität, G1 Repräsentation · *Hängt ab von:* KM-1181 · *Status:* bewiesen
+
+*NERVA:* Physische Refraktärzeit mit der Abschnittslänge abgleichen.
+
+**KM-1184 · IMP · Gleiche Zahl bei anderer Zeit**
+
+> Zwei verschiedene Zeitfolgen können gleich viele Entladungen besitzen.
+
+*Lean:* `Research.Scaling.TemporalCapacity.same_count` · *Geltung:* Zwei Abschnitte, eine Entladung. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Identische Spikes mit mehreren Lesern auswerten.
+
+**KM-1185 · SUF · Eindeutige Fehlerkorrektur**
+
+> Bei Mindestabstand größer als zweimal t gehört jeder Empfang im Radius t zu genau einem gesendeten Wort.
+
+*Lean:* `Research.Scaling.RobustCapacity.corrects` · *Geltung:* Binärer Hamming-Abstand und höchstens t Fehler. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G18 Selbstständige Fehlerkorrektur · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Keine Übertragung auf analoge Störungen ohne eigene Metrik.
+
+**KM-1186 · NEC · Packungsgrenze**
+
+> Die Zahl der Wörter mal Volumen der Fehlerkugel übersteigt den Raum der Bitfolgen nicht.
+
+*Lean:* `Research.Scaling.RobustCapacity.packing` · *Geltung:* Vollständiger Binärraum mit getrennten Radien. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G18 Selbstständige Fehlerkorrektur · *Hängt ab von:* KM-1185 · *Status:* bewiesen
+
+*NERVA:* Theoretische Störtoleranz des Ausleserasters begrenzen.
+
+**KM-1187 · IMP · Projektionskollision**
+
+> Identische projizierte Werte bleiben für eine gemeinsame deterministische Fortsetzung identisch.
+
+*Lean:* `Research.Scaling.Projection.collision` · *Geltung:* Gleicher Zustand einschließlich aller Spuren und Verzögerungen. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G6 Generalisierung · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Früheste Kollision je Stufe bestimmen.
+
+**KM-1188 · NEC · Unabhängige Achsen**
+
+> Eine injektive reelle lineare Projektion benötigt mindestens so viele Ausgänge wie Eingangsachsen.
+
+*Lean:* `Research.Scaling.Projection.injective_axes` · *Geltung:* Injektivität auf dem gesamten Eingangsraum. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Endliche Reizfamilien getrennt betrachten.
+
+**KM-1189 · IMP · Verlorene Ortsinformation**
+
+> Eine Summenauslese kann zwei durch eine Verschiebung verbundene verschiedene Eingaben nicht trennen.
+
+*Lean:* `Research.Scaling.Projection.position_loss` · *Geltung:* Die Verschiebung permutiert die Komponenten der Antwort. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G6 Generalisierung · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Räumliche Vorstruktur als Quelle von Invarianz kontrollieren.
+
+**KM-1190 · NEC · Transkript am Schnitt**
+
+> Eine ausschließlich aus c Bits lesende Fortsetzung trennt höchstens 2 hoch c Fälle.
+
+*Lean:* `Research.Scaling.GraphCuts.bit_cut` · *Geltung:* Faktorisierung des gesamten beobachteten Einflusses über den Schnitt. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G12 Kausaler Wissenserwerb · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Umgehungswege und Seiteninformation prüfen.
+
+**KM-1191 · NEC · Einfacher gerichteter Graph**
+
+> Bei N Zellen sind höchstens N·(N−1) gerichtete Kanten möglich.
+
+*Lean:* `Research.Scaling.GraphCuts.simple_limit` · *Geltung:* Keine Schleifen oder mehrfachen Endpunktpaare. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Schranke von Multigraphen abgrenzen.
+
+**KM-1192 · NEC · Kausaler Weg**
+
+> Jeder Zustandsunterschied erfordert eine rechtzeitige Kette lokaler Unterschiede.
+
+*Lean:* `Research.Scaling.Locality.causal_arrival` · *Geltung:* Beim Start nur Quellen verschieden, danach lokale Regel mit positiven Laufzeiten. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G12 Kausaler Wissenserwerb · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Den Ausgangszustand bei Eingriffen paaren.
+
+**KM-1193 · NEC · Früheste mögliche Wirkung**
+
+> Die Ankunftszeit liegt über oder auf jeder durch die Kanten respektierten unteren Distanzschranke.
+
+*Lean:* `Research.Scaling.Locality.delay_floor` · *Geltung:* Nichtnegative ganzzahlige Zeit und Distanz null an den Quellen. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G12 Kausaler Wissenserwerb · *Hängt ab von:* KM-1192 · *Status:* bewiesen
+
+*NERVA:* Zu kurze Wirkungsfenster identifizieren.
+
+**KM-1194 · IMP · Vollständige Rekrutierung**
+
+> Immer vollständige Rekrutierung lässt genau eine beobachtete Zellmenge zu.
+
+*Lean:* `Research.Scaling.Activity.full_recruitment` · *Geltung:* Nichtleere Testmenge und rein binäre Zellmengenauslese. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Zeitinformation zusätzlich messen.
+
+**KM-1195 · LAW · Redundante Zellkopien**
+
+> Positive Wiederholung desselben Codes erhält die Anzahl der verschiedenen Antworten.
+
+*Lean:* `Research.Scaling.Redundancy.copies` · *Geltung:* Exakte Kopien und endliche Stichprobe. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Mehr Aktivität allein belegt keinen Kapazitätsgewinn.
+
+**KM-1196 · LAW · Lokale Schwellenbegrenzung**
+
+> Eine geklemmte additive Aktualisierung verbleibt im vorgegebenen Intervall.
+
+*Lean:* `Research.Scaling.Activity.threshold_interval` · *Geltung:* Geordnete Grenzen und reelle Größen. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Schwelleninvariante getrennt von Funktionsfähigkeit prüfen.
+
+**KM-1197 · LAW · Erhaltung der Zellmasse**
+
+> Die Summe der regionalen Massen entspricht der Zellzahl.
+
+*Lean:* `Research.Scaling.RegionalMass.vertex_total` · *Geltung:* Normierte nichtnegative Anteile jeder Zelle. · *Annahmen:* — · *Ziele:* G0 Stabilität, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Überlappende Felder ohne Doppelzählung auswerten.
+
+**KM-1198 · LAW · Erhaltung der Kontaktmasse**
+
+> Die nach beiden Endpunkten gewichtete Übergangsmatrix summiert sich zur Kontaktzahl.
+
+*Lean:* `Research.Scaling.RegionalMass.edge_total` · *Geltung:* Normierung je Endpunkt und gerichtete Kontaktidentitäten. · *Annahmen:* — · *Ziele:* G0 Stabilität, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Regionale Verschaltung trotz Überlappung bilanzieren.
+
+**KM-1199 · NEC · Gleichzeitige Anforderungen**
+
+> Die Summe bedienter Anforderungen überschreitet das gemeinsame Budget nicht.
+
+*Lean:* `Research.Scaling.RegionalCoupling.shared_capacity` · *Geltung:* Vergleichbare Einheiten und gleichzeitige Zuteilung. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Gemeinsame Wege auf konkurrierende Nutzung prüfen.
+
+**KM-1200 · IMP · Lastabhängiger Bedarf**
+
+> Bei multiplikativem Bedarf genügt die Sehmasse allein nicht als Argument einer Bedarfsfunktion.
+
+*Lean:* `Research.Scaling.RegionalCoupling.no_single_ratio` · *Geltung:* Mindestens zwei mögliche positive Lasten bei gleicher Masse. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Kein festes Verhältnis für die Übergangszone vorgeben.
+
+**KM-1201 · IMP · Fehlende Austauschbarkeit**
+
+> In einer einelementigen zulässigen Menge kann kein positiver Massenentzug ausgeglichen werden.
+
+*Lean:* `Research.Scaling.RegionalCoupling.compensation_can_fail` · *Geltung:* Eine feste zulässige Verteilung. · *Annahmen:* — · *Ziele:* G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Austauschverhältnisse nur bei beobachteter Substitution schätzen.
+
+**KM-1202 · SUF · Abklingen von Unterschieden**
+
+> Ein nichtnegativer Abstand mit einheitlichem Kontraktionsfaktor unter eins konvergiert gegen null.
+
+*Lean:* `Research.Scaling.Feedback.decay` · *Geltung:* Skalare Vergleichsungleichung bei jedem Schritt. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Voraussetzung für rekurrentes Gewebe separat prüfen.
+
+**KM-1203 · IMP · Gemeinsame Verstärkung**
+
+> Ein positiver gemeinsamer Faktor erhält die strikte Rangfolge.
+
+*Lean:* `Research.Scaling.Feedback.no_inversion` · *Geltung:* Beide verglichenen Antworten werden gleich multipliziert. · *Annahmen:* — · *Ziele:* G13 Selektive Aufmerksamkeit · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Kontextwechsel mit beiden Richtungen prüfen.
+
+**KM-1204 · LAW · Grenzen des Erhalts**
+
+> Die Überlappung liegt zwischen dem abgeschnittenen Überschuss der Erfolgszahlen über die Fallzahl und der kleineren Erfolgszahl.
+
+*Lean:* `Research.Scaling.Consolidation.retention` · *Geltung:* Zwei Erfolgsmengen über identischen Fällen. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Erwerb und erhaltene Identitäten separat archivieren.
+
+**KM-1205 · LAW · Begrenztes langsames Register**
+
+> Konvexe Interpolation erhält die Einheitsgrenzen.
+
+*Lean:* `Research.Scaling.Consolidation.weight_box` · *Geltung:* Beide Register und Mischrate im Einheitsintervall. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Lokale Gewichtsgrenzen von Abrufstabilität trennen.
+
+**KM-1206 · NEC · Endliches Wachstumsbudget**
+
+> Höchstens der abgerundete Quotient von Budget und Mindestkosten an Ereignissen ist möglich.
+
+*Lean:* `Research.Scaling.Growth.budget` · *Geltung:* Positive Kostenuntergrenze ohne Rückerstattung. · *Annahmen:* — · *Ziele:* G0 Stabilität, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Kosten pro neuem Kontakt oder Zellereignis dokumentieren.
+
+**KM-1207 · SUF · Plateau diskreter Masse**
+
+> Eine monoton wachsende beschränkte Folge natürlicher Zahlen wird konstant.
+
+*Lean:* `Research.Scaling.Growth.plateau` · *Geltung:* Nicht abnehmende ganzzahlige Masse. · *Annahmen:* — · *Ziele:* G0 Stabilität, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Eine konstante Zellzahl lässt synaptischen Umbau offen.
+
+**KM-1208 · IMP · Wiederverwendete Ressource**
+
+> Der Wechsel zwischen null und eins hält die Masse beschränkt und erlaubt beliebig viele Zuwächse.
+
+*Lean:* `Research.Scaling.Growth.refund_cycle` · *Geltung:* Zustandswechsel bei jedem Zeitschritt. · *Annahmen:* — · *Ziele:* G0 Stabilität, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Gleichzeitiges Budget von der Ereigniszahl trennen.
+
+**KM-1209 · LAW · Normierte Potenzfunktion**
+
+> Skalierung des Arguments mit dem Faktor k ändert die Modellantwort um den Faktor k hoch Exponent.
+
+*Lean:* `Research.Scaling.ScalingLaws.ratio` · *Geltung:* Positive Referenz, Basis, Eingabe und Skalierung. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die funktionale Annahme der Fitprüfung offenlegen.
+
+**KM-1210 · LAW · Mehrere Skalierungsfaktoren**
+
+> Das Verhältnis der Produkte ist das Produkt der potenzierten Änderungsfaktoren.
+
+*Lean:* `Research.Scaling.ScalingLaws.factors` · *Geltung:* Endliche positive Eingänge und Skalierungen mit festen Exponenten. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G6 Generalisierung · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Einzelne Faktoren nur bei kontrollierten übrigen Größen interpretieren.
+
+**KM-1211 · IMP · Unbestimmte Fortsetzung**
+
+> Jede endliche Wertetabelle lässt eine schließlich konstante und eine schließlich linear wachsende Fortsetzung zu.
+
+*Lean:* `Research.Scaling.ScalingLaws.unfixed_tail` · *Geltung:* Diskrete Argumente ohne zusätzliche Funktionsannahme. · *Annahmen:* — · *Ziele:* G6 Generalisierung · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Zwischenwerte und größere Stufen vor der Anpassung zurückhalten.
 
 ### 5.4 Mathematische Systemmodelle
 

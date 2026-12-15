@@ -73,10 +73,7 @@ import Research.Integration.Counterexamples
 import Research.Cognitive.PlasticPair
 import Research.Cognitive.ContextSupport
 import Research.Cognitive.SpacingCollision
-import Research.Scaling.Capacity
-import Research.Scaling.Connectivity
-import Research.Scaling.DevelopmentTime
-import Research.Scaling.Expressivity
+import Research.Scaling
 import Research.Necessary
 import Research.Counterexamples
 import Research.Model.TwoAssociation
