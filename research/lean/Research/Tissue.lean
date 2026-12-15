@@ -7,3 +7,4 @@ import Research.Tissue.Release
 import Research.Tissue.Feedback
 import Research.Tissue.Continuity
 import Research.Tissue.ActionRepair
+import Research.Tissue.ViewLearning

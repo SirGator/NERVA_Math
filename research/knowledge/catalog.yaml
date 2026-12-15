@@ -34,13 +34,13 @@
 
 meta:
   version: 1
-  theorem_total: 1363          # 123 (Bibliothek) + 1240 (Forschungsbereich)
-  research_theorems: 1240
+  theorem_total: 1466          # 123 (Bibliothek) + 1343 (Forschungsbereich)
+  research_theorems: 1343
   library_theorems: 123
   findings: 11
   note: >-
-    Von den 1240 Sätzen des Forschungsbereichs sind 923 in der Wissenskarte
-    katalogisiert. Die übrigen 317 werden als Hilfssätze (LEM) gezählt.
+    Von den 1343 Sätzen des Forschungsbereichs sind 973 in der Wissenskarte
+    katalogisiert. Die übrigen 370 werden als Hilfssätze (LEM) gezählt.
     Die Karte enthält 11 dokumentierte Forschungserkenntnisse (F-1 bis F-11)
     und 11 Mechanismen.
 
@@ -536,6 +536,98 @@ lemma_accounting:
     theorems: 3
     cited: 3
     helper: 0
+  - module: "Research.Generalization.ActionMemory"
+    theorems: 3
+    cited: 2
+    helper: 1
+  - module: "Research.Generalization.CausalLearning"
+    theorems: 5
+    cited: 4
+    helper: 1
+  - module: "Research.Generalization.CompositionalLearning"
+    theorems: 4
+    cited: 3
+    helper: 1
+  - module: "Research.Generalization.EffectCompetition"
+    theorems: 5
+    cited: 3
+    helper: 2
+  - module: "Research.Generalization.EmergentHierarchy"
+    theorems: 4
+    cited: 3
+    helper: 1
+  - module: "Research.Generalization.ErrorCorrection"
+    theorems: 5
+    cited: 3
+    helper: 2
+  - module: "Research.Generalization.MemoryConsolidation"
+    theorems: 4
+    cited: 3
+    helper: 1
+  - module: "Research.Generalization.PerceptualInvariance"
+    theorems: 5
+    cited: 4
+    helper: 1
+  - module: "Research.Generalization.PredictiveDynamics"
+    theorems: 3
+    cited: 2
+    helper: 1
+  - module: "Research.Generalization.RepresentationFormation"
+    theorems: 5
+    cited: 4
+    helper: 1
+  - module: "Research.Generalization.SignalStability"
+    theorems: 5
+    cited: 4
+    helper: 1
+  - module: "Research.Generalization.Specialization"
+    theorems: 4
+    cited: 2
+    helper: 2
+  - module: "Research.Generalization.TemporalAbstraction"
+    theorems: 3
+    cited: 3
+    helper: 0
+  - module: "Research.Tissue.ActionRepair"
+    theorems: 5
+    cited: 1
+    helper: 4
+  - module: "Research.Tissue.Communication"
+    theorems: 3
+    cited: 1
+    helper: 2
+  - module: "Research.Tissue.Continual"
+    theorems: 3
+    cited: 1
+    helper: 2
+  - module: "Research.Tissue.Continuity"
+    theorems: 3
+    cited: 1
+    helper: 2
+  - module: "Research.Tissue.Feedback"
+    theorems: 4
+    cited: 1
+    helper: 3
+  - module: "Research.Tissue.Plasticity"
+    theorems: 5
+    cited: 1
+    helper: 4
+  - module: "Research.Tissue.Regions"
+    theorems: 4
+    cited: 1
+    helper: 3
+  - module: "Research.Tissue.Release"
+    theorems: 5
+    cited: 1
+    helper: 4
+  - module: "Research.Tissue.Stability"
+    theorems: 5
+    cited: 1
+    helper: 4
+  - module: "Research.Tissue.ViewLearning"
+    theorems: 11
+    cited: 1
+    helper: 10
 
 levels:
   1:
@@ -602,10 +694,14 @@ levels:
       - "Research.Model.QuantityMemory"
       - "Research.Model.Regionalization"
       - "Research.Model.RegionalRecall"
+      - "Research.Generalization"
+      - "Research.Tissue"
     sources:
       - "research/lean/Research/Model/QuantityMemory.lean"
       - "research/lean/Research/Model/Regionalization.lean"
       - "research/lean/Research/Model/RegionalRecall.lean"
+      - "research/lean/Research/Generalization.lean"
+      - "research/lean/Research/Tissue.lean"
       - "research/lean/Research/Model/TwoAssociation.lean"
       - "research/lean/Research/Model/SoftLanding.lean"
       - "research/lean/Research/Model/Sequential.lean"
@@ -13879,4 +13975,654 @@ entries:
     goals: [G2, G6, G20]
     depends_on: []
     nerva: "Bei vielen einseitigen Kontakten bleibt die Reichweite des Vergleichs begrenzt."
+    status: proved
+
+  - id: KM-1060
+    level: 4
+    category: LAW
+    title: "Grenze des Auslesens"
+    claim: "Genau dann existiert eine korrekte Auslese, wenn gleiche Beobachtungen immer dasselbe Ziel verlangen."
+    lean: "Research.Generalization.decoder_iff"
+    scope: "Deterministische Abbildung mit nichtleerem Zieltyp."
+    assumptions: []
+    goals: [G1, G6]
+    depends_on: []
+    nerva: "Vor einem Ausbau der Auslese Kollisionen der Eingänge zählen."
+    status: proved
+
+  - id: KM-1061
+    level: 4
+    category: NEC
+    title: "Ansichten und Identität"
+    claim: "Ein Objekt lässt sich aus allen kodierten Ansichten genau dann rekonstruieren, wenn verschiedene Objekte keine Codes teilen."
+    lean: "Research.Generalization.all_views_iff"
+    scope: "Nichtleere Objektmenge und beliebige deterministische Darstellung."
+    assumptions: []
+    goals: [G1, G6]
+    depends_on: [KM-1060]
+    nerva: "Gleiche Antworten auf Ansichten nur zusammen mit der Trennbarkeit bewerten."
+    status: proved
+
+  - id: KM-1062
+    level: 4
+    category: LAW
+    title: "Verschiebung benachbarter Rezeptoren"
+    claim: "Gemeinsame Verschiebung zweier Punkte erhält ihren relativen Abstand als Vektor."
+    lean: "Research.Generalization.offset_translation"
+    scope: "Ganzzahlige Ebene ohne Beschnitt."
+    assumptions: []
+    goals: [G1, G6]
+    depends_on: []
+    nerva: "Bei fester relativer Verdrahtung ist Positionstransfer bereits angelegt."
+    status: proved
+
+  - id: KM-1063
+    level: 4
+    category: IMP
+    title: "Unbestimmte neue Ansicht"
+    claim: "Zwei binäre Leser können auf den gesamten Erfahrungen übereinstimmen und sich bei einem ungesehenen Eingang widersprechen."
+    lean: "Research.Generalization.missing_view"
+    scope: "Beliebige Leser ohne weitere Strukturannahmen."
+    assumptions: []
+    goals: [G6]
+    depends_on: []
+    nerva: "Eine neue Darstellung getrennt prüfen."
+    status: proved
+
+  - id: KM-1064
+    level: 4
+    category: LAW
+    title: "Äquivalenz aus zeitlichen Paaren"
+    claim: "Gleichheit auf jedem Paar ist äquivalent zu Gleichheit auf der erzeugten Äquivalenzrelation."
+    lean: "Research.Generalization.TemporalAbstraction.extends_to_paths"
+    scope: "Beliebiger Code mit exakter Gleichheit."
+    assumptions: []
+    goals: [G1, G3]
+    depends_on: []
+    nerva: "Unterscheiden, ob eine Ähnlichkeit oder eine strikte Gleichsetzung gefordert wird."
+    status: proved
+
+  - id: KM-1065
+    level: 4
+    category: IMP
+    title: "Falsche zeitliche Brücke"
+    claim: "Eine einzige falsche Verbindung zweier über Paare erreichbarer Gruppen erzwingt identische Codes, sofern jedes Paar gleich kodiert wird."
+    lean: "Research.Generalization.TemporalAbstraction.bridge_forces_collision"
+    scope: "Exakte Invarianz auf allen vorgegebenen Paaren."
+    assumptions: []
+    goals: [G1, G3]
+    depends_on: [KM-1064]
+    nerva: "Zeitliche Vertauschung als Kontrolle verwenden."
+    status: proved
+
+  - id: KM-1066
+    level: 4
+    category: IMP
+    title: "Verlust der Reihenfolge"
+    claim: "Die Summe zweier Impulse hat bei beiden Reihenfolgen dieselbe Auslese."
+    lean: "Research.Generalization.TemporalAbstraction.sum_forgets_order"
+    scope: "Kommutative additive Speicherung."
+    assumptions: []
+    goals: [G7]
+    depends_on: []
+    nerva: "Beide Anordnungen der Hinweise prüfen."
+    status: proved
+
+  - id: KM-1067
+    level: 4
+    category: LAW
+    title: "Konkurrenz normalisierter Zellen"
+    claim: "Der strikte Rang zweier Antworten ist durch Kreuzmultiplikation mit den beiden Gewichtsnormen bestimmt."
+    lean: "Research.Generalization.RepresentationFormation.winner_iff"
+    scope: "Positive Normen und derselbe Eingang."
+    assumptions: []
+    goals: [G1]
+    depends_on: []
+    nerva: "Das Vorzeichen des Abstands kontrolliert den Gewinner."
+    status: proved
+
+  - id: KM-1068
+    level: 4
+    category: LAW
+    title: "Kosten der zweiten Ansicht"
+    claim: "Ein zusätzlicher positiver orthogonaler Eingang erhöht die zweite Antwort über null und senkt die alte normierte Antwort."
+    lean: "Research.Generalization.RepresentationFormation.transfer_cost"
+    scope: "Zwei positive orthogonale Komponenten."
+    assumptions: []
+    goals: [G1, G5]
+    depends_on: []
+    nerva: "Ein zusammengefasster Kontakt kann beim Abruf der ersten Ansicht scheitern."
+    status: proved
+
+  - id: KM-1069
+    level: 4
+    category: NEC
+    title: "Gemeinsame Akzeptanzgrenze"
+    claim: "Für zwei orthogonale Ansichten muss das Doppelte des Quadrats der gemeinsamen Mindestantwort höchstens eins sein."
+    lean: "Research.Generalization.RepresentationFormation.simultaneous_threshold_bound"
+    scope: "Nichtnegative Schwelle und eine normierte Zweiachsenprojektion."
+    assumptions: []
+    goals: [G5, G6]
+    depends_on: []
+    nerva: "Bei hohen Schwellen getrennte Zellen vergleichen."
+    status: proved
+
+  - id: KM-1070
+    level: 4
+    category: IMP
+    title: "Identische Richtung"
+    claim: "Eine positive Skalierung beider Gewichte lässt die normierte Antwort unverändert."
+    lean: "Research.Generalization.RepresentationFormation.collapse_on_shared_ray"
+    scope: "Zweiachsige reelle Projektion."
+    assumptions: []
+    goals: [G1]
+    depends_on: []
+    nerva: "Mehr Kontaktmasse allein trennt keine Richtungen."
+    status: proved
+
+  - id: KM-1071
+    level: 4
+    category: LAW
+    title: "Bedingung exakter Vorhersage"
+    claim: "Eine gemeinsame Vorhersage aus Geschichte und Handlung existiert genau bei identischen Folgen für ununterscheidbare Geschichten und gleiche Handlung."
+    lean: "Research.Generalization.PredictiveDynamics.exact_forecast_iff"
+    scope: "Deterministischer Schritt mit nichtleerem Ergebnistyp."
+    assumptions: []
+    goals: [G4]
+    depends_on: [KM-1060]
+    nerva: "Die Ausführung kann trotz gleicher Absicht verschieden ausfallen."
+    status: proved
+
+  - id: KM-1072
+    level: 4
+    category: NEC
+    title: "Grenze des Vorhersagefehlers"
+    claim: "Sind zwei mögliche Folgen weiter als zwei Fehlerradien voneinander entfernt, verletzt jede gemeinsame Vorhersage mindestens eine Schranke."
+    lean: "Research.Generalization.PredictiveDynamics.ambiguity_radius"
+    scope: "Metrische Distanz im Ergebnisraum."
+    assumptions: []
+    goals: [G4]
+    depends_on: []
+    nerva: "Verdeckte Störungen benötigen zusätzliche Beobachtung."
+    status: proved
+
+  - id: KM-1073
+    level: 4
+    category: NEC
+    title: "Mindestzahl von Absichtsspuren"
+    claim: "Eine zuverlässige Wiederholung jeder Absicht benötigt mindestens so viele unterscheidbare Gedächtniszustände wie Absichten."
+    lean: "Research.Generalization.ActionMemory.retry_capacity"
+    scope: "Endliche Mengen und Rekonstruktion aus der Spur allein."
+    assumptions: []
+    goals: [G2, G8, G18]
+    depends_on: []
+    nerva: "Ausführung und noch offene Absicht getrennt beobachten."
+    status: proved
+
+  - id: KM-1074
+    level: 4
+    category: IMP
+    title: "Verlorene Absicht nach Umkehr"
+    claim: "Wenn die Gegenhandlung zwei verschiedene erforderliche Fortsetzungen zusammenfallen lässt, ist exakte Fortsetzung unmöglich."
+    lean: "Research.Generalization.ActionMemory.overwrite_obstruction"
+    scope: "Deterministische Auslese nach Überschreiben des einzigen Kurzzeitzustands."
+    assumptions: []
+    goals: [G2, G8, G18]
+    depends_on: []
+    nerva: "Während der Gegenhandlung die ausstehende Wirkung erhalten."
+    status: proved
+
+  - id: KM-1075
+    level: 4
+    category: LAW
+    title: "Wann Umkehren hilft"
+    claim: "Umkehr und Wiederholung korrigieren einen falschen Impuls genau bei additiv entgegengesetzter Gegenwirkung."
+    lean: "Research.Generalization.ErrorCorrection.cancel_retry_iff"
+    scope: "Additive kommutative Gruppe mit zustandsunabhängigen Wirkungen."
+    assumptions: []
+    goals: [G18]
+    depends_on: []
+    nerva: "Im Terminal muss die tatsächliche Wiederherstellung geprüft werden."
+    status: proved
+
+  - id: KM-1076
+    level: 4
+    category: LAW
+    title: "Reichweite einer Korrektur"
+    claim: "Jeder Einzelfehler ist durch eine Gegenhandlung und Wiederholung korrigierbar genau bei Abschluss der erreichbaren Wirkungen unter Negation."
+    lean: "Research.Generalization.ErrorCorrection.universal_inverse_iff"
+    scope: "Additives Wirkungsmodell ohne Randbedingungen."
+    assumptions: []
+    goals: [G18]
+    depends_on: [KM-1075]
+    nerva: "Auch nicht beobachtete Ersetzungen testen."
+    status: proved
+
+  - id: KM-1077
+    level: 4
+    category: LAW
+    title: "Trennbarkeit der Wirkungen"
+    claim: "Eine einheitliche Schwelle trennt alle Fälle genau bei einer Lücke zwischen stärkster falscher und schwächster richtiger Übereinstimmung."
+    lean: "Research.Generalization.ErrorCorrection.threshold_exists_iff"
+    scope: "Erreichte Extremwerte und Akzeptanz ab der Schwelle."
+    assumptions: []
+    goals: [G4, G18]
+    depends_on: []
+    nerva: "Eine einzelne Schwelle kann gekreuzte Werte nicht reparieren."
+    status: proved
+
+  - id: KM-1078
+    level: 4
+    category: LAW
+    title: "Reserve über mehrere Lernschritte"
+    claim: "Strikte Auswahl für alle erlaubten Änderungen ist genau dann garantiert, wenn die Summe ihrer oberen Grenzen kleiner als die Reserve ist."
+    lean: "Research.Generalization.MemoryConsolidation.safe_iff"
+    scope: "Additive reale Änderungen mit gleichzeitig erreichbaren Schranken."
+    assumptions: []
+    goals: [G5]
+    depends_on: []
+    nerva: "Den Abstand zum stärksten Konkurrenten über Lernblöcke messen."
+    status: proved
+
+  - id: KM-1079
+    level: 4
+    category: IMP
+    title: "Keine unbegrenzte Garantie aus kleinen Schritten"
+    claim: "Jede feste positive Änderungsgrenze überschreitet nach genügend vielen Schritten eine endliche Reserve."
+    lean: "Research.Generalization.MemoryConsolidation.no_uniform_horizon"
+    scope: "Beliebig lange Folgen im Modell additiver Drift."
+    assumptions: []
+    goals: [G5]
+    depends_on: [KM-1078]
+    nerva: "Ein bestandener zweiter Block belegt keinen dauerhaften Erhalt."
+    status: proved
+
+  - id: KM-1080
+    level: 4
+    category: IMP
+    title: "Unveränderte alte Antwort"
+    claim: "Eine gleichbleibende Antwort kann durch Zuwachs des Konkurrenten ihren strikten Vorsprung verlieren."
+    lean: "Research.Generalization.MemoryConsolidation.protected_winner_can_lose"
+    scope: "Zwei skalare Antworten mit anfangs einer Einheit Abstand."
+    assumptions: []
+    goals: [G5]
+    depends_on: []
+    nerva: "Gewichtserhalt und Verhalten getrennt messen."
+    status: proved
+
+  - id: KM-1081
+    level: 4
+    category: LAW
+    title: "Erreichbarer Zwischenzustand"
+    claim: "Eine zusammengesetzte Spur erreicht das Ziel genau bei einem erreichbaren Zwischenzustand, aus dem die zweite Spur zum Ziel führt."
+    lean: "Research.Generalization.CompositionalLearning.chain_iff"
+    scope: "Listen partieller deterministischer Schritte."
+    assumptions: []
+    goals: [G7]
+    depends_on: []
+    nerva: "Die zweite Fähigkeit auch im Endzustand der ersten prüfen."
+    status: proved
+
+  - id: KM-1082
+    level: 4
+    category: IMP
+    title: "Verbrauchte Voraussetzung"
+    claim: "Eine einzeln ausführbare Spur kann eine Voraussetzung ihrer nächsten Ausführung verbrauchen."
+    lean: "Research.Generalization.CompositionalLearning.individually_available_not_composable"
+    scope: "Verbrauch eines booleschen Zustands."
+    assumptions: []
+    goals: [G7]
+    depends_on: []
+    nerva: "Unabhängige Einzeltests genügen nicht."
+    status: proved
+
+  - id: KM-1083
+    level: 4
+    category: NEC
+    title: "Eindeutiger Nachfolger"
+    claim: "Ein deterministischer Nachfolger ohne Kontext genügt genau bei eindeutiger Fortsetzung jedes Quellereignisses."
+    lean: "Research.Generalization.CompositionalLearning.successor_iff"
+    scope: "Nichtleerer Aktionstyp und beobachtete Übergänge."
+    assumptions: []
+    goals: [G3, G7]
+    depends_on: [KM-1060]
+    nerva: "Befehle mit gemeinsamem Anfang sind ein eigener Test."
+    status: proved
+
+  - id: KM-1084
+    level: 4
+    category: LAW
+    title: "Trennung einer gemeinsamen Ursache"
+    claim: "Die beiden passiv gleichen Modelle unterscheiden sich genau bei einem vom Hintergrund abweichenden Impuls."
+    lean: "Research.Generalization.CausalLearning.intervention_separates_iff"
+    scope: "Boolesche Kopie und gemeinsame Ursache."
+    assumptions: []
+    goals: [G12]
+    depends_on: []
+    nerva: "Ausführung und Rückmeldung unabhängig stören."
+    status: proved
+
+  - id: KM-1085
+    level: 4
+    category: LAW
+    title: "Kontext eines Eingriffs"
+    claim: "Ein Unterbrechungseffekt bleibt zwischen zwei Bedingungen gleich genau bei verschwindender Wechselwirkung."
+    lean: "Research.Generalization.CausalLearning.cut_transport_iff"
+    scope: "Vier reelle Antworten im vollständigen Versuchsplan."
+    assumptions: []
+    goals: [G12, G20]
+    depends_on: []
+    nerva: "Einzelausfälle über mehrere Kontexte prüfen."
+    status: proved
+
+  - id: KM-1086
+    level: 4
+    category: IMP
+    title: "Redundante Signalwege"
+    claim: "Beide einzelnen Unterbrechungen bleiben ohne Effekt, die gemeinsame Unterbrechung ändert die Antwort."
+    lean: "Research.Generalization.CausalLearning.silent_single_cuts"
+    scope: "Zwei alternativ genügende binäre Eingänge."
+    assumptions: []
+    goals: [G12, G20]
+    depends_on: []
+    nerva: "Ein wirkungsloser Eingriff beweist keine Entbehrlichkeit."
+    status: proved
+
+  - id: KM-1087
+    level: 4
+    category: SUF
+    title: "Robuster Unterschied"
+    claim: "Übersteigt der gemessene Abstand die Schranke der Stördifferenz, ist das Vorzeichen der bereinigten Differenz festgelegt."
+    lean: "Research.Generalization.CausalLearning.matched_sign"
+    scope: "Additive Fehler mit bekannter Differenzschranke."
+    assumptions: []
+    goals: [G12, G20]
+    depends_on: []
+    nerva: "Ungleiche Kontaktzahlen als Unsicherheit dokumentieren."
+    status: proved
+
+  - id: KM-1088
+    level: 4
+    category: IMP
+    title: "Strikte Vergröberung"
+    claim: "Eine strikte Vergröberung erlaubt keine verlustfreie Rekonstruktion der unteren Darstellung."
+    lean: "Research.Generalization.EmergentHierarchy.cannot_recover"
+    scope: "Mindestens ein verschmolzenes Paar und deterministische Auslese."
+    assumptions: []
+    goals: [G1, G11]
+    depends_on: []
+    nerva: "Zusätzliche Detailaufgaben nach der Abstraktion prüfen."
+    status: proved
+
+  - id: KM-1089
+    level: 4
+    category: LAW
+    title: "Kette strikter Ebenen"
+    claim: "Zwei aufeinanderfolgende strikte Vergröberungen ergeben eine strikte Vergröberung."
+    lean: "Research.Generalization.EmergentHierarchy.transitive"
+    scope: "Gemeinsame Eingangsmenge und faktorisierende Abbildungen."
+    assumptions: []
+    goals: [G10, G11]
+    depends_on: []
+    nerva: "Eine Hierarchie an tatsächlich unterscheidbaren Paaren prüfen."
+    status: proved
+
+  - id: KM-1090
+    level: 4
+    category: IMP
+    title: "Verlorene zweite Eigenschaft"
+    claim: "Eine Projektion auf die erste von zwei unabhängigen binären Eigenschaften verrät die zweite nicht vollständig."
+    lean: "Research.Generalization.EmergentHierarchy.lost_facet"
+    scope: "Vollständiges boolesches Produkt."
+    assumptions: []
+    goals: [G1, G11]
+    depends_on: [KM-1060]
+    nerva: "Zurückgehaltene Kreuzungen beider Eigenschaften prüfen."
+    status: proved
+
+  - id: KM-1091
+    level: 4
+    category: NEC
+    title: "Symmetriehindernis"
+    claim: "Eine Symmetrie des Anfangszustands bleibt erhalten, wenn jeder angetriebene Schritt mit der Vertauschung kommutiert."
+    lean: "Research.Generalization.Specialization.swap_preserved"
+    scope: "Deterministische Schritte und identische Eingabefolge."
+    assumptions: []
+    goals: [G20]
+    depends_on: []
+    nerva: "Spezialisierung erfordert einen Bruch mindestens einer Voraussetzung."
+    status: proved
+
+  - id: KM-1092
+    level: 4
+    category: SUF
+    title: "Robuste Gegenpräferenz"
+    claim: "Entgegengesetzte Präferenzen überleben Fehler kleiner als beide Reserven."
+    lean: "Research.Generalization.Specialization.preference_stable"
+    scope: "Beschränkte additive Störungen."
+    assumptions: []
+    goals: [G20]
+    depends_on: []
+    nerva: "Präferenzstärke auf unabhängigen Reizen messen."
+    status: proved
+
+  - id: KM-1093
+    level: 4
+    category: LAW
+    title: "Zeitfenster der Erholung"
+    claim: "Doppelte Verstärkung reicht genau im halboffenen Bereich von der halben bis zur ganzen Schwelle für eine selektive erste Antwort."
+    lean: "Research.Generalization.SignalStability.selective_window"
+    scope: "Skalares Eingangssignal und noch nicht erholte Folgeantwort."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Frühe und späte Antworten getrennt protokollieren."
+    status: proved
+
+  - id: KM-1094
+    level: 4
+    category: LAW
+    title: "Übertragung und Dämpfung"
+    claim: "Eine konstante Verstärkung trägt den Reiz und dämpft die Rückwirkung genau dann, wenn Schwelle mal Rückkopplung kleiner als die Reizstärke ist."
+    lean: "Research.Generalization.SignalStability.constant_feasible_iff"
+    scope: "Positive Reizstärke und Rückkopplung bei nichtnegativer Schwelle."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Reiz und Nachlauf gemeinsam für die Urteilsbildung verwenden."
+    status: proved
+
+  - id: KM-1095
+    level: 4
+    category: NEC
+    title: "Wachsende Eingangsanzahl"
+    claim: "Bei festem positivem Einzelgewicht übersteigt die Summe für geeigneten Grad eins."
+    lean: "Research.Generalization.SignalStability.degree_growth_limit"
+    scope: "Unbeschränkter Grad und uniforme Gewichte."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Bei Wachstum auch die Eingangsmasse erfassen."
+    status: proved
+
+  - id: KM-1096
+    level: 4
+    category: IMP
+    title: "Verspätete Rückkopplung"
+    claim: "Ein Faktor von 0,6 wird nach vollständiger Erholung auf 1,2 verstärkt."
+    lean: "Research.Generalization.SignalStability.delayed_return_defeats_recovery"
+    scope: "Verdopplung am Ende der lokalen Wartezeit."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Die Sperre allein beweist kein Abklingen."
+    status: proved
+
+  - id: KM-1097
+    level: 4
+    category: LAW
+    title: "Vergleich konkurrierender Wirkungen"
+    claim: "Oberhalb der Schwelle entscheidet der strikte Rang, ob die richtige Wirkung akzeptiert und ihr Rivale verworfen wird."
+    lean: "Research.Generalization.EffectCompetition.reciprocal_iff"
+    scope: "Zwei Übereinstimmungen und Schwelle auf der richtigen Antwort."
+    assumptions: []
+    goals: [G4, G18]
+    depends_on: []
+    nerva: "Konkurrenz bei identischem Lernzustand unterbrechen."
+    status: proved
+
+  - id: KM-1098
+    level: 4
+    category: IMP
+    title: "Gekreuzte Messintervalle"
+    claim: "Ab 0,994 für eine falsche und bis 0,987 für eine richtige Wirkung gibt es keine trennende Einzelschwelle."
+    lean: "Research.Generalization.EffectCompetition.crossed_intervals"
+    scope: "Reelle Werte innerhalb dieser Schranken."
+    assumptions: []
+    goals: [G4, G18]
+    depends_on: [KM-1077]
+    nerva: "Die Debian-Messwerte in der gesonderten Validierung prüfen."
+    status: proved
+
+  - id: KM-1099
+    level: 4
+    category: IMP
+    title: "Schleife aus Korrektur und Wiederholung"
+    claim: "Zwei verschiedene Zustände mit wechselseitigem Übergang erreichen in keiner solchen Zweierfolge einen Ruhezustand."
+    lean: "Research.Generalization.EffectCompetition.cycle_excludes_rest"
+    scope: "Deterministischer Schritt mit vollständiger Rückkehr."
+    assumptions: []
+    goals: [G18]
+    depends_on: []
+    nerva: "Wiederholte falsche Löschungen und nachlassende Aktivität unterscheiden."
+    status: proved
+
+  - id: KM-1100
+    level: 4
+    category: NEC
+    title: "Löschen eines falschen Präfixes"
+    claim: "Eine richtige Endzeile nach dem falschen ersten Zeichen muss mindestens eine Löschung enthalten."
+    lean: "Research.Tissue.substitution_requires_erasure"
+    scope: "Einfügen und Löschen des letzten Zeichens vor Abgabe."
+    assumptions: []
+    goals: [G18]
+    depends_on: []
+    nerva: "Eine bloße Wiederholung genügt nur bei Auslassung."
+    status: proved
+
+  - id: KM-1101
+    level: 4
+    category: LAW
+    title: "Enthemmung"
+    claim: "Verringerter Eingang kann über ein nachfolgendes negatives Vorzeichen den Ausgang erhöhen."
+    lean: "Research.Tissue.composed_disinhibition"
+    scope: "Zwei gekoppelte skalare Signale mit hemmender zweiter Stufe."
+    assumptions: []
+    goals: [G20]
+    depends_on: []
+    nerva: "Vorzeichen des betroffenen Weges beachten."
+    status: proved
+
+  - id: KM-1102
+    level: 4
+    category: LAW
+    title: "Geteiltes Ressourcenbudget"
+    claim: "Beide Mindestbelegungen sind genau dann möglich, wenn ihre Summe ins Budget passt."
+    lean: "Research.Tissue.simultaneous_demands_iff"
+    scope: "Zwei nichtnegative Anforderungen."
+    assumptions: []
+    goals: [G5]
+    depends_on: []
+    nerva: "Erhalt und Neuerwerb gemeinsam testen."
+    status: proved
+
+  - id: KM-1103
+    level: 4
+    category: SUF
+    title: "Verlustfreier Neustart"
+    claim: "Exakte Wiederherstellung genügt für identische Fortsetzung und Endzustand."
+    lean: "Research.Tissue.faithful_checkpoint"
+    scope: "Vollständiger deterministischer Zustand und gleiche Folgeeingänge."
+    assumptions: []
+    goals: [G2, G5]
+    depends_on: []
+    nerva: "Checkpoints durch Wiederholung prüfen."
+    status: proved
+
+  - id: KM-1104
+    level: 4
+    category: IMP
+    title: "Verzweigte Rückkopplung"
+    claim: "Im dreizelligen Beispiel wächst eine uniforme Aktivität pro Schritt mit Faktor sechs Fünftel."
+    lean: "Research.Tissue.branching_uniform_growth"
+    scope: "Zwei Eingänge je Empfänger mit Gewicht drei Fünftel."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Eine Betrachtung einzelner Schleifen genügt nicht."
+    status: proved
+
+  - id: KM-1105
+    level: 4
+    category: LAW
+    title: "Rang bei Projektion"
+    claim: "Positive Budgetprojektion erhält die strikte Rangordnung einer Eingangszeile."
+    lean: "Research.Tissue.projection_preserves_relative_priority"
+    scope: "Von der gesamten Zeile abhängige positive Skalierung."
+    assumptions: []
+    goals: [G0, G5]
+    depends_on: []
+    nerva: "Die Reihenfolge der alten Kontakte bleibt bei der Projektion erhalten."
+    status: proved
+
+  - id: KM-1106
+    level: 4
+    category: IMP
+    title: "Gruppengröße und Wirkung"
+    claim: "Gleich große Quellengruppen können verschiedene Projektionsbeiträge liefern."
+    lean: "Research.Tissue.size_matched_counterexample"
+    scope: "Gleiche Gewichte bei unterschiedlicher Quellenaktivität."
+    assumptions: []
+    goals: [G20]
+    depends_on: []
+    nerva: "Aktivität und Kontaktlast der Kontrolle abgleichen."
+    status: proved
+
+  - id: KM-1107
+    level: 4
+    category: SUF
+    title: "Teilweise Freisetzung"
+    claim: "Rest und summierte Freisetzung sind durch Anfangsrest und aufsummierte Erholungszeit in Einheiten der Erholungskonstante beschränkt."
+    lean: "Research.Tissue.partial_release_budget"
+    scope: "Gültige nichtnegative Intervalle und Teilfreisetzungen zwischen null und eins."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Schnelle Serien und Einzelreize vergleichen."
+    status: proved
+
+  - id: KM-1108
+    level: 4
+    category: SUF
+    title: "Wechselnde Zeilenschranken"
+    claim: "Die Aktivität bleibt durch Anfangsgrenze mal eine Potenz der gemeinsamen Zeilenschranke beschränkt."
+    lean: "Research.Tissue.switched_decay"
+    scope: "Endliches ungetriebenes lineares System mit nichtnegativer Schranke."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Für eine Schranke unter eins folgt Abklingen."
+    status: proved
+
+  - id: KM-1109
+    level: 4
+    category: IMP
+    title: "Selbstbestätigung"
+    claim: "Wiederholter Abruf einer falschen Zuordnung kann diese als neue Zuordnung bestätigen."
+    lean: "Research.Tissue.ViewLearning.repeated_recall_can_preserve_a_wrong_assignment"
+    scope: "Zwei übereinstimmende Abrufe eines bestätigten Vorgängers."
+    assumptions: []
+    goals: [G3, G6]
+    depends_on: []
+    nerva: "Direkte Evidenz getrennt erfassen."
     status: proved

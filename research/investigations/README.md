@@ -76,6 +76,7 @@ enthalten die formalen Aussagen und Beweise.
 | [`LR-0067`](LR-0067.md) | Erwerb zweier Randrollen und Wechsel des Abstands | G6, G7, G9, G11, G13 | `Research.Integration.LearnedBinding` | Sechs Vorführungen und Grenze lokaler Fenster bewiesen |
 | [`LR-0068`](LR-0068.md) | Erreichbarkeit, Gruppenstabilität und selektive Ausfälle | G6, G20 | `Research.Model.Regionalization` | Bedingte Garantien bewiesen, Eingriffe in 320 Netzen nachgerechnet |
 | [`LR-0070`](LR-0070.md) | Verzögerter Abruf und Übertragung zwischen Gruppen | G2, G6, G20 | `Research.Model.RegionalRecall` | 31 Sätze geprüft, 72 Netzantwortserien und sechs Endzustände nachgerechnet |
+| [`LR-0071`](LR-0071.md) | Ansichten, Wirkungskonkurrenz und Erhalt | G0–G8, G10–G12, G16, G18, G20 | `Research.Generalization` | 55 Sätze und Gegenbeispiele, Abgleich mit Debian und homogenem Gewebe |
 
 ## Vorlage
 

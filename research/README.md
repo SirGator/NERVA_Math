@@ -18,6 +18,13 @@ maschinell nachprüfbar.
 > * [`STATUS.md`](STATUS.md) — der aktuelle Forschungsstand
 > * [`ROADMAP.md`](ROADMAP.md) — priorisierte Aufgaben und Meilensteine
 
+## Lernbare Generalisierung
+
+[LR-0071](investigations/LR-0071.md) verbindet Bedingungen für trennbare
+Ansichten, den Erhalt einer Auswahlreserve und die Korrektur unerwarteter
+Wirkungen mit der Debian-Prüfung. Die 13 Module enthalten 55 Sätze.
+Die Messungen grenzen die Reichweite der Modellannahmen ein.
+
 ## Gemeinsamer Erwerb und Erhalt
 
 [LR-0061](investigations/LR-0061.md) zeigt, wann sich endlich viele

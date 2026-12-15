@@ -26,7 +26,7 @@ Diese Karte trennt deshalb streng:
 
 | Frage | Beantwortet durch |
 |---|---|
-| **Was wissen wir?** | §5 — alle 998 katalogisierten Aussagen mit Geltungsbereich |
+| **Was wissen wir?** | §5 — alle 1048 katalogisierten Aussagen mit Geltungsbereich |
 | **Woher wissen wir es?** | §5 (*Lean:*-Feld) — jeder Eintrag nennt den bewiesenen Satz |
 | **Unter welchen Bedingungen gilt es?** | §5 (*Geltung:*- und *Annahmen:*-Feld) |
 | **Was folgt daraus?** | §6 — die Abhängigkeitsketten von Definition zu Mechanismus |
@@ -57,11 +57,11 @@ eine eigene Frage und stützt sich auf die darunterliegende.
 | 1 | **Mathematische Grundlagen** | Was ist ein System, ein Zustand, ein Übergang, eine lokale Regel? | `Research.Framework` | 9 |
 | 2 | **Funktionale Sollzustände** | Was bedeutet Gedächtnis, Lernen, Vorhersage, Generalisierung? | `Research.Goals`, `Research.GoalsStrong`, `Research.Cognitive.*` | 37 |
 | 3 | **Allgemeine Systemgesetze** | Welche Eigenschaften folgen unabhängig von einer konkreten Implementierung? | `Research.Necessary`, `Research.Dependencies`, `Research.Counterexamples`, `Research.Scaling.*`, `Research.Integration.*` | 59 |
-| 4 | **Mathematische Systemmodelle** | Wie verhalten sich konkrete Kombinationen von Regeln? | `Research.Model.*`, `Research.Cognitive.*`, `Research.Integration.*` | 867 |
+| 4 | **Mathematische Systemmodelle** | Wie verhalten sich konkrete Kombinationen von Regeln? | `Research.Model.*`, `Research.Cognitive.*`, `Research.Integration.*`, `Research.Generalization.*`, `Research.Tissue.*` | 917 |
 | 5 | **Forschungserkenntnisse** | Was ist möglich, was ist unmöglich, was ist notwendig? | — (dokumentarisch) | 11 |
 | 6 | **Neue Mechanismen** | Was müssen wir entwickeln, damit das System seine Ziele erreicht? | — (dokumentarisch) | 15 |
 
-**Summe: 998 Einträge.**
+**Summe: 1048 Einträge.**
 
 Die Ebenen 5 und 6 haben bewusst kein eigenes Lean-Modul: sie sind Verdichtungen
 der Ebenen 1–4 zu benannten, referenzierbaren Aussagen. Ebene 5 verdichtet zu
@@ -83,17 +83,17 @@ und umgekehrt das, was eine neue Implementation erfüllen *muss*.
 Die Zahlen des Forschungsbereichs dürfen nicht miteinander verwechselt werden:
 
 ```text
- 1363  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
+ 1466  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
       ├── 123  in der Bibliotheksverifikation (NERVA/)
-      └── 1240  im Forschungsbereich (research/lean/)
-              ├── 923  in der Wissenskarte zitierte Lean-Sätze
-              └── 317  Hilfssätze (LEM)
- 998  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
+      └── 1343  im Forschungsbereich (research/lean/)
+              ├── 973  in der Wissenskarte zitierte Lean-Sätze
+              └── 370  Hilfssätze (LEM)
+ 1048  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
   11  Forschungserkenntnisse (F-1 … F-11)
   11  Mechanismen (M-1 … M-11)
 ```
 
-Die 317 Hilfssätze werden nicht einzeln im Katalog geführt. Die Prüfung
+Die 370 Hilfssätze werden nicht einzeln im Katalog geführt. Die Prüfung
 `check_catalog.py` zählt Deklarationen mit `theorem` oder `lemma` in den
 Lean-Quellen und gleicht sie mit dem Katalog ab.
 
@@ -223,7 +223,30 @@ Lean-Quellen und gleicht sie mit dem Katalog ab.
 | `Research.Scaling.Connectivity` | 3 | 1 | 2 |
 | `Research.Scaling.DevelopmentTime` | 5 | 5 | 0 |
 | `Research.Scaling.Expressivity` | 3 | 3 | 0 |
-| **Summe** | **1240** | **923** | **317** |
+| `Research.Generalization.ActionMemory` | 3 | 2 | 1 |
+| `Research.Generalization.CausalLearning` | 5 | 4 | 1 |
+| `Research.Generalization.CompositionalLearning` | 4 | 3 | 1 |
+| `Research.Generalization.EffectCompetition` | 5 | 3 | 2 |
+| `Research.Generalization.EmergentHierarchy` | 4 | 3 | 1 |
+| `Research.Generalization.ErrorCorrection` | 5 | 3 | 2 |
+| `Research.Generalization.MemoryConsolidation` | 4 | 3 | 1 |
+| `Research.Generalization.PerceptualInvariance` | 5 | 4 | 1 |
+| `Research.Generalization.PredictiveDynamics` | 3 | 2 | 1 |
+| `Research.Generalization.RepresentationFormation` | 5 | 4 | 1 |
+| `Research.Generalization.SignalStability` | 5 | 4 | 1 |
+| `Research.Generalization.Specialization` | 4 | 2 | 2 |
+| `Research.Generalization.TemporalAbstraction` | 3 | 3 | 0 |
+| `Research.Tissue.ActionRepair` | 5 | 1 | 4 |
+| `Research.Tissue.Communication` | 3 | 1 | 2 |
+| `Research.Tissue.Continual` | 3 | 1 | 2 |
+| `Research.Tissue.Continuity` | 3 | 1 | 2 |
+| `Research.Tissue.Feedback` | 4 | 1 | 3 |
+| `Research.Tissue.Plasticity` | 5 | 1 | 4 |
+| `Research.Tissue.Regions` | 4 | 1 | 3 |
+| `Research.Tissue.Release` | 5 | 1 | 4 |
+| `Research.Tissue.Stability` | 5 | 1 | 4 |
+| `Research.Tissue.ViewLearning` | 11 | 1 | 10 |
+| **Summe** | **1343** | **973** | **370** |
 
 ---
 
@@ -242,7 +265,7 @@ Frage, *was für eine Art von Aussage* das ist — nicht, in welcher Datei sie s
 | **IMP** | Unmöglichkeitsnachweis | Was kann *nicht* gelten? | Ist der Widerlegungsgegenstand präzise benannt? | `KM-078` TAM speichert A nicht dauerhaft |
 | **HYP** | Offene Hypothese | Was vermutet, aber unbewiesen ist? | Ist die Widerlegungsschwelle angebbar? | `KM-131` Kanalzuordnung kann emergieren |
 | **MEC** | Mechanismus | Welche konkrete lokale Regel erfüllt eine notwendige Bedingung? | Ist die notwendige Bedingung referenziert? | `KM-121` Spurenerhaltung |
-| **LEM** | Hilfssatz | Welcher Zwischenschritt trägt eine Aussage? | Wird er je einzeln geführt? **Nein** — je Modul gezählt. | 317 Stück |
+| **LEM** | Hilfssatz | Welcher Zwischenschritt trägt eine Aussage? | Wird er je einzeln geführt? **Nein** — je Modul gezählt. | 370 Stück |
 
 ### Die Nichtentartung der Kategorien
 
@@ -264,7 +287,7 @@ Damit die Karte keine neuen trivialen Aussagen aufnimmt, gilt je Kategorie:
 
 ## 5 Die Einträge Ebene für Ebene
 
-Die folgenden Abschnitte listen alle 998 Einträge. Die Reihenfolge innerhalb einer
+Die folgenden Abschnitte listen alle 1048 Einträge. Die Reihenfolge innerhalb einer
 Ebene ist thematisch, nicht alphabetisch; die Ebene selbst ist die
 Gliederung, weil sie den Erkenntnisstand von unten nach oben abbildet.
 
@@ -1148,9 +1171,9 @@ Jeder Eintrag nennt:
 
 *Wie verhalten sich konkrete Kombinationen von Regeln?*
 
-**Lean-Module:** `Research.Integration.RuleInteraction`, `Research.Integration.Counterexamples`, `Research.Cognitive.PlasticPair`, `Research.Cognitive.ContextContact`, `Research.Cognitive.ContextSupport`, `Research.Cognitive.RelativeBinding`, `Research.Cognitive.SpacingCollision`, `Research.Integration.LearnedBinding`, `Research.Model.TwoAssociation`, `Research.Model.SoftLanding`, `Research.Model.Sequential`, `Research.Model.Horizon`, `Research.Model.Coupling`, `Research.Model.PoolProjection`, `Research.Model.Combined`, `Research.Model.RecruitedNetwork`, `Research.Model.RecruitedEvaluation`, `Research.Model.RecruitedProtection`, `Research.Model.Grounding`, `Research.Model.PairedMotor`, `Research.Model.FastMemory`, `Research.Model.SequenceMemory`, `Research.Model.PassageMemory`, `Research.Model.PlasticMemory`, `Research.Model.DocumentMemory`, `Research.Model.ContextMemory`, `Research.Model.EditMemory`, `Research.Model.WorkingMemory`, `Research.Model.VisualReader`, `Research.Model.BindingReader`, `Research.Model.AnswerMemory`, `Research.Model.CapabilityLab`, `Research.Model.Corroboration`, `Research.Model.Allocation`, `Research.Model.Clarification`, `Research.Model.RoleMemory`, `Research.Model.RoleFeedback`, `Research.Model.PathUpdate`, `Research.Model.SegmentMemory`, `Research.Model.QuantityMemory`, `Research.Model.Regionalization`, `Research.Model.RegionalRecall`
+**Lean-Module:** `Research.Integration.RuleInteraction`, `Research.Integration.Counterexamples`, `Research.Cognitive.PlasticPair`, `Research.Cognitive.ContextContact`, `Research.Cognitive.ContextSupport`, `Research.Cognitive.RelativeBinding`, `Research.Cognitive.SpacingCollision`, `Research.Integration.LearnedBinding`, `Research.Model.TwoAssociation`, `Research.Model.SoftLanding`, `Research.Model.Sequential`, `Research.Model.Horizon`, `Research.Model.Coupling`, `Research.Model.PoolProjection`, `Research.Model.Combined`, `Research.Model.RecruitedNetwork`, `Research.Model.RecruitedEvaluation`, `Research.Model.RecruitedProtection`, `Research.Model.Grounding`, `Research.Model.PairedMotor`, `Research.Model.FastMemory`, `Research.Model.SequenceMemory`, `Research.Model.PassageMemory`, `Research.Model.PlasticMemory`, `Research.Model.DocumentMemory`, `Research.Model.ContextMemory`, `Research.Model.EditMemory`, `Research.Model.WorkingMemory`, `Research.Model.VisualReader`, `Research.Model.BindingReader`, `Research.Model.AnswerMemory`, `Research.Model.CapabilityLab`, `Research.Model.Corroboration`, `Research.Model.Allocation`, `Research.Model.Clarification`, `Research.Model.RoleMemory`, `Research.Model.RoleFeedback`, `Research.Model.PathUpdate`, `Research.Model.SegmentMemory`, `Research.Model.QuantityMemory`, `Research.Model.Regionalization`, `Research.Model.RegionalRecall`, `Research.Generalization`, `Research.Tissue`
 
-**Quellen:** `research/lean/Research/Model/QuantityMemory.lean`, `research/lean/Research/Model/Regionalization.lean`, `research/lean/Research/Model/RegionalRecall.lean`, `research/lean/Research/Model/TwoAssociation.lean`, `research/lean/Research/Model/SoftLanding.lean`, `research/lean/Research/Model/Sequential.lean`, `research/lean/Research/Model/Horizon.lean`, `research/lean/Research/Model/Coupling.lean`, `research/lean/Research/Model/PoolProjection.lean`, `research/lean/Research/Model/Combined.lean`, `research/lean/Research/Model/RecruitedNetwork.lean`, `research/lean/Research/Model/RecruitedEvaluation.lean`, `research/lean/Research/Model/RecruitedProtection.lean`, `research/lean/Research/Model/Grounding.lean`, `research/lean/Research/Model/PairedMotor.lean`, `research/lean/Research/Model/FastMemory.lean`, `research/lean/Research/Model/SequenceMemory.lean`, `research/lean/Research/Model/PassageMemory.lean`, `research/lean/Research/Model/PlasticMemory.lean`, `research/lean/Research/Model/DocumentMemory.lean`, `research/lean/Research/Model/ContextMemory.lean`, `research/lean/Research/Model/EditMemory.lean`, `research/lean/Research/Model/WorkingMemory.lean`, `research/lean/Research/Model/VisualReader.lean`, `research/lean/Research/Model/BindingReader.lean`, `research/lean/Research/Model/AnswerMemory.lean`, `research/lean/Research/Model/CapabilityLab.lean`, `research/lean/Research/Model/Corroboration.lean`, `research/lean/Research/Model/Allocation.lean`, `research/lean/Research/Model/Clarification.lean`, `research/lean/Research/Model/RoleMemory.lean`, `research/lean/Research/Model/RoleFeedback.lean`, `research/lean/Research/Model/PathUpdate.lean`, `research/lean/Research/Model/SegmentMemory.lean`
+**Quellen:** `research/lean/Research/Model/QuantityMemory.lean`, `research/lean/Research/Model/Regionalization.lean`, `research/lean/Research/Model/RegionalRecall.lean`, `research/lean/Research/Generalization.lean`, `research/lean/Research/Tissue.lean`, `research/lean/Research/Model/TwoAssociation.lean`, `research/lean/Research/Model/SoftLanding.lean`, `research/lean/Research/Model/Sequential.lean`, `research/lean/Research/Model/Horizon.lean`, `research/lean/Research/Model/Coupling.lean`, `research/lean/Research/Model/PoolProjection.lean`, `research/lean/Research/Model/Combined.lean`, `research/lean/Research/Model/RecruitedNetwork.lean`, `research/lean/Research/Model/RecruitedEvaluation.lean`, `research/lean/Research/Model/RecruitedProtection.lean`, `research/lean/Research/Model/Grounding.lean`, `research/lean/Research/Model/PairedMotor.lean`, `research/lean/Research/Model/FastMemory.lean`, `research/lean/Research/Model/SequenceMemory.lean`, `research/lean/Research/Model/PassageMemory.lean`, `research/lean/Research/Model/PlasticMemory.lean`, `research/lean/Research/Model/DocumentMemory.lean`, `research/lean/Research/Model/ContextMemory.lean`, `research/lean/Research/Model/EditMemory.lean`, `research/lean/Research/Model/WorkingMemory.lean`, `research/lean/Research/Model/VisualReader.lean`, `research/lean/Research/Model/BindingReader.lean`, `research/lean/Research/Model/AnswerMemory.lean`, `research/lean/Research/Model/CapabilityLab.lean`, `research/lean/Research/Model/Corroboration.lean`, `research/lean/Research/Model/Allocation.lean`, `research/lean/Research/Model/Clarification.lean`, `research/lean/Research/Model/RoleMemory.lean`, `research/lean/Research/Model/RoleFeedback.lean`, `research/lean/Research/Model/PathUpdate.lean`, `research/lean/Research/Model/SegmentMemory.lean`
 
 **KM-060 · DEF · Das Zwei-Assoziations-Modell (TAM)**
 
@@ -8087,6 +8110,406 @@ Jeder Eintrag nennt:
 *Lean:* `Research.RegionalRecall.exchange_limit` · *Geltung:* Endliche Vertauschungen, gleich viele Kontakte je Ziel bzw. zwei gerichtete Trefferunterschiede. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G6 Generalisierung, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
 
 *NERVA:* Bei vielen einseitigen Kontakten bleibt die Reichweite des Vergleichs begrenzt.
+
+**KM-1060 · LAW · Grenze des Auslesens**
+
+> Genau dann existiert eine korrekte Auslese, wenn gleiche Beobachtungen immer dasselbe Ziel verlangen.
+
+*Lean:* `Research.Generalization.decoder_iff` · *Geltung:* Deterministische Abbildung mit nichtleerem Zieltyp. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G6 Generalisierung · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Vor einem Ausbau der Auslese Kollisionen der Eingänge zählen.
+
+**KM-1061 · NEC · Ansichten und Identität**
+
+> Ein Objekt lässt sich aus allen kodierten Ansichten genau dann rekonstruieren, wenn verschiedene Objekte keine Codes teilen.
+
+*Lean:* `Research.Generalization.all_views_iff` · *Geltung:* Nichtleere Objektmenge und beliebige deterministische Darstellung. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G6 Generalisierung · *Hängt ab von:* KM-1060 · *Status:* bewiesen
+
+*NERVA:* Gleiche Antworten auf Ansichten nur zusammen mit der Trennbarkeit bewerten.
+
+**KM-1062 · LAW · Verschiebung benachbarter Rezeptoren**
+
+> Gemeinsame Verschiebung zweier Punkte erhält ihren relativen Abstand als Vektor.
+
+*Lean:* `Research.Generalization.offset_translation` · *Geltung:* Ganzzahlige Ebene ohne Beschnitt. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G6 Generalisierung · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Bei fester relativer Verdrahtung ist Positionstransfer bereits angelegt.
+
+**KM-1063 · IMP · Unbestimmte neue Ansicht**
+
+> Zwei binäre Leser können auf den gesamten Erfahrungen übereinstimmen und sich bei einem ungesehenen Eingang widersprechen.
+
+*Lean:* `Research.Generalization.missing_view` · *Geltung:* Beliebige Leser ohne weitere Strukturannahmen. · *Annahmen:* — · *Ziele:* G6 Generalisierung · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Eine neue Darstellung getrennt prüfen.
+
+**KM-1064 · LAW · Äquivalenz aus zeitlichen Paaren**
+
+> Gleichheit auf jedem Paar ist äquivalent zu Gleichheit auf der erzeugten Äquivalenzrelation.
+
+*Lean:* `Research.Generalization.TemporalAbstraction.extends_to_paths` · *Geltung:* Beliebiger Code mit exakter Gleichheit. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G3 Assoziation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Unterscheiden, ob eine Ähnlichkeit oder eine strikte Gleichsetzung gefordert wird.
+
+**KM-1065 · IMP · Falsche zeitliche Brücke**
+
+> Eine einzige falsche Verbindung zweier über Paare erreichbarer Gruppen erzwingt identische Codes, sofern jedes Paar gleich kodiert wird.
+
+*Lean:* `Research.Generalization.TemporalAbstraction.bridge_forces_collision` · *Geltung:* Exakte Invarianz auf allen vorgegebenen Paaren. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G3 Assoziation · *Hängt ab von:* KM-1064 · *Status:* bewiesen
+
+*NERVA:* Zeitliche Vertauschung als Kontrolle verwenden.
+
+**KM-1066 · IMP · Verlust der Reihenfolge**
+
+> Die Summe zweier Impulse hat bei beiden Reihenfolgen dieselbe Auslese.
+
+*Lean:* `Research.Generalization.TemporalAbstraction.sum_forgets_order` · *Geltung:* Kommutative additive Speicherung. · *Annahmen:* — · *Ziele:* G7 Rekombination · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Beide Anordnungen der Hinweise prüfen.
+
+**KM-1067 · LAW · Konkurrenz normalisierter Zellen**
+
+> Der strikte Rang zweier Antworten ist durch Kreuzmultiplikation mit den beiden Gewichtsnormen bestimmt.
+
+*Lean:* `Research.Generalization.RepresentationFormation.winner_iff` · *Geltung:* Positive Normen und derselbe Eingang. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Das Vorzeichen des Abstands kontrolliert den Gewinner.
+
+**KM-1068 · LAW · Kosten der zweiten Ansicht**
+
+> Ein zusätzlicher positiver orthogonaler Eingang erhöht die zweite Antwort über null und senkt die alte normierte Antwort.
+
+*Lean:* `Research.Generalization.RepresentationFormation.transfer_cost` · *Geltung:* Zwei positive orthogonale Komponenten. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ein zusammengefasster Kontakt kann beim Abruf der ersten Ansicht scheitern.
+
+**KM-1069 · NEC · Gemeinsame Akzeptanzgrenze**
+
+> Für zwei orthogonale Ansichten muss das Doppelte des Quadrats der gemeinsamen Mindestantwort höchstens eins sein.
+
+*Lean:* `Research.Generalization.RepresentationFormation.simultaneous_threshold_bound` · *Geltung:* Nichtnegative Schwelle und eine normierte Zweiachsenprojektion. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G6 Generalisierung · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Bei hohen Schwellen getrennte Zellen vergleichen.
+
+**KM-1070 · IMP · Identische Richtung**
+
+> Eine positive Skalierung beider Gewichte lässt die normierte Antwort unverändert.
+
+*Lean:* `Research.Generalization.RepresentationFormation.collapse_on_shared_ray` · *Geltung:* Zweiachsige reelle Projektion. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Mehr Kontaktmasse allein trennt keine Richtungen.
+
+**KM-1071 · LAW · Bedingung exakter Vorhersage**
+
+> Eine gemeinsame Vorhersage aus Geschichte und Handlung existiert genau bei identischen Folgen für ununterscheidbare Geschichten und gleiche Handlung.
+
+*Lean:* `Research.Generalization.PredictiveDynamics.exact_forecast_iff` · *Geltung:* Deterministischer Schritt mit nichtleerem Ergebnistyp. · *Annahmen:* — · *Ziele:* G4 Vorhersage · *Hängt ab von:* KM-1060 · *Status:* bewiesen
+
+*NERVA:* Die Ausführung kann trotz gleicher Absicht verschieden ausfallen.
+
+**KM-1072 · NEC · Grenze des Vorhersagefehlers**
+
+> Sind zwei mögliche Folgen weiter als zwei Fehlerradien voneinander entfernt, verletzt jede gemeinsame Vorhersage mindestens eine Schranke.
+
+*Lean:* `Research.Generalization.PredictiveDynamics.ambiguity_radius` · *Geltung:* Metrische Distanz im Ergebnisraum. · *Annahmen:* — · *Ziele:* G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Verdeckte Störungen benötigen zusätzliche Beobachtung.
+
+**KM-1073 · NEC · Mindestzahl von Absichtsspuren**
+
+> Eine zuverlässige Wiederholung jeder Absicht benötigt mindestens so viele unterscheidbare Gedächtniszustände wie Absichten.
+
+*Lean:* `Research.Generalization.ActionMemory.retry_capacity` · *Geltung:* Endliche Mengen und Rekonstruktion aus der Spur allein. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G8 Selektives Arbeitsgedächtnis, G18 Selbstständige Fehlerkorrektur · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ausführung und noch offene Absicht getrennt beobachten.
+
+**KM-1074 · IMP · Verlorene Absicht nach Umkehr**
+
+> Wenn die Gegenhandlung zwei verschiedene erforderliche Fortsetzungen zusammenfallen lässt, ist exakte Fortsetzung unmöglich.
+
+*Lean:* `Research.Generalization.ActionMemory.overwrite_obstruction` · *Geltung:* Deterministische Auslese nach Überschreiben des einzigen Kurzzeitzustands. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G8 Selektives Arbeitsgedächtnis, G18 Selbstständige Fehlerkorrektur · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Während der Gegenhandlung die ausstehende Wirkung erhalten.
+
+**KM-1075 · LAW · Wann Umkehren hilft**
+
+> Umkehr und Wiederholung korrigieren einen falschen Impuls genau bei additiv entgegengesetzter Gegenwirkung.
+
+*Lean:* `Research.Generalization.ErrorCorrection.cancel_retry_iff` · *Geltung:* Additive kommutative Gruppe mit zustandsunabhängigen Wirkungen. · *Annahmen:* — · *Ziele:* G18 Selbstständige Fehlerkorrektur · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Im Terminal muss die tatsächliche Wiederherstellung geprüft werden.
+
+**KM-1076 · LAW · Reichweite einer Korrektur**
+
+> Jeder Einzelfehler ist durch eine Gegenhandlung und Wiederholung korrigierbar genau bei Abschluss der erreichbaren Wirkungen unter Negation.
+
+*Lean:* `Research.Generalization.ErrorCorrection.universal_inverse_iff` · *Geltung:* Additives Wirkungsmodell ohne Randbedingungen. · *Annahmen:* — · *Ziele:* G18 Selbstständige Fehlerkorrektur · *Hängt ab von:* KM-1075 · *Status:* bewiesen
+
+*NERVA:* Auch nicht beobachtete Ersetzungen testen.
+
+**KM-1077 · LAW · Trennbarkeit der Wirkungen**
+
+> Eine einheitliche Schwelle trennt alle Fälle genau bei einer Lücke zwischen stärkster falscher und schwächster richtiger Übereinstimmung.
+
+*Lean:* `Research.Generalization.ErrorCorrection.threshold_exists_iff` · *Geltung:* Erreichte Extremwerte und Akzeptanz ab der Schwelle. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G18 Selbstständige Fehlerkorrektur · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Eine einzelne Schwelle kann gekreuzte Werte nicht reparieren.
+
+**KM-1078 · LAW · Reserve über mehrere Lernschritte**
+
+> Strikte Auswahl für alle erlaubten Änderungen ist genau dann garantiert, wenn die Summe ihrer oberen Grenzen kleiner als die Reserve ist.
+
+*Lean:* `Research.Generalization.MemoryConsolidation.safe_iff` · *Geltung:* Additive reale Änderungen mit gleichzeitig erreichbaren Schranken. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Den Abstand zum stärksten Konkurrenten über Lernblöcke messen.
+
+**KM-1079 · IMP · Keine unbegrenzte Garantie aus kleinen Schritten**
+
+> Jede feste positive Änderungsgrenze überschreitet nach genügend vielen Schritten eine endliche Reserve.
+
+*Lean:* `Research.Generalization.MemoryConsolidation.no_uniform_horizon` · *Geltung:* Beliebig lange Folgen im Modell additiver Drift. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen · *Hängt ab von:* KM-1078 · *Status:* bewiesen
+
+*NERVA:* Ein bestandener zweiter Block belegt keinen dauerhaften Erhalt.
+
+**KM-1080 · IMP · Unveränderte alte Antwort**
+
+> Eine gleichbleibende Antwort kann durch Zuwachs des Konkurrenten ihren strikten Vorsprung verlieren.
+
+*Lean:* `Research.Generalization.MemoryConsolidation.protected_winner_can_lose` · *Geltung:* Zwei skalare Antworten mit anfangs einer Einheit Abstand. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Gewichtserhalt und Verhalten getrennt messen.
+
+**KM-1081 · LAW · Erreichbarer Zwischenzustand**
+
+> Eine zusammengesetzte Spur erreicht das Ziel genau bei einem erreichbaren Zwischenzustand, aus dem die zweite Spur zum Ziel führt.
+
+*Lean:* `Research.Generalization.CompositionalLearning.chain_iff` · *Geltung:* Listen partieller deterministischer Schritte. · *Annahmen:* — · *Ziele:* G7 Rekombination · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die zweite Fähigkeit auch im Endzustand der ersten prüfen.
+
+**KM-1082 · IMP · Verbrauchte Voraussetzung**
+
+> Eine einzeln ausführbare Spur kann eine Voraussetzung ihrer nächsten Ausführung verbrauchen.
+
+*Lean:* `Research.Generalization.CompositionalLearning.individually_available_not_composable` · *Geltung:* Verbrauch eines booleschen Zustands. · *Annahmen:* — · *Ziele:* G7 Rekombination · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Unabhängige Einzeltests genügen nicht.
+
+**KM-1083 · NEC · Eindeutiger Nachfolger**
+
+> Ein deterministischer Nachfolger ohne Kontext genügt genau bei eindeutiger Fortsetzung jedes Quellereignisses.
+
+*Lean:* `Research.Generalization.CompositionalLearning.successor_iff` · *Geltung:* Nichtleerer Aktionstyp und beobachtete Übergänge. · *Annahmen:* — · *Ziele:* G3 Assoziation, G7 Rekombination · *Hängt ab von:* KM-1060 · *Status:* bewiesen
+
+*NERVA:* Befehle mit gemeinsamem Anfang sind ein eigener Test.
+
+**KM-1084 · LAW · Trennung einer gemeinsamen Ursache**
+
+> Die beiden passiv gleichen Modelle unterscheiden sich genau bei einem vom Hintergrund abweichenden Impuls.
+
+*Lean:* `Research.Generalization.CausalLearning.intervention_separates_iff` · *Geltung:* Boolesche Kopie und gemeinsame Ursache. · *Annahmen:* — · *Ziele:* G12 Kausaler Wissenserwerb · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ausführung und Rückmeldung unabhängig stören.
+
+**KM-1085 · LAW · Kontext eines Eingriffs**
+
+> Ein Unterbrechungseffekt bleibt zwischen zwei Bedingungen gleich genau bei verschwindender Wechselwirkung.
+
+*Lean:* `Research.Generalization.CausalLearning.cut_transport_iff` · *Geltung:* Vier reelle Antworten im vollständigen Versuchsplan. · *Annahmen:* — · *Ziele:* G12 Kausaler Wissenserwerb, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Einzelausfälle über mehrere Kontexte prüfen.
+
+**KM-1086 · IMP · Redundante Signalwege**
+
+> Beide einzelnen Unterbrechungen bleiben ohne Effekt, die gemeinsame Unterbrechung ändert die Antwort.
+
+*Lean:* `Research.Generalization.CausalLearning.silent_single_cuts` · *Geltung:* Zwei alternativ genügende binäre Eingänge. · *Annahmen:* — · *Ziele:* G12 Kausaler Wissenserwerb, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ein wirkungsloser Eingriff beweist keine Entbehrlichkeit.
+
+**KM-1087 · SUF · Robuster Unterschied**
+
+> Übersteigt der gemessene Abstand die Schranke der Stördifferenz, ist das Vorzeichen der bereinigten Differenz festgelegt.
+
+*Lean:* `Research.Generalization.CausalLearning.matched_sign` · *Geltung:* Additive Fehler mit bekannter Differenzschranke. · *Annahmen:* — · *Ziele:* G12 Kausaler Wissenserwerb, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ungleiche Kontaktzahlen als Unsicherheit dokumentieren.
+
+**KM-1088 · IMP · Strikte Vergröberung**
+
+> Eine strikte Vergröberung erlaubt keine verlustfreie Rekonstruktion der unteren Darstellung.
+
+*Lean:* `Research.Generalization.EmergentHierarchy.cannot_recover` · *Geltung:* Mindestens ein verschmolzenes Paar und deterministische Auslese. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G11 Abstraktion und Konzeptbildung · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Zusätzliche Detailaufgaben nach der Abstraktion prüfen.
+
+**KM-1089 · LAW · Kette strikter Ebenen**
+
+> Zwei aufeinanderfolgende strikte Vergröberungen ergeben eine strikte Vergröberung.
+
+*Lean:* `Research.Generalization.EmergentHierarchy.transitive` · *Geltung:* Gemeinsame Eingangsmenge und faktorisierende Abbildungen. · *Annahmen:* — · *Ziele:* G10 Hierarchische Repräsentationen, G11 Abstraktion und Konzeptbildung · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Eine Hierarchie an tatsächlich unterscheidbaren Paaren prüfen.
+
+**KM-1090 · IMP · Verlorene zweite Eigenschaft**
+
+> Eine Projektion auf die erste von zwei unabhängigen binären Eigenschaften verrät die zweite nicht vollständig.
+
+*Lean:* `Research.Generalization.EmergentHierarchy.lost_facet` · *Geltung:* Vollständiges boolesches Produkt. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G11 Abstraktion und Konzeptbildung · *Hängt ab von:* KM-1060 · *Status:* bewiesen
+
+*NERVA:* Zurückgehaltene Kreuzungen beider Eigenschaften prüfen.
+
+**KM-1091 · NEC · Symmetriehindernis**
+
+> Eine Symmetrie des Anfangszustands bleibt erhalten, wenn jeder angetriebene Schritt mit der Vertauschung kommutiert.
+
+*Lean:* `Research.Generalization.Specialization.swap_preserved` · *Geltung:* Deterministische Schritte und identische Eingabefolge. · *Annahmen:* — · *Ziele:* G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Spezialisierung erfordert einen Bruch mindestens einer Voraussetzung.
+
+**KM-1092 · SUF · Robuste Gegenpräferenz**
+
+> Entgegengesetzte Präferenzen überleben Fehler kleiner als beide Reserven.
+
+*Lean:* `Research.Generalization.Specialization.preference_stable` · *Geltung:* Beschränkte additive Störungen. · *Annahmen:* — · *Ziele:* G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Präferenzstärke auf unabhängigen Reizen messen.
+
+**KM-1093 · LAW · Zeitfenster der Erholung**
+
+> Doppelte Verstärkung reicht genau im halboffenen Bereich von der halben bis zur ganzen Schwelle für eine selektive erste Antwort.
+
+*Lean:* `Research.Generalization.SignalStability.selective_window` · *Geltung:* Skalares Eingangssignal und noch nicht erholte Folgeantwort. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Frühe und späte Antworten getrennt protokollieren.
+
+**KM-1094 · LAW · Übertragung und Dämpfung**
+
+> Eine konstante Verstärkung trägt den Reiz und dämpft die Rückwirkung genau dann, wenn Schwelle mal Rückkopplung kleiner als die Reizstärke ist.
+
+*Lean:* `Research.Generalization.SignalStability.constant_feasible_iff` · *Geltung:* Positive Reizstärke und Rückkopplung bei nichtnegativer Schwelle. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Reiz und Nachlauf gemeinsam für die Urteilsbildung verwenden.
+
+**KM-1095 · NEC · Wachsende Eingangsanzahl**
+
+> Bei festem positivem Einzelgewicht übersteigt die Summe für geeigneten Grad eins.
+
+*Lean:* `Research.Generalization.SignalStability.degree_growth_limit` · *Geltung:* Unbeschränkter Grad und uniforme Gewichte. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Bei Wachstum auch die Eingangsmasse erfassen.
+
+**KM-1096 · IMP · Verspätete Rückkopplung**
+
+> Ein Faktor von 0,6 wird nach vollständiger Erholung auf 1,2 verstärkt.
+
+*Lean:* `Research.Generalization.SignalStability.delayed_return_defeats_recovery` · *Geltung:* Verdopplung am Ende der lokalen Wartezeit. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Sperre allein beweist kein Abklingen.
+
+**KM-1097 · LAW · Vergleich konkurrierender Wirkungen**
+
+> Oberhalb der Schwelle entscheidet der strikte Rang, ob die richtige Wirkung akzeptiert und ihr Rivale verworfen wird.
+
+*Lean:* `Research.Generalization.EffectCompetition.reciprocal_iff` · *Geltung:* Zwei Übereinstimmungen und Schwelle auf der richtigen Antwort. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G18 Selbstständige Fehlerkorrektur · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Konkurrenz bei identischem Lernzustand unterbrechen.
+
+**KM-1098 · IMP · Gekreuzte Messintervalle**
+
+> Ab 0,994 für eine falsche und bis 0,987 für eine richtige Wirkung gibt es keine trennende Einzelschwelle.
+
+*Lean:* `Research.Generalization.EffectCompetition.crossed_intervals` · *Geltung:* Reelle Werte innerhalb dieser Schranken. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G18 Selbstständige Fehlerkorrektur · *Hängt ab von:* KM-1077 · *Status:* bewiesen
+
+*NERVA:* Die Debian-Messwerte in der gesonderten Validierung prüfen.
+
+**KM-1099 · IMP · Schleife aus Korrektur und Wiederholung**
+
+> Zwei verschiedene Zustände mit wechselseitigem Übergang erreichen in keiner solchen Zweierfolge einen Ruhezustand.
+
+*Lean:* `Research.Generalization.EffectCompetition.cycle_excludes_rest` · *Geltung:* Deterministischer Schritt mit vollständiger Rückkehr. · *Annahmen:* — · *Ziele:* G18 Selbstständige Fehlerkorrektur · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Wiederholte falsche Löschungen und nachlassende Aktivität unterscheiden.
+
+**KM-1100 · NEC · Löschen eines falschen Präfixes**
+
+> Eine richtige Endzeile nach dem falschen ersten Zeichen muss mindestens eine Löschung enthalten.
+
+*Lean:* `Research.Tissue.substitution_requires_erasure` · *Geltung:* Einfügen und Löschen des letzten Zeichens vor Abgabe. · *Annahmen:* — · *Ziele:* G18 Selbstständige Fehlerkorrektur · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Eine bloße Wiederholung genügt nur bei Auslassung.
+
+**KM-1101 · LAW · Enthemmung**
+
+> Verringerter Eingang kann über ein nachfolgendes negatives Vorzeichen den Ausgang erhöhen.
+
+*Lean:* `Research.Tissue.composed_disinhibition` · *Geltung:* Zwei gekoppelte skalare Signale mit hemmender zweiter Stufe. · *Annahmen:* — · *Ziele:* G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Vorzeichen des betroffenen Weges beachten.
+
+**KM-1102 · LAW · Geteiltes Ressourcenbudget**
+
+> Beide Mindestbelegungen sind genau dann möglich, wenn ihre Summe ins Budget passt.
+
+*Lean:* `Research.Tissue.simultaneous_demands_iff` · *Geltung:* Zwei nichtnegative Anforderungen. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Erhalt und Neuerwerb gemeinsam testen.
+
+**KM-1103 · SUF · Verlustfreier Neustart**
+
+> Exakte Wiederherstellung genügt für identische Fortsetzung und Endzustand.
+
+*Lean:* `Research.Tissue.faithful_checkpoint` · *Geltung:* Vollständiger deterministischer Zustand und gleiche Folgeeingänge. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Checkpoints durch Wiederholung prüfen.
+
+**KM-1104 · IMP · Verzweigte Rückkopplung**
+
+> Im dreizelligen Beispiel wächst eine uniforme Aktivität pro Schritt mit Faktor sechs Fünftel.
+
+*Lean:* `Research.Tissue.branching_uniform_growth` · *Geltung:* Zwei Eingänge je Empfänger mit Gewicht drei Fünftel. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Eine Betrachtung einzelner Schleifen genügt nicht.
+
+**KM-1105 · LAW · Rang bei Projektion**
+
+> Positive Budgetprojektion erhält die strikte Rangordnung einer Eingangszeile.
+
+*Lean:* `Research.Tissue.projection_preserves_relative_priority` · *Geltung:* Von der gesamten Zeile abhängige positive Skalierung. · *Annahmen:* — · *Ziele:* G0 Stabilität, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Reihenfolge der alten Kontakte bleibt bei der Projektion erhalten.
+
+**KM-1106 · IMP · Gruppengröße und Wirkung**
+
+> Gleich große Quellengruppen können verschiedene Projektionsbeiträge liefern.
+
+*Lean:* `Research.Tissue.size_matched_counterexample` · *Geltung:* Gleiche Gewichte bei unterschiedlicher Quellenaktivität. · *Annahmen:* — · *Ziele:* G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Aktivität und Kontaktlast der Kontrolle abgleichen.
+
+**KM-1107 · SUF · Teilweise Freisetzung**
+
+> Rest und summierte Freisetzung sind durch Anfangsrest und aufsummierte Erholungszeit in Einheiten der Erholungskonstante beschränkt.
+
+*Lean:* `Research.Tissue.partial_release_budget` · *Geltung:* Gültige nichtnegative Intervalle und Teilfreisetzungen zwischen null und eins. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Schnelle Serien und Einzelreize vergleichen.
+
+**KM-1108 · SUF · Wechselnde Zeilenschranken**
+
+> Die Aktivität bleibt durch Anfangsgrenze mal eine Potenz der gemeinsamen Zeilenschranke beschränkt.
+
+*Lean:* `Research.Tissue.switched_decay` · *Geltung:* Endliches ungetriebenes lineares System mit nichtnegativer Schranke. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Für eine Schranke unter eins folgt Abklingen.
+
+**KM-1109 · IMP · Selbstbestätigung**
+
+> Wiederholter Abruf einer falschen Zuordnung kann diese als neue Zuordnung bestätigen.
+
+*Lean:* `Research.Tissue.ViewLearning.repeated_recall_can_preserve_a_wrong_assignment` · *Geltung:* Zwei übereinstimmende Abrufe eines bestätigten Vorgängers. · *Annahmen:* — · *Ziele:* G3 Assoziation, G6 Generalisierung · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Direkte Evidenz getrennt erfassen.
 
 ### 5.5 Forschungserkenntnisse
 
