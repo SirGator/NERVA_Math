@@ -18,6 +18,15 @@ maschinell nachprüfbar.
 > * [`STATUS.md`](STATUS.md) — der aktuelle Forschungsstand
 > * [`ROADMAP.md`](ROADMAP.md) — priorisierte Aufgaben und Meilensteine
 
+## Ortsfeste Entwicklung und Mustertrennung
+
+[LR-0079](investigations/LR-0079.md) untersucht Wachstum an festen
+Positionen und die Trennung ähnlicher Reize. Die verstärkte laterale
+Hemmung verfehlte den vorgesehenen Trenngewinn. Ein späterer
+Gewichtsschutz erhöhte die Trennung, ein verlässlicher Vorteil beim
+gemeinsamen Erwerb blieb offen. Die [Modellgrenzen](validation/Regulation.md)
+trennen Aktivität, Identitätserhalt und nutzbare Kapazität.
+
 ## Selektivität und Kontakttausch
 
 [LR-0078](investigations/LR-0078.md) verfolgt den ersten Verlust
@@ -247,6 +256,7 @@ der Bericht. Alle in den Berichten genannten Namen lassen sich mit
 | `Research.Scaling.*` | Kapazitäts-, Reichweiten- und Ausdrucksgrenzen | geprüft |
 | `Research.Temporal.*` | Zeitliche Integration, Paarung und neuerworbene Fälle | geprüft |
 | `Research.Allometry.*` | Räumliche Skalierung und optionale Regionsbeziehungen | geprüft |
+| `Research.Regulation.*` | Ortsfeste Entwicklung, Mustertrennung, Zeit und lokale Budgets | geprüft |
 | `Research.Selectivity.*` | Lokale Konkurrenz, Erhalt im Verlauf, Eingriffe und zeitliche Summation | geprüft |
 | `Research.AESM.*` | Lokale Ressourcen, Umbau, Laufzeiten und Gedächtnisschutz | geprüft |
 | `Research.Integration.*` | Gemeinsamer Erwerb, Regelvergleich und Abhängigkeitskarte | Kriterien geprüft |

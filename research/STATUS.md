@@ -12,6 +12,15 @@ Die neueren Versuchsberichte nennen die jeweils geprüften Versionen.
 > **Zur Wissenskarte.** Die [aktuelle Zählung](KNOWLEDGE_MAP.md) unterscheidet
 > katalogisierte Aussagen, Hilfssätze, Forschungserkenntnisse und Mechanismen.
 
+## Ortsfeste Entwicklung und Mustertrennung
+
+[LR-0079](investigations/LR-0079.md) untersucht Wachstum an festen
+Positionen und die Trennung ähnlicher Reize. Die verstärkte laterale
+Hemmung verfehlte den vorgesehenen Trenngewinn. Ein späterer
+Gewichtsschutz erhöhte die Trennung, ein verlässlicher Vorteil beim
+gemeinsamen Erwerb blieb offen. Die [Modellgrenzen](validation/Regulation.md)
+trennen Aktivität, Identitätserhalt und nutzbare Kapazität.
+
 ## Selektivität und Kontakttausch
 
 [LR-0078](investigations/LR-0078.md) verfolgt den ersten Verlust

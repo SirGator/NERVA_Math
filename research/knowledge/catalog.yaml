@@ -34,13 +34,13 @@
 
 meta:
   version: 1
-  theorem_total: 1791          # 123 (Bibliothek) + 1668 (Forschungsbereich)
-  research_theorems: 1668
+  theorem_total: 1869          # 123 (Bibliothek) + 1746 (Forschungsbereich)
+  research_theorems: 1746
   library_theorems: 123
   findings: 11
   note: >-
-    Von den 1668 Sätzen des Forschungsbereichs sind 1223 in der Wissenskarte
-    katalogisiert. Die übrigen 445 werden als Hilfssätze (LEM) gezählt.
+    Von den 1746 Sätzen des Forschungsbereichs sind 1295 in der Wissenskarte
+    katalogisiert. Die übrigen 451 werden als Hilfssätze (LEM) gezählt.
     Die Karte enthält 11 dokumentierte Forschungserkenntnisse (F-1 bis F-11)
     und 11 Mechanismen.
 
@@ -852,6 +852,54 @@ lemma_accounting:
     theorems: 6
     cited: 5
     helper: 1
+  - module: "Research.Regulation.Identity"
+    theorems: 6
+    cited: 6
+    helper: 0
+  - module: "Research.Regulation.Inhibition"
+    theorems: 5
+    cited: 5
+    helper: 0
+  - module: "Research.Regulation.LocalAccounts"
+    theorems: 5
+    cited: 5
+    helper: 0
+  - module: "Research.Regulation.MaskReadout"
+    theorems: 7
+    cited: 3
+    helper: 4
+  - module: "Research.Regulation.Maturation"
+    theorems: 5
+    cited: 5
+    helper: 0
+  - module: "Research.Regulation.PathEconomy"
+    theorems: 8
+    cited: 8
+    helper: 0
+  - module: "Research.Regulation.PatternSeparation"
+    theorems: 12
+    cited: 11
+    helper: 1
+  - module: "Research.Regulation.RelayFiltering"
+    theorems: 5
+    cited: 5
+    helper: 0
+  - module: "Research.Regulation.Sequence"
+    theorems: 6
+    cited: 6
+    helper: 0
+  - module: "Research.Regulation.Stationarity"
+    theorems: 8
+    cited: 8
+    helper: 0
+  - module: "Research.Regulation.Study"
+    theorems: 5
+    cited: 4
+    helper: 1
+  - module: "Research.Regulation.TemporalStability"
+    theorems: 6
+    cited: 6
+    helper: 0
 
 levels:
   1:
@@ -867,7 +915,7 @@ levels:
   3:
     name: "Allgemeine Systemgesetze"
     question: "Welche Eigenschaften folgen unabhängig von einer konkreten Implementierung?"
-    modules: ["Research.Necessary", "Research.Dependencies", "Research.Counterexamples", "Research.Scaling.*", "Research.Temporal.*", "Research.Allometry.*", "Research.AESM.*", "Research.Selectivity.*", "Research.Integration.CognitiveDependencies", "Research.Integration.MechanismNecessity"]
+    modules: ["Research.Necessary", "Research.Dependencies", "Research.Counterexamples", "Research.Scaling.*", "Research.Temporal.*", "Research.Allometry.*", "Research.AESM.*", "Research.Selectivity.*", "Research.Regulation.*", "Research.Integration.CognitiveDependencies", "Research.Integration.MechanismNecessity"]
     sources:
       - "research/lean/Research/Necessary.lean"
       - "research/lean/Research/Dependencies.lean"
@@ -18101,4 +18149,940 @@ entries:
     goals: [G2, G5]
     depends_on: [KM-1356]
     nerva: "Ohne garantierte Mindestreserve kann jede positive Dosis Mitaktivierung auslösen."
+    status: proved
+
+  - id: KM-1360
+    level: 3
+    category: LAW
+    title: "Vorrang bestehender Positionen"
+    claim: "Bei Erweiterung bleiben alle bisherigen Zellen an ihren Positionen erhalten."
+    lean: "Research.Regulation.Stationarity.old_sites"
+    scope: "Vereinigung der Kennungen mit Vorrang der gespeicherten Orte."
+    assumptions: []
+    goals: [G0, G20]
+    depends_on: []
+    nerva: "Wachstum ohne Verschiebung ausdrücken."
+    status: proved
+
+  - id: KM-1361
+    level: 3
+    category: LAW
+    title: "Anfangsort einer neuen Zelle"
+    claim: "Eine vorgeschlagene bisher freie Kennung erhält den angegebenen Ort und wird Teil des Graphen."
+    lean: "Research.Regulation.Stationarity.fresh_site"
+    scope: "Nur neue Kennungen werden erstmalig platziert."
+    assumptions: []
+    goals: [G0, G20]
+    depends_on: []
+    nerva: "Die Ortswahl bei Geburt von späterer Bewegung unterscheiden."
+    status: proved
+
+  - id: KM-1362
+    level: 3
+    category: SUF
+    title: "Bestandsschutz beim Zellzuwachs"
+    claim: "Alle alten Kontakte behalten beide Endpunkte und erfüllen weiterhin die Gültigkeitsbedingungen."
+    lean: "Research.Regulation.Stationarity.valid_extension"
+    scope: "Gültiger Ausgangsgraph und reine Erweiterung der Zellmenge."
+    assumptions: []
+    goals: [G0, G20]
+    depends_on: [KM-1360]
+    nerva: "Dauerhafte Zellkennungen und interne Speicheradressen unterscheiden."
+    status: proved
+
+  - id: KM-1363
+    level: 3
+    category: LAW
+    title: "Länge erhaltener Verbindungen"
+    claim: "Die Länge eines bestehenden Kontakts bleibt bei festen Endpunkten und stationären Zellpositionen konstant."
+    lean: "Research.Regulation.Stationarity.fixed_length"
+    scope: "Kontakt und Endpunkte in beiden gültigen Graphen aktiv."
+    assumptions: []
+    goals: [G0, G20]
+    depends_on: []
+    nerva: "Änderungen von Leitung und Gewicht sind weiterhin möglich."
+    status: proved
+
+  - id: KM-1364
+    level: 3
+    category: LAW
+    title: "Stationarität über eine Entwicklung"
+    claim: "Bei lokaler Ortstreue über jeden Schritt behält eine durchgehend lebende Zelle den Anfangsort."
+    lean: "Research.Regulation.Stationarity.permanent_site"
+    scope: "Die Kennung bleibt an jedem Zwischenzeitpunkt vorhanden."
+    assumptions: []
+    goals: [G0, G20]
+    depends_on: []
+    nerva: "Auch Zwischenfenster prüfen."
+    status: proved
+
+  - id: KM-1365
+    level: 3
+    category: SUF
+    title: "Kontaktumbau bei festen Positionen"
+    claim: "Jede zulässige Zugangsmenge lässt sich zusammen mit einem Abbau ohne Ortsänderung in einen gültigen Graphen überführen."
+    lean: "Research.Regulation.Stationarity.renewal_without_motion"
+    scope: "Gültige Kontaktenden und positive Laufzeiten, ohne zusätzliche Finanzierungsprüfung."
+    assumptions: []
+    goals: [G0, G20]
+    depends_on: []
+    nerva: "Topologische Freiheit von räumlicher Bewegung trennen."
+    status: proved
+
+  - id: KM-1366
+    level: 3
+    category: LAW
+    title: "Leitungsplastizität ohne Bewegung"
+    claim: "Jede positive neue Laufzeitbelegung erhält die betrachtete Graphgültigkeit und Stationarität."
+    lean: "Research.Regulation.Stationarity.delay_freedom"
+    scope: "Endpunkte und Koordinaten unverändert."
+    assumptions: []
+    goals: [G0, G4]
+    depends_on: []
+    nerva: "Separat prüfen, welche Laufzeiten die lokale Regel erzeugt."
+    status: proved
+
+  - id: KM-1367
+    level: 3
+    category: IMP
+    title: "Lücke in der Positionsgeschichte"
+    claim: "Eine gelöschte und wiederverwendete Kennung kann trotz schrittweiser Ortstreue an einem anderen Ort auftauchen."
+    lean: "Research.Regulation.Stationarity.recycled_identity"
+    scope: "Zwei verschiedene Standorte und ein Zwischenzustand ohne die Kennung."
+    assumptions: []
+    goals: [G0, G20]
+    depends_on: []
+    nerva: "Eindeutige dauerhafte Kennungen oder Generationen benötigen."
+    status: proved
+
+  - id: KM-1368
+    level: 3
+    category: LAW
+    title: "Vollständig bezahlter Umbau"
+    claim: "Eine positive Zusatzforderung ist genau dann ausführbar, wenn Grundbedarf plus Zusatzkosten in Speicher und verfügbaren Zufluss samt Bestand passen."
+    lean: "Research.Regulation.LocalAccounts.approved_iff"
+    scope: "Natürliche Quanten mit gekappter Zufuhr und vorrangigem Grundbedarf."
+    assumptions: []
+    goals: [G0, G20]
+    depends_on: []
+    nerva: "Ablehnung und unbeglichene Pflichtkosten getrennt erfassen."
+    status: proved
+
+  - id: KM-1369
+    level: 3
+    category: LAW
+    title: "Vollständige örtliche Bilanz"
+    claim: "Rest, tatsächlich gedeckter Grundbedarf, zugelassener Umbau und Überlauf ergeben den bisherigen Bestand samt Zufuhr. Der Rest bleibt beschränkt."
+    lean: "Research.Regulation.LocalAccounts.local_balance"
+    scope: "Überschreitende optionale Kosten werden vollständig abgelehnt."
+    assumptions: []
+    goals: [G0, G20]
+    depends_on: []
+    nerva: "Ereignisse und Restguthaben fensterweise prüfen."
+    status: proved
+
+  - id: KM-1370
+    level: 3
+    category: LAW
+    title: "Startguthaben bei Geburt"
+    claim: "Bei vorab gedeckter Geburt geht das Guthaben der neuen Zelle ohne Verdoppelung in die gemeinsame Bilanz ein."
+    lean: "Research.Regulation.LocalAccounts.funded_birth"
+    scope: "Das Gründerkonto bezahlt Gebühr und Startguthaben vollständig."
+    assumptions: []
+    goals: [G0, G20]
+    depends_on: [KM-1369]
+    nerva: "Der Sonderfall eines leeren neuen Kontos setzt den Übertrag gleich null."
+    status: proved
+
+  - id: KM-1371
+    level: 3
+    category: LAW
+    title: "Platz und Finanzierung"
+    claim: "Zulässiger Zuwachs erfordert und erlaubt gleichzeitig freie Plätze nach Abbau und vollständige Deckung aus der gekappten Zufuhr."
+    lean: "Research.Regulation.LocalAccounts.simultaneous_budget"
+    scope: "Positive Zahl frischer Kontakte zu gleichem positivem Einzelpreis."
+    assumptions: []
+    goals: [G0, G20]
+    depends_on: [KM-1368]
+    nerva: "Kapazität, Geld und Kandidatenangebot getrennt ausweisen."
+    status: proved
+
+  - id: KM-1372
+    level: 3
+    category: IMP
+    title: "Doppelt vergebenes Guthaben"
+    claim: "Zwei einzeln bezahlbare Ereignisse können dasselbe Restguthaben überbeanspruchen."
+    lean: "Research.Regulation.LocalAccounts.stale_approval"
+    scope: "Zwei Anfragen zu je zwei bei Bestand drei."
+    assumptions: []
+    goals: [G0, G20]
+    depends_on: []
+    nerva: "Lokale Konten nach jeder Zahlung fortschreiben."
+    status: proved
+
+  - id: KM-1373
+    level: 3
+    category: LAW
+    title: "Fehlender Jaccard-Nenner"
+    claim: "Der Überlappungsquotient ist genau bei zwei leeren Antwortmengen undefiniert."
+    lean: "Research.Regulation.PatternSeparation.absent"
+    scope: "Endliche binäre Beobachtungen."
+    assumptions: []
+    goals: [G1]
+    depends_on: []
+    nerva: "Undefinierten Quotienten und erfolglose Aktivitätsbedingung auseinanderhalten."
+    status: proved
+
+  - id: KM-1374
+    level: 3
+    category: LAW
+    title: "Zerlegung der Antwortmengen"
+    claim: "Die Vereinigung zählt gemeinsame und exklusive Zellen je einmal. Die Einzelzählungen enthalten die gemeinsamen Zellen zweimal."
+    lean: "Research.Regulation.PatternSeparation.union_split"
+    scope: "Dieselben beobachtbaren Zellkennungen in beiden Proben."
+    assumptions: []
+    goals: [G1]
+    depends_on: []
+    nerva: "Rohzählungen neben der normierten Trennung führen."
+    status: proved
+
+  - id: KM-1375
+    level: 3
+    category: LAW
+    title: "Exakter Trennwert"
+    claim: "Sind beide Antworten aktiv, entspricht eins minus Überlappung dem Anteil exklusiver Antworten an der Vereinigung."
+    lean: "Research.Regulation.PatternSeparation.ratio"
+    scope: "Beide Aktivitätsmengen nicht leer."
+    assumptions: []
+    goals: [G1]
+    depends_on: [KM-1374]
+    nerva: "Die Raten aus ganzzahligen Zählungen rekonstruieren."
+    status: proved
+
+  - id: KM-1376
+    level: 3
+    category: LAW
+    title: "Normierte Trennung mit Ausfällen"
+    claim: "Der wirksame Trennwert jeder Probe liegt zwischen null und eins."
+    lean: "Research.Regulation.PatternSeparation.unit_interval"
+    scope: "Eine oder zwei fehlende Antworten erhalten den Wert null."
+    assumptions: []
+    goals: [G1]
+    depends_on: [KM-1375]
+    nerva: "Fehlschläge im Nenner der Hauptauswertung behalten."
+    status: proved
+
+  - id: KM-1377
+    level: 3
+    category: LAW
+    title: "Vollständige Trennung"
+    claim: "Der wirksame Trennwert ist genau bei zwei nichtleeren disjunkten Antwortmengen eins."
+    lean: "Research.Regulation.PatternSeparation.perfect"
+    scope: "Binär gemessene Aktivität auf identischen Zellen."
+    assumptions: []
+    goals: [G1]
+    depends_on: [KM-1375]
+    nerva: "Eine leere Antwort verhindert Erfolg."
+    status: proved
+
+  - id: KM-1378
+    level: 3
+    category: IMP
+    title: "Scheinbare Trennung durch Stille"
+    claim: "Eine einseitig stumme Probe kann den rohen Trennwert eins und den wirksamen Wert null haben."
+    lean: "Research.Regulation.PatternSeparation.one_sided"
+    scope: "Ein reagierendes Einzelneuron und eine leere Menge."
+    assumptions: []
+    goals: [G1]
+    depends_on: []
+    nerva: "Unbedingte Quote und Aktivitätsausfälle berichten."
+    status: proved
+
+  - id: KM-1379
+    level: 3
+    category: LAW
+    title: "Exakte Schwellenprüfung"
+    claim: "Ein rationaler Mindestwert lässt sich ohne Rundung durch zwei Produkte natürlicher Zahlen prüfen."
+    lean: "Research.Regulation.PatternSeparation.threshold_test"
+    scope: "Positive Vergleichsnenner und zwei aktive Antworten."
+    assumptions: []
+    goals: [G1]
+    depends_on: [KM-1375]
+    nerva: "Grenzfälle bei numerisch gerundeten Tabellen prüfen."
+    status: proved
+
+  - id: KM-1380
+    level: 3
+    category: LAW
+    title: "Gewinn an Trennung"
+    claim: "Der wirksame Trennwert steigt genau dann, wenn die gemeinsame Zahl relativ zur Vereinigung sinkt."
+    lean: "Research.Regulation.PatternSeparation.gain_iff"
+    scope: "Beide Reizrichtungen in beiden Bedingungen aktiv."
+    assumptions: []
+    goals: [G1]
+    depends_on: []
+    nerva: "Vergleiche bei veränderter Rekrutierung durch Kreuzprodukte prüfen."
+    status: proved
+
+  - id: KM-1381
+    level: 3
+    category: LAW
+    title: "Gewinn bei gleicher Aktivität"
+    claim: "Bei gleicher Summe der beiden Einzelzählungen steigt die Trennung genau bei kleinerer Schnittmenge."
+    lean: "Research.Regulation.PatternSeparation.fixed_mass"
+    scope: "Beidseitig aktive Bedingungen und übereinstimmende Aktivitätssumme."
+    assumptions: []
+    goals: [G1]
+    depends_on: [KM-1380, KM-1374]
+    nerva: "Ein Vergleich bei gleicher Masse ist strenger als gleiche Netzgröße."
+    status: proved
+
+  - id: KM-1382
+    level: 3
+    category: NEC
+    title: "Trennungsgrenze durch Rekrutierung"
+    claim: "Die wirksame Trennung ist höchstens zwei minus der Summe der Einzelzählungen geteilt durch die beobachtbare Zellzahl."
+    lean: "Research.Regulation.PatternSeparation.density_ceiling"
+    scope: "Beide Antworten aktiv, Vereinigung innerhalb des untersuchten Pools."
+    assumptions: []
+    goals: [G0, G1]
+    depends_on: [KM-1375, KM-1374]
+    nerva: "Direkt angeregte Zellen aus der Kapazität herausrechnen."
+    status: proved
+
+  - id: KM-1383
+    level: 3
+    category: IMP
+    title: "Hoher Wert ohne B-spezifische Zelle"
+    claim: "Trotz zweier aktiver Richtungen und eines Trennwerts von 0,9 kann die B-exklusive Menge leer bleiben."
+    lean: "Research.Regulation.PatternSeparation.asymmetric_performance"
+    scope: "Zehn aktive Zellen in A und eine davon in B."
+    assumptions: []
+    goals: [G1, G2]
+    depends_on: [KM-1375]
+    nerva: "Richtungsspezifischen Erwerb zusätzlich messen."
+    status: proved
+
+  - id: KM-1384
+    level: 3
+    category: LAW
+    title: "Originalkennungen als Bitmasken"
+    claim: "Bitweise Zählung liefert exakt die Schnitt-, Vereinigungs- und Exklusivgrößen der dekodierten Antwortmengen."
+    lean: "Research.Regulation.MaskReadout.decoded_counts"
+    scope: "Gemeinsame Nummerierung von null bis n−1."
+    assumptions: []
+    goals: [G1]
+    depends_on: [KM-1374]
+    nerva: "Rohmasken der Versuche ohne Neuordnung prüfen."
+    status: proved
+
+  - id: KM-1385
+    level: 3
+    category: LAW
+    title: "Übereinstimmung der Auslese"
+    claim: "Der aus den Masken berechnete rationale Wert entspricht einschließlich der Aktivitätsprüfung der Mengendefinition."
+    lean: "Research.Regulation.MaskReadout.decoded_score"
+    scope: "Begrenzte Kennungsbreite und unveränderte Bitpositionen."
+    assumptions: []
+    goals: [G1]
+    depends_on: [KM-1384, KM-1375]
+    nerva: "Die ausführbare Lean-Prüfung mit der Satzformulierung verbinden."
+    status: proved
+
+  - id: KM-1386
+    level: 3
+    category: NEC
+    title: "Beobachtbare Population"
+    claim: "Vereinigungsgröße und Zahl ausgeschlossener Anschlüsse sind zusammen höchstens die Gesamtzellzahl."
+    lean: "Research.Regulation.MaskReadout.excluded_ports"
+    scope: "Bitweise kein gemeinsamer Treffer mit den Eingangsanschlüssen."
+    assumptions: []
+    goals: [G0, G1]
+    depends_on: [KM-1384]
+    nerva: "Bei fester Anschlusszahl ändert sich der beobachtbare Anteil mit N."
+    status: proved
+
+  - id: KM-1387
+    level: 3
+    category: LAW
+    title: "Exakte Wirkung reiner Unterdrückung"
+    claim: "Trennung wächst genau dann, wenn der Verlust gemeinsamer Antworten mal früherer Vereinigung den Verlust der Vereinigung mal früherer Schnittmenge übersteigt."
+    lean: "Research.Regulation.Inhibition.thinning_rule"
+    scope: "Beide Seiten bleiben aktiv und beide Mengen können nur schrumpfen."
+    assumptions: []
+    goals: [G0, G1]
+    depends_on: [KM-1380]
+    nerva: "Erst die Teilmengenbedingung prüfen, dann die Differenzen auswerten."
+    status: proved
+
+  - id: KM-1388
+    level: 3
+    category: IMP
+    title: "Ausfall nur exklusiver Antworten"
+    claim: "Sinkende Aktivität bei gleich großer Schnittmenge kann den wirksamen Trennwert nicht erhöhen."
+    lean: "Research.Regulation.Inhibition.exclusive_loss"
+    scope: "Beide Ausgangsantworten aktiv, spätere Mengen jeweils Teilmengen."
+    assumptions: []
+    goals: [G0, G1]
+    depends_on: [KM-1387]
+    nerva: "Stärkere Hemmung braucht eine differentielle Wirkung."
+    status: proved
+
+  - id: KM-1389
+    level: 3
+    category: SUF
+    title: "Selektive Unterdrückung gemeinsamer Antworten"
+    claim: "Bei bereits exklusiven Antworten genügt ein positiver Verlust gemeinsamer Kennungen, der mindestens dem Verlust der Vereinigung entspricht."
+    lean: "Research.Regulation.Inhibition.shared_loss"
+    scope: "Reine Unterdrückung und beidseitige Aktivität in beiden Vergleichen."
+    assumptions: []
+    goals: [G0, G1]
+    depends_on: [KM-1387]
+    nerva: "Den Anteil tatsächlich passender Messpaare ausweisen."
+    status: proved
+
+  - id: KM-1390
+    level: 3
+    category: LAW
+    title: "Verträglichkeit heterogener Hemmung"
+    claim: "Ein gemeinsamer nichtnegativer Antrieb existiert genau bei nichtnegativer kleinster normierter Zielreserve oberhalb beider normierter Gegenreserven."
+    lean: "Research.Regulation.Inhibition.common_drive"
+    scope: "Zwei feste Potentialpaare und zwei positive lokale Empfindlichkeiten."
+    assumptions: []
+    goals: [G0, G1]
+    depends_on: []
+    nerva: "Die Zellunterschiede können das gemeinsame Hemmungsfenster verschieben."
+    status: proved
+
+  - id: KM-1391
+    level: 3
+    category: IMP
+    title: "Nichtmonotone Trennung unter Hemmung"
+    claim: "Bei drei Zellen kann ein mittlerer Hemmungswert besser trennen als sowohl schwächere als auch stärkere Hemmung."
+    lean: "Research.Regulation.Inhibition.intermediate_peak"
+    scope: "Zwei starke bevorzugte und eine schwächere gemeinsame Antwort."
+    assumptions: []
+    goals: [G0, G1]
+    depends_on: [KM-1380, KM-1377]
+    nerva: "Stille bei starker Unterdrückung verhindert einen globalen Monotonieschluss."
+    status: proved
+
+  - id: KM-1392
+    level: 3
+    category: NEC
+    title: "Exklusive Kapazität für Paare"
+    claim: "Zwei gerichtete Exklusivantworten je robustem Paar müssen in der Auslassungsprobe vorhanden sein."
+    lean: "Research.Regulation.Identity.stable_capacity"
+    scope: "Paarzahl ist das Minimum der beiden robusten Kennungszahlen."
+    assumptions: []
+    goals: [G1, G5]
+    depends_on: []
+    nerva: "Eine Richtungsüberzahl liefert keine zusätzlichen Paare."
+    status: proved
+
+  - id: KM-1393
+    level: 3
+    category: NEC
+    title: "Aktivitätsbedingung für robusten Erwerb"
+    claim: "Ein robustes Paar erzwingt beidseitige Aktivität und positive wirksame Trennung bei Auslassung."
+    lean: "Research.Regulation.Identity.robust_activity"
+    scope: "Dieselben Kennungen über die vorgesehenen Lern- und Prüfzeitpunkte."
+    assumptions: []
+    goals: [G1, G5]
+    depends_on: [KM-1392, KM-1375]
+    nerva: "Die Umkehrung benötigt Kenntnisse über Vorgeschichte und Identität."
+    status: proved
+
+  - id: KM-1394
+    level: 3
+    category: NEC
+    title: "Trennungsuntergrenze bei Erhalt"
+    claim: "Bei gemeinsamem robustem Erfolg ist der Trennwert mindestens die doppelte Paarzahl geteilt durch die Vereinigungsgröße."
+    lean: "Research.Regulation.Identity.robust_floor"
+    scope: "Prüfung mit ausgelassenen Eingängen."
+    assumptions: []
+    goals: [G1, G5]
+    depends_on: [KM-1393]
+    nerva: "Strukturelle Schranken von Erfolgsquoten unterscheiden."
+    status: proved
+
+  - id: KM-1395
+    level: 3
+    category: IMP
+    title: "Perfekte Trennung ohne Neuerwerb"
+    claim: "Ein vollständig trennender, unveränderter Aktivitätscode kann null neu erworbene Paare haben."
+    lean: "Research.Regulation.Identity.no_acquisition"
+    scope: "Identische Antworten bereits vor der Erfahrung."
+    assumptions: []
+    goals: [G1, G5]
+    depends_on: [KM-1377]
+    nerva: "Vergleich vor dem ersten Lernfenster verlangen."
+    status: proved
+
+  - id: KM-1396
+    level: 3
+    category: IMP
+    title: "Austausch der Antwortträger"
+    claim: "Trotz anfänglicher Stille, beider Neuerwerbe und perfekter Trennung an zwei Endpunkten kann jedes robuste Paar fehlen."
+    lean: "Research.Regulation.Identity.silent_baseline_not_enough"
+    scope: "Die Selektivität geht auf andere Zellen über."
+    assumptions: []
+    goals: [G1, G5]
+    depends_on: [KM-1377]
+    nerva: "Identitäten unter Ruhe und Störung verfolgen."
+    status: proved
+
+  - id: KM-1397
+    level: 3
+    category: LAW
+    title: "Korrektur für frühe Erstverluste"
+    claim: "Die robuste A-Zahl ist höchstens die robuste durchgehend erhaltene Zahl plus alle Erstverluste während der Zusatzproben."
+    lean: "Research.Regulation.Identity.loss_budget"
+    scope: "Drei disjunkte Arten der ersten Abweichung."
+    assumptions: []
+    goals: [G2, G5]
+    depends_on: []
+    nerva: "Zwischenzeitliche Verluste erfordern tatsächliche Zwischenproben."
+    status: proved
+
+  - id: KM-1398
+    level: 3
+    category: LAW
+    title: "Überlappende Eingangspulse"
+    claim: "Bei zwei Mengen mit je 32 Anschlüssen und k gemeinsamen Stellen gibt es 64−k verschiedene und 64−2k exklusive Eingänge."
+    lean: "Research.Regulation.Sequence.input_overlap"
+    scope: "Gleiche Nummerierung und zwei Einzelpulse."
+    assumptions: []
+    goals: [G1]
+    depends_on: [KM-1374]
+    nerva: "Die Eingangsüberlappung misst noch keine zeitliche Trennung."
+    status: proved
+
+  - id: KM-1399
+    level: 3
+    category: IMP
+    title: "Gleiche Reize in beiden Reihenfolgen"
+    claim: "Bei identischen Reizen kann die Vertauschung in einer festen Abbildung keine wirksame Trennung erzeugen."
+    lean: "Research.Regulation.Sequence.identical_drives"
+    scope: "Gleiche vollständige Startzustände und deterministischer Ablauf."
+    assumptions: []
+    goals: [G1]
+    depends_on: [KM-1375]
+    nerva: "Vollständige Eingangsüberlappung als technische Kontrolle prüfen."
+    status: proved
+
+  - id: KM-1400
+    level: 3
+    category: NEC
+    title: "Sättigungsgrenze bei neun Zehnteln"
+    claim: "Bei mindestens 90 Prozent Rekrutierung je Richtung bleibt die Trennung höchstens ein Fünftel."
+    lean: "Research.Regulation.Sequence.saturation_limit"
+    scope: "Beide Richtungen im selben endlichen Pool aktiv."
+    assumptions: []
+    goals: [G0, G1]
+    depends_on: [KM-1382]
+    nerva: "Eine einzelne gesättigte Richtung reicht für diese Schranke nicht aus."
+    status: proved
+
+  - id: KM-1401
+    level: 3
+    category: NEC
+    title: "Voraussetzung für die dritte Erfahrung"
+    claim: "Der Erfolg nach C setzt das zuvor erworbene und robust erhaltene A/B-Paar voraus."
+    lean: "Research.Regulation.Sequence.triple_requires_joint"
+    scope: "A und B müssen mit ihren robusten Kennungen bestehen."
+    assumptions: []
+    goals: [G2, G5]
+    depends_on: []
+    nerva: "Pause und Störung bleiben Teil der Definition."
+    status: proved
+
+  - id: KM-1402
+    level: 3
+    category: IMP
+    title: "Drei Kontraste mit zwei Kennungen"
+    claim: "C kann neu auf den C/D-Kontrast reagieren und dieselbe Zelle wie die erhaltene A-Antwort verwenden."
+    lean: "Research.Regulation.Sequence.reused_third"
+    scope: "Neuerwerb von C bezieht sich nur auf die C/D-Vorprobe."
+    assumptions: []
+    goals: [G2, G5]
+    depends_on: []
+    nerva: "Zusätzlich disjunkte C-Kennungen ausweisen."
+    status: proved
+
+  - id: KM-1403
+    level: 3
+    category: NEC
+    title: "Kapazität für drei Antwortträger"
+    claim: "Ein gemeinsamer Erfolg mit mindestens einer separaten C-Kennung verlangt drei verschiedene Kennungen."
+    lean: "Research.Regulation.Sequence.distinct_third"
+    scope: "Selektivität von A und B an derselben Nachprobe und zusätzliche C-Kennung."
+    assumptions: []
+    goals: [G2, G5]
+    depends_on: []
+    nerva: "Eine geteilte Repräsentation bleibt außerhalb der strengeren Zählung."
+    status: proved
+
+  - id: KM-1404
+    level: 3
+    category: LAW
+    title: "Aktivitätsquote und mittlere Trennung"
+    claim: "Die mittlere wirksame Trennung ist der Anteil beidseitig aktiver Fälle mal deren bedingtem Mittel."
+    lean: "Research.Regulation.Study.valid_fraction"
+    scope: "Mindestens ein beidseitig aktives Paar."
+    assumptions: []
+    goals: [G0, G1]
+    depends_on: []
+    nerva: "Änderungen der Aktivitätsquote und der Trennung getrennt untersuchen."
+    status: proved
+
+  - id: KM-1405
+    level: 3
+    category: NEC
+    title: "Obergrenze durch beidseitige Aktivität"
+    claim: "Das unbedingte Mittel ist höchstens der Anteil beidseitig aktiver Paare."
+    lean: "Research.Regulation.Study.activity_ceiling"
+    scope: "Einheitliche Gewichtung der Sitzungen, positive Versuchszahl in der Interpretation."
+    assumptions: []
+    goals: [G0, G1]
+    depends_on: [KM-1376]
+    nerva: "Stumme Fälle begrenzen den Gesamterfolg."
+    status: proved
+
+  - id: KM-1406
+    level: 3
+    category: IMP
+    title: "Rangumkehr bei Ausschluss von Stille"
+    claim: "Ein Vergleich nur aktiver Proben kann die Reihenfolge der unbedingten Mittel umkehren."
+    lean: "Research.Regulation.Study.conditional_reversal"
+    scope: "Zwei Versuche je Arm mit und ohne beidseitige Antwort."
+    assumptions: []
+    goals: [G0, G1]
+    depends_on: []
+    nerva: "Keine nachträgliche Auswahl aktiver Testläufe."
+    status: proved
+
+  - id: KM-1407
+    level: 3
+    category: LAW
+    title: "Zusatzgewinn über den Vorlauf"
+    claim: "Größerer Vorher-Nachher-Gewinn ist gleichbedeutend mit einer Zunahme des Abstands zur Kontrolle."
+    lean: "Research.Regulation.Study.gain_beyond_baseline"
+    scope: "Zwei Zeitpunkte auf gemeinsamer additiver Skala."
+    assumptions: []
+    goals: [G1, G5]
+    depends_on: []
+    nerva: "Bestehende Trennung und Zugewinn getrennt berichten."
+    status: proved
+
+  - id: KM-1408
+    level: 3
+    category: LAW
+    title: "Gemeinsamer Zeitmaßstab"
+    claim: "Gleiche positive Skalierung von Zeitabstand und Zeitkonstante lässt das zweite Potential gleich."
+    lean: "Research.Regulation.TemporalStability.common_clock"
+    scope: "Zwei Impulse und reine exponentielle Leckage."
+    assumptions: []
+    goals: [G0, G4]
+    depends_on: []
+    nerva: "Absolute Leitungszeiten nicht unbesehen mit skalieren."
+    status: proved
+
+  - id: KM-1409
+    level: 3
+    category: LAW
+    title: "Selektives Zeitintervall"
+    claim: "Ein früherer Impulsabstand löst aus und ein späterer nicht genau dann, wenn die Integrationsgrenze im halboffenen Intervall der Abstände liegt."
+    lean: "Research.Regulation.TemporalStability.discriminative_band"
+    scope: "Positiver erster Impuls, zweiter unterschwellig und positive Zeitkonstante."
+    assumptions: []
+    goals: [G1, G4]
+    depends_on: []
+    nerva: "Die inklusive Auslöseschwelle entscheidet den Randfall."
+    status: proved
+
+  - id: KM-1410
+    level: 3
+    category: LAW
+    title: "Variable Leckage über mehrere Intervalle"
+    claim: "Der Rest ist der Startwert mal der Exponentialfunktion der negativen Summe aller Zeitverhältnisse."
+    lean: "Research.Regulation.TemporalStability.accumulated_leak"
+    scope: "Reine Leckage ohne Strom und Rücksetzung."
+    assumptions: []
+    goals: [G0, G4]
+    depends_on: []
+    nerva: "Zeitskalen durch integrierte Abklingwirkung vergleichen."
+    status: proved
+
+  - id: KM-1411
+    level: 3
+    category: SUF
+    title: "Gedämpfte Rückwirkung"
+    claim: "Bei einheitlicher Kontraktionsschranke für Leckfaktor und Rückwirkung klingt der Unterschied zwischen Vergleichszuständen ab."
+    lean: "Research.Regulation.TemporalStability.feedback_decay"
+    scope: "Nichtnegative Differenzfolge mit linearer oberer Vergleichsdynamik."
+    assumptions: []
+    goals: [G0, G4]
+    depends_on: []
+    nerva: "Die reale Schwellendynamik müsste die Schranke gesondert erfüllen."
+    status: proved
+
+  - id: KM-1412
+    level: 3
+    category: SUF
+    title: "Dauerhafte Störreserve"
+    claim: "Bei Faktor q zwischen null und eins und additiver Störung bis δ bleibt die Schranke δ geteilt durch eins minus q erhalten."
+    lean: "Research.Regulation.TemporalStability.input_tube"
+    scope: "Ausgang bereits innerhalb der Schranke und q strikt unter eins."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Lokale Störung und Rückkopplung gemeinsam begrenzen."
+    status: proved
+
+  - id: KM-1413
+    level: 3
+    category: IMP
+    title: "Sprung an der Auslöseschwelle"
+    claim: "Beliebig nahe Potentiale können verschiedene binäre Spikeentscheidungen liefern."
+    lean: "Research.Regulation.TemporalStability.small_voltage_large_spike"
+    scope: "Inklusive feste Schwelle eins."
+    assumptions: []
+    goals: [G0, G1]
+    depends_on: []
+    nerva: "Potentialstabilität schützt ohne Reserve keinen binären Antwortcode."
+    status: proved
+
+  - id: KM-1414
+    level: 3
+    category: LAW
+    title: "Umnummerierung der Antworten"
+    claim: "Eine injektive Umbenennung der Kennungen erhält die wirksame Trennung."
+    lean: "Research.Regulation.RelayFiltering.relabeling"
+    scope: "Identische injektive Abbildung für beide Reizrichtungen."
+    assumptions: []
+    goals: [G1, G6]
+    depends_on: []
+    nerva: "Zellnamen und beobachtete Struktur unterscheiden."
+    status: proved
+
+  - id: KM-1415
+    level: 3
+    category: IMP
+    title: "Verlust durch Zusammenlegung"
+    claim: "Eine nichtinjektive Projektion kann perfekte Trennung auf null senken."
+    lean: "Research.Regulation.RelayFiltering.merged_sources"
+    scope: "Zwei verschiedene Quellen enden an derselben Kennung."
+    assumptions: []
+    goals: [G1, G6]
+    depends_on: [KM-1377, KM-1375]
+    nerva: "Rohauflösung und tatsächlich beobachtbare Kanäle getrennt prüfen."
+    status: proved
+
+  - id: KM-1416
+    level: 3
+    category: IMP
+    title: "Zeitlose Aggregation"
+    claim: "Die Vereinigung zweier Aktivitätsmengen als alleinige Eingabe kann die Reihenfolge nicht bewahren."
+    lean: "Research.Regulation.RelayFiltering.order_loss"
+    scope: "Die gesamte spätere Antwort hängt nur von der Vereinigung ab."
+    assumptions: []
+    goals: [G1, G4]
+    depends_on: []
+    nerva: "Zeitinformationen vor ihrer Verdichtung prüfen."
+    status: proved
+
+  - id: KM-1417
+    level: 3
+    category: IMP
+    title: "Bleibende Kollision bei Rückwirkung"
+    claim: "Identische projizierte Folgen führen auch bei rekurrenter Verarbeitung aus gleichem Zustand zum gleichen Endzustand."
+    lean: "Research.Regulation.RelayFiltering.feedback_collision"
+    scope: "Gleiche deterministische Aktualisierung einschließlich Spuren und Verzögerungen."
+    assumptions: []
+    goals: [G1, G13]
+    depends_on: []
+    nerva: "Eine rückwirkende Schaltung kann verlorene Eingänge nur mit zusätzlicher Information trennen."
+    status: proved
+
+  - id: KM-1418
+    level: 3
+    category: IMP
+    title: "Scheinbare Trennung durch Startzustand"
+    claim: "Ein rein zustandsabhängiger Beobachter kann bei identischer Eingabe maximal verschiedene Antworten erzeugen."
+    lean: "Research.Regulation.RelayFiltering.context_confound"
+    scope: "Verschiedene Startzustände und konstante Abhängigkeit vom Reiz."
+    assumptions: []
+    goals: [G1, G13]
+    depends_on: [KM-1377]
+    nerva: "Vor jeder kontrastierten Probe den vollständigen Ausgangszustand kopieren."
+    status: proved
+
+  - id: KM-1419
+    level: 3
+    category: LAW
+    title: "Reife bei lokaler Bestätigung"
+    claim: "Der begrenzte Reifezähler ist der kleinere Wert aus Kappe und Anfangsstand plus aufsummierter Bestätigung."
+    lean: "Research.Regulation.Maturation.cumulative"
+    scope: "Natürliche nichtnegative Evidenz ohne Rückgang."
+    assumptions: []
+    goals: [G0, G20]
+    depends_on: []
+    nerva: "Die gemessene Wartezeit von einer kontinuierlichen Reifeentwicklung trennen."
+    status: proved
+
+  - id: KM-1420
+    level: 3
+    category: LAW
+    title: "Freigabebedingung eines lokalen Zählers"
+    claim: "Reife verlangt und erlaubt ausreichende Obergrenze und kumulierte Bestätigung."
+    lean: "Research.Regulation.Maturation.mature_iff"
+    scope: "Lokaler additiver Zähler mit Sättigung."
+    assumptions: []
+    goals: [G0, G20]
+    depends_on: [KM-1419]
+    nerva: "Eine reine Altersgrenze wäre ein anderes Modell."
+    status: proved
+
+  - id: KM-1421
+    level: 3
+    category: LAW
+    title: "Dauerhafter Reifezuwachs"
+    claim: "Der begrenzte Bestätigungszähler kann ohne Vergessen nicht zurückgehen."
+    lean: "Research.Regulation.Maturation.no_regression"
+    scope: "Jeder Zuwachs ist nichtnegativ und die Obergrenze konstant."
+    assumptions: []
+    goals: [G0, G20]
+    depends_on: [KM-1419]
+    nerva: "Degradation und Abbau benötigen eigene Regeln."
+    status: proved
+
+  - id: KM-1422
+    level: 3
+    category: IMP
+    title: "Verschiedene Reife bei gleichem Alter"
+    claim: "Ein lokaler Zähler kann bei gleicher Beobachtungsdauer null bleiben oder die Sättigung erreichen."
+    lean: "Research.Regulation.Maturation.same_age_different_stage"
+    scope: "Unterschiedliche Bestätigungsfolgen und positiver Horizont."
+    assumptions: []
+    goals: [G0, G20]
+    depends_on: []
+    nerva: "Alter und beanspruchungsabhängige Entwicklung getrennt beobachten."
+    status: proved
+
+  - id: KM-1423
+    level: 3
+    category: SUF
+    title: "Zeitlich begrenzter Reifeschutz"
+    claim: "Bei Bestätigung bis zur Schwelle schützt eine daraus abgeleitete Sperrdauer mindestens ebenso viele Fenster."
+    lean: "Research.Regulation.Maturation.protection_window"
+    scope: "Die Dauer wird beim Beginn auf den lokalen Zählerstand festgelegt."
+    assumptions: []
+    goals: [G2, G20]
+    depends_on: [KM-1420]
+    nerva: "Eine Kante kann nach Ende dieser Frist wieder abbaubar sein."
+    status: proved
+
+  - id: KM-1424
+    level: 3
+    category: LAW
+    title: "Serielle Signalwege"
+    claim: "Kosten und Leitungszeiten addieren sich bei Verkettung."
+    lean: "Research.Regulation.PathEconomy.serial"
+    scope: "Geordnete Kontaktlisten und einheitlicher Bilanzhorizont."
+    assumptions: []
+    goals: [G0, G20]
+    depends_on: []
+    nerva: "Mehrfach durchlaufene Kontakte mehrfach zählen."
+    status: proved
+
+  - id: KM-1425
+    level: 3
+    category: LAW
+    title: "Zerlegung der Pfadkosten"
+    claim: "Die Summe der Einzelkosten entspricht der Wartungssumme plus gewichteter Lastsumme und gewichteter Längensumme."
+    lean: "Research.Regulation.PathEconomy.totals"
+    scope: "Einheitliche Umrechnung der drei Größen auf dieselbe Kosteneinheit."
+    assumptions: []
+    goals: [G0, G20]
+    depends_on: []
+    nerva: "Der lineare Ansatz ist eine externe Modellannahme."
+    status: proved
+
+  - id: KM-1426
+    level: 3
+    category: NEC
+    title: "Mindestkosten und Mindestdauer"
+    claim: "Die Dauer ist mindestens die Kontaktzahl an Zeiteinheiten. Kosten sind mindestens die Kontaktzahl mal Untergrenze je Kante."
+    lean: "Research.Regulation.PathEconomy.path_limit"
+    scope: "Positive ganzzahlige Laufzeiten und einheitliche Preisuntergrenze."
+    assumptions: []
+    goals: [G0, G20]
+    depends_on: []
+    nerva: "Zusätzliche Integrationszeit bleibt unberücksichtigt."
+    status: proved
+
+  - id: KM-1427
+    level: 3
+    category: IMP
+    title: "Langer Einzelkontakt mit geringeren Kosten"
+    claim: "Ein geometrisch längerer Einzelkontakt kann bei gleicher Gesamtstrecke billiger und dennoch langsamer als ein zweistufiger Weg sein."
+    lean: "Research.Regulation.PathEconomy.longer_but_cheaper"
+    scope: "Konkrete additive Kosten und frei gewählte positive Laufzeiten."
+    assumptions: []
+    goals: [G0, G20]
+    depends_on: []
+    nerva: "Geometrie, Kosten und Latenz getrennt vergleichen."
+    status: proved
+
+  - id: KM-1428
+    level: 3
+    category: LAW
+    title: "Kosten je erfolgreicher Sitzung"
+    claim: "Bei fester positiver Erfolgszahl verteuern positive Ausgaben erfolgloser Versuche den Quotienten. Bei null Erfolgen bleibt er undefiniert."
+    lean: "Research.Regulation.PathEconomy.failed_trials_cost"
+    scope: "Ganzzahlige verbrauchte Ressourcen über alle Sitzungen."
+    assumptions: []
+    goals: [G0, G20]
+    depends_on: []
+    nerva: "Kosten und Zähler einschließlich Fehlschlägen berichten."
+    status: proved
+
+  - id: KM-1429
+    level: 3
+    category: LAW
+    title: "Bedingte regionale Größenreferenz"
+    claim: "Im Potenzmodell ändert eine Vervielfachung um k die zweite Größe um den Faktor k hoch α."
+    lean: "Research.Regulation.PathEconomy.scale_ratio"
+    scope: "Positive Ausgangsgröße, positiver Faktor und positive Konstante."
+    assumptions: []
+    goals: [G0, G20]
+    depends_on: []
+    nerva: "Keine regionale Proportion wird als Lernziel vorgeschrieben."
+    status: proved
+
+  - id: KM-1430
+    level: 3
+    category: LAW
+    title: "Machbarkeit gerundeter Referenzen"
+    claim: "Die aufgerundete zweite Masse passt genau bei ausreichender erster Masse im Budget und reeller zweiter Größe innerhalb des Rests."
+    lean: "Research.Regulation.PathEconomy.fits_budget"
+    scope: "Diskretes Gesamtbudget und Aufrundung auf natürliche Zahlen."
+    assumptions: []
+    goals: [G0, G20]
+    depends_on: []
+    nerva: "Ein erfülltes Budget garantiert keine Leistungsfähigkeit."
+    status: proved
+
+  - id: KM-1431
+    level: 3
+    category: IMP
+    title: "Unterbestimmter Skalierungsexponent"
+    claim: "Bei positiver Konstante stimmen Exponenten eins und zwei am Eingang eins überein und unterscheiden sich bei zwei."
+    lean: "Research.Regulation.PathEconomy.single_point"
+    scope: "Zwei Potenzmodelle und ein gemeinsamer Referenzpunkt."
+    assumptions: []
+    goals: [G0, G20]
+    depends_on: []
+    nerva: "Eine Einzelmessung bestimmt kein Skalierungsgesetz."
     status: proved

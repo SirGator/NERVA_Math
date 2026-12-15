@@ -14,6 +14,7 @@ Lean-Modul. Dieses Wurzelmodul führt alle Forschungsteile zusammen, damit
 | `Research.Temporal.*` | Vorlauf, interne Integration, Paarung und neuerworbene Fälle |
 | `Research.Allometry.*` | Dichte, Konnektivität, Wachstum und mathematische Regionsbeziehungen |
 | `Research.AESM.*` | Lokale Ressourcen, Struktur, adaptive Laufzeiten und Gedächtnisschutz |
+| `Research.Regulation.*` | Ortsfeste Entwicklung, Mustertrennung und kontrollierte Eingriffe |
 | `Research.Selectivity.*` | Lokale Konkurrenz, Identitätserhalt, Eingriffe und schwache Eingänge |
 | `Research.Scaling.*` | Kapazität, Eingangsgrad, Entwicklungszeit und Ausdrucksgrenzen |
 | `Research.Tissue.*` | Gewebestabilität, strukturelle Plastizität, Aktivitätsgruppen, Kommunikation und Erhalt |
@@ -82,6 +83,7 @@ import Research.Temporal
 import Research.Allometry
 import Research.AESM
 import Research.Selectivity
+import Research.Regulation
 import Research.Necessary
 import Research.Counterexamples
 import Research.Model.TwoAssociation

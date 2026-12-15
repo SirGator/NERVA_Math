@@ -31,6 +31,9 @@ lake env lean -DwarningAsError=true research/validation/CheckAESM.lean
 printf "%s\n" "8 1 0 0 16 0 16 0 16 128 16 128 16 128 16 128 16 128 16 128" | lake env lean -DwarningAsError=true --run research/validation/ReplayAESM.lean
 lake env lean -DwarningAsError=true research/validation/CheckSelectivity.lean
 python3 -c 'print(8,0,0,1,0,1,0,1,1,*([1,2]*18),1,2,1,2,1,2,1,0,0,1,0)' | lake env lean -DwarningAsError=true --run research/validation/ReplaySelectivity.lean
+lake env lean -DwarningAsError=true research/validation/CheckRegulation.lean
+printf "%s\n" "5 2 24 3 6 1 3 2 1 2 3" "8 0 0 1 0 1 0 1 2 1 2 1 2 1 2 0 0 1 0 1 2 1 2 1 1 2 2 0 0 1 1 2 0" |
+  lake env lean -DwarningAsError=true --run research/validation/ReplayRegulation.lean
 lake env lean -DwarningAsError=true research/validation/CheckLearnedBinding.lean
 lake env lean -DwarningAsError=true research/validation/CheckTemporalBinding.lean
 lake env lean -DwarningAsError=true research/validation/CheckSpatialTissueMotor.lean

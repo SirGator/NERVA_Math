@@ -26,7 +26,7 @@ Diese Karte trennt deshalb streng:
 
 | Frage | Beantwortet durch |
 |---|---|
-| **Was wissen wir?** | §5 — alle 1298 katalogisierten Aussagen mit Geltungsbereich |
+| **Was wissen wir?** | §5 — alle 1370 katalogisierten Aussagen mit Geltungsbereich |
 | **Woher wissen wir es?** | §5 (*Lean:*-Feld) — jeder Eintrag nennt den bewiesenen Satz |
 | **Unter welchen Bedingungen gilt es?** | §5 (*Geltung:*- und *Annahmen:*-Feld) |
 | **Was folgt daraus?** | §6 — die Abhängigkeitsketten von Definition zu Mechanismus |
@@ -56,12 +56,12 @@ eine eigene Frage und stützt sich auf die darunterliegende.
 |---|---|---|---|---|
 | 1 | **Mathematische Grundlagen** | Was ist ein System, ein Zustand, ein Übergang, eine lokale Regel? | `Research.Framework` | 9 |
 | 2 | **Funktionale Sollzustände** | Was bedeutet Gedächtnis, Lernen, Vorhersage, Generalisierung? | `Research.Goals`, `Research.GoalsStrong`, `Research.Cognitive.*` | 37 |
-| 3 | **Allgemeine Systemgesetze** | Welche Eigenschaften folgen unabhängig von einer konkreten Implementierung? | `Research.Necessary`, `Research.Dependencies`, `Research.Counterexamples`, `Research.Scaling.*`, `Research.Temporal.*`, `Research.Allometry.*`, `Research.AESM.*`, `Research.Selectivity.*`, `Research.Integration.*` | 250 |
+| 3 | **Allgemeine Systemgesetze** | Welche Eigenschaften folgen unabhängig von einer konkreten Implementierung? | `Research.Necessary`, `Research.Dependencies`, `Research.Counterexamples`, `Research.Scaling.*`, `Research.Temporal.*`, `Research.Allometry.*`, `Research.AESM.*`, `Research.Selectivity.*`, `Research.Regulation.*`, `Research.Integration.*` | 322 |
 | 4 | **Mathematische Systemmodelle** | Wie verhalten sich konkrete Kombinationen von Regeln? | `Research.Model.*`, `Research.Cognitive.*`, `Research.Integration.*`, `Research.Generalization.*`, `Research.Tissue.*`, `Research.Perception.*` | 976 |
 | 5 | **Forschungserkenntnisse** | Was ist möglich, was ist unmöglich, was ist notwendig? | — (dokumentarisch) | 11 |
 | 6 | **Neue Mechanismen** | Was müssen wir entwickeln, damit das System seine Ziele erreicht? | — (dokumentarisch) | 15 |
 
-**Summe: 1298 Einträge.**
+**Summe: 1370 Einträge.**
 
 Die Ebenen 5 und 6 haben bewusst kein eigenes Lean-Modul: sie sind Verdichtungen
 der Ebenen 1–4 zu benannten, referenzierbaren Aussagen. Ebene 5 verdichtet zu
@@ -84,17 +84,17 @@ Nachweis dieser Voraussetzungen.
 Die Zahlen des Forschungsbereichs dürfen nicht miteinander verwechselt werden:
 
 ```text
- 1791  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
+ 1869  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
       ├── 123  in der Bibliotheksverifikation (NERVA/)
-      └── 1668  im Forschungsbereich (research/lean/)
-              ├── 1223  in der Wissenskarte zitierte Lean-Sätze
-              └── 445  Hilfssätze (LEM)
- 1298  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
+      └── 1746  im Forschungsbereich (research/lean/)
+              ├── 1295  in der Wissenskarte zitierte Lean-Sätze
+              └── 451  Hilfssätze (LEM)
+ 1370  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
   11  Forschungserkenntnisse (F-1 … F-11)
   11  Mechanismen (M-1 … M-11)
 ```
 
-Die 445 Hilfssätze werden nicht einzeln im Katalog geführt. Die Prüfung
+Die 451 Hilfssätze werden nicht einzeln im Katalog geführt. Die Prüfung
 `check_catalog.py` zählt Deklarationen mit `theorem` oder `lemma` in den
 Lean-Quellen und gleicht sie mit dem Katalog ab.
 
@@ -303,7 +303,19 @@ Lean-Quellen und gleicht sie mit dem Katalog ab.
 | `Research.Selectivity.ResponseHistory` | 11 | 9 | 2 |
 | `Research.Selectivity.Transfer` | 5 | 3 | 2 |
 | `Research.Selectivity.WeakInputs` | 6 | 5 | 1 |
-| **Summe** | **1668** | **1223** | **445** |
+| `Research.Regulation.Identity` | 6 | 6 | 0 |
+| `Research.Regulation.Inhibition` | 5 | 5 | 0 |
+| `Research.Regulation.LocalAccounts` | 5 | 5 | 0 |
+| `Research.Regulation.MaskReadout` | 7 | 3 | 4 |
+| `Research.Regulation.Maturation` | 5 | 5 | 0 |
+| `Research.Regulation.PathEconomy` | 8 | 8 | 0 |
+| `Research.Regulation.PatternSeparation` | 12 | 11 | 1 |
+| `Research.Regulation.RelayFiltering` | 5 | 5 | 0 |
+| `Research.Regulation.Sequence` | 6 | 6 | 0 |
+| `Research.Regulation.Stationarity` | 8 | 8 | 0 |
+| `Research.Regulation.Study` | 5 | 4 | 1 |
+| `Research.Regulation.TemporalStability` | 6 | 6 | 0 |
+| **Summe** | **1746** | **1295** | **451** |
 
 ---
 
@@ -322,7 +334,7 @@ Frage, *was für eine Art von Aussage* das ist — nicht, in welcher Datei sie s
 | **IMP** | Unmöglichkeitsnachweis | Was kann *nicht* gelten? | Ist der Widerlegungsgegenstand präzise benannt? | `KM-078` TAM speichert A nicht dauerhaft |
 | **HYP** | Offene Hypothese | Was vermutet, aber unbewiesen ist? | Ist die Widerlegungsschwelle angebbar? | `KM-131` Kanalzuordnung kann emergieren |
 | **MEC** | Mechanismus | Welche konkrete lokale Regel erfüllt eine notwendige Bedingung? | Ist die notwendige Bedingung referenziert? | `KM-121` Spurenerhaltung |
-| **LEM** | Hilfssatz | Welcher Zwischenschritt trägt eine Aussage? | Wird er je einzeln geführt? **Nein** — je Modul gezählt. | 445 Stück |
+| **LEM** | Hilfssatz | Welcher Zwischenschritt trägt eine Aussage? | Wird er je einzeln geführt? **Nein** — je Modul gezählt. | 451 Stück |
 
 ### Die Nichtentartung der Kategorien
 
@@ -344,7 +356,7 @@ Damit die Karte keine neuen trivialen Aussagen aufnimmt, gilt je Kategorie:
 
 ## 5 Die Einträge Ebene für Ebene
 
-Die folgenden Abschnitte listen alle 1298 Einträge. Die Reihenfolge innerhalb einer
+Die folgenden Abschnitte listen alle 1370 Einträge. Die Reihenfolge innerhalb einer
 Ebene ist thematisch, nicht alphabetisch; die Ebene selbst ist die
 Gliederung, weil sie den Erkenntnisstand von unten nach oben abbildet.
 
@@ -748,7 +760,7 @@ Jeder Eintrag nennt:
 
 *Welche Eigenschaften folgen unabhängig von einer konkreten Implementierung?*
 
-**Lean-Module:** `Research.Necessary`, `Research.Dependencies`, `Research.Counterexamples`, `Research.Scaling.*`, `Research.Temporal.*`, `Research.Allometry.*`, `Research.AESM.*`, `Research.Selectivity.*`, `Research.Integration.CognitiveDependencies`, `Research.Integration.MechanismNecessity`
+**Lean-Module:** `Research.Necessary`, `Research.Dependencies`, `Research.Counterexamples`, `Research.Scaling.*`, `Research.Temporal.*`, `Research.Allometry.*`, `Research.AESM.*`, `Research.Selectivity.*`, `Research.Regulation.*`, `Research.Integration.CognitiveDependencies`, `Research.Integration.MechanismNecessity`
 
 **Quellen:** `research/lean/Research/Necessary.lean`, `research/lean/Research/Dependencies.lean`, `research/lean/Research/Counterexamples.lean`
 
@@ -2751,6 +2763,582 @@ Jeder Eintrag nennt:
 *Lean:* `Research.Selectivity.ContactExchange.finite_load_counterexample` · *Geltung:* Inklusive Schwelle eins und reelle Potentiale. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* KM-1356 · *Status:* bewiesen
 
 *NERVA:* Ohne garantierte Mindestreserve kann jede positive Dosis Mitaktivierung auslösen.
+
+**KM-1360 · LAW · Vorrang bestehender Positionen**
+
+> Bei Erweiterung bleiben alle bisherigen Zellen an ihren Positionen erhalten.
+
+*Lean:* `Research.Regulation.Stationarity.old_sites` · *Geltung:* Vereinigung der Kennungen mit Vorrang der gespeicherten Orte. · *Annahmen:* — · *Ziele:* G0 Stabilität, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Wachstum ohne Verschiebung ausdrücken.
+
+**KM-1361 · LAW · Anfangsort einer neuen Zelle**
+
+> Eine vorgeschlagene bisher freie Kennung erhält den angegebenen Ort und wird Teil des Graphen.
+
+*Lean:* `Research.Regulation.Stationarity.fresh_site` · *Geltung:* Nur neue Kennungen werden erstmalig platziert. · *Annahmen:* — · *Ziele:* G0 Stabilität, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Ortswahl bei Geburt von späterer Bewegung unterscheiden.
+
+**KM-1362 · SUF · Bestandsschutz beim Zellzuwachs**
+
+> Alle alten Kontakte behalten beide Endpunkte und erfüllen weiterhin die Gültigkeitsbedingungen.
+
+*Lean:* `Research.Regulation.Stationarity.valid_extension` · *Geltung:* Gültiger Ausgangsgraph und reine Erweiterung der Zellmenge. · *Annahmen:* — · *Ziele:* G0 Stabilität, G20 Funktionale Selbstorganisation · *Hängt ab von:* KM-1360 · *Status:* bewiesen
+
+*NERVA:* Dauerhafte Zellkennungen und interne Speicheradressen unterscheiden.
+
+**KM-1363 · LAW · Länge erhaltener Verbindungen**
+
+> Die Länge eines bestehenden Kontakts bleibt bei festen Endpunkten und stationären Zellpositionen konstant.
+
+*Lean:* `Research.Regulation.Stationarity.fixed_length` · *Geltung:* Kontakt und Endpunkte in beiden gültigen Graphen aktiv. · *Annahmen:* — · *Ziele:* G0 Stabilität, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Änderungen von Leitung und Gewicht sind weiterhin möglich.
+
+**KM-1364 · LAW · Stationarität über eine Entwicklung**
+
+> Bei lokaler Ortstreue über jeden Schritt behält eine durchgehend lebende Zelle den Anfangsort.
+
+*Lean:* `Research.Regulation.Stationarity.permanent_site` · *Geltung:* Die Kennung bleibt an jedem Zwischenzeitpunkt vorhanden. · *Annahmen:* — · *Ziele:* G0 Stabilität, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Auch Zwischenfenster prüfen.
+
+**KM-1365 · SUF · Kontaktumbau bei festen Positionen**
+
+> Jede zulässige Zugangsmenge lässt sich zusammen mit einem Abbau ohne Ortsänderung in einen gültigen Graphen überführen.
+
+*Lean:* `Research.Regulation.Stationarity.renewal_without_motion` · *Geltung:* Gültige Kontaktenden und positive Laufzeiten, ohne zusätzliche Finanzierungsprüfung. · *Annahmen:* — · *Ziele:* G0 Stabilität, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Topologische Freiheit von räumlicher Bewegung trennen.
+
+**KM-1366 · LAW · Leitungsplastizität ohne Bewegung**
+
+> Jede positive neue Laufzeitbelegung erhält die betrachtete Graphgültigkeit und Stationarität.
+
+*Lean:* `Research.Regulation.Stationarity.delay_freedom` · *Geltung:* Endpunkte und Koordinaten unverändert. · *Annahmen:* — · *Ziele:* G0 Stabilität, G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Separat prüfen, welche Laufzeiten die lokale Regel erzeugt.
+
+**KM-1367 · IMP · Lücke in der Positionsgeschichte**
+
+> Eine gelöschte und wiederverwendete Kennung kann trotz schrittweiser Ortstreue an einem anderen Ort auftauchen.
+
+*Lean:* `Research.Regulation.Stationarity.recycled_identity` · *Geltung:* Zwei verschiedene Standorte und ein Zwischenzustand ohne die Kennung. · *Annahmen:* — · *Ziele:* G0 Stabilität, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Eindeutige dauerhafte Kennungen oder Generationen benötigen.
+
+**KM-1368 · LAW · Vollständig bezahlter Umbau**
+
+> Eine positive Zusatzforderung ist genau dann ausführbar, wenn Grundbedarf plus Zusatzkosten in Speicher und verfügbaren Zufluss samt Bestand passen.
+
+*Lean:* `Research.Regulation.LocalAccounts.approved_iff` · *Geltung:* Natürliche Quanten mit gekappter Zufuhr und vorrangigem Grundbedarf. · *Annahmen:* — · *Ziele:* G0 Stabilität, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ablehnung und unbeglichene Pflichtkosten getrennt erfassen.
+
+**KM-1369 · LAW · Vollständige örtliche Bilanz**
+
+> Rest, tatsächlich gedeckter Grundbedarf, zugelassener Umbau und Überlauf ergeben den bisherigen Bestand samt Zufuhr. Der Rest bleibt beschränkt.
+
+*Lean:* `Research.Regulation.LocalAccounts.local_balance` · *Geltung:* Überschreitende optionale Kosten werden vollständig abgelehnt. · *Annahmen:* — · *Ziele:* G0 Stabilität, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ereignisse und Restguthaben fensterweise prüfen.
+
+**KM-1370 · LAW · Startguthaben bei Geburt**
+
+> Bei vorab gedeckter Geburt geht das Guthaben der neuen Zelle ohne Verdoppelung in die gemeinsame Bilanz ein.
+
+*Lean:* `Research.Regulation.LocalAccounts.funded_birth` · *Geltung:* Das Gründerkonto bezahlt Gebühr und Startguthaben vollständig. · *Annahmen:* — · *Ziele:* G0 Stabilität, G20 Funktionale Selbstorganisation · *Hängt ab von:* KM-1369 · *Status:* bewiesen
+
+*NERVA:* Der Sonderfall eines leeren neuen Kontos setzt den Übertrag gleich null.
+
+**KM-1371 · LAW · Platz und Finanzierung**
+
+> Zulässiger Zuwachs erfordert und erlaubt gleichzeitig freie Plätze nach Abbau und vollständige Deckung aus der gekappten Zufuhr.
+
+*Lean:* `Research.Regulation.LocalAccounts.simultaneous_budget` · *Geltung:* Positive Zahl frischer Kontakte zu gleichem positivem Einzelpreis. · *Annahmen:* — · *Ziele:* G0 Stabilität, G20 Funktionale Selbstorganisation · *Hängt ab von:* KM-1368 · *Status:* bewiesen
+
+*NERVA:* Kapazität, Geld und Kandidatenangebot getrennt ausweisen.
+
+**KM-1372 · IMP · Doppelt vergebenes Guthaben**
+
+> Zwei einzeln bezahlbare Ereignisse können dasselbe Restguthaben überbeanspruchen.
+
+*Lean:* `Research.Regulation.LocalAccounts.stale_approval` · *Geltung:* Zwei Anfragen zu je zwei bei Bestand drei. · *Annahmen:* — · *Ziele:* G0 Stabilität, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Lokale Konten nach jeder Zahlung fortschreiben.
+
+**KM-1373 · LAW · Fehlender Jaccard-Nenner**
+
+> Der Überlappungsquotient ist genau bei zwei leeren Antwortmengen undefiniert.
+
+*Lean:* `Research.Regulation.PatternSeparation.absent` · *Geltung:* Endliche binäre Beobachtungen. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Undefinierten Quotienten und erfolglose Aktivitätsbedingung auseinanderhalten.
+
+**KM-1374 · LAW · Zerlegung der Antwortmengen**
+
+> Die Vereinigung zählt gemeinsame und exklusive Zellen je einmal. Die Einzelzählungen enthalten die gemeinsamen Zellen zweimal.
+
+*Lean:* `Research.Regulation.PatternSeparation.union_split` · *Geltung:* Dieselben beobachtbaren Zellkennungen in beiden Proben. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Rohzählungen neben der normierten Trennung führen.
+
+**KM-1375 · LAW · Exakter Trennwert**
+
+> Sind beide Antworten aktiv, entspricht eins minus Überlappung dem Anteil exklusiver Antworten an der Vereinigung.
+
+*Lean:* `Research.Regulation.PatternSeparation.ratio` · *Geltung:* Beide Aktivitätsmengen nicht leer. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* KM-1374 · *Status:* bewiesen
+
+*NERVA:* Die Raten aus ganzzahligen Zählungen rekonstruieren.
+
+**KM-1376 · LAW · Normierte Trennung mit Ausfällen**
+
+> Der wirksame Trennwert jeder Probe liegt zwischen null und eins.
+
+*Lean:* `Research.Regulation.PatternSeparation.unit_interval` · *Geltung:* Eine oder zwei fehlende Antworten erhalten den Wert null. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* KM-1375 · *Status:* bewiesen
+
+*NERVA:* Fehlschläge im Nenner der Hauptauswertung behalten.
+
+**KM-1377 · LAW · Vollständige Trennung**
+
+> Der wirksame Trennwert ist genau bei zwei nichtleeren disjunkten Antwortmengen eins.
+
+*Lean:* `Research.Regulation.PatternSeparation.perfect` · *Geltung:* Binär gemessene Aktivität auf identischen Zellen. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* KM-1375 · *Status:* bewiesen
+
+*NERVA:* Eine leere Antwort verhindert Erfolg.
+
+**KM-1378 · IMP · Scheinbare Trennung durch Stille**
+
+> Eine einseitig stumme Probe kann den rohen Trennwert eins und den wirksamen Wert null haben.
+
+*Lean:* `Research.Regulation.PatternSeparation.one_sided` · *Geltung:* Ein reagierendes Einzelneuron und eine leere Menge. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Unbedingte Quote und Aktivitätsausfälle berichten.
+
+**KM-1379 · LAW · Exakte Schwellenprüfung**
+
+> Ein rationaler Mindestwert lässt sich ohne Rundung durch zwei Produkte natürlicher Zahlen prüfen.
+
+*Lean:* `Research.Regulation.PatternSeparation.threshold_test` · *Geltung:* Positive Vergleichsnenner und zwei aktive Antworten. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* KM-1375 · *Status:* bewiesen
+
+*NERVA:* Grenzfälle bei numerisch gerundeten Tabellen prüfen.
+
+**KM-1380 · LAW · Gewinn an Trennung**
+
+> Der wirksame Trennwert steigt genau dann, wenn die gemeinsame Zahl relativ zur Vereinigung sinkt.
+
+*Lean:* `Research.Regulation.PatternSeparation.gain_iff` · *Geltung:* Beide Reizrichtungen in beiden Bedingungen aktiv. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Vergleiche bei veränderter Rekrutierung durch Kreuzprodukte prüfen.
+
+**KM-1381 · LAW · Gewinn bei gleicher Aktivität**
+
+> Bei gleicher Summe der beiden Einzelzählungen steigt die Trennung genau bei kleinerer Schnittmenge.
+
+*Lean:* `Research.Regulation.PatternSeparation.fixed_mass` · *Geltung:* Beidseitig aktive Bedingungen und übereinstimmende Aktivitätssumme. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* KM-1380, KM-1374 · *Status:* bewiesen
+
+*NERVA:* Ein Vergleich bei gleicher Masse ist strenger als gleiche Netzgröße.
+
+**KM-1382 · NEC · Trennungsgrenze durch Rekrutierung**
+
+> Die wirksame Trennung ist höchstens zwei minus der Summe der Einzelzählungen geteilt durch die beobachtbare Zellzahl.
+
+*Lean:* `Research.Regulation.PatternSeparation.density_ceiling` · *Geltung:* Beide Antworten aktiv, Vereinigung innerhalb des untersuchten Pools. · *Annahmen:* — · *Ziele:* G0 Stabilität, G1 Repräsentation · *Hängt ab von:* KM-1375, KM-1374 · *Status:* bewiesen
+
+*NERVA:* Direkt angeregte Zellen aus der Kapazität herausrechnen.
+
+**KM-1383 · IMP · Hoher Wert ohne B-spezifische Zelle**
+
+> Trotz zweier aktiver Richtungen und eines Trennwerts von 0,9 kann die B-exklusive Menge leer bleiben.
+
+*Lean:* `Research.Regulation.PatternSeparation.asymmetric_performance` · *Geltung:* Zehn aktive Zellen in A und eine davon in B. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G2 Gedächtnis · *Hängt ab von:* KM-1375 · *Status:* bewiesen
+
+*NERVA:* Richtungsspezifischen Erwerb zusätzlich messen.
+
+**KM-1384 · LAW · Originalkennungen als Bitmasken**
+
+> Bitweise Zählung liefert exakt die Schnitt-, Vereinigungs- und Exklusivgrößen der dekodierten Antwortmengen.
+
+*Lean:* `Research.Regulation.MaskReadout.decoded_counts` · *Geltung:* Gemeinsame Nummerierung von null bis n−1. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* KM-1374 · *Status:* bewiesen
+
+*NERVA:* Rohmasken der Versuche ohne Neuordnung prüfen.
+
+**KM-1385 · LAW · Übereinstimmung der Auslese**
+
+> Der aus den Masken berechnete rationale Wert entspricht einschließlich der Aktivitätsprüfung der Mengendefinition.
+
+*Lean:* `Research.Regulation.MaskReadout.decoded_score` · *Geltung:* Begrenzte Kennungsbreite und unveränderte Bitpositionen. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* KM-1384, KM-1375 · *Status:* bewiesen
+
+*NERVA:* Die ausführbare Lean-Prüfung mit der Satzformulierung verbinden.
+
+**KM-1386 · NEC · Beobachtbare Population**
+
+> Vereinigungsgröße und Zahl ausgeschlossener Anschlüsse sind zusammen höchstens die Gesamtzellzahl.
+
+*Lean:* `Research.Regulation.MaskReadout.excluded_ports` · *Geltung:* Bitweise kein gemeinsamer Treffer mit den Eingangsanschlüssen. · *Annahmen:* — · *Ziele:* G0 Stabilität, G1 Repräsentation · *Hängt ab von:* KM-1384 · *Status:* bewiesen
+
+*NERVA:* Bei fester Anschlusszahl ändert sich der beobachtbare Anteil mit N.
+
+**KM-1387 · LAW · Exakte Wirkung reiner Unterdrückung**
+
+> Trennung wächst genau dann, wenn der Verlust gemeinsamer Antworten mal früherer Vereinigung den Verlust der Vereinigung mal früherer Schnittmenge übersteigt.
+
+*Lean:* `Research.Regulation.Inhibition.thinning_rule` · *Geltung:* Beide Seiten bleiben aktiv und beide Mengen können nur schrumpfen. · *Annahmen:* — · *Ziele:* G0 Stabilität, G1 Repräsentation · *Hängt ab von:* KM-1380 · *Status:* bewiesen
+
+*NERVA:* Erst die Teilmengenbedingung prüfen, dann die Differenzen auswerten.
+
+**KM-1388 · IMP · Ausfall nur exklusiver Antworten**
+
+> Sinkende Aktivität bei gleich großer Schnittmenge kann den wirksamen Trennwert nicht erhöhen.
+
+*Lean:* `Research.Regulation.Inhibition.exclusive_loss` · *Geltung:* Beide Ausgangsantworten aktiv, spätere Mengen jeweils Teilmengen. · *Annahmen:* — · *Ziele:* G0 Stabilität, G1 Repräsentation · *Hängt ab von:* KM-1387 · *Status:* bewiesen
+
+*NERVA:* Stärkere Hemmung braucht eine differentielle Wirkung.
+
+**KM-1389 · SUF · Selektive Unterdrückung gemeinsamer Antworten**
+
+> Bei bereits exklusiven Antworten genügt ein positiver Verlust gemeinsamer Kennungen, der mindestens dem Verlust der Vereinigung entspricht.
+
+*Lean:* `Research.Regulation.Inhibition.shared_loss` · *Geltung:* Reine Unterdrückung und beidseitige Aktivität in beiden Vergleichen. · *Annahmen:* — · *Ziele:* G0 Stabilität, G1 Repräsentation · *Hängt ab von:* KM-1387 · *Status:* bewiesen
+
+*NERVA:* Den Anteil tatsächlich passender Messpaare ausweisen.
+
+**KM-1390 · LAW · Verträglichkeit heterogener Hemmung**
+
+> Ein gemeinsamer nichtnegativer Antrieb existiert genau bei nichtnegativer kleinster normierter Zielreserve oberhalb beider normierter Gegenreserven.
+
+*Lean:* `Research.Regulation.Inhibition.common_drive` · *Geltung:* Zwei feste Potentialpaare und zwei positive lokale Empfindlichkeiten. · *Annahmen:* — · *Ziele:* G0 Stabilität, G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Zellunterschiede können das gemeinsame Hemmungsfenster verschieben.
+
+**KM-1391 · IMP · Nichtmonotone Trennung unter Hemmung**
+
+> Bei drei Zellen kann ein mittlerer Hemmungswert besser trennen als sowohl schwächere als auch stärkere Hemmung.
+
+*Lean:* `Research.Regulation.Inhibition.intermediate_peak` · *Geltung:* Zwei starke bevorzugte und eine schwächere gemeinsame Antwort. · *Annahmen:* — · *Ziele:* G0 Stabilität, G1 Repräsentation · *Hängt ab von:* KM-1380, KM-1377 · *Status:* bewiesen
+
+*NERVA:* Stille bei starker Unterdrückung verhindert einen globalen Monotonieschluss.
+
+**KM-1392 · NEC · Exklusive Kapazität für Paare**
+
+> Zwei gerichtete Exklusivantworten je robustem Paar müssen in der Auslassungsprobe vorhanden sein.
+
+*Lean:* `Research.Regulation.Identity.stable_capacity` · *Geltung:* Paarzahl ist das Minimum der beiden robusten Kennungszahlen. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Eine Richtungsüberzahl liefert keine zusätzlichen Paare.
+
+**KM-1393 · NEC · Aktivitätsbedingung für robusten Erwerb**
+
+> Ein robustes Paar erzwingt beidseitige Aktivität und positive wirksame Trennung bei Auslassung.
+
+*Lean:* `Research.Regulation.Identity.robust_activity` · *Geltung:* Dieselben Kennungen über die vorgesehenen Lern- und Prüfzeitpunkte. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G5 kontinuierliches Lernen · *Hängt ab von:* KM-1392, KM-1375 · *Status:* bewiesen
+
+*NERVA:* Die Umkehrung benötigt Kenntnisse über Vorgeschichte und Identität.
+
+**KM-1394 · NEC · Trennungsuntergrenze bei Erhalt**
+
+> Bei gemeinsamem robustem Erfolg ist der Trennwert mindestens die doppelte Paarzahl geteilt durch die Vereinigungsgröße.
+
+*Lean:* `Research.Regulation.Identity.robust_floor` · *Geltung:* Prüfung mit ausgelassenen Eingängen. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G5 kontinuierliches Lernen · *Hängt ab von:* KM-1393 · *Status:* bewiesen
+
+*NERVA:* Strukturelle Schranken von Erfolgsquoten unterscheiden.
+
+**KM-1395 · IMP · Perfekte Trennung ohne Neuerwerb**
+
+> Ein vollständig trennender, unveränderter Aktivitätscode kann null neu erworbene Paare haben.
+
+*Lean:* `Research.Regulation.Identity.no_acquisition` · *Geltung:* Identische Antworten bereits vor der Erfahrung. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G5 kontinuierliches Lernen · *Hängt ab von:* KM-1377 · *Status:* bewiesen
+
+*NERVA:* Vergleich vor dem ersten Lernfenster verlangen.
+
+**KM-1396 · IMP · Austausch der Antwortträger**
+
+> Trotz anfänglicher Stille, beider Neuerwerbe und perfekter Trennung an zwei Endpunkten kann jedes robuste Paar fehlen.
+
+*Lean:* `Research.Regulation.Identity.silent_baseline_not_enough` · *Geltung:* Die Selektivität geht auf andere Zellen über. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G5 kontinuierliches Lernen · *Hängt ab von:* KM-1377 · *Status:* bewiesen
+
+*NERVA:* Identitäten unter Ruhe und Störung verfolgen.
+
+**KM-1397 · LAW · Korrektur für frühe Erstverluste**
+
+> Die robuste A-Zahl ist höchstens die robuste durchgehend erhaltene Zahl plus alle Erstverluste während der Zusatzproben.
+
+*Lean:* `Research.Regulation.Identity.loss_budget` · *Geltung:* Drei disjunkte Arten der ersten Abweichung. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Zwischenzeitliche Verluste erfordern tatsächliche Zwischenproben.
+
+**KM-1398 · LAW · Überlappende Eingangspulse**
+
+> Bei zwei Mengen mit je 32 Anschlüssen und k gemeinsamen Stellen gibt es 64−k verschiedene und 64−2k exklusive Eingänge.
+
+*Lean:* `Research.Regulation.Sequence.input_overlap` · *Geltung:* Gleiche Nummerierung und zwei Einzelpulse. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* KM-1374 · *Status:* bewiesen
+
+*NERVA:* Die Eingangsüberlappung misst noch keine zeitliche Trennung.
+
+**KM-1399 · IMP · Gleiche Reize in beiden Reihenfolgen**
+
+> Bei identischen Reizen kann die Vertauschung in einer festen Abbildung keine wirksame Trennung erzeugen.
+
+*Lean:* `Research.Regulation.Sequence.identical_drives` · *Geltung:* Gleiche vollständige Startzustände und deterministischer Ablauf. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* KM-1375 · *Status:* bewiesen
+
+*NERVA:* Vollständige Eingangsüberlappung als technische Kontrolle prüfen.
+
+**KM-1400 · NEC · Sättigungsgrenze bei neun Zehnteln**
+
+> Bei mindestens 90 Prozent Rekrutierung je Richtung bleibt die Trennung höchstens ein Fünftel.
+
+*Lean:* `Research.Regulation.Sequence.saturation_limit` · *Geltung:* Beide Richtungen im selben endlichen Pool aktiv. · *Annahmen:* — · *Ziele:* G0 Stabilität, G1 Repräsentation · *Hängt ab von:* KM-1382 · *Status:* bewiesen
+
+*NERVA:* Eine einzelne gesättigte Richtung reicht für diese Schranke nicht aus.
+
+**KM-1401 · NEC · Voraussetzung für die dritte Erfahrung**
+
+> Der Erfolg nach C setzt das zuvor erworbene und robust erhaltene A/B-Paar voraus.
+
+*Lean:* `Research.Regulation.Sequence.triple_requires_joint` · *Geltung:* A und B müssen mit ihren robusten Kennungen bestehen. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Pause und Störung bleiben Teil der Definition.
+
+**KM-1402 · IMP · Drei Kontraste mit zwei Kennungen**
+
+> C kann neu auf den C/D-Kontrast reagieren und dieselbe Zelle wie die erhaltene A-Antwort verwenden.
+
+*Lean:* `Research.Regulation.Sequence.reused_third` · *Geltung:* Neuerwerb von C bezieht sich nur auf die C/D-Vorprobe. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Zusätzlich disjunkte C-Kennungen ausweisen.
+
+**KM-1403 · NEC · Kapazität für drei Antwortträger**
+
+> Ein gemeinsamer Erfolg mit mindestens einer separaten C-Kennung verlangt drei verschiedene Kennungen.
+
+*Lean:* `Research.Regulation.Sequence.distinct_third` · *Geltung:* Selektivität von A und B an derselben Nachprobe und zusätzliche C-Kennung. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Eine geteilte Repräsentation bleibt außerhalb der strengeren Zählung.
+
+**KM-1404 · LAW · Aktivitätsquote und mittlere Trennung**
+
+> Die mittlere wirksame Trennung ist der Anteil beidseitig aktiver Fälle mal deren bedingtem Mittel.
+
+*Lean:* `Research.Regulation.Study.valid_fraction` · *Geltung:* Mindestens ein beidseitig aktives Paar. · *Annahmen:* — · *Ziele:* G0 Stabilität, G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Änderungen der Aktivitätsquote und der Trennung getrennt untersuchen.
+
+**KM-1405 · NEC · Obergrenze durch beidseitige Aktivität**
+
+> Das unbedingte Mittel ist höchstens der Anteil beidseitig aktiver Paare.
+
+*Lean:* `Research.Regulation.Study.activity_ceiling` · *Geltung:* Einheitliche Gewichtung der Sitzungen, positive Versuchszahl in der Interpretation. · *Annahmen:* — · *Ziele:* G0 Stabilität, G1 Repräsentation · *Hängt ab von:* KM-1376 · *Status:* bewiesen
+
+*NERVA:* Stumme Fälle begrenzen den Gesamterfolg.
+
+**KM-1406 · IMP · Rangumkehr bei Ausschluss von Stille**
+
+> Ein Vergleich nur aktiver Proben kann die Reihenfolge der unbedingten Mittel umkehren.
+
+*Lean:* `Research.Regulation.Study.conditional_reversal` · *Geltung:* Zwei Versuche je Arm mit und ohne beidseitige Antwort. · *Annahmen:* — · *Ziele:* G0 Stabilität, G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Keine nachträgliche Auswahl aktiver Testläufe.
+
+**KM-1407 · LAW · Zusatzgewinn über den Vorlauf**
+
+> Größerer Vorher-Nachher-Gewinn ist gleichbedeutend mit einer Zunahme des Abstands zur Kontrolle.
+
+*Lean:* `Research.Regulation.Study.gain_beyond_baseline` · *Geltung:* Zwei Zeitpunkte auf gemeinsamer additiver Skala. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Bestehende Trennung und Zugewinn getrennt berichten.
+
+**KM-1408 · LAW · Gemeinsamer Zeitmaßstab**
+
+> Gleiche positive Skalierung von Zeitabstand und Zeitkonstante lässt das zweite Potential gleich.
+
+*Lean:* `Research.Regulation.TemporalStability.common_clock` · *Geltung:* Zwei Impulse und reine exponentielle Leckage. · *Annahmen:* — · *Ziele:* G0 Stabilität, G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Absolute Leitungszeiten nicht unbesehen mit skalieren.
+
+**KM-1409 · LAW · Selektives Zeitintervall**
+
+> Ein früherer Impulsabstand löst aus und ein späterer nicht genau dann, wenn die Integrationsgrenze im halboffenen Intervall der Abstände liegt.
+
+*Lean:* `Research.Regulation.TemporalStability.discriminative_band` · *Geltung:* Positiver erster Impuls, zweiter unterschwellig und positive Zeitkonstante. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die inklusive Auslöseschwelle entscheidet den Randfall.
+
+**KM-1410 · LAW · Variable Leckage über mehrere Intervalle**
+
+> Der Rest ist der Startwert mal der Exponentialfunktion der negativen Summe aller Zeitverhältnisse.
+
+*Lean:* `Research.Regulation.TemporalStability.accumulated_leak` · *Geltung:* Reine Leckage ohne Strom und Rücksetzung. · *Annahmen:* — · *Ziele:* G0 Stabilität, G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Zeitskalen durch integrierte Abklingwirkung vergleichen.
+
+**KM-1411 · SUF · Gedämpfte Rückwirkung**
+
+> Bei einheitlicher Kontraktionsschranke für Leckfaktor und Rückwirkung klingt der Unterschied zwischen Vergleichszuständen ab.
+
+*Lean:* `Research.Regulation.TemporalStability.feedback_decay` · *Geltung:* Nichtnegative Differenzfolge mit linearer oberer Vergleichsdynamik. · *Annahmen:* — · *Ziele:* G0 Stabilität, G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die reale Schwellendynamik müsste die Schranke gesondert erfüllen.
+
+**KM-1412 · SUF · Dauerhafte Störreserve**
+
+> Bei Faktor q zwischen null und eins und additiver Störung bis δ bleibt die Schranke δ geteilt durch eins minus q erhalten.
+
+*Lean:* `Research.Regulation.TemporalStability.input_tube` · *Geltung:* Ausgang bereits innerhalb der Schranke und q strikt unter eins. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Lokale Störung und Rückkopplung gemeinsam begrenzen.
+
+**KM-1413 · IMP · Sprung an der Auslöseschwelle**
+
+> Beliebig nahe Potentiale können verschiedene binäre Spikeentscheidungen liefern.
+
+*Lean:* `Research.Regulation.TemporalStability.small_voltage_large_spike` · *Geltung:* Inklusive feste Schwelle eins. · *Annahmen:* — · *Ziele:* G0 Stabilität, G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Potentialstabilität schützt ohne Reserve keinen binären Antwortcode.
+
+**KM-1414 · LAW · Umnummerierung der Antworten**
+
+> Eine injektive Umbenennung der Kennungen erhält die wirksame Trennung.
+
+*Lean:* `Research.Regulation.RelayFiltering.relabeling` · *Geltung:* Identische injektive Abbildung für beide Reizrichtungen. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G6 Generalisierung · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Zellnamen und beobachtete Struktur unterscheiden.
+
+**KM-1415 · IMP · Verlust durch Zusammenlegung**
+
+> Eine nichtinjektive Projektion kann perfekte Trennung auf null senken.
+
+*Lean:* `Research.Regulation.RelayFiltering.merged_sources` · *Geltung:* Zwei verschiedene Quellen enden an derselben Kennung. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G6 Generalisierung · *Hängt ab von:* KM-1377, KM-1375 · *Status:* bewiesen
+
+*NERVA:* Rohauflösung und tatsächlich beobachtbare Kanäle getrennt prüfen.
+
+**KM-1416 · IMP · Zeitlose Aggregation**
+
+> Die Vereinigung zweier Aktivitätsmengen als alleinige Eingabe kann die Reihenfolge nicht bewahren.
+
+*Lean:* `Research.Regulation.RelayFiltering.order_loss` · *Geltung:* Die gesamte spätere Antwort hängt nur von der Vereinigung ab. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Zeitinformationen vor ihrer Verdichtung prüfen.
+
+**KM-1417 · IMP · Bleibende Kollision bei Rückwirkung**
+
+> Identische projizierte Folgen führen auch bei rekurrenter Verarbeitung aus gleichem Zustand zum gleichen Endzustand.
+
+*Lean:* `Research.Regulation.RelayFiltering.feedback_collision` · *Geltung:* Gleiche deterministische Aktualisierung einschließlich Spuren und Verzögerungen. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G13 Selektive Aufmerksamkeit · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Eine rückwirkende Schaltung kann verlorene Eingänge nur mit zusätzlicher Information trennen.
+
+**KM-1418 · IMP · Scheinbare Trennung durch Startzustand**
+
+> Ein rein zustandsabhängiger Beobachter kann bei identischer Eingabe maximal verschiedene Antworten erzeugen.
+
+*Lean:* `Research.Regulation.RelayFiltering.context_confound` · *Geltung:* Verschiedene Startzustände und konstante Abhängigkeit vom Reiz. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G13 Selektive Aufmerksamkeit · *Hängt ab von:* KM-1377 · *Status:* bewiesen
+
+*NERVA:* Vor jeder kontrastierten Probe den vollständigen Ausgangszustand kopieren.
+
+**KM-1419 · LAW · Reife bei lokaler Bestätigung**
+
+> Der begrenzte Reifezähler ist der kleinere Wert aus Kappe und Anfangsstand plus aufsummierter Bestätigung.
+
+*Lean:* `Research.Regulation.Maturation.cumulative` · *Geltung:* Natürliche nichtnegative Evidenz ohne Rückgang. · *Annahmen:* — · *Ziele:* G0 Stabilität, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die gemessene Wartezeit von einer kontinuierlichen Reifeentwicklung trennen.
+
+**KM-1420 · LAW · Freigabebedingung eines lokalen Zählers**
+
+> Reife verlangt und erlaubt ausreichende Obergrenze und kumulierte Bestätigung.
+
+*Lean:* `Research.Regulation.Maturation.mature_iff` · *Geltung:* Lokaler additiver Zähler mit Sättigung. · *Annahmen:* — · *Ziele:* G0 Stabilität, G20 Funktionale Selbstorganisation · *Hängt ab von:* KM-1419 · *Status:* bewiesen
+
+*NERVA:* Eine reine Altersgrenze wäre ein anderes Modell.
+
+**KM-1421 · LAW · Dauerhafter Reifezuwachs**
+
+> Der begrenzte Bestätigungszähler kann ohne Vergessen nicht zurückgehen.
+
+*Lean:* `Research.Regulation.Maturation.no_regression` · *Geltung:* Jeder Zuwachs ist nichtnegativ und die Obergrenze konstant. · *Annahmen:* — · *Ziele:* G0 Stabilität, G20 Funktionale Selbstorganisation · *Hängt ab von:* KM-1419 · *Status:* bewiesen
+
+*NERVA:* Degradation und Abbau benötigen eigene Regeln.
+
+**KM-1422 · IMP · Verschiedene Reife bei gleichem Alter**
+
+> Ein lokaler Zähler kann bei gleicher Beobachtungsdauer null bleiben oder die Sättigung erreichen.
+
+*Lean:* `Research.Regulation.Maturation.same_age_different_stage` · *Geltung:* Unterschiedliche Bestätigungsfolgen und positiver Horizont. · *Annahmen:* — · *Ziele:* G0 Stabilität, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Alter und beanspruchungsabhängige Entwicklung getrennt beobachten.
+
+**KM-1423 · SUF · Zeitlich begrenzter Reifeschutz**
+
+> Bei Bestätigung bis zur Schwelle schützt eine daraus abgeleitete Sperrdauer mindestens ebenso viele Fenster.
+
+*Lean:* `Research.Regulation.Maturation.protection_window` · *Geltung:* Die Dauer wird beim Beginn auf den lokalen Zählerstand festgelegt. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G20 Funktionale Selbstorganisation · *Hängt ab von:* KM-1420 · *Status:* bewiesen
+
+*NERVA:* Eine Kante kann nach Ende dieser Frist wieder abbaubar sein.
+
+**KM-1424 · LAW · Serielle Signalwege**
+
+> Kosten und Leitungszeiten addieren sich bei Verkettung.
+
+*Lean:* `Research.Regulation.PathEconomy.serial` · *Geltung:* Geordnete Kontaktlisten und einheitlicher Bilanzhorizont. · *Annahmen:* — · *Ziele:* G0 Stabilität, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Mehrfach durchlaufene Kontakte mehrfach zählen.
+
+**KM-1425 · LAW · Zerlegung der Pfadkosten**
+
+> Die Summe der Einzelkosten entspricht der Wartungssumme plus gewichteter Lastsumme und gewichteter Längensumme.
+
+*Lean:* `Research.Regulation.PathEconomy.totals` · *Geltung:* Einheitliche Umrechnung der drei Größen auf dieselbe Kosteneinheit. · *Annahmen:* — · *Ziele:* G0 Stabilität, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Der lineare Ansatz ist eine externe Modellannahme.
+
+**KM-1426 · NEC · Mindestkosten und Mindestdauer**
+
+> Die Dauer ist mindestens die Kontaktzahl an Zeiteinheiten. Kosten sind mindestens die Kontaktzahl mal Untergrenze je Kante.
+
+*Lean:* `Research.Regulation.PathEconomy.path_limit` · *Geltung:* Positive ganzzahlige Laufzeiten und einheitliche Preisuntergrenze. · *Annahmen:* — · *Ziele:* G0 Stabilität, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Zusätzliche Integrationszeit bleibt unberücksichtigt.
+
+**KM-1427 · IMP · Langer Einzelkontakt mit geringeren Kosten**
+
+> Ein geometrisch längerer Einzelkontakt kann bei gleicher Gesamtstrecke billiger und dennoch langsamer als ein zweistufiger Weg sein.
+
+*Lean:* `Research.Regulation.PathEconomy.longer_but_cheaper` · *Geltung:* Konkrete additive Kosten und frei gewählte positive Laufzeiten. · *Annahmen:* — · *Ziele:* G0 Stabilität, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Geometrie, Kosten und Latenz getrennt vergleichen.
+
+**KM-1428 · LAW · Kosten je erfolgreicher Sitzung**
+
+> Bei fester positiver Erfolgszahl verteuern positive Ausgaben erfolgloser Versuche den Quotienten. Bei null Erfolgen bleibt er undefiniert.
+
+*Lean:* `Research.Regulation.PathEconomy.failed_trials_cost` · *Geltung:* Ganzzahlige verbrauchte Ressourcen über alle Sitzungen. · *Annahmen:* — · *Ziele:* G0 Stabilität, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Kosten und Zähler einschließlich Fehlschlägen berichten.
+
+**KM-1429 · LAW · Bedingte regionale Größenreferenz**
+
+> Im Potenzmodell ändert eine Vervielfachung um k die zweite Größe um den Faktor k hoch α.
+
+*Lean:* `Research.Regulation.PathEconomy.scale_ratio` · *Geltung:* Positive Ausgangsgröße, positiver Faktor und positive Konstante. · *Annahmen:* — · *Ziele:* G0 Stabilität, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Keine regionale Proportion wird als Lernziel vorgeschrieben.
+
+**KM-1430 · LAW · Machbarkeit gerundeter Referenzen**
+
+> Die aufgerundete zweite Masse passt genau bei ausreichender erster Masse im Budget und reeller zweiter Größe innerhalb des Rests.
+
+*Lean:* `Research.Regulation.PathEconomy.fits_budget` · *Geltung:* Diskretes Gesamtbudget und Aufrundung auf natürliche Zahlen. · *Annahmen:* — · *Ziele:* G0 Stabilität, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ein erfülltes Budget garantiert keine Leistungsfähigkeit.
+
+**KM-1431 · IMP · Unterbestimmter Skalierungsexponent**
+
+> Bei positiver Konstante stimmen Exponenten eins und zwei am Eingang eins überein und unterscheiden sich bei zwei.
+
+*Lean:* `Research.Regulation.PathEconomy.single_point` · *Geltung:* Zwei Potenzmodelle und ein gemeinsamer Referenzpunkt. · *Annahmen:* — · *Ziele:* G0 Stabilität, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Eine Einzelmessung bestimmt kein Skalierungsgesetz.
 
 ### 5.4 Mathematische Systemmodelle
 
