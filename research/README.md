@@ -20,6 +20,10 @@ maschinell nachprüfbar.
 
 ## Kontextabhängige Erfahrung
 
+Die [offenen Fragen zu LR-0090 bis LR-0093](ROADMAP.md#wahrnehmung-und-kontext)
+verbinden die bisherigen Modellgrenzen mit den geplanten Versuchen
+zu Hemmung, Aktivitätsregulation, Spezialisierung und Gedächtnis.
+
 [LR-0089](investigations/LR-0089.md) prüft die Symmetrie zweier
 gekoppelter Empfängerbänke, ein Gegenbeispiel zu festen Kontaktbudgets
 und lokale Schwellenanpassung bei konkurrierenden Signalen.

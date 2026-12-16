@@ -20,6 +20,35 @@ die Lücken); dieser Roadmap nennt nur die Aufgaben.
 > mit `#check` auflösen. Die Liste der tatsächlich vorhandenen Module steht
 > in [`README.md`](README.md) → „Die Lean-Module".
 
+## Wahrnehmung und Kontext
+
+Der [Versuchsplan in NERVA_Modell](https://github.com/SirGator/NERVA_Modell/blob/main/research/PERCEPTION_ROADMAP.md)
+legt die Vergleiche und Entscheidungskriterien fest. Hier stehen die
+mathematischen Folgefragen. Die verlinkten Beweise gelten jeweils
+unter den Annahmen ihrer bisherigen Modelle.
+
+**Bewiesen in [LR-0089](investigations/LR-0089.md).** Gleiche Zellzahl
+und gleiche Ein- und Ausgangsgrade garantieren keine gleiche
+Reiztrennung. Bei vollständiger Spiegelsymmetrie vertauscht ein Wechsel
+des Eingangs die beiden Bankverläufe. Eine korrekte Rangfolge allein
+garantiert keine Trennung an einer gemeinsamen Schwelle.
+
+**Gemessen in LR-0089.** Im Hauptversuch erreichte der direkte Weg
+je 144/144 Treffer, der Relay-Weg 36/144 im Raster und 42/144 auf
+Debian-Bildern. Die gesonderte Prüfung mit Kontaktfaktor 1,5 ergab
+gleiche Trefferzahlen und bei schwachen Reizen weniger Spikes in
+der beobachteten Bank. Die Gesamtaktivität blieb beim Banktausch gleich.
+
+| Geplante Reihe | Offene mathematische Frage |
+|---|---|
+| LR-0090-A · Laterale Hemmung | Wann sinkt die Überlappung, ohne dass eine der Antworten verstummt? Die [bisherige Trennbedingung](lean/Research/Regulation/Inhibition.lean) setzt voraus, dass die Hemmung nur Zellen aus den Antwortmengen entfernt. Was gilt bei zusätzlicher Rekrutierung durch Rückkopplung? |
+| LR-0090-B · Lokale Aktivitätsregulation | Unter welchen Reizfolgen bleibt auch die Aktivität zwischen Stille und Sättigung? Die [Schranke für die lokale Zusatzschwelle](lean/Research/Perception/RelayAdaptation.lean) setzt die Spikefolge voraus. |
+| LR-0090-C · Neuronale Spezialisierung | Welche lokalen Regeln erzeugen [unterschiedliche Präferenzen](lean/Research/Perception/FunctionalSpecialization.lean), die bei Störung und neuen Reizen an denselben Zellen erhalten bleiben? |
+| LR-0090-D · Kontextabhängige Gedächtnisbildung | Wie können überlappende Muster getrennte Spuren bilden und nach Umlernen wieder abrufen, wenn die [Schlüssel für den Zugriff](lean/Research/Conditioning/Context.lean) selbst veränderlich sind? |
+| LR-0091 · Selbst entwickelte Verschaltung | Welche lokalen Umbauten erhalten bei [festen Zellorten](investigations/LR-0079.md) und gleichem Ressourcenbudget alte Übertragungswege und eröffnen neue? |
+| LR-0092 · Bedingte Skalierung | Wie verändert sich die [Menge zulässiger Konfigurationen](lean/Research/Scaling/Feasibility.lean) mit Auflösung, Grad und regionaler Masse? Vorhersagen für zurückgehaltene Größen und Reizfamilien brauchen einen empirischen Test. |
+| LR-0093 · Baby-1 | Welche Bedingungen sichern Stabilität, Exploration, Erhalt und Umlernen [im selben fortgesetzten Verlauf](lean/Research/Integrated/Joint.lean)? Getrennte Einzelerfolge lassen diese Frage offen. |
+
 ## Folgefragen aus den Zeit- und Raumversuchen
 
 1. **Koinzidenz im durchgehenden Gewebe (G1–G5).** Nach
