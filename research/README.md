@@ -20,6 +20,12 @@ maschinell nachprüfbar.
 
 ## Kontextabhängige Erfahrung
 
+[LR-0090-C/D](investigations/LR-0090-C-D.md) untersucht
+Gewichtsumverteilung bei konstantem Budget und die Auswahl
+einer Antwort aus lokalem Kontext. Zwölf
+[Modelltests](validation/CheckEnsembleContext.lean) prüfen
+Konkurrenz, Stille und gezielte Pfadunterbrechung.
+
 [LR-0090-B](investigations/LR-0090-B.md) untersucht lokale
 Aktivitätsregulation. Die [Modelltests](validation/CheckRateControl.lean)
 prüfen die Schrittbegrenzung, den Zugang schwacher Signale und den

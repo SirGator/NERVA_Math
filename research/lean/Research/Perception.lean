@@ -23,3 +23,6 @@ import Research.Perception.LateralSeparation
 import Research.Perception.RateControl
 import Research.Perception.RateStability
 import Research.Perception.RateAccess
+
+import Research.Perception.EnsembleCompetition
+import Research.Perception.ContextRouting

@@ -34,13 +34,13 @@
 
 meta:
   version: 1
-  theorem_total: 2504          # 123 (Bibliothek) + 2381 (Forschungsbereich)
-  research_theorems: 2381
+  theorem_total: 2522          # 123 (Bibliothek) + 2399 (Forschungsbereich)
+  research_theorems: 2399
   library_theorems: 123
   findings: 11
   note: >-
-    Von den 2381 Sätzen des Forschungsbereichs sind 1738 in der Wissenskarte
-    katalogisiert. Die übrigen 643 werden als Hilfssätze (LEM) gezählt.
+    Von den 2399 Sätzen des Forschungsbereichs sind 1751 in der Wissenskarte
+    katalogisiert. Die übrigen 648 werden als Hilfssätze (LEM) gezählt.
     Die Karte enthält 11 dokumentierte Forschungserkenntnisse (F-1 bis F-11)
     und 11 Mechanismen.
 
@@ -1176,6 +1176,14 @@ lemma_accounting:
     theorems: 8
     cited: 5
     helper: 3
+  - module: "Research.Perception.EnsembleCompetition"
+    theorems: 11
+    cited: 8
+    helper: 3
+  - module: "Research.Perception.ContextRouting"
+    theorems: 7
+    cited: 5
+    helper: 2
 
 levels:
   1:
@@ -25120,4 +25128,173 @@ entries:
     goals: [G1]
     depends_on: []
     nerva: "Ein Gewinn bei der Rekrutierung kann gleichzeitig den Rivalen zulassen."
+    status: proved
+
+  - id: KM-1875
+    level: 4
+    category: LAW
+    title: "Gemeinsame Trennschwelle"
+    claim: "Ein gemeinsamer Schwellenwert trennt zwei Präsentationen genau oberhalb des stärksten Rivalen und höchstens auf der schwächsten gewünschten Antwort."
+    lean: "Research.Perception.EnsembleCompetition.threshold_interval"
+    scope: "Zwei konkurrierende Empfänger je Präsentation mit Auslösung bei Potential gleich der Schwelle."
+    assumptions: []
+    goals: [G1]
+    depends_on: []
+    nerva: "Ein einheitlicher Schwellenvergleich braucht über beide Präsentationen hinweg eine gemeinsame Trennlücke."
+    status: proved
+
+  - id: KM-1876
+    level: 4
+    category: NEC
+    title: "Aktive Zielantwort bei Trennung"
+    claim: "Bleibt das Potential des gewünschten Empfängers unter der Schwelle, kann seine Antwort beim festen Vergleich keine selektive Zuordnung sein."
+    lean: "Research.Perception.EnsembleCompetition.silence_rejected"
+    scope: "Skalarer Potentialvergleich je Empfänger."
+    assumptions: []
+    goals: [G1]
+    depends_on: []
+    nerva: "Eine vollständig stumme Antwort zählt auch bei stummem Rivalen als Fehlschlag."
+    status: proved
+
+  - id: KM-1877
+    level: 4
+    category: IMP
+    title: "Gemeinsame Verstärkung ohne wechselnden Gewinner"
+    claim: "Zwei proportional verstärkte Darstellungen desselben Potentialpaares können entgegengesetzte Gewinner nicht zuverlässig auslösen."
+    lean: "Research.Perception.EnsembleCompetition.shared_gain_fails"
+    scope: "Jede Darstellung skaliert beide Potentiale mit demselben strikt positiven Faktor."
+    assumptions: []
+    goals: [G1, G20]
+    depends_on: [KM-1875]
+    nerva: "Wiederhergestellte Rekrutierung und Spezialisierung brauchen getrennte Kontrollen."
+    status: proved
+
+  - id: KM-1878
+    level: 4
+    category: LAW
+    title: "Lokale Übertragung von Gewichtsbudget"
+    claim: "Eine Verschiebung von einem bestehenden Kontakt zum anderen erhält die Summe der beiden Gewichte."
+    lean: "Research.Perception.EnsembleCompetition.same_budget"
+    scope: "Additive Gewichtsübertragung zwischen genau zwei vorhandenen Afferenzen."
+    assumptions: []
+    goals: [G0, G20]
+    depends_on: []
+    nerva: "Vergleichsarme können bei gleichem Kontaktinventar und Gewichtssumme unterschiedliche Verteilungen tragen."
+    status: proved
+
+  - id: KM-1879
+    level: 4
+    category: SUF
+    title: "Zulässige direkte Umverteilung"
+    claim: "Ein nichtnegativer Transfer höchstens in Höhe des abgebenden Gewichts erhält die Nichtnegativität bei beiden Kontakten."
+    lean: "Research.Perception.EnsembleCompetition.nonnegative_weights"
+    scope: "Positive oder nullwertige Gewichte im lokalen Kontaktpaar."
+    assumptions: []
+    goals: [G0]
+    depends_on: [KM-1878]
+    nerva: "Für konstant aktive Kontakte ist eine zusätzliche strikt positive Untergrenze erforderlich."
+    status: proved
+
+  - id: KM-1880
+    level: 4
+    category: IMP
+    title: "Kein Effekt bei gleicher afferenter Aktivität"
+    claim: "Sind die beiden Eingangsaktivitäten gleich, lässt eine budgetneutrale Verschiebung das lokale Potential gleich."
+    lean: "Research.Perception.EnsembleCompetition.identical_afferents"
+    scope: "Linearer Antrieb mit additivem gemeinsamen Anteil."
+    assumptions: []
+    goals: [G1, G20]
+    depends_on: [KM-1878]
+    nerva: "Eine lokale Übertragung des Gewichtsbudgets wirkt bei unterschiedlichen Eingangsaktivitäten selektiv."
+    status: proved
+
+  - id: KM-1881
+    level: 4
+    category: LAW
+    title: "Antisymmetrischer Kontrast der Empfänger"
+    claim: "Die gerichtete Differenz gepaarter Empfänger ist die veränderte Gewichtsdifferenz mal der Differenz ihrer beiden Eingangsaktivitäten."
+    lean: "Research.Perception.EnsembleCompetition.mirrored_margin"
+    scope: "Spiegelbildliche Gewichte und gleicher gemeinsamer Beitrag je Präsentation."
+    assumptions: []
+    goals: [G1]
+    depends_on: [KM-1878]
+    nerva: "Die Transfergröße und der notwendige Eingangsgegensatz können getrennt gemessen werden."
+    status: proved
+
+  - id: KM-1882
+    level: 4
+    category: LAW
+    title: "Gemeinsame Trennung bei wechselndem Hintergrund"
+    claim: "Beide Präsentationen besitzen genau dann eine gemeinsame Trennschwelle, wenn der Unterschied der gemeinsamen Beiträge unter der gerichteten Differenz liegt."
+    lean: "Research.Perception.EnsembleCompetition.two_presentations"
+    scope: "Zwei gespiegelte Empfänger und gespiegelte Eingänge mit je Präsentation gemeinsamen Antrieben."
+    assumptions: []
+    goals: [G0, G1]
+    depends_on: [KM-1875, KM-1881]
+    nerva: "Abstand zwischen Ziel und Rivalen allein kann wechselnde Hintergründe nicht kompensieren."
+    status: proved
+
+  - id: KM-1883
+    level: 4
+    category: NEC
+    title: "Wirksamer Kontext muss unterscheidbar bleiben"
+    claim: "Unterschiedliche Antworten auf dieselbe Cue setzen unterscheidbare codierte Zustände voraus."
+    lean: "Research.Perception.ContextRouting.distinguishability_needed"
+    scope: "Deterministische Fortsetzung als Funktion aus codiertem Zustand und Cue."
+    assumptions: []
+    goals: [G1, G2]
+    depends_on: []
+    nerva: "Ein beobachteter Wechsel bei gleicher Cue verlangt nach einer kausalen Spur des vorherigen Zustands."
+    status: proved
+
+  - id: KM-1884
+    level: 4
+    category: LAW
+    title: "Lokale Änderung verlangt Koaktivität"
+    claim: "Ist die beobachtete Aktivität an einem Kontaktende null, bleibt das Gewicht bei der multiplikativen Lernregel gleich."
+    lean: "Research.Perception.ContextRouting.no_unpaired_update"
+    scope: "Additiver Hebbschritt proportional zum Produkt aus Lernrate, prä- und postsynaptischer Aktivität."
+    assumptions: []
+    goals: [G2, G3]
+    depends_on: []
+    nerva: "Versetzte, zeitlich ungepaarte Ereignisse dienen als Kontrolle für einen lokalen Erwerb."
+    status: proved
+
+  - id: KM-1885
+    level: 4
+    category: LAW
+    title: "Rekrutierung durch lokalen Kontextpfad"
+    claim: "Selektiver Abruf in zwei Kontexten verlangt, dass beide direkten Cue-Antriebe unterschwellig bleiben und der jeweilige Kontextkontakt die verbleibende Schwellenlücke deckt."
+    lean: "Research.Perception.ContextRouting.routed_iff"
+    scope: "Je Kontext trägt nur der zugehörige präsynaptische Aktivitätszustand zum passenden Ausgang bei."
+    assumptions: []
+    goals: [G1, G2, G3]
+    depends_on: [KM-1875]
+    nerva: "Beide vertauschten Zuordnungen brauchen einen eigenen Erfolgstest gegen denselben Cue-Antrieb."
+    status: proved
+
+  - id: KM-1886
+    level: 4
+    category: SUF
+    title: "Hebbscher Erwerb eines selektiven Abrufs"
+    claim: "In einem symmetrischen Modell entsteht der beidseitige Abruf, wenn das erworbene Kontextgewicht die vorher unterschwellige Antwort zur Schwelle hebt."
+    lean: "Research.Perception.ContextRouting.paired_suffices"
+    scope: "Vergleich bei gleichen direkten Cue-Antrieben, gleichen initialen Kontaktgewichten und nichtnegativer initialer Kontextwirkung."
+    assumptions: []
+    goals: [G2, G3]
+    depends_on: [KM-1885]
+    nerva: "Eine eingefrorene Vergleichsbedingung kann vorbestehenden Zugriff von der plausiblen Wirkung erworbener Kontakte trennen."
+    status: proved
+
+  - id: KM-1887
+    level: 4
+    category: SUF
+    title: "Selektiver Verlust beim Ausfall eines Kontextpfads"
+    claim: "Die Unterbrechung eines beitragenden Kontextpfads verhindert seinen Abruf und lässt die Antwort über den anderen Pfad bestehen."
+    lean: "Research.Perception.ContextRouting.cut_left"
+    scope: "Direkte Antriebe, Kontextzustände und rechter Kontakt bleiben beim Eingriff gleich."
+    assumptions: []
+    goals: [G2, G3, G12]
+    depends_on: [KM-1885]
+    nerva: "Eine kontrollierte Unterbrechung erlaubt es, Beitrag und Alternativpfad lokal zu überprüfen."
     status: proved

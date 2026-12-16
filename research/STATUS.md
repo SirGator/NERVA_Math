@@ -14,6 +14,12 @@ Die neueren Versuchsberichte nennen die jeweils geprüften Versionen.
 
 ## Vom Rezeptor zur Weiterleitung
 
+[LR-0090-C/D](investigations/LR-0090-C-D.md) bestimmt in zwei
+reduzierten Modellen die Schwellenbedingungen für Ensembletrennung
+und den Abruf bei gleicher Cue mit unterschiedlichen lokalen Zuständen.
+Die [Wissenskarte](KNOWLEDGE_MAP.md) ordnet die Ergebnisse in
+KM-1875 bis KM-1887 ein.
+
 [LR-0090-B](investigations/LR-0090-B.md) zeigt, unter welchen
 Rückkopplungsbedingungen die lokale Rate und die Schwelle konvergieren.
 Ohne diese Bedingungen kann die Schwelle trotz Zielabweichung an einer

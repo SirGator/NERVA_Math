@@ -84,17 +84,17 @@ Nachweis dieser Voraussetzungen.
 Die Zahlen des Forschungsbereichs dürfen nicht miteinander verwechselt werden:
 
 ```text
- 2504  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
+ 2522  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
       ├── 123  in der Bibliotheksverifikation (NERVA/)
-      └── 2381  im Forschungsbereich (research/lean/)
-              ├── 1738  in der Wissenskarte zitierte Lean-Sätze
-              └── 643  Hilfssätze (LEM)
- 1813  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
+      └── 2399  im Forschungsbereich (research/lean/)
+              ├── 1751  in der Wissenskarte zitierte Lean-Sätze
+              └── 648  Hilfssätze (LEM)
+ 1826  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
   11  Forschungserkenntnisse (F-1 … F-11)
   11  Mechanismen (M-1 … M-11)
 ```
 
-Die 643 Hilfssätze werden nicht einzeln im Katalog geführt. Die Prüfung
+Die 648 Hilfssätze werden nicht einzeln im Katalog geführt. Die Prüfung
 `check_catalog.py` zählt Deklarationen mit `theorem` oder `lemma` in den
 Lean-Quellen und gleicht sie mit dem Katalog ab.
 
@@ -266,6 +266,8 @@ Lean-Quellen und gleicht sie mit dem Katalog ab.
 | `Research.Perception.RateAccess` | 17 | 13 | 4 |
 | `Research.Perception.RateControl` | 12 | 8 | 4 |
 | `Research.Perception.RateStability` | 8 | 5 | 3 |
+| `Research.Perception.EnsembleCompetition` | 11 | 8 | 3 |
+| `Research.Perception.ContextRouting` | 7 | 5 | 2 |
 | `Research.Perception.RelayAdaptation` | 18 | 8 | 10 |
 | `Research.Perception.RelaySymmetry` | 12 | 6 | 6 |
 | `Research.Perception.RelayTransfer` | 17 | 9 | 8 |
@@ -14768,6 +14770,110 @@ Jeder Eintrag nennt:
 *Lean:* `Research.Perception.RateAccess.selective_iff` · *Geltung:* Getrennte lokale Lasten und beschränkte additive Störungen beim festen Vergleich. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
 
 *NERVA:* Ein Gewinn bei der Rekrutierung kann gleichzeitig den Rivalen zulassen.
+
+**KM-1875 · LAW · Gemeinsame Trennschwelle**
+
+> Ein gemeinsamer Schwellenwert trennt zwei Präsentationen genau oberhalb des stärksten Rivalen und höchstens auf der schwächsten gewünschten Antwort.
+
+*Lean:* `Research.Perception.EnsembleCompetition.threshold_interval` · *Geltung:* Zwei konkurrierende Empfänger je Präsentation mit Auslösung bei Potential gleich der Schwelle. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ein einheitlicher Schwellenvergleich braucht über beide Präsentationen hinweg eine gemeinsame Trennlücke.
+
+**KM-1876 · NEC · Aktive Zielantwort bei Trennung**
+
+> Bleibt das Potential des gewünschten Empfängers unter der Schwelle, kann seine Antwort beim festen Vergleich keine selektive Zuordnung sein.
+
+*Lean:* `Research.Perception.EnsembleCompetition.silence_rejected` · *Geltung:* Skalarer Potentialvergleich je Empfänger. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Eine vollständig stumme Antwort zählt auch bei stummem Rivalen als Fehlschlag.
+
+**KM-1877 · IMP · Gemeinsame Verstärkung ohne wechselnden Gewinner**
+
+> Zwei proportional verstärkte Darstellungen desselben Potentialpaares können entgegengesetzte Gewinner nicht zuverlässig auslösen.
+
+*Lean:* `Research.Perception.EnsembleCompetition.shared_gain_fails` · *Geltung:* Jede Darstellung skaliert beide Potentiale mit demselben strikt positiven Faktor. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G20 Funktionale Selbstorganisation · *Hängt ab von:* KM-1875 · *Status:* bewiesen
+
+*NERVA:* Wiederhergestellte Rekrutierung und Spezialisierung brauchen getrennte Kontrollen.
+
+**KM-1878 · LAW · Lokale Übertragung von Gewichtsbudget**
+
+> Eine Verschiebung von einem bestehenden Kontakt zum anderen erhält die Summe der beiden Gewichte.
+
+*Lean:* `Research.Perception.EnsembleCompetition.same_budget` · *Geltung:* Additive Gewichtsübertragung zwischen genau zwei vorhandenen Afferenzen. · *Annahmen:* — · *Ziele:* G0 Stabilität, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Vergleichsarme können bei gleichem Kontaktinventar und Gewichtssumme unterschiedliche Verteilungen tragen.
+
+**KM-1879 · SUF · Zulässige direkte Umverteilung**
+
+> Ein nichtnegativer Transfer höchstens in Höhe des abgebenden Gewichts erhält die Nichtnegativität bei beiden Kontakten.
+
+*Lean:* `Research.Perception.EnsembleCompetition.nonnegative_weights` · *Geltung:* Positive oder nullwertige Gewichte im lokalen Kontaktpaar. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* KM-1878 · *Status:* bewiesen
+
+*NERVA:* Für konstant aktive Kontakte ist eine zusätzliche strikt positive Untergrenze erforderlich.
+
+**KM-1880 · IMP · Kein Effekt bei gleicher afferenter Aktivität**
+
+> Sind die beiden Eingangsaktivitäten gleich, lässt eine budgetneutrale Verschiebung das lokale Potential gleich.
+
+*Lean:* `Research.Perception.EnsembleCompetition.identical_afferents` · *Geltung:* Linearer Antrieb mit additivem gemeinsamen Anteil. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G20 Funktionale Selbstorganisation · *Hängt ab von:* KM-1878 · *Status:* bewiesen
+
+*NERVA:* Eine lokale Übertragung des Gewichtsbudgets wirkt bei unterschiedlichen Eingangsaktivitäten selektiv.
+
+**KM-1881 · LAW · Antisymmetrischer Kontrast der Empfänger**
+
+> Die gerichtete Differenz gepaarter Empfänger ist die veränderte Gewichtsdifferenz mal der Differenz ihrer beiden Eingangsaktivitäten.
+
+*Lean:* `Research.Perception.EnsembleCompetition.mirrored_margin` · *Geltung:* Spiegelbildliche Gewichte und gleicher gemeinsamer Beitrag je Präsentation. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* KM-1878 · *Status:* bewiesen
+
+*NERVA:* Die Transfergröße und der notwendige Eingangsgegensatz können getrennt gemessen werden.
+
+**KM-1882 · LAW · Gemeinsame Trennung bei wechselndem Hintergrund**
+
+> Beide Präsentationen besitzen genau dann eine gemeinsame Trennschwelle, wenn der Unterschied der gemeinsamen Beiträge unter der gerichteten Differenz liegt.
+
+*Lean:* `Research.Perception.EnsembleCompetition.two_presentations` · *Geltung:* Zwei gespiegelte Empfänger und gespiegelte Eingänge mit je Präsentation gemeinsamen Antrieben. · *Annahmen:* — · *Ziele:* G0 Stabilität, G1 Repräsentation · *Hängt ab von:* KM-1875, KM-1881 · *Status:* bewiesen
+
+*NERVA:* Abstand zwischen Ziel und Rivalen allein kann wechselnde Hintergründe nicht kompensieren.
+
+**KM-1883 · NEC · Wirksamer Kontext muss unterscheidbar bleiben**
+
+> Unterschiedliche Antworten auf dieselbe Cue setzen unterscheidbare codierte Zustände voraus.
+
+*Lean:* `Research.Perception.ContextRouting.distinguishability_needed` · *Geltung:* Deterministische Fortsetzung als Funktion aus codiertem Zustand und Cue. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G2 Gedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ein beobachteter Wechsel bei gleicher Cue verlangt nach einer kausalen Spur des vorherigen Zustands.
+
+**KM-1884 · LAW · Lokale Änderung verlangt Koaktivität**
+
+> Ist die beobachtete Aktivität an einem Kontaktende null, bleibt das Gewicht bei der multiplikativen Lernregel gleich.
+
+*Lean:* `Research.Perception.ContextRouting.no_unpaired_update` · *Geltung:* Additiver Hebbschritt proportional zum Produkt aus Lernrate, prä- und postsynaptischer Aktivität. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G3 Assoziation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Versetzte, zeitlich ungepaarte Ereignisse dienen als Kontrolle für einen lokalen Erwerb.
+
+**KM-1885 · LAW · Rekrutierung durch lokalen Kontextpfad**
+
+> Selektiver Abruf in zwei Kontexten verlangt, dass beide direkten Cue-Antriebe unterschwellig bleiben und der jeweilige Kontextkontakt die verbleibende Schwellenlücke deckt.
+
+*Lean:* `Research.Perception.ContextRouting.routed_iff` · *Geltung:* Je Kontext trägt nur der zugehörige präsynaptische Aktivitätszustand zum passenden Ausgang bei. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G2 Gedächtnis, G3 Assoziation · *Hängt ab von:* KM-1875 · *Status:* bewiesen
+
+*NERVA:* Beide vertauschten Zuordnungen brauchen einen eigenen Erfolgstest gegen denselben Cue-Antrieb.
+
+**KM-1886 · SUF · Hebbscher Erwerb eines selektiven Abrufs**
+
+> In einem symmetrischen Modell entsteht der beidseitige Abruf, wenn das erworbene Kontextgewicht die vorher unterschwellige Antwort zur Schwelle hebt.
+
+*Lean:* `Research.Perception.ContextRouting.paired_suffices` · *Geltung:* Vergleich bei gleichen direkten Cue-Antrieben, gleichen initialen Kontaktgewichten und nichtnegativer initialer Kontextwirkung. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G3 Assoziation · *Hängt ab von:* KM-1885 · *Status:* bewiesen
+
+*NERVA:* Eine eingefrorene Vergleichsbedingung kann vorbestehenden Zugriff von der plausiblen Wirkung erworbener Kontakte trennen.
+
+**KM-1887 · SUF · Selektiver Verlust beim Ausfall eines Kontextpfads**
+
+> Die Unterbrechung eines beitragenden Kontextpfads verhindert seinen Abruf und lässt die Antwort über den anderen Pfad bestehen.
+
+*Lean:* `Research.Perception.ContextRouting.cut_left` · *Geltung:* Direkte Antriebe, Kontextzustände und rechter Kontakt bleiben beim Eingriff gleich. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G3 Assoziation, G12 Kausaler Wissenserwerb · *Hängt ab von:* KM-1885 · *Status:* bewiesen
+
+*NERVA:* Eine kontrollierte Unterbrechung erlaubt es, Beitrag und Alternativpfad lokal zu überprüfen.
 
 ### 5.5 Forschungserkenntnisse
 

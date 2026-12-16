@@ -97,6 +97,7 @@ enthalten die formalen Aussagen und Beweise.
 | [`LR-0089`](LR-0089.md) | Weiterleitung bei gleichem Zell- und Kontaktbudget | G0, G1 | `Research.Perception.RelayTransfer`, `RelaySymmetry`, `RelayAdaptation` | 47 Sätze und 22 Modelltests |
 | [`LR-0090-A`](LR-0090-A.md) | Laterale Hemmung und Erhalt schwacher Signale | G0–G2 | `Research.Perception` · `LateralPools`, `LateralField`, `LateralReserve`, `LateralSeparation`, `LateralRecall` | 61 Sätze und 34 Modelltests |
 | [`LR-0090-B`](LR-0090-B.md) | Lokale Aktivitätsregulation | G0, G1 | `Research.Perception` · `RateControl`, `RateStability`, `RateAccess` | 37 Sätze und 25 Modelltests |
+| [`LR-0090-C/D`](LR-0090-C-D.md) | Ensembletrennung und kontextabhängiger Abruf | G0–G3 | `Research.Perception` · `EnsembleCompetition`, `ContextRouting` | 18 Sätze und 12 Modelltests |
 
 ## Vorlage
 
