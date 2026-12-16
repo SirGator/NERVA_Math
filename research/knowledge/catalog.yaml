@@ -34,13 +34,13 @@
 
 meta:
   version: 1
-  theorem_total: 2522          # 123 (Bibliothek) + 2399 (Forschungsbereich)
-  research_theorems: 2399
+  theorem_total: 2535          # 123 (Bibliothek) + 2412 (Forschungsbereich)
+  research_theorems: 2412
   library_theorems: 123
   findings: 11
   note: >-
-    Von den 2399 Sätzen des Forschungsbereichs sind 1751 in der Wissenskarte
-    katalogisiert. Die übrigen 648 werden als Hilfssätze (LEM) gezählt.
+    Von den 2412 Sätzen des Forschungsbereichs sind 1762 in der Wissenskarte
+    katalogisiert. Die übrigen 650 werden als Hilfssätze (LEM) gezählt.
     Die Karte enthält 11 dokumentierte Forschungserkenntnisse (F-1 bis F-11)
     und 11 Mechanismen.
 
@@ -688,6 +688,10 @@ lemma_accounting:
     theorems: 3
     cited: 3
     helper: 0
+  - module: "Research.Scaling.CapacityAudit"
+    theorems: 13
+    cited: 11
+    helper: 2
   - module: "Research.Scaling.Activity"
     theorems: 4
     cited: 2
@@ -25297,4 +25301,147 @@ entries:
     goals: [G2, G3, G12]
     depends_on: [KM-1885]
     nerva: "Eine kontrollierte Unterbrechung erlaubt es, Beitrag und Alternativpfad lokal zu überprüfen."
+    status: proved
+
+  - id: KM-1888
+    level: 3
+    category: LAW
+    title: "Alphabet, beobachtete Codes und Ausgaben"
+    claim: "Die Zahl deterministischer Ausgaben ist durch die tatsächlich beobachteten Eingangscodes begrenzt, deren Zahl wiederum höchstens die Größe ihres Alphabets erreicht."
+    lean: "Research.Scaling.CapacityAudit.readout_bound"
+    scope: "Ein festes endliches Fallinventar, feste Codierung und feste Auslese."
+    assumptions: []
+    goals: [G1]
+    depends_on: []
+    nerva: "Ausgangsgröße und nominelle Alphabetgröße können als getrennte Obergrenzen erfasst werden."
+    status: proved
+
+  - id: KM-1889
+    level: 3
+    category: LAW
+    title: "Zusammenfall beobachteter Codes"
+    claim: "Die Zahl beobachteter Codes fällt bei einer Auslese genau dann strikt, wenn zwei verschiedene bereits realisierte Codes dieselbe Ausgabe ergeben."
+    lean: "Research.Scaling.CapacityAudit.strict_loss_iff"
+    scope: "Deterministische Auslese und endliches Fallinventar. Die Kollision muss im realisierten Codebereich auftreten."
+    assumptions: []
+    goals: [G1]
+    depends_on: [KM-1888]
+    nerva: "Die Unterschiede zwischen Sensor-, Relay- und Ausgabecodes können stufenweise überprüft werden."
+    status: proved
+
+  - id: KM-1890
+    level: 3
+    category: IMP
+    title: "Deterministische Ergänzungen schaffen keine neuen Codes"
+    claim: "Ein angehängter konstanter oder vollständig aus dem Code berechneter Kanal verändert die Zahl beobachteter Codes nicht."
+    lean: "Research.Scaling.CapacityAudit.append_determined"
+    scope: "Der ursprüngliche Code bleibt vollständig erhalten."
+    assumptions: []
+    goals: [G1]
+    depends_on: [KM-1889]
+    nerva: "Kopien und daueraktive Zusatzkanäle können die gemessene Aktivität ohne neue Unterscheidungen erhöhen."
+    status: proved
+
+  - id: KM-1891
+    level: 3
+    category: LAW
+    title: "Vollständige Adressierung im direkten Kontaktprotokoll"
+    claim: "Die direkte Übertragung aller binären Eingänge über getrennte Kontaktwerte ist genau dann injektiv, wenn jede Rezeptoradresse durch mindestens einen Kontakt vertreten ist."
+    lean: "Research.Scaling.CapacityAudit.addresses_exactly"
+    scope: "Synapsen protokollieren jeweils einen Quellwert. Schwellen, Gewichte und Aggregation werden erst in nachgelagerten Funktionen berücksichtigt."
+    assumptions: []
+    goals: [G1]
+    depends_on: []
+    nerva: "Eine vollständige Adressliste erlaubt den Vergleich der direkten Abdeckung vor Effekten der dynamischen Weiterleitung."
+    status: proved
+
+  - id: KM-1892
+    level: 3
+    category: IMP
+    title: "Unadressierte Rezeptoren bei zu wenigen Kontakten"
+    claim: "Weniger getrennt protokollierte Kontakte als binäre Rezeptoradressen verhindern die verlustfreie Unterscheidung des vollständigen Rohalphabets."
+    lean: "Research.Scaling.CapacityAudit.missing_at_fixed_degree"
+    scope: "Einstufige Übertragung über feste Kontakte und einen Leser dieses Kontaktprotokolls."
+    assumptions: []
+    goals: [G1]
+    depends_on: [KM-1891]
+    nerva: "Abdeckung durch zeitlich wechselnde Kontakte braucht eine eigene Multiplex-Rechnung."
+    status: proved
+
+  - id: KM-1893
+    level: 3
+    category: LAW
+    title: "Robuste Dekodierung über Störmengen"
+    claim: "Ein überall auf den zugelassenen Störmengen korrekter Dekoder existiert genau dann, wenn überlappende Mengen nur dieselbe Zielklasse betreffen."
+    lean: "Research.Scaling.CapacityAudit.decoder_iff"
+    scope: "Nichtleere Zielmenge und beliebige explizit zugelassene Beobachtungsmengen je Fall."
+    assumptions: []
+    goals: [G1, G6]
+    depends_on: []
+    nerva: "Robustheit ist bezogen auf die Störannahmen und die gewünschte Klassifizierung messbar."
+    status: proved
+
+  - id: KM-1894
+    level: 3
+    category: NEC
+    title: "Dekodierbare Klassen brauchen verschiedene Codes"
+    claim: "Bei korrekter Dekodierung kann die Zahl verschiedener Zielklassen die Zahl beobachteter Referenzcodes nicht übersteigen."
+    lean: "Research.Scaling.CapacityAudit.decoder_code_bound"
+    scope: "Alle ausgewählten Referenzcodes gehören zur zugelassenen Beobachtungsmenge ihres Falls."
+    assumptions: []
+    goals: [G1, G6]
+    depends_on: [KM-1888, KM-1893]
+    nerva: "Beobachtete Codezahl ist eine Obergrenze für die robust unterscheidbaren Zielklassen."
+    status: proved
+
+  - id: KM-1895
+    level: 3
+    category: NEC
+    title: "Nutzbare Ausgabeprofile bei festem Start"
+    claim: "Bei gleichem Anfangszustand kann die Zahl verschiedener nachgelagerter Ausgabeprofile die Zahl beobachteter Codes nicht übersteigen."
+    lean: "Research.Scaling.CapacityAudit.continuation_bound"
+    scope: "Die Fortsetzung erhält bei variierenden Fällen nur den Code als variierenden Eingang. Es sind mehrere feste Prüfungen je Code zulässig."
+    assumptions: []
+    goals: [G1, G2]
+    depends_on: [KM-1888]
+    nerva: "Eine externe Auslese kann Information nachweisen, die ein vorhandener Pfad beim Abruf zusammenfallen lässt."
+    status: proved
+
+  - id: KM-1896
+    level: 3
+    category: SUF
+    title: "Existenz eines robusten Hamming-Dekoders"
+    claim: "Sind alle Codewörter verschiedener Fälle weiter als den doppelten zulässigen Fehlerradius voneinander entfernt, existiert ein überall auf den Störkugeln korrekter Dekoder."
+    lean: "Research.Scaling.CapacityAudit.hamming_decoder"
+    scope: "Nichtleere endliche Fallmenge, binäre Codes und Hamming-Fehler."
+    assumptions: []
+    goals: [G1, G6]
+    depends_on: [KM-1893]
+    nerva: "Die Radiusgarantie gilt für Bitfehler. Zeitverschiebungen brauchen eine explizite Kodierung und eigene Störmengen."
+    status: proved
+
+  - id: KM-1897
+    level: 3
+    category: IMP
+    title: "Rekrutierung und Codezahl bei gleichem Kontaktbudget"
+    claim: "Zwei gradgleiche Netze können im selben Test eine oder zwei verschiedene Antworten liefern. Absenken der Schwelle kann im kollabierten Netz alle Zielzellen aktivieren, während die Codezahl unverändert bleibt."
+    lean: "Research.Scaling.CapacityAudit.matched_budgets_different_codes"
+    scope: "Explizite LR-0089-Volleys und Schwellwerte bei vier Quellen, vier Zielen sowie acht gerichteten Kontakten je Vergleich."
+    assumptions: []
+    goals: [G0, G1]
+    depends_on: []
+    nerva: "Zell- und Kontaktbudgets, Rekrutierung und Trennung sind getrennte Messgrößen."
+    status: proved
+
+  - id: KM-1898
+    level: 3
+    category: IMP
+    title: "Zeitaggregation entfernt unterscheidbare Codes"
+    claim: "Spikezählung verringert die beobachtete Codezahl im vollständigen binären Raster aus zwei Zeitabschnitten für eine Zelle strikt."
+    lean: "Research.Scaling.CapacityAudit.time_aggregation_loses_codes"
+    scope: "Einzeiliges Zwei-Zeitfenster-Raster mit beobachteter Anzahl pro Raster."
+    assumptions: []
+    goals: [G1]
+    depends_on: [KM-1889]
+    nerva: "Aggregierte Antworten können zeitliche Unterschiede verdecken."
     status: proved

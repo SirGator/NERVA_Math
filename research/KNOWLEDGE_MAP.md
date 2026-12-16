@@ -84,17 +84,17 @@ Nachweis dieser Voraussetzungen.
 Die Zahlen des Forschungsbereichs dürfen nicht miteinander verwechselt werden:
 
 ```text
- 2522  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
+ 2535  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
       ├── 123  in der Bibliotheksverifikation (NERVA/)
-      └── 2399  im Forschungsbereich (research/lean/)
-              ├── 1751  in der Wissenskarte zitierte Lean-Sätze
-              └── 648  Hilfssätze (LEM)
- 1826  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
+      └── 2412  im Forschungsbereich (research/lean/)
+              ├── 1762  in der Wissenskarte zitierte Lean-Sätze
+              └── 650  Hilfssätze (LEM)
+ 1837  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
   11  Forschungserkenntnisse (F-1 … F-11)
   11  Mechanismen (M-1 … M-11)
 ```
 
-Die 648 Hilfssätze werden nicht einzeln im Katalog geführt. Die Prüfung
+Die 650 Hilfssätze werden nicht einzeln im Katalog geführt. Die Prüfung
 `check_catalog.py` zählt Deklarationen mit `theorem` oder `lemma` in den
 Lean-Quellen und gleicht sie mit dem Katalog ab.
 
@@ -221,6 +221,7 @@ Lean-Quellen und gleicht sie mit dem Katalog ab.
 | `Research.Integration.MechanismNecessity` | 2 | 2 | 0 |
 | `Research.Integration.RuleInteraction` | 8 | 7 | 1 |
 | `Research.Scaling.Capacity` | 2 | 2 | 0 |
+| `Research.Scaling.CapacityAudit` | 13 | 11 | 2 |
 | `Research.Scaling.Connectivity` | 3 | 1 | 2 |
 | `Research.Scaling.DevelopmentTime` | 5 | 5 | 0 |
 | `Research.Scaling.Expressivity` | 3 | 3 | 0 |
@@ -6298,6 +6299,94 @@ Jeder Eintrag nennt:
 *Lean:* `Research.Perception.SensoryAdaptation.common_threshold_iff` · *Geltung:* Endliche Messmenge zusammengefasst durch zwei erreichte Extremwerte und strikte Ablehnung von Fremdwerten. · *Annahmen:* — · *Ziele:* G0 Stabilität, G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
 
 *NERVA:* Die nachträgliche Prüfung einer Schwelle an vorhandenen Bildern ersetzt keinen Test auf neuen Aufnahmen.
+
+**KM-1888 · LAW · Alphabet, beobachtete Codes und Ausgaben**
+
+> Die Zahl deterministischer Ausgaben ist durch die tatsächlich beobachteten Eingangscodes begrenzt, deren Zahl wiederum höchstens die Größe ihres Alphabets erreicht.
+
+*Lean:* `Research.Scaling.CapacityAudit.readout_bound` · *Geltung:* Ein festes endliches Fallinventar, feste Codierung und feste Auslese. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ausgangsgröße und nominelle Alphabetgröße können als getrennte Obergrenzen erfasst werden.
+
+**KM-1889 · LAW · Zusammenfall beobachteter Codes**
+
+> Die Zahl beobachteter Codes fällt bei einer Auslese genau dann strikt, wenn zwei verschiedene bereits realisierte Codes dieselbe Ausgabe ergeben.
+
+*Lean:* `Research.Scaling.CapacityAudit.strict_loss_iff` · *Geltung:* Deterministische Auslese und endliches Fallinventar. Die Kollision muss im realisierten Codebereich auftreten. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* KM-1888 · *Status:* bewiesen
+
+*NERVA:* Die Unterschiede zwischen Sensor-, Relay- und Ausgabecodes können stufenweise überprüft werden.
+
+**KM-1890 · IMP · Deterministische Ergänzungen schaffen keine neuen Codes**
+
+> Ein angehängter konstanter oder vollständig aus dem Code berechneter Kanal verändert die Zahl beobachteter Codes nicht.
+
+*Lean:* `Research.Scaling.CapacityAudit.append_determined` · *Geltung:* Der ursprüngliche Code bleibt vollständig erhalten. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* KM-1889 · *Status:* bewiesen
+
+*NERVA:* Kopien und daueraktive Zusatzkanäle können die gemessene Aktivität ohne neue Unterscheidungen erhöhen.
+
+**KM-1891 · LAW · Vollständige Adressierung im direkten Kontaktprotokoll**
+
+> Die direkte Übertragung aller binären Eingänge über getrennte Kontaktwerte ist genau dann injektiv, wenn jede Rezeptoradresse durch mindestens einen Kontakt vertreten ist.
+
+*Lean:* `Research.Scaling.CapacityAudit.addresses_exactly` · *Geltung:* Synapsen protokollieren jeweils einen Quellwert. Schwellen, Gewichte und Aggregation werden erst in nachgelagerten Funktionen berücksichtigt. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Eine vollständige Adressliste erlaubt den Vergleich der direkten Abdeckung vor Effekten der dynamischen Weiterleitung.
+
+**KM-1892 · IMP · Unadressierte Rezeptoren bei zu wenigen Kontakten**
+
+> Weniger getrennt protokollierte Kontakte als binäre Rezeptoradressen verhindern die verlustfreie Unterscheidung des vollständigen Rohalphabets.
+
+*Lean:* `Research.Scaling.CapacityAudit.missing_at_fixed_degree` · *Geltung:* Einstufige Übertragung über feste Kontakte und einen Leser dieses Kontaktprotokolls. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* KM-1891 · *Status:* bewiesen
+
+*NERVA:* Abdeckung durch zeitlich wechselnde Kontakte braucht eine eigene Multiplex-Rechnung.
+
+**KM-1893 · LAW · Robuste Dekodierung über Störmengen**
+
+> Ein überall auf den zugelassenen Störmengen korrekter Dekoder existiert genau dann, wenn überlappende Mengen nur dieselbe Zielklasse betreffen.
+
+*Lean:* `Research.Scaling.CapacityAudit.decoder_iff` · *Geltung:* Nichtleere Zielmenge und beliebige explizit zugelassene Beobachtungsmengen je Fall. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G6 Generalisierung · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Robustheit ist bezogen auf die Störannahmen und die gewünschte Klassifizierung messbar.
+
+**KM-1894 · NEC · Dekodierbare Klassen brauchen verschiedene Codes**
+
+> Bei korrekter Dekodierung kann die Zahl verschiedener Zielklassen die Zahl beobachteter Referenzcodes nicht übersteigen.
+
+*Lean:* `Research.Scaling.CapacityAudit.decoder_code_bound` · *Geltung:* Alle ausgewählten Referenzcodes gehören zur zugelassenen Beobachtungsmenge ihres Falls. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G6 Generalisierung · *Hängt ab von:* KM-1888, KM-1893 · *Status:* bewiesen
+
+*NERVA:* Beobachtete Codezahl ist eine Obergrenze für die robust unterscheidbaren Zielklassen.
+
+**KM-1895 · NEC · Nutzbare Ausgabeprofile bei festem Start**
+
+> Bei gleichem Anfangszustand kann die Zahl verschiedener nachgelagerter Ausgabeprofile die Zahl beobachteter Codes nicht übersteigen.
+
+*Lean:* `Research.Scaling.CapacityAudit.continuation_bound` · *Geltung:* Die Fortsetzung erhält bei variierenden Fällen nur den Code als variierenden Eingang. Es sind mehrere feste Prüfungen je Code zulässig. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G2 Gedächtnis · *Hängt ab von:* KM-1888 · *Status:* bewiesen
+
+*NERVA:* Eine externe Auslese kann Information nachweisen, die ein vorhandener Pfad beim Abruf zusammenfallen lässt.
+
+**KM-1896 · SUF · Existenz eines robusten Hamming-Dekoders**
+
+> Sind alle Codewörter verschiedener Fälle weiter als den doppelten zulässigen Fehlerradius voneinander entfernt, existiert ein überall auf den Störkugeln korrekter Dekoder.
+
+*Lean:* `Research.Scaling.CapacityAudit.hamming_decoder` · *Geltung:* Nichtleere endliche Fallmenge, binäre Codes und Hamming-Fehler. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G6 Generalisierung · *Hängt ab von:* KM-1893 · *Status:* bewiesen
+
+*NERVA:* Die Radiusgarantie gilt für Bitfehler. Zeitverschiebungen brauchen eine explizite Kodierung und eigene Störmengen.
+
+**KM-1897 · IMP · Rekrutierung und Codezahl bei gleichem Kontaktbudget**
+
+> Zwei gradgleiche Netze können im selben Test eine oder zwei verschiedene Antworten liefern. Absenken der Schwelle kann im kollabierten Netz alle Zielzellen aktivieren, während die Codezahl unverändert bleibt.
+
+*Lean:* `Research.Scaling.CapacityAudit.matched_budgets_different_codes` · *Geltung:* Explizite LR-0089-Volleys und Schwellwerte bei vier Quellen, vier Zielen sowie acht gerichteten Kontakten je Vergleich. · *Annahmen:* — · *Ziele:* G0 Stabilität, G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Zell- und Kontaktbudgets, Rekrutierung und Trennung sind getrennte Messgrößen.
+
+**KM-1898 · IMP · Zeitaggregation entfernt unterscheidbare Codes**
+
+> Spikezählung verringert die beobachtete Codezahl im vollständigen binären Raster aus zwei Zeitabschnitten für eine Zelle strikt.
+
+*Lean:* `Research.Scaling.CapacityAudit.time_aggregation_loses_codes` · *Geltung:* Einzeiliges Zwei-Zeitfenster-Raster mit beobachteter Anzahl pro Raster. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* KM-1889 · *Status:* bewiesen
+
+*NERVA:* Aggregierte Antworten können zeitliche Unterschiede verdecken.
 
 ### 5.4 Mathematische Systemmodelle
 

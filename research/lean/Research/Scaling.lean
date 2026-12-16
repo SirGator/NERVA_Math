@@ -1,5 +1,6 @@
 import Research.Scaling.Activity
 import Research.Scaling.Capacity
+import Research.Scaling.CapacityAudit
 import Research.Scaling.Connectivity
 import Research.Scaling.Consolidation
 import Research.Scaling.Counterexamples

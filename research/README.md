@@ -20,6 +20,12 @@ maschinell nachprüfbar.
 
 ## Kontextabhängige Erfahrung
 
+[LR-0090-E](investigations/LR-0090-E.md) formalisiert den Übergang
+von adressierten Signalen über beobachtete Codes zur robusten
+Auslese und funktionalen Verwendung. Die
+[Modelltests](validation/CheckCapacityAudit.lean) prüfen unter
+anderem Duplikate und Verlust durch Zeitaggregation.
+
 [LR-0090-C/D](investigations/LR-0090-C-D.md) untersucht
 Gewichtsumverteilung bei konstantem Budget und die Auswahl
 einer Antwort aus lokalem Kontext. Zwölf

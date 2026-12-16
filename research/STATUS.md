@@ -14,6 +14,11 @@ Die neueren Versuchsberichte nennen die jeweils geprüften Versionen.
 
 ## Vom Rezeptor zur Weiterleitung
 
+[LR-0090-E](investigations/LR-0090-E.md) verbindet Adressabdeckung,
+beobachtete Codes, Robustheit und nachgelagerte Ausgabeprofile.
+Die [Wissenskarte](KNOWLEDGE_MAP.md) ordnet die Ergebnisse in
+KM-1888 bis KM-1898 ein.
+
 [LR-0090-C/D](investigations/LR-0090-C-D.md) bestimmt in zwei
 reduzierten Modellen die Schwellenbedingungen für Ensembletrennung
 und den Abruf bei gleicher Cue mit unterschiedlichen lokalen Zuständen.
