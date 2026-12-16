@@ -14,6 +14,14 @@ Die neueren Versuchsberichte nennen die jeweils geprüften Versionen.
 
 ## Vom Rezeptor zur Weiterleitung
 
+[LR-0090-A](investigations/LR-0090-A.md) erweitert den Vergleich der
+Antwortmengen auf neu hinzukommende und ausfallende Zellen. Ein
+höherer Trennwert kann mit dem Verlust der ursprünglichen schwachen
+Antwort einhergehen. Für feste Referenzen ist die Störgrenze einer
+strikten Kosinuswahl im reellen Vektorraum exakt bestimmt. Die
+[Wissenskarte](KNOWLEDGE_MAP.md) ordnet die Ergebnisse in
+KM-1816 bis KM-1848 ein.
+
 [LR-0088](investigations/LR-0088.md) prüft in 20 Sätzen und
 [neun Beispielen](validation/CheckSensoryAdaptation.lean), welche
 Darstellungen eine gemeinsame Helligkeitsänderung ausblenden.

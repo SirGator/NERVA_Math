@@ -13,3 +13,9 @@ import Research.Perception.SensoryAdaptation
 import Research.Perception.RelayTransfer
 import Research.Perception.RelaySymmetry
 import Research.Perception.RelayAdaptation
+
+import Research.Perception.LateralField
+import Research.Perception.LateralPools
+import Research.Perception.LateralRecall
+import Research.Perception.LateralReserve
+import Research.Perception.LateralSeparation

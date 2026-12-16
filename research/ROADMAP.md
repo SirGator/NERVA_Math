@@ -41,7 +41,7 @@ der beobachteten Bank. Die Gesamtaktivität blieb beim Banktausch gleich.
 
 | Geplante Reihe | Offene mathematische Frage |
 |---|---|
-| LR-0090-A · Laterale Hemmung | Wann sinkt die Überlappung, ohne dass eine der Antworten verstummt? Die [bisherige Trennbedingung](lean/Research/Regulation/Inhibition.lean) setzt voraus, dass die Hemmung nur Zellen aus den Antwortmengen entfernt. Was gilt bei zusätzlicher Rekrutierung durch Rückkopplung? |
+| [LR-0090-A · Laterale Hemmung](investigations/LR-0090-A.md) | Die neue Trennbedingung erfasst auch zusätzliche Rekrutierung. Wann erzeugt das rückgekoppelte Gewebe selbst eine Hemmung, die Konkurrenz reduziert und die schwache Antwort auch bei neuen Darstellungen erhält? |
 | LR-0090-B · Lokale Aktivitätsregulation | Unter welchen Reizfolgen bleibt auch die Aktivität zwischen Stille und Sättigung? Die [Schranke für die lokale Zusatzschwelle](lean/Research/Perception/RelayAdaptation.lean) setzt die Spikefolge voraus. |
 | LR-0090-C · Neuronale Spezialisierung | Welche lokalen Regeln erzeugen [unterschiedliche Präferenzen](lean/Research/Perception/FunctionalSpecialization.lean), die bei Störung und neuen Reizen an denselben Zellen erhalten bleiben? |
 | LR-0090-D · Kontextabhängige Gedächtnisbildung | Wie können überlappende Muster getrennte Spuren bilden und nach Umlernen wieder abrufen, wenn die [Schlüssel für den Zugriff](lean/Research/Conditioning/Context.lean) selbst veränderlich sind? |

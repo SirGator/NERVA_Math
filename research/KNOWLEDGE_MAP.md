@@ -26,7 +26,7 @@ Diese Karte trennt deshalb streng:
 
 | Frage | Beantwortet durch |
 |---|---|
-| **Was wissen wir?** | §5 — alle 1754 katalogisierten Aussagen mit Geltungsbereich |
+| **Was wissen wir?** | §5 — alle 1787 katalogisierten Aussagen mit Geltungsbereich |
 | **Woher wissen wir es?** | §5 (*Lean:*-Feld) — jeder Eintrag nennt den bewiesenen Satz |
 | **Unter welchen Bedingungen gilt es?** | §5 (*Geltung:*- und *Annahmen:*-Feld) |
 | **Was folgt daraus?** | §6 — die Abhängigkeitsketten von Definition zu Mechanismus |
@@ -57,11 +57,11 @@ eine eigene Frage und stützt sich auf die darunterliegende.
 | 1 | **Mathematische Grundlagen** | Was ist ein System, ein Zustand, ein Übergang, eine lokale Regel? | `Research.Framework` | 9 |
 | 2 | **Funktionale Sollzustände** | Was bedeutet Gedächtnis, Lernen, Vorhersage, Generalisierung? | `Research.Goals`, `Research.GoalsStrong`, `Research.Cognitive.*` | 37 |
 | 3 | **Allgemeine Systemgesetze** | Welche Eigenschaften folgen unabhängig von einer konkreten Implementierung? | `Research.Necessary`, `Research.Dependencies`, `Research.Counterexamples`, `Research.Scaling.*`, `Research.Temporal.*`, `Research.Allometry.*`, `Research.AESM.*`, `Research.Selectivity.*`, `Research.Regulation.*`, `Research.Ladder.*`, `Research.LinkStudy.*`, `Research.LocalDynamics.*`, `Research.Integrated.*`, `Research.ActionChoice.*`, `Research.Conditioning.*`, `Research.Integration.*` | 683 |
-| 4 | **Mathematische Systemmodelle** | Wie verhalten sich konkrete Kombinationen von Regeln? | `Research.Model.*`, `Research.Cognitive.*`, `Research.Integration.*`, `Research.Generalization.*`, `Research.Tissue.*`, `Research.Perception.*` | 999 |
+| 4 | **Mathematische Systemmodelle** | Wie verhalten sich konkrete Kombinationen von Regeln? | `Research.Model.*`, `Research.Cognitive.*`, `Research.Integration.*`, `Research.Generalization.*`, `Research.Tissue.*`, `Research.Perception.*` | 1032 |
 | 5 | **Forschungserkenntnisse** | Was ist möglich, was ist unmöglich, was ist notwendig? | — (dokumentarisch) | 11 |
 | 6 | **Neue Mechanismen** | Was müssen wir entwickeln, damit das System seine Ziele erreicht? | — (dokumentarisch) | 15 |
 
-**Summe: 1754 Einträge.**
+**Summe: 1787 Einträge.**
 
 Die Ebenen 5 und 6 haben bewusst kein eigenes Lean-Modul: sie sind Verdichtungen
 der Ebenen 1–4 zu benannten, referenzierbaren Aussagen. Ebene 5 verdichtet zu
@@ -84,17 +84,17 @@ Nachweis dieser Voraussetzungen.
 Die Zahlen des Forschungsbereichs dürfen nicht miteinander verwechselt werden:
 
 ```text
- 2406  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
+ 2467  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
       ├── 123  in der Bibliotheksverifikation (NERVA/)
-      └── 2283  im Forschungsbereich (research/lean/)
-              ├── 1679  in der Wissenskarte zitierte Lean-Sätze
-              └── 604  Hilfssätze (LEM)
- 1754  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
+      └── 2344  im Forschungsbereich (research/lean/)
+              ├── 1712  in der Wissenskarte zitierte Lean-Sätze
+              └── 632  Hilfssätze (LEM)
+ 1787  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
   11  Forschungserkenntnisse (F-1 … F-11)
   11  Mechanismen (M-1 … M-11)
 ```
 
-Die 604 Hilfssätze werden nicht einzeln im Katalog geführt. Die Prüfung
+Die 632 Hilfssätze werden nicht einzeln im Katalog geführt. Die Prüfung
 `check_catalog.py` zählt Deklarationen mit `theorem` oder `lemma` in den
 Lean-Quellen und gleicht sie mit dem Katalog ab.
 
@@ -258,6 +258,11 @@ Lean-Quellen und gleicht sie mit dem Katalog ab.
 | `Research.Perception.InhibitoryDynamics` | 4 | 3 | 1 |
 | `Research.Perception.MemoryConsolidationDynamics` | 4 | 4 | 0 |
 | `Research.Perception.ReceptiveFieldDevelopment` | 6 | 6 | 0 |
+| `Research.Perception.LateralField` | 13 | 6 | 7 |
+| `Research.Perception.LateralPools` | 12 | 7 | 5 |
+| `Research.Perception.LateralRecall` | 15 | 7 | 8 |
+| `Research.Perception.LateralReserve` | 12 | 7 | 5 |
+| `Research.Perception.LateralSeparation` | 9 | 6 | 3 |
 | `Research.Perception.RelayAdaptation` | 18 | 8 | 10 |
 | `Research.Perception.RelaySymmetry` | 12 | 6 | 6 |
 | `Research.Perception.RelayTransfer` | 17 | 9 | 8 |
@@ -376,7 +381,7 @@ Lean-Quellen und gleicht sie mit dem Katalog ab.
 | `Research.Conditioning.Resources` | 7 | 5 | 2 |
 | `Research.Conditioning.Timescales` | 14 | 8 | 6 |
 | `Research.Conditioning.Tonic` | 8 | 5 | 3 |
-| **Summe** | **2283** | **1679** | **604** |
+| **Summe** | **2344** | **1712** | **632** |
 
 ---
 
@@ -395,7 +400,7 @@ Frage, *was für eine Art von Aussage* das ist — nicht, in welcher Datei sie s
 | **IMP** | Unmöglichkeitsnachweis | Was kann *nicht* gelten? | Ist der Widerlegungsgegenstand präzise benannt? | `KM-078` TAM speichert A nicht dauerhaft |
 | **HYP** | Offene Hypothese | Was vermutet, aber unbewiesen ist? | Ist die Widerlegungsschwelle angebbar? | `KM-131` Kanalzuordnung kann emergieren |
 | **MEC** | Mechanismus | Welche konkrete lokale Regel erfüllt eine notwendige Bedingung? | Ist die notwendige Bedingung referenziert? | `KM-121` Spurenerhaltung |
-| **LEM** | Hilfssatz | Welcher Zwischenschritt trägt eine Aussage? | Wird er je einzeln geführt? **Nein** — je Modul gezählt. | 604 Stück |
+| **LEM** | Hilfssatz | Welcher Zwischenschritt trägt eine Aussage? | Wird er je einzeln geführt? **Nein** — je Modul gezählt. | 632 Stück |
 
 ### Die Nichtentartung der Kategorien
 
@@ -417,7 +422,7 @@ Damit die Karte keine neuen trivialen Aussagen aufnimmt, gilt je Kategorie:
 
 ## 5 Die Einträge Ebene für Ebene
 
-Die folgenden Abschnitte listen alle 1754 Einträge. Die Reihenfolge innerhalb einer
+Die folgenden Abschnitte listen alle 1787 Einträge. Die Reihenfolge innerhalb einer
 Ebene ist thematisch, nicht alphabetisch; die Ebene selbst ist die
 Gliederung, weil sie den Erkenntnisstand von unten nach oben abbildet.
 
@@ -14288,6 +14293,270 @@ Jeder Eintrag nennt:
 *Lean:* `Research.Perception.RelayAdaptation.early_late` · *Geltung:* Positiver Anstieg, positive Intervalldauer und gleicher Start bei null. · *Annahmen:* — · *Ziele:* G0 Stabilität, G1 Repräsentation · *Hängt ab von:* KM-1808 · *Status:* bewiesen
 
 *NERVA:* Die Zahl der Spikes legt den Rest der Anpassung am Prüfzeitpunkt nicht fest.
+
+**KM-1816 · LAW · Gespiegelte horizontale Pools**
+
+> Die drei XOR-Zuordnungen sind selbstinvers und verschieben die Spalte um null, zwei oder vier Stellen. Die Restklasse innerhalb der Zweiergruppe bleibt gleich.
+
+*Lean:* `Research.Perception.LateralPools.column_laws` · *Geltung:* Acht horizontale Stellen und Zweiergruppen. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Der Partnerwechsel kann ohne neue Kontaktplätze untersucht werden.
+
+**KM-1817 · LAW · Ein hemmender Kontakt je Empfänger**
+
+> Jede Empfängeradresse hat genau einen eingehenden Kontakt aus den hemmenden Pools.
+
+*Lean:* `Research.Perception.LateralPools.unique_source` · *Geltung:* Vollständige Adressierung von zwei Bänken, acht mal acht Stellen und sechs Kanälen. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* KM-1816 · *Status:* bewiesen
+
+*NERVA:* Eine geänderte Quellenidentität kann den Eingang auch bei unverändertem Grad verändern.
+
+**KM-1818 · LAW · Acht Ausgänge je Pool**
+
+> Jeder Pool erreicht in jeder der drei Zuordnungen genau acht verschiedene Empfänger.
+
+*Lean:* `Research.Perception.LateralPools.fixed_fan` · *Geltung:* Vier betroffene Adressen pro Pool in jeder der zwei Zielbänke. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* KM-1816 · *Status:* bewiesen
+
+*NERVA:* Beim Partnerwechsel bleibt die Empfängerzahl je Pool erhalten.
+
+**KM-1819 · LAW · Eigener oder benachbarter Pool**
+
+> Nur bei der unveränderten Zuordnung fällt der Empfänger in dieselbe horizontale Zweiergruppe wie der Senderpool.
+
+*Lean:* `Research.Perception.LateralPools.same_tile_iff` · *Geltung:* Zwei mal zwei Stellen pro Pool, gleichbleibende vertikale Position. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* KM-1816 · *Status:* bewiesen
+
+*NERVA:* Die Nachbarbedingung unterdrückt andere Stellen als der eigene Pool.
+
+**KM-1820 · LAW · Ressourcen des Poolvergleichs**
+
+> 96 Pools und 768 hemmende Kontaktplätze sind Teil von 1248 Zellen und 3456 gerichteten Kontaktplätzen.
+
+*Lean:* `Research.Perception.LateralPools.fixed_resources` · *Geltung:* Vollständige Belegung des Schaltplans aus LR-0089 mit sechs Kanälen. · *Annahmen:* — · *Ziele:* G0 Stabilität, G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Rechnung gibt keine Laufzeit und keine Spikezahl vor.
+
+**KM-1821 · LAW · Erhaltene Summe bei Umordnung**
+
+> Die Summe einer festen Liste von Kontaktbeiträgen bleibt bei der Zuordnung zu den Empfängern erhalten.
+
+*Lean:* `Research.Perception.LateralPools.permutation_total` · *Geltung:* Kommutative Summation und unveränderte Beiträge. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* KM-1817 · *Status:* bewiesen
+
+*NERVA:* Neue Freisetzungen infolge der Rückkopplung sind gesondert zu prüfen.
+
+**KM-1822 · LAW · Grenze der Dämpfungskompensation**
+
+> Ein gewünschter Betrag w bei positiver Dämpfung a ist mit nominaler Obergrenze C genau für w ≤ aC realisierbar.
+
+*Lean:* `Research.Perception.LateralPools.under_cap` · *Geltung:* Nominaler Betrag w/a in reeller Arithmetik. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Bei begrenzten Gewichten die tatsächlichen Beträge kontrollieren.
+
+**KM-1823 · LAW · Grenzen eines einzelnen Hemmimpulses**
+
+> Der Restbetrag liegt zwischen null und dem gesendeten Betrag.
+
+*Lean:* `Research.Perception.LateralField.pulse_bounds` · *Geltung:* Nichtnegative Ladung, Restfaktor im Einheitsintervall, kein Rücksetzen vor der Probe. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die gemessene Gesamtspannung enthält weitere Beiträge.
+
+**KM-1824 · LAW · Spätere rechtzeitige Ankunft**
+
+> Die spätere zweier rechtzeitiger Ankünfte desselben positiven Impulses wirkt am Stichtag stärker.
+
+*Lean:* `Research.Perception.LateralField.later_stronger` · *Geltung:* Endlicher diskreter Zeitabstand und positiver Restfaktor kleiner als eins. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Größere Verzögerung kann vor einer späten Probe mehr Hemmung hinterlassen.
+
+**KM-1825 · LAW · Maximum am Stichtag**
+
+> Ankunft genau zur Messung liefert mehr Restbetrag als eine frühere Ankunft. Ein weiterer Takt Verzögerung liefert null.
+
+*Lean:* `Research.Perception.LateralField.time_peak` · *Geltung:* Positiver sichtbarer Impuls und Restfaktor strikt zwischen null und eins. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* KM-1824 · *Status:* bewiesen
+
+*NERVA:* Die Verarbeitungsreihenfolge am Stichtag muss mit dem Messmodell übereinstimmen.
+
+**KM-1826 · LAW · Geschachtelte Einzugsgebiete**
+
+> Bei Erweiterung des Radius sinkt die Summe der lokalen Hemmung nicht.
+
+*Lean:* `Research.Perception.LateralField.field_range` · *Geltung:* Unveränderte Liste von Impulsen, Verzögerungen und nichtnegativer Restfaktor. · *Annahmen:* — · *Ziele:* G0 Stabilität, G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Behauptung gilt für Hinzunahme und ist von Umverdrahtung zu unterscheiden.
+
+**KM-1827 · LAW · Räumliche und zeitliche Erreichbarkeit**
+
+> Positive Gesamthemmung ist gleichbedeutend mit mindestens einem positiven Beitrag innerhalb der Reichweite und vor oder am Stichtag.
+
+*Lean:* `Research.Perception.LateralField.access_iff` · *Geltung:* Positiver Restfaktor bis eins und endliche Impulsliste. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die geometrische Nähe allein prüft keine rechtzeitige Zustellung.
+
+**KM-1828 · IMP · Reichweite bei Ersatz eines Kontakts**
+
+> Der Wechsel zu einem weiter entfernten Sender mit demselben Betrag kann die rechtzeitige Hemmung auf null reduzieren.
+
+*Lean:* `Research.Perception.LateralField.rewire_counterexample` · *Geltung:* Ein alter und ein neuer Kontakt, der neue kommt einen Takt zu spät. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Eine Reichweitenerweiterung durch Austausch kann die Wirkung umkehren.
+
+**KM-1829 · LAW · Zwei Reserven für exklusive Weiterleitung**
+
+> Die Hemmung des gewünschten Empfängers darf dessen kleinste Reserve erreichen. Die Hemmung des Rivalen muss dessen größte Reserve strikt übertreffen.
+
+*Lean:* `Research.Perception.LateralReserve.robust_iff` · *Geltung:* Unabhängige additive Störungen und gemeinsamer nichtnegativer Faktor. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Gleichheit an der Rivalengrenze bedeutet ein verfehltes Ausschlusskriterium.
+
+**KM-1830 · LAW · Existenz einer passenden Hemmstärke**
+
+> Ist der Rivale vorab aktiv, braucht man nichtnegative Eigenreserve m, positive Rivalenlast y und entweder Eigenlast null oder xn kleiner als my für Eigenlast x und Rivalenreserve n.
+
+*Lean:* `Research.Perception.LateralReserve.feasible` · *Geltung:* Nichtnegative Lasten und frei wählbare nichtnegative Stärke. Ein schon stiller Rivale erfordert nur m ≥ 0. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Existenz einer Lösung im Modell belegt keine Selbstregulation.
+
+**KM-1831 · LAW · Sichere Stärke bei unsicheren Lasten**
+
+> Auf dem Lastrechteck genügt und erfordert robuste Auswahl den Erfolg bei maximaler Eigen- und minimaler Rivalenlast.
+
+*Lean:* `Research.Perception.LateralReserve.exact_at_extremes` · *Geltung:* Alle Kombinationen sind erlaubt und die Höchstlast ist nichtnegativ. · *Annahmen:* — · *Ziele:* G0 Stabilität, G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Gekoppelte Lasten können die Eckkombination unerreichbar machen.
+
+**KM-1832 · IMP · Ausfall unter der Grundschwelle**
+
+> Negative Reserve des gewünschten Empfängers schließt robuste Weiterleitung durch reine Hemmung aus.
+
+*Lean:* `Research.Perception.LateralReserve.weak_impossible` · *Geltung:* Fester Antrieb und nichtnegative Eigenlast. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Aussage betrifft einen Vergleich ohne zusätzliche Rekrutierung.
+
+**KM-1833 · NEC · Notwendiger Kontakt zum Rivalen**
+
+> Zum Ausschluss eines zunächst aktiven Rivalen ist mindestens ein positiver rechtzeitiger Hemmimpuls in seiner Reichweite nötig.
+
+*Lean:* `Research.Perception.LateralReserve.contact_needed` · *Geltung:* Feste Antriebe und positiver Restfaktor bis eins. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* KM-1827 · *Status:* bewiesen
+
+*NERVA:* Erreichbarkeit ist eine Vorbedingung. Die tatsächliche Stärke bleibt zu prüfen.
+
+**KM-1834 · IMP · Nur die mittlere Stärke genügt**
+
+> Bei konstruierten Reserven lässt Faktor 0,4 den Rivalen zu, Faktor eins trennt und Faktor 1,8 verliert das schwache Signal.
+
+*Lean:* `Research.Perception.LateralReserve.middle_only` · *Geltung:* Einzelne feste Lasten und Reserven aus dem Zahlenbeispiel. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Das Beispiel ist keine Vorhersage des besten Faktors.
+
+**KM-1835 · IMP · Unverträgliche Einzelbereiche**
+
+> Zwei einzeln lösbare Proben und ihr Lastmittel lassen keine gemeinsame Stärke für beide Proben zu.
+
+*Lean:* `Research.Perception.LateralReserve.separate_windows` · *Geltung:* Zwei konkrete Lastpaare bei gleichen Reserven. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ein günstiger Mittelwert kann den Verlust einzelner Reize verdecken.
+
+**KM-1836 · LAW · Trenngewinn bei Rekrutierung und Ausfall**
+
+> Der wirksame Jaccard-Abstand steigt genau dann, wenn die gewichteten Zugänge der Vereinigung und Abgänge des Schnitts die gegenläufigen Änderungen überwiegen.
+
+*Lean:* `Research.Perception.LateralSeparation.turnover_iff` · *Geltung:* Beide Proben vor und nach dem Eingriff beidseitig aktiv, Kennungen vergleichbar. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Bilanz erlaubt auch zusätzliche Aktivierung in einem rückgekoppelten Netz.
+
+**KM-1837 · LAW · Anschluss an reine Unterdrückung**
+
+> Bei ausschließlichem Wegfall von Aktivität ergibt die Änderungsbilanz dieselbe Trennbedingung wie LR-0079.
+
+*Lean:* `Research.Perception.LateralSeparation.thinning_agrees` · *Geltung:* Beidseitige Aktivität und Teilmengenrelation je Reiz. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* KM-1836 · *Status:* bewiesen
+
+*NERVA:* Vor einer reinen Ausdünnungsrechnung die Zellmengen vergleichen.
+
+**KM-1838 · IMP · Einseitige Stille zählt nicht als Trenngewinn**
+
+> Bei Ausfall mindestens einer Reizantwort kann der wirksame Abstand nicht über seinen vorherigen Wert steigen.
+
+*Lean:* `Research.Perception.LateralSeparation.no_gain_if_silent` · *Geltung:* Aktivitätsbedingung des wirksamen Jaccard-Abstands. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Für die Gegenprobe die fehlende Antwort ausdrücklich erfassen.
+
+**KM-1839 · IMP · Höherer Abstand durch zusätzliche Zellen**
+
+> Der Abstand kann bei gleichbleibender gemeinsamer Aktivität allein durch neu rekrutierte Antworten steigen.
+
+*Lean:* `Research.Perception.LateralSeparation.gain_by_recruitment` · *Geltung:* Drei mögliche Zellkennungen und zwei aktive Reizantworten. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* KM-1836 · *Status:* bewiesen
+
+*NERVA:* Ein Trenngewinn beweist keine selektive Unterdrückung.
+
+**KM-1840 · IMP · Trenngewinn trotz Verlust aller alten exklusiven Antworten einer Seite**
+
+> Der Trennwert kann auf eins steigen, obwohl die einzige ursprünglich exklusive Zelle der ersten Seite verstummt.
+
+*Lean:* `Research.Perception.LateralSeparation.gain_despite_loss` · *Geltung:* Reine Ausdünnung bei erhaltenen beidseitigen Antworten. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* KM-1836 · *Status:* bewiesen
+
+*NERVA:* Kennungen der schwachen Antworten über die Änderungen hinweg verfolgen.
+
+**KM-1841 · IMP · Perfekte Trennung bei vertauschter Zuordnung**
+
+> Zwei Proben mit maximalem Trennwert können sämtliche Antwortkennungen der beiden Reize vertauschen.
+
+*Lean:* `Research.Perception.LateralSeparation.swapped_codes` · *Geltung:* Zwei disjunkte Zellmengen und eine spätere Vergleichsprobe. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G2 Gedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Zuordnung zur ursprünglichen Referenz zusätzlich prüfen.
+
+**KM-1842 · LAW · Gleicher Kosinus bei schwächerem Signal**
+
+> Ein gemeinsamer positiver Faktor der Probe lässt den Kosinus gegen eine feste Referenz unverändert.
+
+*Lean:* `Research.Perception.LateralRecall.unchanged` · *Geltung:* Normierung in einem reellen Skalarproduktraum. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Rangfolge und absolute Signalreserve getrennt messen.
+
+**KM-1843 · LAW · Rang und normierter Abstand**
+
+> Die bevorzugte Referenz nach Kosinus ist genau die näher liegende unter den normierten Vektoren.
+
+*Lean:* `Research.Perception.LateralRecall.nearest_iff` · *Geltung:* Beide Referenzen haben positive Norm. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Aussage bezieht sich auf die normierte Darstellung.
+
+**KM-1844 · IMP · Kollision normierter Referenzen**
+
+> Zwei gleiche normierte Referenzen schließen eine strikte richtige Wahl für die betreffende Klasse aus.
+
+*Lean:* `Research.Perception.LateralRecall.tied_reference` · *Geltung:* Mindestens ein konkurrenter Eintrag mit derselben Richtung. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Bei gleicher Richtung helfen stärkere Testsignale allein nicht.
+
+**KM-1845 · LAW · Scharfe Störgrenze über alle Rivalen**
+
+> Die gerichtete Projektion der Probe auf jede Differenz aus eigener und fremder normierter Referenz muss den Fehlerradius mal Differenznorm strikt übersteigen.
+
+*Lean:* `Research.Perception.LateralRecall.full_margin` · *Geltung:* Geschlossene additive Fehlerkugel vor Normierung, nichtleere Eigenreferenz und mindestens ein Rivale. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Bei diskreten Spikefolgen ist die Bedingung hinreichend. Der ungünstigste reelle Fehler muss dort nicht erreichbar sein.
+
+**KM-1846 · IMP · Stille in der Fehlerkugel**
+
+> Ein Fehlerradius ab der Norm des Testsignals schließt robuste Wiedererkennung aus.
+
+*Lean:* `Research.Perception.LateralRecall.no_reserve` · *Geltung:* Jede reelle Störung innerhalb der Kugel ist zulässig und Stille zählt als Fehler. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Eine sehr kleine Antwort kann bereits durch eine kleine absolute Störung ausfallen.
+
+**KM-1847 · LAW · Skalierung der absoluten Störreserve**
+
+> Multiplikation von Testsignal und Fehlerradius mit demselben positiven Faktor lässt den robusten Erfolg unverändert.
+
+*Lean:* `Research.Perception.LateralRecall.scaled_reserve` · *Geltung:* Fester Referenzsatz mit mindestens einem Rivalen. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* KM-1845 · *Status:* bewiesen
+
+*NERVA:* Unveränderte Rangfolge kann mit proportional kleinerer absoluter Störreserve einhergehen.
+
+**KM-1848 · SUF · Störung der Probe und der Referenzen**
+
+> Die Rangfolge bleibt erhalten, wenn die Summe der Schranken für Proben- und Referenzverschiebung unter der alten gerichteten Projektion bleibt.
+
+*Lean:* `Research.Perception.LateralRecall.moving_references` · *Geltung:* Normen der Änderung der Probe und der Änderung der normierten Referenzdifferenz sind bekannt. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G2 Gedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Den Referenzwechsel bei Adaptation zusätzlich zur Änderung der aktuellen Antwort messen.
 
 ### 5.5 Forschungserkenntnisse
 

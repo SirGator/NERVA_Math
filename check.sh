@@ -26,6 +26,7 @@ lake env lean -DwarningAsError=true research/validation/CheckMorphogenesis.lean
 lake env lean -DwarningAsError=true research/validation/CheckPerception.lean
 lake env lean -DwarningAsError=true research/validation/CheckSensoryAdaptation.lean
 lake env lean -DwarningAsError=true research/validation/CheckRelay.lean
+lake env lean -DwarningAsError=true research/validation/CheckLateral.lean
 lake env lean -DwarningAsError=true research/validation/CheckScaling.lean
 lake env lean -DwarningAsError=true research/validation/CheckTemporal.lean
 lake env lean -DwarningAsError=true research/validation/CheckAllometry.lean

@@ -95,6 +95,7 @@ enthalten die formalen Aussagen und Beweise.
 | [`LR-0087`](LR-0087.md) | NDM-2, kontextabhängige Erfahrung und Stabilität | G0–G6, G12–G14, G18, G20 | `Research.Conditioning` | 142 Sätze, 46 Modelltests und getrennte Zählprüfung |
 | [`LR-0088`](LR-0088.md) | Rezeptoradaptation und räumlicher Kontrast | G0, G1 | `Research.Perception.SensoryAdaptation` | 20 Sätze und 9 Modelltests, separates empirisches Desktop-Kriterium |
 | [`LR-0089`](LR-0089.md) | Weiterleitung bei gleichem Zell- und Kontaktbudget | G0, G1 | `Research.Perception.RelayTransfer`, `RelaySymmetry`, `RelayAdaptation` | 47 Sätze und 22 Modelltests |
+| [`LR-0090-A`](LR-0090-A.md) | Laterale Hemmung und Erhalt schwacher Signale | G0–G2 | `Research.Perception` · `LateralPools`, `LateralField`, `LateralReserve`, `LateralSeparation`, `LateralRecall` | 61 Sätze und 34 Modelltests |
 
 ## Vorlage
 

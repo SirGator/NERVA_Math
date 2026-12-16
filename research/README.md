@@ -20,7 +20,14 @@ maschinell nachprüfbar.
 
 ## Kontextabhängige Erfahrung
 
-Die [offenen Fragen zu LR-0090 bis LR-0093](ROADMAP.md#wahrnehmung-und-kontext)
+[LR-0090-A](investigations/LR-0090-A.md) untersucht laterale Hemmung
+bei veränderter Reichweite, Laufzeit und Stärke. Die fünf
+Vergleichsmodelle trennen Rekrutierung, Ausfall schwacher Signale und
+die Störreserve beim Abruf. [34 Modelltests](validation/CheckLateral.lean)
+prüfen unter anderem die Erhaltung der Kontaktgrade und die
+Entscheidungsgrenzen.
+
+Die [Folgefragen zu LR-0090 bis LR-0093](ROADMAP.md#wahrnehmung-und-kontext)
 verbinden die bisherigen Modellgrenzen mit den geplanten Versuchen
 zu Hemmung, Aktivitätsregulation, Spezialisierung und Gedächtnis.
 
