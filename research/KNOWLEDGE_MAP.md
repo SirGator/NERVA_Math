@@ -26,7 +26,7 @@ Diese Karte trennt deshalb streng:
 
 | Frage | Beantwortet durch |
 |---|---|
-| **Was wissen wir?** | §5 — alle 1632 katalogisierten Aussagen mit Geltungsbereich |
+| **Was wissen wir?** | §5 — alle 1721 katalogisierten Aussagen mit Geltungsbereich |
 | **Woher wissen wir es?** | §5 (*Lean:*-Feld) — jeder Eintrag nennt den bewiesenen Satz |
 | **Unter welchen Bedingungen gilt es?** | §5 (*Geltung:*- und *Annahmen:*-Feld) |
 | **Was folgt daraus?** | §6 — die Abhängigkeitsketten von Definition zu Mechanismus |
@@ -56,12 +56,12 @@ eine eigene Frage und stützt sich auf die darunterliegende.
 |---|---|---|---|---|
 | 1 | **Mathematische Grundlagen** | Was ist ein System, ein Zustand, ein Übergang, eine lokale Regel? | `Research.Framework` | 9 |
 | 2 | **Funktionale Sollzustände** | Was bedeutet Gedächtnis, Lernen, Vorhersage, Generalisierung? | `Research.Goals`, `Research.GoalsStrong`, `Research.Cognitive.*` | 37 |
-| 3 | **Allgemeine Systemgesetze** | Welche Eigenschaften folgen unabhängig von einer konkreten Implementierung? | `Research.Necessary`, `Research.Dependencies`, `Research.Counterexamples`, `Research.Scaling.*`, `Research.Temporal.*`, `Research.Allometry.*`, `Research.AESM.*`, `Research.Selectivity.*`, `Research.Regulation.*`, `Research.Ladder.*`, `Research.LinkStudy.*`, `Research.LocalDynamics.*`, `Research.Integrated.*`, `Research.ActionChoice.*`, `Research.Integration.*` | 584 |
+| 3 | **Allgemeine Systemgesetze** | Welche Eigenschaften folgen unabhängig von einer konkreten Implementierung? | `Research.Necessary`, `Research.Dependencies`, `Research.Counterexamples`, `Research.Scaling.*`, `Research.Temporal.*`, `Research.Allometry.*`, `Research.AESM.*`, `Research.Selectivity.*`, `Research.Regulation.*`, `Research.Ladder.*`, `Research.LinkStudy.*`, `Research.LocalDynamics.*`, `Research.Integrated.*`, `Research.ActionChoice.*`, `Research.Conditioning.*`, `Research.Integration.*` | 673 |
 | 4 | **Mathematische Systemmodelle** | Wie verhalten sich konkrete Kombinationen von Regeln? | `Research.Model.*`, `Research.Cognitive.*`, `Research.Integration.*`, `Research.Generalization.*`, `Research.Tissue.*`, `Research.Perception.*` | 976 |
 | 5 | **Forschungserkenntnisse** | Was ist möglich, was ist unmöglich, was ist notwendig? | — (dokumentarisch) | 11 |
 | 6 | **Neue Mechanismen** | Was müssen wir entwickeln, damit das System seine Ziele erreicht? | — (dokumentarisch) | 15 |
 
-**Summe: 1632 Einträge.**
+**Summe: 1721 Einträge.**
 
 Die Ebenen 5 und 6 haben bewusst kein eigenes Lean-Modul: sie sind Verdichtungen
 der Ebenen 1–4 zu benannten, referenzierbaren Aussagen. Ebene 5 verdichtet zu
@@ -84,17 +84,17 @@ Nachweis dieser Voraussetzungen.
 Die Zahlen des Forschungsbereichs dürfen nicht miteinander verwechselt werden:
 
 ```text
- 2197  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
+ 2339  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
       ├── 123  in der Bibliotheksverifikation (NERVA/)
-      └── 2074  im Forschungsbereich (research/lean/)
-              ├── 1557  in der Wissenskarte zitierte Lean-Sätze
-              └── 517  Hilfssätze (LEM)
- 1632  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
+      └── 2216  im Forschungsbereich (research/lean/)
+              ├── 1646  in der Wissenskarte zitierte Lean-Sätze
+              └── 570  Hilfssätze (LEM)
+ 1721  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
   11  Forschungserkenntnisse (F-1 … F-11)
   11  Mechanismen (M-1 … M-11)
 ```
 
-Die 517 Hilfssätze werden nicht einzeln im Katalog geführt. Die Prüfung
+Die 570 Hilfssätze werden nicht einzeln im Katalog geführt. Die Prüfung
 `check_catalog.py` zählt Deklarationen mit `theorem` oder `lemma` in den
 Lean-Quellen und gleicht sie mit dem Katalog ab.
 
@@ -357,7 +357,22 @@ Lean-Quellen und gleicht sie mit dem Katalog ab.
 | `Research.ActionChoice.Scale` | 7 | 6 | 1 |
 | `Research.ActionChoice.Slow` | 10 | 9 | 1 |
 | `Research.ActionChoice.Triples` | 1 | 1 | 0 |
-| **Summe** | **2074** | **1557** | **517** |
+| `Research.Conditioning.Allocation` | 7 | 6 | 1 |
+| `Research.Conditioning.Balance` | 7 | 5 | 2 |
+| `Research.Conditioning.Branch` | 15 | 9 | 6 |
+| `Research.Conditioning.Competition` | 9 | 5 | 4 |
+| `Research.Conditioning.Context` | 13 | 7 | 6 |
+| `Research.Conditioning.Evidence` | 7 | 6 | 1 |
+| `Research.Conditioning.Explore` | 8 | 6 | 2 |
+| `Research.Conditioning.Mixture` | 5 | 2 | 3 |
+| `Research.Conditioning.Motor` | 10 | 6 | 4 |
+| `Research.Conditioning.Offset` | 12 | 4 | 8 |
+| `Research.Conditioning.Recurrence` | 10 | 9 | 1 |
+| `Research.Conditioning.Regions` | 10 | 6 | 4 |
+| `Research.Conditioning.Resources` | 7 | 5 | 2 |
+| `Research.Conditioning.Timescales` | 14 | 8 | 6 |
+| `Research.Conditioning.Tonic` | 8 | 5 | 3 |
+| **Summe** | **2216** | **1646** | **570** |
 
 ---
 
@@ -376,7 +391,7 @@ Frage, *was für eine Art von Aussage* das ist — nicht, in welcher Datei sie s
 | **IMP** | Unmöglichkeitsnachweis | Was kann *nicht* gelten? | Ist der Widerlegungsgegenstand präzise benannt? | `KM-078` TAM speichert A nicht dauerhaft |
 | **HYP** | Offene Hypothese | Was vermutet, aber unbewiesen ist? | Ist die Widerlegungsschwelle angebbar? | `KM-131` Kanalzuordnung kann emergieren |
 | **MEC** | Mechanismus | Welche konkrete lokale Regel erfüllt eine notwendige Bedingung? | Ist die notwendige Bedingung referenziert? | `KM-121` Spurenerhaltung |
-| **LEM** | Hilfssatz | Welcher Zwischenschritt trägt eine Aussage? | Wird er je einzeln geführt? **Nein** — je Modul gezählt. | 517 Stück |
+| **LEM** | Hilfssatz | Welcher Zwischenschritt trägt eine Aussage? | Wird er je einzeln geführt? **Nein** — je Modul gezählt. | 570 Stück |
 
 ### Die Nichtentartung der Kategorien
 
@@ -398,7 +413,7 @@ Damit die Karte keine neuen trivialen Aussagen aufnimmt, gilt je Kategorie:
 
 ## 5 Die Einträge Ebene für Ebene
 
-Die folgenden Abschnitte listen alle 1632 Einträge. Die Reihenfolge innerhalb einer
+Die folgenden Abschnitte listen alle 1721 Einträge. Die Reihenfolge innerhalb einer
 Ebene ist thematisch, nicht alphabetisch; die Ebene selbst ist die
 Gliederung, weil sie den Erkenntnisstand von unten nach oben abbildet.
 
@@ -802,7 +817,7 @@ Jeder Eintrag nennt:
 
 *Welche Eigenschaften folgen unabhängig von einer konkreten Implementierung?*
 
-**Lean-Module:** `Research.Necessary`, `Research.Dependencies`, `Research.Counterexamples`, `Research.Scaling.*`, `Research.Temporal.*`, `Research.Allometry.*`, `Research.AESM.*`, `Research.Selectivity.*`, `Research.Regulation.*`, `Research.Ladder.*`, `Research.LinkStudy.*`, `Research.LocalDynamics.*`, `Research.Integrated.*`, `Research.ActionChoice.*`, `Research.Integration.CognitiveDependencies`, `Research.Integration.MechanismNecessity`
+**Lean-Module:** `Research.Necessary`, `Research.Dependencies`, `Research.Counterexamples`, `Research.Scaling.*`, `Research.Temporal.*`, `Research.Allometry.*`, `Research.AESM.*`, `Research.Selectivity.*`, `Research.Regulation.*`, `Research.Ladder.*`, `Research.LinkStudy.*`, `Research.LocalDynamics.*`, `Research.Integrated.*`, `Research.ActionChoice.*`, `Research.Conditioning.*`, `Research.Integration.CognitiveDependencies`, `Research.Integration.MechanismNecessity`
 
 **Quellen:** `research/lean/Research/Necessary.lean`, `research/lean/Research/Dependencies.lean`, `research/lean/Research/Counterexamples.lean`
 
@@ -5477,6 +5492,718 @@ Jeder Eintrag nennt:
 *Lean:* `Research.ActionChoice.Triples.triple_bound` · *Geltung:* Feste aktive Teilmenge, gleichverteilte einfache Stichprobe ohne Zurücklegen, mindestens drei mögliche Quellen und positive Stichprobenzahl für die Quotientenform. · *Annahmen:* — · *Ziele:* G0 Stabilität, G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
 
 *NERVA:* Die Auswahl nach Beobachtung des Graphen kann die Voraussetzung verletzen.
+
+**KM-1694 · LAW · Positiver Restwert**
+
+> Bei endlichem nichtnegativem Antrieb liegt 1/(1+4s) strikt über null und höchstens bei eins.
+
+*Lean:* `Research.Conditioning.Branch.residual_box` · *Geltung:* Reelle lokale phasische Summe. · *Annahmen:* — · *Ziele:* G0 Stabilität, G3 Assoziation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Völlige Auslöschung des Restwerts ist kein zulässiger endlicher Idealfall.
+
+**KM-1695 · LAW · Stärkerer Reiz, kleinerer Rest**
+
+> Eine größere nichtnegative phasische Summe liefert einen kleineren Restwert.
+
+*Lean:* `Research.Conditioning.Branch.reversed` · *Geltung:* Gleiche Skalierung beider Summen. · *Annahmen:* — · *Ziele:* G3 Assoziation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Der Vergleich trennt keine Reizquellen.
+
+**KM-1696 · LAW · Halber Restwert**
+
+> Der Restwert liegt genau ab Antrieb 1/4 bei höchstens der Hälfte.
+
+*Lean:* `Research.Conditioning.Branch.half_response` · *Geltung:* Gleiche normierte Einheit des lokalen Antriebs. · *Annahmen:* — · *Ziele:* G3 Assoziation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Stärken der Rezeptorprojektion zusätzlich zu aktiven Orten berichten.
+
+**KM-1697 · LAW · Beschränkte Zweigspuren**
+
+> Eine Aktualisierung mit nichtnegativem Antrieb hält beide Gedächtniswerte im Einheitsintervall.
+
+*Lean:* `Research.Conditioning.Branch.write_box` · *Geltung:* Spuren vorher normiert, Raten 1/2 und 1/8. · *Annahmen:* — · *Ziele:* G0 Stabilität, G2 Gedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Begrenzung ist keine Aussage über spätere Handlungen.
+
+**KM-1698 · LAW · Gemeinsamer Fixpunkt**
+
+> Beide Register bleiben bei einer Beschreibung genau dann unverändert, wenn beide den Restwert treffen.
+
+*Lean:* `Research.Conditioning.Branch.equilibrium` · *Geltung:* Konstanter Rückreiz an einem unveränderten Zweig. · *Annahmen:* — · *Ziele:* G0 Stabilität, G2 Gedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Gleicher Mittelwert kann noch verschiedene Register verbergen.
+
+**KM-1699 · LAW · Änderung der Hemmstärke**
+
+> Die Änderung der mittleren Hemmung beträgt (5h−4f−l)/16.
+
+*Lean:* `Research.Conditioning.Branch.read_delta` · *Geltung:* Beide Spuren desselben Zweigs, direkt vor und nach dem Schreiben. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G3 Assoziation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Den beschriebenen und den später abgerufenen Zweig unterscheiden.
+
+**KM-1700 · LAW · Abnahme trotz unterschiedlicher Spuren**
+
+> Die Hemmung fällt bei einer Beschreibung genau für 5h kleiner als 4f+l.
+
+*Lean:* `Research.Conditioning.Branch.reduction_iff` · *Geltung:* Ein Zweig, keine gleichzeitige Neuzuordnung. · *Annahmen:* — · *Ziele:* G3 Assoziation, G14 Intrinsische Exploration · *Hängt ab von:* KM-1699 · *Status:* bewiesen
+
+*NERVA:* Den Vergleich nicht allein vom alten Mittelwert abhängig machen.
+
+**KM-1701 · LAW · Erste Exposition**
+
+> Aus zwei anfänglich leeren Spuren entsteht bei jeder endlichen nichtnegativen phasischen Summe eine positive Hemmung.
+
+*Lean:* `Research.Conditioning.Branch.from_zero` · *Geltung:* Neuer Zweig erhält tatsächlich eine Kopie. · *Annahmen:* — · *Ziele:* G3 Assoziation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Auch eine wirksame Aktion kann Hemmung aufbauen.
+
+**KM-1702 · LAW · Vergleich zweier Rückreize**
+
+> Bei gleichem Vorzustand ergibt die stärkere phasische Summe nach dem Schreiben eine kleinere Hemmung.
+
+*Lean:* `Research.Conditioning.Branch.return_contrast` · *Geltung:* Identischer Zweig und nichtnegative Eingänge. · *Annahmen:* — · *Ziele:* G3 Assoziation, G12 Kausaler Wissenserwerb · *Hängt ab von:* KM-1699, KM-1695 · *Status:* bewiesen
+
+*NERVA:* Vergleich auf Zustandskopien durchführen.
+
+**KM-1703 · LAW · Überlagerte Zeitkonstanten**
+
+> Bei konstanter Rückkehr ist der Mittelwert gleich dem Restwert plus dem Mittel der mit (1/2) hoch n und (7/8) hoch n gedämpften Anfangsdifferenzen.
+
+*Lean:* `Research.Conditioning.Timescales.decomposition` · *Geltung:* n Beschreibungen desselben Zweigs ohne Zwischenpausen. · *Annahmen:* — · *Ziele:* G2 Gedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Expositionszahl von verstrichener Modellzeit trennen.
+
+**KM-1704 · LAW · Gemischter Übertrag**
+
+> Der Mittelwert der beiden Abklingfaktoren liegt nach positiver Schrittzahl strikt zwischen den Einzelfaktoren.
+
+*Lean:* `Research.Conditioning.Timescales.two_rates` · *Geltung:* Gleiche Anfangswerte bei Verwendung als einheitlicher Übertrag. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Schnelle und langsame Geschichte getrennt rekonstruieren.
+
+**KM-1705 · SUF · Abnehmende Hemmung bei Wiederholung**
+
+> Aus gleichen über dem Zielwert liegenden Anfangsregistern sinkt die Hemmung bei jeder weiteren identischen Rückkehr.
+
+*Lean:* `Research.Conditioning.Timescales.held_reduces` · *Geltung:* Keine Ruhephase oder Feldumschaltung. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G3 Assoziation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Startbedingung muss für diesen Monotonievergleich erfüllt sein.
+
+**KM-1706 · LAW · Grenze wiederholter Rückkehr**
+
+> Die mittlere Hemmung nähert sich bei ununterbrochener gleicher Beschreibung dem Restwert an.
+
+*Lean:* `Research.Conditioning.Timescales.asymptote` · *Geltung:* Ein Zweig mit konstantem Antrieb, Grenzwert in reeller Arithmetik. · *Annahmen:* — · *Ziele:* G0 Stabilität, G2 Gedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Stabile lokale Werte ergeben keine Garantie für das gesamte Verhalten.
+
+**KM-1707 · LAW · Ungenutzter Zweig**
+
+> Nach k Takten ohne Beschreibung verbleibt der halbe langsame Wert plus die Hälfte des mit (3/4) hoch k gedämpften schnellen Werts.
+
+*Lean:* `Research.Conditioning.Timescales.pause_formula` · *Geltung:* Lokale Nichtbenutzung bei unverändertem Zweig. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Anderswo darf gleichzeitig gelernt werden.
+
+**KM-1708 · LAW · Resthemmung nach langer Pause**
+
+> Während langer Nichtbenutzung konvergiert die Hemmung gegen den halben alten langsamen Wert.
+
+*Lean:* `Research.Conditioning.Timescales.pause_limit` · *Geltung:* Der langsame Wert wird im gemeinsamen Arm nicht abgeschwächt. · *Annahmen:* — · *Ziele:* G2 Gedächtnis · *Hängt ab von:* KM-1707 · *Status:* bewiesen
+
+*NERVA:* Ein gespeicherter Wert muss später noch zugänglich sein.
+
+**KM-1709 · SUF · Spur einer stillen Folge**
+
+> Nach einem einzigen stillen Schreibereignis aus beiden Registern null bleibt die Hemmung während beliebig vieler unbeschriebener Takte bei mindestens 1/16.
+
+*Lean:* `Research.Conditioning.Timescales.persistent_after_failure` · *Geltung:* Fester Zweig und kein Verlust der langsamen Spur. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G3 Assoziation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ein stiller Rückreiz ist von einem Takt ohne Kopie zu unterscheiden.
+
+**KM-1710 · IMP · Richtungswechsel nach einer Pause**
+
+> Bei demselben Eingang 1/2 kann die Hemmung aus dem vollen Zustand zunächst fallen und nach zehn unbeschriebenen Takten steigen.
+
+*Lean:* `Research.Conditioning.Timescales.mixed_direction` · *Geltung:* Anfangswerte eins und gleiches Schreibziel. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G3 Assoziation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die zeitliche Vorgeschichte beeinflusst die Richtung.
+
+**KM-1711 · SUF · Lokal geschütztes Intervall**
+
+> Ohne Schreibzugriff auf einen gegebenen Zweig ist dessen Verlauf exakt der lokale Pausenverlauf, auch bei anderen Eingaben und Schreibzielen.
+
+*Lean:* `Research.Conditioning.Context.protected_interval` · *Geltung:* Stabile Kennungen, keine Ersetzung und kein Übersprechen. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Kontrollieren, wie oft andere Kontexte den geschützten Zweig tatsächlich treffen.
+
+**KM-1712 · LAW · Unterschied zur auslaufenden Spur**
+
+> Der Abstand zum Arm mit langsamer Dämpfung beträgt (1−(15/16) hoch k) mal den anfänglichen halben langsamen Wert.
+
+*Lean:* `Research.Conditioning.Context.leak_gap` · *Geltung:* Derselbe Zweig vor dem unbeschriebenen Intervall. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Kontrolle und Hauptarm bei gleichem Start vergleichen.
+
+**KM-1713 · LAW · Vollständig auslaufende Hemmung**
+
+> Bei zusätzlicher Dämpfung um 1/16 fällt die mittlere Hemmung während langer Nichtbenutzung gegen null.
+
+*Lean:* `Research.Conditioning.Context.leak_limit` · *Geltung:* Schnelle Dämpfung um 1/4 und keine neue Beschreibung. · *Annahmen:* — · *Ziele:* G2 Gedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Eine spätere gute Reaktion kann Wiedererwerb enthalten.
+
+**KM-1714 · LAW · Interferenz bei gemeinsamem Zugriff**
+
+> Bei identischer neuer Folge auf demselben Zweig schrumpfen anfängliche Unterschiede mit den beiden gedämpften Faktoren.
+
+*Lean:* `Research.Conditioning.Context.shared_gap` · *Geltung:* Keine Pausen, gleiche Eingänge und derselbe Zweig. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* KM-1703 · *Status:* bewiesen
+
+*NERVA:* Gemeinsame Nutzung kann frühere Unterschiede überschreiben.
+
+**KM-1715 · LAW · Verschwindender Unterschied**
+
+> Zwei anfänglich verschiedene Hemmwerte desselben Zweigs nähern sich unter unbegrenzt wiederholter gleicher Erfahrung einander an.
+
+*Lean:* `Research.Conditioning.Context.merging` · *Geltung:* Konstante neue Folge, reelle Grenzbetrachtung. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* KM-1706 · *Status:* bewiesen
+
+*NERVA:* Schutz während Nichtbenutzung verhindert keine Interferenz bei Beschreibung.
+
+**KM-1716 · IMP · Unvereinbare Zielwerte**
+
+> Ein einziger Wert kann zwei um mehr als zwei Fehlerradien getrennte Sollwerte nicht zugleich treffen.
+
+*Lean:* `Research.Conditioning.Context.shared_conflict` · *Geltung:* Fest vorgegebene absolute Fehlertoleranz. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G3 Assoziation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Kollisionen im Kontextzugriff begrenzen mögliche Unterscheidung.
+
+**KM-1717 · IMP · Speicher ohne Zugriff**
+
+> Ein voller Zweig kann erhalten sein, während der Abruf eines anderen Zweigs null liefert.
+
+*Lean:* `Research.Conditioning.Context.lost_access` · *Geltung:* Zwei auslesbare Zweige mit verschiedenen Zuständen. · *Annahmen:* — · *Ziele:* G2 Gedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Wechsel der Gewinnerkennung und Überschreibung getrennt prüfen.
+
+**KM-1718 · LAW · Ähnlichkeit im gleichen Kontext**
+
+> Bei 64 gemeinsamen hellen Orten und höchstens sieben Markierungen erreicht die Kosinusähnlichkeit mindestens 64/71.
+
+*Lean:* `Research.Conditioning.Tonic.same_lower` · *Geltung:* Ein gemeinsamer positiver Pegel je Muster, Markierungen zwischen null und diesem Pegel. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G6 Generalisierung · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Darstellung kann Wiedererkennung bereits ermöglichen.
+
+**KM-1719 · LAW · Ähnlichkeit fremder Kontexte**
+
+> Bei disjunkten Gruppen aus je 64 hellen Orten und sieben Markierungen bleibt die Ähnlichkeit höchstens 7/64.
+
+*Lean:* `Research.Conditioning.Tonic.other_upper` · *Geltung:* Dunkle übrige Kontextstellen und normierte Kosinusauslese. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G6 Generalisierung · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Der Abstand ist bei anderen Hintergründen neu zu bestimmen.
+
+**KM-1720 · LAW · Vorgegebene Trennbarkeit**
+
+> Die Schwelle 0,85 trennt die reduzierten Kontextgruppen genau.
+
+*Lean:* `Research.Conditioning.Tonic.fixed_threshold` · *Geltung:* Annahmen der beiden geometrischen Schranken. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* KM-1718, KM-1719 · *Status:* bewiesen
+
+*NERVA:* Kein alleiniger Beleg für erlernte Kategorien.
+
+**KM-1721 · SUF · Stabilität des Feldes bei gleicher Gruppe**
+
+> Eine positiv skalierte Mischung aus altem Feld und neuem Bild derselben Gruppe im Verhältnis sieben zu eins bleibt gegenüber allen Proben dieser Familie trennbar.
+
+*Lean:* `Research.Conditioning.Tonic.stable_reuse` · *Geltung:* Die beiden Muster liegen im selben reduzierten Kegel. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G2 Gedächtnis · *Hängt ab von:* KM-1718, KM-1719 · *Status:* bewiesen
+
+*NERVA:* Abweichende Vektoren oder Feldwechsel gesondert untersuchen.
+
+**KM-1722 · SUF · Fehlerreserve am Kontextvergleich**
+
+> Ein absoluter Fehler bis 0,05 beim berechneten Kosinus ändert die Schwellenentscheidung in der reduzierten Familie nicht.
+
+*Lean:* `Research.Conditioning.Tonic.small_error` · *Geltung:* Die Abweichung vom idealen Vergleich ist beschränkt. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G6 Generalisierung · *Hängt ab von:* KM-1718, KM-1719 · *Status:* bewiesen
+
+*NERVA:* Diese Prämisse muss für konkrete numerische Rechnungen geprüft werden.
+
+**KM-1723 · LAW · Gemeinsame positive Grundhelligkeit**
+
+> Der Kosinus zweier getrennt positiv skalierter Vektoren aus dem Intervall m bis M ist mindestens 2mM/(m²+M²).
+
+*Lean:* `Research.Conditioning.Offset.cone_bound` · *Geltung:* Alle unskalierten Komponenten liegen im selben positiven Intervall, endliche nichtleere Eingabe. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die globale Helligkeit kann Unterschiede im lokalen Muster verdecken.
+
+**KM-1724 · SUF · Helles Raster erzwingt Nähe**
+
+> Bei Komponenten von 165 bis 255 liegt die Ähnlichkeit nach getrennter Skalierung strikt über 0,9.
+
+*Lean:* `Research.Conditioning.Offset.bright` · *Geltung:* Nichtleere Vektoren im hellen Intervallmodell. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* KM-1723 · *Status:* bewiesen
+
+*NERVA:* Die Schwelle 0,85 kann in diesem Modell kein weiteres Feld erzwingen.
+
+**KM-1725 · LAW · Schwelle der Intervallschranke**
+
+> Bei positiver ganzzahliger Grundhelligkeit und Zuschlag bis 90 erreicht die allgemeine Untergrenze ab 114 den Wert 0,85.
+
+*Lean:* `Research.Conditioning.Offset.intensity_cutoff` · *Geltung:* Intervallschranke aller zulässigen Muster. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Dies legt keinen beobachteten Übergang der speziellen Kachelserie fest.
+
+**KM-1726 · LAW · Scharfe Kosinusgrenze**
+
+> Zwei vertauschte Komponenten mit den beiden Extremwerten erreichen die Intervallschranke.
+
+*Lean:* `Research.Conditioning.Offset.sharp` · *Geltung:* Positives endliches Intervall, zwei Komponenten. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ohne weitere Annahmen über die Geometrie ist eine strengere allgemeine Untergrenze unmöglich.
+
+**KM-1727 · SUF · Gemeinsame Richtung bei Mischung**
+
+> Zwei Einheitsvektoren mit Skalarprodukt mindestens τ gegen eine Prüfgröße halten diese Grenze bei jeder definierten normierten nichtnegativen Mischung ein.
+
+*Lean:* `Research.Conditioning.Mixture.preserves` · *Geltung:* τ nichtnegativ, Mischung von null verschieden. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G2 Gedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Aussage betrifft dieselbe Prüfgröße vor und nach der Mischung.
+
+**KM-1728 · SUF · Unveränderte Mindestähnlichkeit**
+
+> Die normierte Aktualisierung sieben zu eins hält eine positive Skalarproduktgrenze zur festen Probe für beliebig viele Schritte.
+
+*Lean:* `Research.Conditioning.Mixture.repeated` · *Geltung:* Start und jede eingemischte Einheitsrichtung erfüllen die Grenze. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G2 Gedächtnis · *Hängt ab von:* KM-1727 · *Status:* bewiesen
+
+*NERVA:* Eine kleine Auswahl an Endbildern beschränkt nicht alle Zwischenbilder.
+
+**KM-1729 · IMP · Neuheit trotz zunehmender Hemmung**
+
+> Bei f=0, l=1 und s=1/2 ist die gemessene Neuheit positiv und zugleich nimmt die mittlere Hemmung zu.
+
+*Lean:* `Research.Conditioning.Motor.opposite_sign` · *Geltung:* Vorwertvergleich gegen den Rest, anschließende Aktualisierung verschiedener Zeitskalen. · *Annahmen:* — · *Ziele:* G3 Assoziation, G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Messwert der Neuheit und Vorzeichen der Hemmänderung getrennt ausweisen.
+
+**KM-1730 · LAW · Zusatzstrom im begrenzten Modell**
+
+> Der Strom liegt bei den angegebenen Koeffizienten zwischen minus 3,12 und 0,65.
+
+*Lean:* `Research.Conditioning.Motor.envelope` · *Geltung:* Fluktuation bis 0,4 im Betrag, Adaptation im Intervall null bis vier, übrige Faktoren normiert. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Aussage betrifft einen Zusatzbeitrag vor der neuronalen Reaktion.
+
+**KM-1731 · SUF · Hemmung oberhalb 0,325**
+
+> Bei ausgewählter Hemmung über 0,325 ist der Zusatzstrom unter den modellierten Obergrenzen strikt negativ.
+
+*Lean:* `Research.Conditioning.Motor.guaranteed_negative` · *Geltung:* Fluktuation höchstens 0,4, nichtnegative Ermüdung und normierte positive Anteile. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ein negativer Beitrag kann mit einem weiter aktiven Motor vereinbar sein.
+
+**KM-1732 · LAW · Getauschter Abruf**
+
+> Beim Wechsel des gelesenen Werts von H zu K ändert sich der Strom um 2(H−K).
+
+*Lean:* `Research.Conditioning.Motor.substituted_read` · *Geltung:* Alle übrigen Strombeiträge bleiben gleich. · *Annahmen:* — · *Ziele:* G12 Kausaler Wissenserwerb, G14 Intrinsische Exploration · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Nur den tonischen Abruf eines identischen Vorzustands vertauschen.
+
+**KM-1733 · LAW · Nebenreiz am Blockwechsel**
+
+> Ein zeitgleicher zusätzlicher positiver Antrieb senkt die nach dem Schreiben erreichte Hemmung gegenüber demselben eigenen Effekt ohne Zusatzreiz.
+
+*Lean:* `Research.Conditioning.Motor.boundary_contamination` · *Geltung:* Additive Beiträge zur lokalen phasischen Summe. · *Annahmen:* — · *Ziele:* G3 Assoziation, G12 Kausaler Wissenserwerb · *Hängt ab von:* KM-1702 · *Status:* bewiesen
+
+*NERVA:* Hintergrundwechsel am letzten Rücklauf einer Phase ausweisen.
+
+**KM-1734 · IMP · Unbestimmte Wirkungsquelle**
+
+> Aus dem Restwert einer Summe allein lässt sich der positive Eigenanteil nicht immer feststellen.
+
+*Lean:* `Research.Conditioning.Motor.no_source_test` · *Geltung:* Beliebige nichtnegative eigene und äußere Beiträge. · *Annahmen:* — · *Ziele:* G12 Kausaler Wissenserwerb · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Eigenwirkung durch getrennte Intervention prüfen.
+
+**KM-1735 · LAW · Gleicher Zustand erzwingt Wiederholung**
+
+> Die periodische Fortsetzung beginnt bei einer Übereinstimmung des vollständigen Zustands nach positivem Abstand.
+
+*Lean:* `Research.Conditioning.Recurrence.loop_iff` · *Geltung:* Autonomer deterministischer Übergang. · *Annahmen:* — · *Ziele:* G0 Stabilität, G14 Intrinsische Exploration · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Alle Spuren, Nachrichten und Zustände der Umwelt mitberücksichtigen.
+
+**KM-1736 · LAW · Wiederkehr im endlichen Zustand**
+
+> Unter den ersten N+1 Zuständen eines autonomen deterministischen Systems mit N Zuständen beginnt eine periodische Wiederholung.
+
+*Lean:* `Research.Conditioning.Recurrence.finite_return` · *Geltung:* Endlicher gemeinsamer Zustand, keine äußere Änderung des Übergangs. · *Annahmen:* — · *Ziele:* G0 Stabilität, G14 Intrinsische Exploration · *Hängt ab von:* KM-1735 · *Status:* bewiesen
+
+*NERVA:* Die Anzahl der Neuronen allein bestimmt N nicht.
+
+**KM-1737 · LAW · Ausgabewiederholung**
+
+> Ein periodischer vollständiger Zustand erzeugt unter derselben Beobachtung eine periodische Ausgabe.
+
+*Lean:* `Research.Conditioning.Recurrence.visible_repeat` · *Geltung:* Unveränderte Auslese, Periode nicht notwendig minimal. · *Annahmen:* — · *Ziele:* G14 Intrinsische Exploration · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ausgabezyklen sind schwächere Befunde als Zustandszyklen.
+
+**KM-1738 · SUF · Umkehr bei injektiver Auslese**
+
+> Eine periodische injektive Beobachtung belegt die Periodizität des vollständigen Zustands.
+
+*Lean:* `Research.Conditioning.Recurrence.visible_complete` · *Geltung:* Deterministische Entwicklung und verlustfreie Abbildung des Zustands. · *Annahmen:* — · *Ziele:* G0 Stabilität, G14 Intrinsische Exploration · *Hängt ab von:* KM-1735 · *Status:* bewiesen
+
+*NERVA:* Ein einzelner Motorbefehl erfüllt diese Voraussetzung gewöhnlich nicht.
+
+**KM-1739 · IMP · Beliebig späte Schleifenauflösung**
+
+> Ein autonomer Verlauf kann bis zu jeder vorgegebenen endlichen Grenze dieselbe beobachtbare Antwort zeigen und unmittelbar danach wechseln.
+
+*Lean:* `Research.Conditioning.Recurrence.late_exit` · *Geltung:* Verdeckter Zähler mit Schwellenbeobachtung. · *Annahmen:* — · *Ziele:* G14 Intrinsische Exploration · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Endliche Wiederholung belegt keine dauerhafte Falle.
+
+**KM-1740 · IMP · Konstante Ausgabe bei alternierendem Zustand**
+
+> Ein autonomer binärer Zustand kann mit jeder Änderung dieselbe Beobachtung ergeben.
+
+*Lean:* `Research.Conditioning.Recurrence.hidden_rotation` · *Geltung:* Nichtinjektive Auslese. · *Annahmen:* — · *Ziele:* G14 Intrinsische Exploration · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ausgabestille und innere Stille getrennt prüfen.
+
+**KM-1741 · SUF · Rückkehr zur alten Bahn**
+
+> Nach einem Eingriff genügt das erneute Erreichen eines alten vollständigen Zustands für die Wiederkehr der alten Zukunft ab dort.
+
+*Lean:* `Research.Conditioning.Recurrence.rejoin` · *Geltung:* Nach dem Eingriff wieder derselbe deterministische Übergang. · *Annahmen:* — · *Ziele:* G0 Stabilität, G14 Intrinsische Exploration · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Eine kurzfristige Abweichung kann sich wieder auflösen.
+
+**KM-1742 · IMP · Nur vorübergehende Unterbrechung**
+
+> Verschiedene Anfangszustände können schon ab dem nächsten Schritt identische Folgen haben.
+
+*Lean:* `Research.Conditioning.Recurrence.temporary_escape` · *Geltung:* Zwei Zustände mit gemeinsamer Folge. · *Annahmen:* — · *Ziele:* G14 Intrinsische Exploration · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Dauer eines Ausbruchs nach der Intervention messen.
+
+**KM-1743 · NEC · Ressourcengrenze für Wiederholung**
+
+> Bei einem Rückgang um mindestens δ je Wiederholung und nichtnegativem Endstand erfordern n Wiederholungen mindestens nδ Startvorrat.
+
+*Lean:* `Research.Conditioning.Recurrence.repetition_cost` · *Geltung:* Ein positiver konstanter Mindestverbrauch ist für eine endliche Zeitgrenze nötig. · *Annahmen:* — · *Ziele:* G0 Stabilität, G14 Intrinsische Exploration · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Abklingende Hemmung hat nicht automatisch einen Mindestanstieg.
+
+**KM-1744 · LAW · Endlicher Wechsel der Rangfolge**
+
+> Eine wiederholte Wahl mit festen Rivalen gerät genau dann irgendwann in strikten Nachteil, wenn der Vorsprung unter dem Produkt aus Hemmfaktor und Restwert liegt.
+
+*Lean:* `Research.Conditioning.Competition.release_iff` · *Geltung:* Unveränderte Zuordnung, konstanter Eingang, leere Anfangsspuren, nichtnegative Hemmstärke. · *Annahmen:* — · *Ziele:* G14 Intrinsische Exploration · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die bedingte Schranke beschreibt keinen tatsächlichen Spikewettbewerb.
+
+**KM-1745 · IMP · Am Grenzwert kein endlicher Nachteil**
+
+> Entspricht der anfängliche Vorsprung genau dem asymptotischen Hemmwert, bleibt er bei positiver Hemmverstärkung in jedem endlichen Schritt positiv.
+
+*Lean:* `Research.Conditioning.Competition.no_release_at_limit` · *Geltung:* Konstante wiederholte Anregung im Vergleichsmodell. · *Annahmen:* — · *Ziele:* G14 Intrinsische Exploration · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Gleichheit an der Grenzfläche separat behandeln.
+
+**KM-1746 · IMP · Ein Wechsel kann Warten bedeuten**
+
+> Nach einer Hemmung kann der bisherige Spitzenwert hinter den Rivalen fallen, während beide Werte negativ sind.
+
+*Lean:* `Research.Conditioning.Competition.waiting_instead` · *Geltung:* Null als feste Schwelle zur Abgabe eines Befehls. · *Annahmen:* — · *Ziele:* G14 Intrinsische Exploration · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ausbleibende und ersetzte Handlungen unterscheiden.
+
+**KM-1747 · LAW · Gemeinsame Hemmung**
+
+> Ein gleicher subtraktiver Beitrag bei beiden Alternativen ändert die strikte Rangfolge nicht.
+
+*Lean:* `Research.Conditioning.Competition.incentive_cancels` · *Geltung:* Additive Beiträge im selben Auslesefenster. · *Annahmen:* — · *Ziele:* G14 Intrinsische Exploration · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die gemeinsame Schwelle kann trotzdem anders überschritten werden.
+
+**KM-1748 · SUF · Abdeckung trotz begrenzter Schwankung**
+
+> Bei striktem Vorsprung aller unbesuchten Alternativen über besuchte um mehr als zwei Fehlerradien erreicht die Maximalauswahl vollständige Abdeckung.
+
+*Lean:* `Research.Conditioning.Competition.coverage_margin` · *Geltung:* Endliche Menge, Maximierung und punktweise Störschranke, Vorsprung bis zur Abdeckung. · *Annahmen:* — · *Ziele:* G14 Intrinsische Exploration · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Versuchsdiagnose liefert keine solche Priorität als Lernsignal.
+
+**KM-1749 · LAW · Obergrenze in einem Zyklus**
+
+> Nach Beginn einer Wiederholung der Länge p können beliebig viele weitere Schritte höchstens p unterschiedliche Ausgaben liefern.
+
+*Lean:* `Research.Conditioning.Explore.coverage_ceiling` · *Geltung:* Deterministische Ausgabefolge mit nachgewiesener Periode. · *Annahmen:* — · *Ziele:* G14 Intrinsische Exploration · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Vor dem Zyklus bereits besuchte Zustände zählen getrennt.
+
+**KM-1750 · IMP · Keine direkte Wiederholung und doch ein Zyklus**
+
+> Eine Folge mit Änderungen bei jedem Schritt kann dauerhaft zwischen zwei Werten wechseln und einen dritten nie erreichen.
+
+*Lean:* `Research.Conditioning.Explore.alternating_trap` · *Geltung:* Drei mögliche Ausgaben und deterministische Alternation. · *Annahmen:* — · *Ziele:* G14 Intrinsische Exploration · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Nur die unmittelbare Wiederholungsquote zu messen genügt nicht.
+
+**KM-1751 · IMP · Verschiedene Befehle mit gleicher Wirkung**
+
+> Alle Befehle einer binären Ausgabe können erreicht werden, obwohl nur eine Wirkung vorkommt.
+
+*Lean:* `Research.Conditioning.Explore.outcome_collapse` · *Geltung:* Nichtinjektive Umweltreaktion. · *Annahmen:* — · *Ziele:* G14 Intrinsische Exploration · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Realisierte Funktionen und ausgegebene Befehle getrennt zählen.
+
+**KM-1752 · SUF · Abdeckung durch Fortschritt in Blöcken**
+
+> Ist je Block der Länge k bis zur Abdeckung wenigstens ein neuer Ausgang vorhanden, reichen k mal die Zahl der möglichen Ausgänge an Schritten.
+
+*Lean:* `Research.Conditioning.Explore.blocks_cover` · *Geltung:* Feste endliche beobachtete Ergebnismenge. · *Annahmen:* — · *Ziele:* G14 Intrinsische Exploration · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Hypothese über das Verhalten, kein Antrieb aus einem globalen Besuchsregister.
+
+**KM-1753 · IMP · Abdeckung ohne Wiedergebrauch**
+
+> Ein Verlauf kann beide binären Alternativen besuchen und danach eine davon nie wieder verwenden.
+
+*Lean:* `Research.Conditioning.Explore.forgotten_after_coverage` · *Geltung:* Kumulative Besuchsmenge. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G14 Intrinsische Exploration · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Frühere Nutzung ersetzt keinen Erhaltstest.
+
+**KM-1754 · IMP · Gleiche Einzelverteilung trotz unterschiedlicher Abdeckung**
+
+> Zwei Familien können je Zeitpunkt beide Ausgänge gleich häufig liefern, obwohl nur eine Familie je Sitzung beide nutzt.
+
+*Lean:* `Research.Conditioning.Explore.marginal_trap` · *Geltung:* Zwei gleich gewichtete Anfangsfälle. · *Annahmen:* — · *Ziele:* G14 Intrinsische Exploration · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Über die Zeit zusammenhängende Folgen auswerten.
+
+**KM-1755 · LAW · Höchstens die Hälfte bei gleichen Häufigkeiten**
+
+> Bei gleicher Häufigkeit jedes Befehls in A und B und komplementären Wirkungen gelingen höchstens so viele Takte wie die Länge einer Hälfte.
+
+*Lean:* `Research.Conditioning.Evidence.unchanged_histogram` · *Geltung:* Zwei gleich lange Teile, höchstens eine Ausgabe je Takt. · *Annahmen:* — · *Ziele:* G3 Assoziation, G14 Intrinsische Exploration · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Höhere Anteile erfordern Unterschiede der Verteilung zwischen den Kontexten.
+
+**KM-1756 · IMP · Zeitplan statt Kontextkopplung**
+
+> Ein reiner Taktzähler kann bei exakt wechselnden Phasen immer die erfolgreiche binäre Ausgabe liefern.
+
+*Lean:* `Research.Conditioning.Evidence.phase_only` · *Geltung:* Beobachtermodell mit bekannter Blocklänge. · *Annahmen:* — · *Ziele:* G3 Assoziation, G12 Kausaler Wissenserwerb · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Blocklängen variieren und Abrufbilder bei identischer Vorgeschichte vertauschen.
+
+**KM-1757 · LAW · Fünf Prozentpunkte in der Rückkehrphase**
+
+> Bei 240 Takten verlangt ein Unterschied von mindestens fünf Prozentpunkten mindestens zwölf zusätzliche wirksame Ausgaben.
+
+*Lean:* `Research.Conditioning.Evidence.tick_gate` · *Geltung:* Gleiche Nenner und exakte Anteile. · *Annahmen:* — · *Ziele:* G14 Intrinsische Exploration · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Intervallprüfung ist ein weiterer Auswertungsschritt.
+
+**KM-1758 · IMP · Erneute Leistung trotz Zwischenverlust**
+
+> Zwei Verläufe können vor und nach einer Zwischenphase dieselben Ergebnisse haben, obwohl sich die mittleren Ergebnisse unterscheiden.
+
+*Lean:* `Research.Conditioning.Evidence.carried_or_relearned` · *Geltung:* Drei Testzeitpunkte mit binären Urteilen. · *Annahmen:* — · *Ziele:* G2 Gedächtnis, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Wiedererwerb und ununterbrochenen Erhalt getrennt untersuchen.
+
+**KM-1759 · IMP · Vorteil durch einen einzelnen Start**
+
+> Eine zusätzliche Funktion im Mittel über vier Paare ist bereits mit nur einem verbesserten Start möglich.
+
+*Lean:* `Research.Conditioning.Evidence.single_outlier` · *Geltung:* Vier Paare mit ganzzahligen Funktionszahlen. · *Annahmen:* — · *Ziele:* G14 Intrinsische Exploration · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Mittlere Änderung und Anzahl positiver Paare gemeinsam berichten.
+
+**KM-1760 · IMP · Mehrheit ohne positiven Mittelwert**
+
+> Drei von vier verbesserten Starts können mit einer kleineren Gesamtzahl erreichter Funktionen einhergehen.
+
+*Lean:* `Research.Conditioning.Evidence.many_small_wins` · *Geltung:* Ein einzelner Verlust überwiegt drei kleine Gewinne. · *Annahmen:* — · *Ziele:* G14 Intrinsische Exploration · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Richtungshäufigkeit allein belegt keinen mittleren Gewinn.
+
+**KM-1761 · IMP · Zu wenige Plätze**
+
+> Unterhalb der notwendigen Kontaktzahl je Empfänger ist die Menge der entsprechend belegten Ziele leer.
+
+*Lean:* `Research.Conditioning.Allocation.impossible` · *Geltung:* Gleiche obere Grenze des Eingangsgrads für alle betrachteten Ziele. · *Annahmen:* — · *Ziele:* G0 Stabilität, G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Unveränderte Wege zu anderen Zielen bleiben möglich.
+
+**KM-1762 · NEC · Obere Belegungsgrenze**
+
+> Bei m aktiven Quellen mit je d Kontakten können höchstens das Minimum aus Zielzahl und abgerundetem md/t Empfänger mindestens t Kontakte erhalten.
+
+*Lean:* `Research.Conditioning.Allocation.packed_limit` · *Geltung:* Alle übertragenen Inzidenzen werden einmal gezählt, t positiv. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Schranke zählt mögliche Empfänger vor der Prüfung tatsächlicher Aktivität.
+
+**KM-1763 · SUF · Erzwungene Mehrfachbelegung**
+
+> Bei k Plätzen je Ziel und Schwelle t kann der Überschuss über t−1 Kontakte je Ziel nur mit weiteren mindestens t-fach belegten Zielen verteilt werden.
+
+*Lean:* `Research.Conditioning.Allocation.forced_targets` · *Geltung:* Positive Schwelle bis k, feste gesamte Kontaktsumme. Aufgerundete Grenze im Satz. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Unabhängig von der räumlichen Verteilung wird die Mindestzahl erzwungen.
+
+**KM-1764 · IMP · Gleiche Gesamtdosis und andere Koinzidenzzahl**
+
+> Acht Kontakte an vier Zielen können null oder zwei dreifach belegte Ziele liefern.
+
+*Lean:* `Research.Conditioning.Allocation.same_dose` · *Geltung:* Höchstens vier Kontakte je Ziel. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Verteilung ergänzt das reine Kontaktbudget.
+
+**KM-1765 · NEC · Volle Kachel**
+
+> Aus 16 mal 16 übertragenen Kontakten entstehen höchstens 85 dreifach belegte Ziele.
+
+*Lean:* `Research.Conditioning.Allocation.full_tile` · *Geltung:* 16 aktive Quellen mit je 16 Kontakten. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* KM-1762 · *Status:* bewiesen
+
+*NERVA:* Die tatsächliche Zahl hängt von der Verdrahtung ab.
+
+**KM-1766 · NEC · Verdeckte Kachel**
+
+> Aus zwölf mal 16 übertragenen Kontakten entstehen höchstens 64 dreifach belegte Ziele.
+
+*Lean:* `Research.Conditioning.Allocation.partial_tile` · *Geltung:* Zwölf aktive Quellen mit je 16 Kontakten. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* KM-1762 · *Status:* bewiesen
+
+*NERVA:* Die rechnerische Obergrenze ist kein Erfolgsmaß.
+
+**KM-1767 · LAW · Gewichtete regionale Rekrutierung**
+
+> Die mit Zugehörigkeiten gewichtete Aktivität bleibt zwischen null und der zugeordneten Masse.
+
+*Lean:* `Research.Conditioning.Regions.recruitment` · *Geltung:* Normierte Zellaktivitäten und nichtnegative regionale Gewichte. · *Annahmen:* — · *Ziele:* G0 Stabilität, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Bei Spitzenzählungen mit mehreren Spikes muss zuerst die passende Einheit feststehen.
+
+**KM-1768 · LAW · Bilanz eingehender Kontakte**
+
+> Die Summe der gerichteten Übergangsmassen aller Quellen in ein Feld entspricht der gewichteten Zahl dort endender Kontakte.
+
+*Lean:* `Research.Conditioning.Regions.arrivals` · *Geltung:* Zugehörigkeitsgewichte an jeder Quelle summieren sich zu eins. · *Annahmen:* — · *Ziele:* G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Überlappungen dürfen die Gesamtleistung nicht künstlich vervielfachen.
+
+**KM-1769 · LAW · Vergleich regionaler Dichten**
+
+> Zwei Dichten stehen in derselben Ordnung wie die jeweiligen Massen multipliziert mit dem anderen Volumen.
+
+*Lean:* `Research.Conditioning.Regions.density_growth` · *Geltung:* Beide messbaren Bezugsvolumina positiv und in gleicher Einheit. · *Annahmen:* — · *Ziele:* G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Masse und Volumen separat ausweisen.
+
+**KM-1770 · LAW · Massegewichtete mittlere Eingänge**
+
+> Die Summe der Produkte aus regionaler Masse und zugehörigem Eingangsgrad ergibt die gesamte Kontaktzahl.
+
+*Lean:* `Research.Conditioning.Regions.weighted_degree` · *Geltung:* Normierte Partition mit positiver Masse jeder einbezogenen Region. · *Annahmen:* — · *Ziele:* G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Regionale Mittelwerte erst nach Gewichtung zusammenfassen.
+
+**KM-1771 · NEC · Gemeinsamer regionaler Deckel**
+
+> Wenn jedes Feld höchstens d eingehende Kontakte je Masseneinheit hat, liegen insgesamt höchstens d mal die Zellzahl an Kontakten vor.
+
+*Lean:* `Research.Conditioning.Regions.regional_ceiling` · *Geltung:* Normierte fraktionale Partition, alle Kontakte werden erfasst. · *Annahmen:* — · *Ziele:* G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Andere Verteilung schafft keine zusätzliche Gesamtmasse.
+
+**KM-1772 · IMP · Gleiche Regionalbilanz verschiedener Muster**
+
+> Vertauschte Aktivität zweier Zellen kann in allen überlappenden Feldern dieselbe Bilanz erzeugen.
+
+*Lean:* `Research.Conditioning.Regions.indistinct` · *Geltung:* Zwei vollständig symmetrische Zugehörigkeitsprofile. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Spezialisierung an Zellidentitäten und Eingriffen prüfen.
+
+**KM-1773 · LAW · Gemeinsame Zusatzlast**
+
+> Gleiche Zuwächse auf Erregung und Hemmung lassen den skalaren Saldo gleich.
+
+*Lean:* `Research.Conditioning.Balance.common_drive` · *Geltung:* Additive Auswertung im selben Intervall. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Steigende Kosten sind bei unverändertem Saldo möglich.
+
+**KM-1774 · LAW · Verdichtung bei überwiegender Hemmung**
+
+> Liegt die Bilanz unter der Schwelle und ist die Hemmung mindestens so groß wie die Erregung, hilft gemeinsames Verstärken nicht zur Aktivierung.
+
+*Lean:* `Research.Conditioning.Balance.dilution` · *Geltung:* Beide Summen werden mit demselben Faktor von mindestens eins skaliert. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Andere Leitungszeiten oder Anteile verändern die Annahmen.
+
+**KM-1775 · IMP · Zeitlich verschobene Hemmung**
+
+> Erregung und Hemmung derselben Gesamtmenge können bei zeitlicher Trennung anders über die Schwelle wirken als bei gemeinsamer Auswertung.
+
+*Lean:* `Research.Conditioning.Balance.phase_counterexample` · *Geltung:* Zwei getrennte Messfenster, direkte Schwelle eins. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Zeitpunkt der Beiträge zusätzlich zum Saldo vergleichen.
+
+**KM-1776 · SUF · Aktivitätsgrenze einer Vergleichsfolge**
+
+> Eine affine obere Schranke hält die Aktivität unter einer Obergrenze, wenn sie diese Obergrenze nicht erhöht.
+
+*Lean:* `Research.Conditioning.Balance.activity_box` · *Geltung:* Nichtnegativer Verstärkungsfaktor, zulässiger Start und lokale Vergleichsungleichung in jedem Schritt. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Ungleichung muss für die betrachtete Dynamik gesondert begründet werden.
+
+**KM-1777 · IMP · Dauerwechsel im beschränkten Intervall**
+
+> Eine beschränkte Folge kann trotz genauer deterministischer Vorschrift in jedem Schritt wechseln.
+
+*Lean:* `Research.Conditioning.Balance.clamped_oscillator` · *Geltung:* Spiegelung zwischen null und eins. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Beschränktheit allein garantiert keinen Fixpunkt.
+
+**KM-1778 · LAW · Erhaltene regionale Kosten**
+
+> Die Summe der regionalen Kosten ergibt die Gesamtkosten aus Zellen, eingehenden Kontakten und Aktivität.
+
+*Lean:* `Research.Conditioning.Resources.total` · *Geltung:* Normierte Zugehörigkeiten, gleiche lineare Kostenkoeffizienten in gemeinsamer Einheit. · *Annahmen:* — · *Ziele:* G0 Stabilität, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Regionale Doppelzählung vermeiden.
+
+**KM-1779 · LAW · Leistbare Aktivität**
+
+> Nach Abzug der Zell- und Kontakterhaltung ergibt der Rest geteilt durch den positiven Aktivitätspreis die Obergrenze der Aktivität.
+
+*Lean:* `Research.Conditioning.Resources.maximum_activity` · *Geltung:* Linearer Energiebedarf im einzelnen Messintervall. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ein negativer Rest bedeutet fehlende Grunddeckung.
+
+**KM-1780 · LAW · Volumen und Ressourcen**
+
+> Bei gegebener Dichte, mittlerem Grad und Aktivität je Zelle entspricht der Bedarf dem Produkt aus Volumen, Dichte und Kosten je Zelle.
+
+*Lean:* `Research.Conditioning.Resources.volume_budget` · *Geltung:* Proportionales Referenzmodell ohne zusätzliche Raumkosten. · *Annahmen:* — · *Ziele:* G0 Stabilität, G20 Funktionale Selbstorganisation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Formel dient der Versuchsplanung und ist keine biologische Allometrie.
+
+**KM-1781 · NEC · Kumulative Aktivitätsgrenze**
+
+> Bei konstanter Erhaltung begrenzt Startvorrat plus Zufluss abzüglich Erhaltung die bezahlbare Aktivität über viele Takte.
+
+*Lean:* `Research.Conditioning.Resources.activity_horizon` · *Geltung:* Positiver Aktivitätspreis, lokaler Speicher mit Kappung und tatsächlich gedeckte Kosten. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Verworfener Zufluss kann die nutzbare Grenze verkleinern.
+
+**KM-1782 · SUF · Dauerhaft bezahlbares konstantes Profil**
+
+> Ein konstanter Verbrauch innerhalb von Speicherkapazität und Erneuerung lässt ein konstantes zulässiges Speicherprofil zu.
+
+*Lean:* `Research.Conditioning.Resources.sustainable` · *Geltung:* Nichtnegative Kosten und Erneuerung vor der Bezahlung. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Dies ist ein Existenzsatz für die Ressourcenbuchhaltung.
 
 ### 5.4 Mathematische Systemmodelle
 

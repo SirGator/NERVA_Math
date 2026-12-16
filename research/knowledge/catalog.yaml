@@ -34,13 +34,13 @@
 
 meta:
   version: 1
-  theorem_total: 2197          # 123 (Bibliothek) + 2074 (Forschungsbereich)
-  research_theorems: 2074
+  theorem_total: 2339          # 123 (Bibliothek) + 2216 (Forschungsbereich)
+  research_theorems: 2216
   library_theorems: 123
   findings: 11
   note: >-
-    Von den 2074 Sätzen des Forschungsbereichs sind 1557 in der Wissenskarte
-    katalogisiert. Die übrigen 517 werden als Hilfssätze (LEM) gezählt.
+    Von den 2216 Sätzen des Forschungsbereichs sind 1646 in der Wissenskarte
+    katalogisiert. Die übrigen 570 werden als Hilfssätze (LEM) gezählt.
     Die Karte enthält 11 dokumentierte Forschungserkenntnisse (F-1 bis F-11)
     und 11 Mechanismen.
 
@@ -1068,6 +1068,66 @@ lemma_accounting:
     theorems: 1
     cited: 1
     helper: 0
+  - module: "Research.Conditioning.Allocation"
+    theorems: 7
+    cited: 6
+    helper: 1
+  - module: "Research.Conditioning.Balance"
+    theorems: 7
+    cited: 5
+    helper: 2
+  - module: "Research.Conditioning.Branch"
+    theorems: 15
+    cited: 9
+    helper: 6
+  - module: "Research.Conditioning.Competition"
+    theorems: 9
+    cited: 5
+    helper: 4
+  - module: "Research.Conditioning.Context"
+    theorems: 13
+    cited: 7
+    helper: 6
+  - module: "Research.Conditioning.Evidence"
+    theorems: 7
+    cited: 6
+    helper: 1
+  - module: "Research.Conditioning.Explore"
+    theorems: 8
+    cited: 6
+    helper: 2
+  - module: "Research.Conditioning.Mixture"
+    theorems: 5
+    cited: 2
+    helper: 3
+  - module: "Research.Conditioning.Motor"
+    theorems: 10
+    cited: 6
+    helper: 4
+  - module: "Research.Conditioning.Offset"
+    theorems: 12
+    cited: 4
+    helper: 8
+  - module: "Research.Conditioning.Recurrence"
+    theorems: 10
+    cited: 9
+    helper: 1
+  - module: "Research.Conditioning.Regions"
+    theorems: 10
+    cited: 6
+    helper: 4
+  - module: "Research.Conditioning.Resources"
+    theorems: 7
+    cited: 5
+    helper: 2
+  - module: "Research.Conditioning.Timescales"
+    theorems: 14
+    cited: 8
+    helper: 6
+  - module: "Research.Conditioning.Tonic"
+    theorems: 8
+    cited: 5
+    helper: 3
 
 levels:
   1:
@@ -1083,7 +1143,7 @@ levels:
   3:
     name: "Allgemeine Systemgesetze"
     question: "Welche Eigenschaften folgen unabhängig von einer konkreten Implementierung?"
-    modules: ["Research.Necessary", "Research.Dependencies", "Research.Counterexamples", "Research.Scaling.*", "Research.Temporal.*", "Research.Allometry.*", "Research.AESM.*", "Research.Selectivity.*", "Research.Regulation.*", "Research.Ladder.*", "Research.LinkStudy.*", "Research.LocalDynamics.*", "Research.Integrated.*", "Research.ActionChoice.*", "Research.Integration.CognitiveDependencies", "Research.Integration.MechanismNecessity"]
+    modules: ["Research.Necessary", "Research.Dependencies", "Research.Counterexamples", "Research.Scaling.*", "Research.Temporal.*", "Research.Allometry.*", "Research.AESM.*", "Research.Selectivity.*", "Research.Regulation.*", "Research.Ladder.*", "Research.LinkStudy.*", "Research.LocalDynamics.*", "Research.Integrated.*", "Research.ActionChoice.*", "Research.Conditioning.*", "Research.Integration.CognitiveDependencies", "Research.Integration.MechanismNecessity"]
     sources:
       - "research/lean/Research/Necessary.lean"
       - "research/lean/Research/Dependencies.lean"
@@ -22659,4 +22719,1161 @@ entries:
     goals: [G0, G1]
     depends_on: []
     nerva: "Die Auswahl nach Beobachtung des Graphen kann die Voraussetzung verletzen."
+    status: proved
+
+  - id: KM-1694
+    level: 3
+    category: LAW
+    title: "Positiver Restwert"
+    claim: "Bei endlichem nichtnegativem Antrieb liegt 1/(1+4s) strikt über null und höchstens bei eins."
+    lean: "Research.Conditioning.Branch.residual_box"
+    scope: "Reelle lokale phasische Summe."
+    assumptions: []
+    goals: [G0, G3]
+    depends_on: []
+    nerva: "Völlige Auslöschung des Restwerts ist kein zulässiger endlicher Idealfall."
+    status: proved
+
+  - id: KM-1695
+    level: 3
+    category: LAW
+    title: "Stärkerer Reiz, kleinerer Rest"
+    claim: "Eine größere nichtnegative phasische Summe liefert einen kleineren Restwert."
+    lean: "Research.Conditioning.Branch.reversed"
+    scope: "Gleiche Skalierung beider Summen."
+    assumptions: []
+    goals: [G3]
+    depends_on: []
+    nerva: "Der Vergleich trennt keine Reizquellen."
+    status: proved
+
+  - id: KM-1696
+    level: 3
+    category: LAW
+    title: "Halber Restwert"
+    claim: "Der Restwert liegt genau ab Antrieb 1/4 bei höchstens der Hälfte."
+    lean: "Research.Conditioning.Branch.half_response"
+    scope: "Gleiche normierte Einheit des lokalen Antriebs."
+    assumptions: []
+    goals: [G3]
+    depends_on: []
+    nerva: "Stärken der Rezeptorprojektion zusätzlich zu aktiven Orten berichten."
+    status: proved
+
+  - id: KM-1697
+    level: 3
+    category: LAW
+    title: "Beschränkte Zweigspuren"
+    claim: "Eine Aktualisierung mit nichtnegativem Antrieb hält beide Gedächtniswerte im Einheitsintervall."
+    lean: "Research.Conditioning.Branch.write_box"
+    scope: "Spuren vorher normiert, Raten 1/2 und 1/8."
+    assumptions: []
+    goals: [G0, G2]
+    depends_on: []
+    nerva: "Die Begrenzung ist keine Aussage über spätere Handlungen."
+    status: proved
+
+  - id: KM-1698
+    level: 3
+    category: LAW
+    title: "Gemeinsamer Fixpunkt"
+    claim: "Beide Register bleiben bei einer Beschreibung genau dann unverändert, wenn beide den Restwert treffen."
+    lean: "Research.Conditioning.Branch.equilibrium"
+    scope: "Konstanter Rückreiz an einem unveränderten Zweig."
+    assumptions: []
+    goals: [G0, G2]
+    depends_on: []
+    nerva: "Gleicher Mittelwert kann noch verschiedene Register verbergen."
+    status: proved
+
+  - id: KM-1699
+    level: 3
+    category: LAW
+    title: "Änderung der Hemmstärke"
+    claim: "Die Änderung der mittleren Hemmung beträgt (5h−4f−l)/16."
+    lean: "Research.Conditioning.Branch.read_delta"
+    scope: "Beide Spuren desselben Zweigs, direkt vor und nach dem Schreiben."
+    assumptions: []
+    goals: [G2, G3]
+    depends_on: []
+    nerva: "Den beschriebenen und den später abgerufenen Zweig unterscheiden."
+    status: proved
+
+  - id: KM-1700
+    level: 3
+    category: LAW
+    title: "Abnahme trotz unterschiedlicher Spuren"
+    claim: "Die Hemmung fällt bei einer Beschreibung genau für 5h kleiner als 4f+l."
+    lean: "Research.Conditioning.Branch.reduction_iff"
+    scope: "Ein Zweig, keine gleichzeitige Neuzuordnung."
+    assumptions: []
+    goals: [G3, G14]
+    depends_on: [KM-1699]
+    nerva: "Den Vergleich nicht allein vom alten Mittelwert abhängig machen."
+    status: proved
+
+  - id: KM-1701
+    level: 3
+    category: LAW
+    title: "Erste Exposition"
+    claim: "Aus zwei anfänglich leeren Spuren entsteht bei jeder endlichen nichtnegativen phasischen Summe eine positive Hemmung."
+    lean: "Research.Conditioning.Branch.from_zero"
+    scope: "Neuer Zweig erhält tatsächlich eine Kopie."
+    assumptions: []
+    goals: [G3]
+    depends_on: []
+    nerva: "Auch eine wirksame Aktion kann Hemmung aufbauen."
+    status: proved
+
+  - id: KM-1702
+    level: 3
+    category: LAW
+    title: "Vergleich zweier Rückreize"
+    claim: "Bei gleichem Vorzustand ergibt die stärkere phasische Summe nach dem Schreiben eine kleinere Hemmung."
+    lean: "Research.Conditioning.Branch.return_contrast"
+    scope: "Identischer Zweig und nichtnegative Eingänge."
+    assumptions: []
+    goals: [G3, G12]
+    depends_on: [KM-1699, KM-1695]
+    nerva: "Vergleich auf Zustandskopien durchführen."
+    status: proved
+
+  - id: KM-1703
+    level: 3
+    category: LAW
+    title: "Überlagerte Zeitkonstanten"
+    claim: "Bei konstanter Rückkehr ist der Mittelwert gleich dem Restwert plus dem Mittel der mit (1/2) hoch n und (7/8) hoch n gedämpften Anfangsdifferenzen."
+    lean: "Research.Conditioning.Timescales.decomposition"
+    scope: "n Beschreibungen desselben Zweigs ohne Zwischenpausen."
+    assumptions: []
+    goals: [G2]
+    depends_on: []
+    nerva: "Expositionszahl von verstrichener Modellzeit trennen."
+    status: proved
+
+  - id: KM-1704
+    level: 3
+    category: LAW
+    title: "Gemischter Übertrag"
+    claim: "Der Mittelwert der beiden Abklingfaktoren liegt nach positiver Schrittzahl strikt zwischen den Einzelfaktoren."
+    lean: "Research.Conditioning.Timescales.two_rates"
+    scope: "Gleiche Anfangswerte bei Verwendung als einheitlicher Übertrag."
+    assumptions: []
+    goals: [G2, G5]
+    depends_on: []
+    nerva: "Schnelle und langsame Geschichte getrennt rekonstruieren."
+    status: proved
+
+  - id: KM-1705
+    level: 3
+    category: SUF
+    title: "Abnehmende Hemmung bei Wiederholung"
+    claim: "Aus gleichen über dem Zielwert liegenden Anfangsregistern sinkt die Hemmung bei jeder weiteren identischen Rückkehr."
+    lean: "Research.Conditioning.Timescales.held_reduces"
+    scope: "Keine Ruhephase oder Feldumschaltung."
+    assumptions: []
+    goals: [G2, G3]
+    depends_on: []
+    nerva: "Die Startbedingung muss für diesen Monotonievergleich erfüllt sein."
+    status: proved
+
+  - id: KM-1706
+    level: 3
+    category: LAW
+    title: "Grenze wiederholter Rückkehr"
+    claim: "Die mittlere Hemmung nähert sich bei ununterbrochener gleicher Beschreibung dem Restwert an."
+    lean: "Research.Conditioning.Timescales.asymptote"
+    scope: "Ein Zweig mit konstantem Antrieb, Grenzwert in reeller Arithmetik."
+    assumptions: []
+    goals: [G0, G2]
+    depends_on: []
+    nerva: "Stabile lokale Werte ergeben keine Garantie für das gesamte Verhalten."
+    status: proved
+
+  - id: KM-1707
+    level: 3
+    category: LAW
+    title: "Ungenutzter Zweig"
+    claim: "Nach k Takten ohne Beschreibung verbleibt der halbe langsame Wert plus die Hälfte des mit (3/4) hoch k gedämpften schnellen Werts."
+    lean: "Research.Conditioning.Timescales.pause_formula"
+    scope: "Lokale Nichtbenutzung bei unverändertem Zweig."
+    assumptions: []
+    goals: [G2, G5]
+    depends_on: []
+    nerva: "Anderswo darf gleichzeitig gelernt werden."
+    status: proved
+
+  - id: KM-1708
+    level: 3
+    category: LAW
+    title: "Resthemmung nach langer Pause"
+    claim: "Während langer Nichtbenutzung konvergiert die Hemmung gegen den halben alten langsamen Wert."
+    lean: "Research.Conditioning.Timescales.pause_limit"
+    scope: "Der langsame Wert wird im gemeinsamen Arm nicht abgeschwächt."
+    assumptions: []
+    goals: [G2]
+    depends_on: [KM-1707]
+    nerva: "Ein gespeicherter Wert muss später noch zugänglich sein."
+    status: proved
+
+  - id: KM-1709
+    level: 3
+    category: SUF
+    title: "Spur einer stillen Folge"
+    claim: "Nach einem einzigen stillen Schreibereignis aus beiden Registern null bleibt die Hemmung während beliebig vieler unbeschriebener Takte bei mindestens 1/16."
+    lean: "Research.Conditioning.Timescales.persistent_after_failure"
+    scope: "Fester Zweig und kein Verlust der langsamen Spur."
+    assumptions: []
+    goals: [G2, G3]
+    depends_on: []
+    nerva: "Ein stiller Rückreiz ist von einem Takt ohne Kopie zu unterscheiden."
+    status: proved
+
+  - id: KM-1710
+    level: 3
+    category: IMP
+    title: "Richtungswechsel nach einer Pause"
+    claim: "Bei demselben Eingang 1/2 kann die Hemmung aus dem vollen Zustand zunächst fallen und nach zehn unbeschriebenen Takten steigen."
+    lean: "Research.Conditioning.Timescales.mixed_direction"
+    scope: "Anfangswerte eins und gleiches Schreibziel."
+    assumptions: []
+    goals: [G2, G3]
+    depends_on: []
+    nerva: "Die zeitliche Vorgeschichte beeinflusst die Richtung."
+    status: proved
+
+  - id: KM-1711
+    level: 3
+    category: SUF
+    title: "Lokal geschütztes Intervall"
+    claim: "Ohne Schreibzugriff auf einen gegebenen Zweig ist dessen Verlauf exakt der lokale Pausenverlauf, auch bei anderen Eingaben und Schreibzielen."
+    lean: "Research.Conditioning.Context.protected_interval"
+    scope: "Stabile Kennungen, keine Ersetzung und kein Übersprechen."
+    assumptions: []
+    goals: [G2, G5]
+    depends_on: []
+    nerva: "Kontrollieren, wie oft andere Kontexte den geschützten Zweig tatsächlich treffen."
+    status: proved
+
+  - id: KM-1712
+    level: 3
+    category: LAW
+    title: "Unterschied zur auslaufenden Spur"
+    claim: "Der Abstand zum Arm mit langsamer Dämpfung beträgt (1−(15/16) hoch k) mal den anfänglichen halben langsamen Wert."
+    lean: "Research.Conditioning.Context.leak_gap"
+    scope: "Derselbe Zweig vor dem unbeschriebenen Intervall."
+    assumptions: []
+    goals: [G2, G5]
+    depends_on: []
+    nerva: "Kontrolle und Hauptarm bei gleichem Start vergleichen."
+    status: proved
+
+  - id: KM-1713
+    level: 3
+    category: LAW
+    title: "Vollständig auslaufende Hemmung"
+    claim: "Bei zusätzlicher Dämpfung um 1/16 fällt die mittlere Hemmung während langer Nichtbenutzung gegen null."
+    lean: "Research.Conditioning.Context.leak_limit"
+    scope: "Schnelle Dämpfung um 1/4 und keine neue Beschreibung."
+    assumptions: []
+    goals: [G2]
+    depends_on: []
+    nerva: "Eine spätere gute Reaktion kann Wiedererwerb enthalten."
+    status: proved
+
+  - id: KM-1714
+    level: 3
+    category: LAW
+    title: "Interferenz bei gemeinsamem Zugriff"
+    claim: "Bei identischer neuer Folge auf demselben Zweig schrumpfen anfängliche Unterschiede mit den beiden gedämpften Faktoren."
+    lean: "Research.Conditioning.Context.shared_gap"
+    scope: "Keine Pausen, gleiche Eingänge und derselbe Zweig."
+    assumptions: []
+    goals: [G2, G5]
+    depends_on: [KM-1703]
+    nerva: "Gemeinsame Nutzung kann frühere Unterschiede überschreiben."
+    status: proved
+
+  - id: KM-1715
+    level: 3
+    category: LAW
+    title: "Verschwindender Unterschied"
+    claim: "Zwei anfänglich verschiedene Hemmwerte desselben Zweigs nähern sich unter unbegrenzt wiederholter gleicher Erfahrung einander an."
+    lean: "Research.Conditioning.Context.merging"
+    scope: "Konstante neue Folge, reelle Grenzbetrachtung."
+    assumptions: []
+    goals: [G2, G5]
+    depends_on: [KM-1706]
+    nerva: "Schutz während Nichtbenutzung verhindert keine Interferenz bei Beschreibung."
+    status: proved
+
+  - id: KM-1716
+    level: 3
+    category: IMP
+    title: "Unvereinbare Zielwerte"
+    claim: "Ein einziger Wert kann zwei um mehr als zwei Fehlerradien getrennte Sollwerte nicht zugleich treffen."
+    lean: "Research.Conditioning.Context.shared_conflict"
+    scope: "Fest vorgegebene absolute Fehlertoleranz."
+    assumptions: []
+    goals: [G1, G3]
+    depends_on: []
+    nerva: "Kollisionen im Kontextzugriff begrenzen mögliche Unterscheidung."
+    status: proved
+
+  - id: KM-1717
+    level: 3
+    category: IMP
+    title: "Speicher ohne Zugriff"
+    claim: "Ein voller Zweig kann erhalten sein, während der Abruf eines anderen Zweigs null liefert."
+    lean: "Research.Conditioning.Context.lost_access"
+    scope: "Zwei auslesbare Zweige mit verschiedenen Zuständen."
+    assumptions: []
+    goals: [G2]
+    depends_on: []
+    nerva: "Wechsel der Gewinnerkennung und Überschreibung getrennt prüfen."
+    status: proved
+
+  - id: KM-1718
+    level: 3
+    category: LAW
+    title: "Ähnlichkeit im gleichen Kontext"
+    claim: "Bei 64 gemeinsamen hellen Orten und höchstens sieben Markierungen erreicht die Kosinusähnlichkeit mindestens 64/71."
+    lean: "Research.Conditioning.Tonic.same_lower"
+    scope: "Ein gemeinsamer positiver Pegel je Muster, Markierungen zwischen null und diesem Pegel."
+    assumptions: []
+    goals: [G1, G6]
+    depends_on: []
+    nerva: "Die Darstellung kann Wiedererkennung bereits ermöglichen."
+    status: proved
+
+  - id: KM-1719
+    level: 3
+    category: LAW
+    title: "Ähnlichkeit fremder Kontexte"
+    claim: "Bei disjunkten Gruppen aus je 64 hellen Orten und sieben Markierungen bleibt die Ähnlichkeit höchstens 7/64."
+    lean: "Research.Conditioning.Tonic.other_upper"
+    scope: "Dunkle übrige Kontextstellen und normierte Kosinusauslese."
+    assumptions: []
+    goals: [G1, G6]
+    depends_on: []
+    nerva: "Der Abstand ist bei anderen Hintergründen neu zu bestimmen."
+    status: proved
+
+  - id: KM-1720
+    level: 3
+    category: LAW
+    title: "Vorgegebene Trennbarkeit"
+    claim: "Die Schwelle 0,85 trennt die reduzierten Kontextgruppen genau."
+    lean: "Research.Conditioning.Tonic.fixed_threshold"
+    scope: "Annahmen der beiden geometrischen Schranken."
+    assumptions: []
+    goals: [G1]
+    depends_on: [KM-1718, KM-1719]
+    nerva: "Kein alleiniger Beleg für erlernte Kategorien."
+    status: proved
+
+  - id: KM-1721
+    level: 3
+    category: SUF
+    title: "Stabilität des Feldes bei gleicher Gruppe"
+    claim: "Eine positiv skalierte Mischung aus altem Feld und neuem Bild derselben Gruppe im Verhältnis sieben zu eins bleibt gegenüber allen Proben dieser Familie trennbar."
+    lean: "Research.Conditioning.Tonic.stable_reuse"
+    scope: "Die beiden Muster liegen im selben reduzierten Kegel."
+    assumptions: []
+    goals: [G1, G2]
+    depends_on: [KM-1718, KM-1719]
+    nerva: "Abweichende Vektoren oder Feldwechsel gesondert untersuchen."
+    status: proved
+
+  - id: KM-1722
+    level: 3
+    category: SUF
+    title: "Fehlerreserve am Kontextvergleich"
+    claim: "Ein absoluter Fehler bis 0,05 beim berechneten Kosinus ändert die Schwellenentscheidung in der reduzierten Familie nicht."
+    lean: "Research.Conditioning.Tonic.small_error"
+    scope: "Die Abweichung vom idealen Vergleich ist beschränkt."
+    assumptions: []
+    goals: [G1, G6]
+    depends_on: [KM-1718, KM-1719]
+    nerva: "Diese Prämisse muss für konkrete numerische Rechnungen geprüft werden."
+    status: proved
+
+  - id: KM-1723
+    level: 3
+    category: LAW
+    title: "Gemeinsame positive Grundhelligkeit"
+    claim: "Der Kosinus zweier getrennt positiv skalierter Vektoren aus dem Intervall m bis M ist mindestens 2mM/(m²+M²)."
+    lean: "Research.Conditioning.Offset.cone_bound"
+    scope: "Alle unskalierten Komponenten liegen im selben positiven Intervall, endliche nichtleere Eingabe."
+    assumptions: []
+    goals: [G1]
+    depends_on: []
+    nerva: "Die globale Helligkeit kann Unterschiede im lokalen Muster verdecken."
+    status: proved
+
+  - id: KM-1724
+    level: 3
+    category: SUF
+    title: "Helles Raster erzwingt Nähe"
+    claim: "Bei Komponenten von 165 bis 255 liegt die Ähnlichkeit nach getrennter Skalierung strikt über 0,9."
+    lean: "Research.Conditioning.Offset.bright"
+    scope: "Nichtleere Vektoren im hellen Intervallmodell."
+    assumptions: []
+    goals: [G1]
+    depends_on: [KM-1723]
+    nerva: "Die Schwelle 0,85 kann in diesem Modell kein weiteres Feld erzwingen."
+    status: proved
+
+  - id: KM-1725
+    level: 3
+    category: LAW
+    title: "Schwelle der Intervallschranke"
+    claim: "Bei positiver ganzzahliger Grundhelligkeit und Zuschlag bis 90 erreicht die allgemeine Untergrenze ab 114 den Wert 0,85."
+    lean: "Research.Conditioning.Offset.intensity_cutoff"
+    scope: "Intervallschranke aller zulässigen Muster."
+    assumptions: []
+    goals: [G1]
+    depends_on: []
+    nerva: "Dies legt keinen beobachteten Übergang der speziellen Kachelserie fest."
+    status: proved
+
+  - id: KM-1726
+    level: 3
+    category: LAW
+    title: "Scharfe Kosinusgrenze"
+    claim: "Zwei vertauschte Komponenten mit den beiden Extremwerten erreichen die Intervallschranke."
+    lean: "Research.Conditioning.Offset.sharp"
+    scope: "Positives endliches Intervall, zwei Komponenten."
+    assumptions: []
+    goals: [G1]
+    depends_on: []
+    nerva: "Ohne weitere Annahmen über die Geometrie ist eine strengere allgemeine Untergrenze unmöglich."
+    status: proved
+
+  - id: KM-1727
+    level: 3
+    category: SUF
+    title: "Gemeinsame Richtung bei Mischung"
+    claim: "Zwei Einheitsvektoren mit Skalarprodukt mindestens τ gegen eine Prüfgröße halten diese Grenze bei jeder definierten normierten nichtnegativen Mischung ein."
+    lean: "Research.Conditioning.Mixture.preserves"
+    scope: "τ nichtnegativ, Mischung von null verschieden."
+    assumptions: []
+    goals: [G1, G2]
+    depends_on: []
+    nerva: "Die Aussage betrifft dieselbe Prüfgröße vor und nach der Mischung."
+    status: proved
+
+  - id: KM-1728
+    level: 3
+    category: SUF
+    title: "Unveränderte Mindestähnlichkeit"
+    claim: "Die normierte Aktualisierung sieben zu eins hält eine positive Skalarproduktgrenze zur festen Probe für beliebig viele Schritte."
+    lean: "Research.Conditioning.Mixture.repeated"
+    scope: "Start und jede eingemischte Einheitsrichtung erfüllen die Grenze."
+    assumptions: []
+    goals: [G1, G2]
+    depends_on: [KM-1727]
+    nerva: "Eine kleine Auswahl an Endbildern beschränkt nicht alle Zwischenbilder."
+    status: proved
+
+  - id: KM-1729
+    level: 3
+    category: IMP
+    title: "Neuheit trotz zunehmender Hemmung"
+    claim: "Bei f=0, l=1 und s=1/2 ist die gemessene Neuheit positiv und zugleich nimmt die mittlere Hemmung zu."
+    lean: "Research.Conditioning.Motor.opposite_sign"
+    scope: "Vorwertvergleich gegen den Rest, anschließende Aktualisierung verschiedener Zeitskalen."
+    assumptions: []
+    goals: [G3, G4]
+    depends_on: []
+    nerva: "Messwert der Neuheit und Vorzeichen der Hemmänderung getrennt ausweisen."
+    status: proved
+
+  - id: KM-1730
+    level: 3
+    category: LAW
+    title: "Zusatzstrom im begrenzten Modell"
+    claim: "Der Strom liegt bei den angegebenen Koeffizienten zwischen minus 3,12 und 0,65."
+    lean: "Research.Conditioning.Motor.envelope"
+    scope: "Fluktuation bis 0,4 im Betrag, Adaptation im Intervall null bis vier, übrige Faktoren normiert."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Die Aussage betrifft einen Zusatzbeitrag vor der neuronalen Reaktion."
+    status: proved
+
+  - id: KM-1731
+    level: 3
+    category: SUF
+    title: "Hemmung oberhalb 0,325"
+    claim: "Bei ausgewählter Hemmung über 0,325 ist der Zusatzstrom unter den modellierten Obergrenzen strikt negativ."
+    lean: "Research.Conditioning.Motor.guaranteed_negative"
+    scope: "Fluktuation höchstens 0,4, nichtnegative Ermüdung und normierte positive Anteile."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Ein negativer Beitrag kann mit einem weiter aktiven Motor vereinbar sein."
+    status: proved
+
+  - id: KM-1732
+    level: 3
+    category: LAW
+    title: "Getauschter Abruf"
+    claim: "Beim Wechsel des gelesenen Werts von H zu K ändert sich der Strom um 2(H−K)."
+    lean: "Research.Conditioning.Motor.substituted_read"
+    scope: "Alle übrigen Strombeiträge bleiben gleich."
+    assumptions: []
+    goals: [G12, G14]
+    depends_on: []
+    nerva: "Nur den tonischen Abruf eines identischen Vorzustands vertauschen."
+    status: proved
+
+  - id: KM-1733
+    level: 3
+    category: LAW
+    title: "Nebenreiz am Blockwechsel"
+    claim: "Ein zeitgleicher zusätzlicher positiver Antrieb senkt die nach dem Schreiben erreichte Hemmung gegenüber demselben eigenen Effekt ohne Zusatzreiz."
+    lean: "Research.Conditioning.Motor.boundary_contamination"
+    scope: "Additive Beiträge zur lokalen phasischen Summe."
+    assumptions: []
+    goals: [G3, G12]
+    depends_on: [KM-1702]
+    nerva: "Hintergrundwechsel am letzten Rücklauf einer Phase ausweisen."
+    status: proved
+
+  - id: KM-1734
+    level: 3
+    category: IMP
+    title: "Unbestimmte Wirkungsquelle"
+    claim: "Aus dem Restwert einer Summe allein lässt sich der positive Eigenanteil nicht immer feststellen."
+    lean: "Research.Conditioning.Motor.no_source_test"
+    scope: "Beliebige nichtnegative eigene und äußere Beiträge."
+    assumptions: []
+    goals: [G12]
+    depends_on: []
+    nerva: "Eigenwirkung durch getrennte Intervention prüfen."
+    status: proved
+
+  - id: KM-1735
+    level: 3
+    category: LAW
+    title: "Gleicher Zustand erzwingt Wiederholung"
+    claim: "Die periodische Fortsetzung beginnt bei einer Übereinstimmung des vollständigen Zustands nach positivem Abstand."
+    lean: "Research.Conditioning.Recurrence.loop_iff"
+    scope: "Autonomer deterministischer Übergang."
+    assumptions: []
+    goals: [G0, G14]
+    depends_on: []
+    nerva: "Alle Spuren, Nachrichten und Zustände der Umwelt mitberücksichtigen."
+    status: proved
+
+  - id: KM-1736
+    level: 3
+    category: LAW
+    title: "Wiederkehr im endlichen Zustand"
+    claim: "Unter den ersten N+1 Zuständen eines autonomen deterministischen Systems mit N Zuständen beginnt eine periodische Wiederholung."
+    lean: "Research.Conditioning.Recurrence.finite_return"
+    scope: "Endlicher gemeinsamer Zustand, keine äußere Änderung des Übergangs."
+    assumptions: []
+    goals: [G0, G14]
+    depends_on: [KM-1735]
+    nerva: "Die Anzahl der Neuronen allein bestimmt N nicht."
+    status: proved
+
+  - id: KM-1737
+    level: 3
+    category: LAW
+    title: "Ausgabewiederholung"
+    claim: "Ein periodischer vollständiger Zustand erzeugt unter derselben Beobachtung eine periodische Ausgabe."
+    lean: "Research.Conditioning.Recurrence.visible_repeat"
+    scope: "Unveränderte Auslese, Periode nicht notwendig minimal."
+    assumptions: []
+    goals: [G14]
+    depends_on: []
+    nerva: "Ausgabezyklen sind schwächere Befunde als Zustandszyklen."
+    status: proved
+
+  - id: KM-1738
+    level: 3
+    category: SUF
+    title: "Umkehr bei injektiver Auslese"
+    claim: "Eine periodische injektive Beobachtung belegt die Periodizität des vollständigen Zustands."
+    lean: "Research.Conditioning.Recurrence.visible_complete"
+    scope: "Deterministische Entwicklung und verlustfreie Abbildung des Zustands."
+    assumptions: []
+    goals: [G0, G14]
+    depends_on: [KM-1735]
+    nerva: "Ein einzelner Motorbefehl erfüllt diese Voraussetzung gewöhnlich nicht."
+    status: proved
+
+  - id: KM-1739
+    level: 3
+    category: IMP
+    title: "Beliebig späte Schleifenauflösung"
+    claim: "Ein autonomer Verlauf kann bis zu jeder vorgegebenen endlichen Grenze dieselbe beobachtbare Antwort zeigen und unmittelbar danach wechseln."
+    lean: "Research.Conditioning.Recurrence.late_exit"
+    scope: "Verdeckter Zähler mit Schwellenbeobachtung."
+    assumptions: []
+    goals: [G14]
+    depends_on: []
+    nerva: "Endliche Wiederholung belegt keine dauerhafte Falle."
+    status: proved
+
+  - id: KM-1740
+    level: 3
+    category: IMP
+    title: "Konstante Ausgabe bei alternierendem Zustand"
+    claim: "Ein autonomer binärer Zustand kann mit jeder Änderung dieselbe Beobachtung ergeben."
+    lean: "Research.Conditioning.Recurrence.hidden_rotation"
+    scope: "Nichtinjektive Auslese."
+    assumptions: []
+    goals: [G14]
+    depends_on: []
+    nerva: "Ausgabestille und innere Stille getrennt prüfen."
+    status: proved
+
+  - id: KM-1741
+    level: 3
+    category: SUF
+    title: "Rückkehr zur alten Bahn"
+    claim: "Nach einem Eingriff genügt das erneute Erreichen eines alten vollständigen Zustands für die Wiederkehr der alten Zukunft ab dort."
+    lean: "Research.Conditioning.Recurrence.rejoin"
+    scope: "Nach dem Eingriff wieder derselbe deterministische Übergang."
+    assumptions: []
+    goals: [G0, G14]
+    depends_on: []
+    nerva: "Eine kurzfristige Abweichung kann sich wieder auflösen."
+    status: proved
+
+  - id: KM-1742
+    level: 3
+    category: IMP
+    title: "Nur vorübergehende Unterbrechung"
+    claim: "Verschiedene Anfangszustände können schon ab dem nächsten Schritt identische Folgen haben."
+    lean: "Research.Conditioning.Recurrence.temporary_escape"
+    scope: "Zwei Zustände mit gemeinsamer Folge."
+    assumptions: []
+    goals: [G14]
+    depends_on: []
+    nerva: "Dauer eines Ausbruchs nach der Intervention messen."
+    status: proved
+
+  - id: KM-1743
+    level: 3
+    category: NEC
+    title: "Ressourcengrenze für Wiederholung"
+    claim: "Bei einem Rückgang um mindestens δ je Wiederholung und nichtnegativem Endstand erfordern n Wiederholungen mindestens nδ Startvorrat."
+    lean: "Research.Conditioning.Recurrence.repetition_cost"
+    scope: "Ein positiver konstanter Mindestverbrauch ist für eine endliche Zeitgrenze nötig."
+    assumptions: []
+    goals: [G0, G14]
+    depends_on: []
+    nerva: "Abklingende Hemmung hat nicht automatisch einen Mindestanstieg."
+    status: proved
+
+  - id: KM-1744
+    level: 3
+    category: LAW
+    title: "Endlicher Wechsel der Rangfolge"
+    claim: "Eine wiederholte Wahl mit festen Rivalen gerät genau dann irgendwann in strikten Nachteil, wenn der Vorsprung unter dem Produkt aus Hemmfaktor und Restwert liegt."
+    lean: "Research.Conditioning.Competition.release_iff"
+    scope: "Unveränderte Zuordnung, konstanter Eingang, leere Anfangsspuren, nichtnegative Hemmstärke."
+    assumptions: []
+    goals: [G14]
+    depends_on: []
+    nerva: "Die bedingte Schranke beschreibt keinen tatsächlichen Spikewettbewerb."
+    status: proved
+
+  - id: KM-1745
+    level: 3
+    category: IMP
+    title: "Am Grenzwert kein endlicher Nachteil"
+    claim: "Entspricht der anfängliche Vorsprung genau dem asymptotischen Hemmwert, bleibt er bei positiver Hemmverstärkung in jedem endlichen Schritt positiv."
+    lean: "Research.Conditioning.Competition.no_release_at_limit"
+    scope: "Konstante wiederholte Anregung im Vergleichsmodell."
+    assumptions: []
+    goals: [G14]
+    depends_on: []
+    nerva: "Gleichheit an der Grenzfläche separat behandeln."
+    status: proved
+
+  - id: KM-1746
+    level: 3
+    category: IMP
+    title: "Ein Wechsel kann Warten bedeuten"
+    claim: "Nach einer Hemmung kann der bisherige Spitzenwert hinter den Rivalen fallen, während beide Werte negativ sind."
+    lean: "Research.Conditioning.Competition.waiting_instead"
+    scope: "Null als feste Schwelle zur Abgabe eines Befehls."
+    assumptions: []
+    goals: [G14]
+    depends_on: []
+    nerva: "Ausbleibende und ersetzte Handlungen unterscheiden."
+    status: proved
+
+  - id: KM-1747
+    level: 3
+    category: LAW
+    title: "Gemeinsame Hemmung"
+    claim: "Ein gleicher subtraktiver Beitrag bei beiden Alternativen ändert die strikte Rangfolge nicht."
+    lean: "Research.Conditioning.Competition.incentive_cancels"
+    scope: "Additive Beiträge im selben Auslesefenster."
+    assumptions: []
+    goals: [G14]
+    depends_on: []
+    nerva: "Die gemeinsame Schwelle kann trotzdem anders überschritten werden."
+    status: proved
+
+  - id: KM-1748
+    level: 3
+    category: SUF
+    title: "Abdeckung trotz begrenzter Schwankung"
+    claim: "Bei striktem Vorsprung aller unbesuchten Alternativen über besuchte um mehr als zwei Fehlerradien erreicht die Maximalauswahl vollständige Abdeckung."
+    lean: "Research.Conditioning.Competition.coverage_margin"
+    scope: "Endliche Menge, Maximierung und punktweise Störschranke, Vorsprung bis zur Abdeckung."
+    assumptions: []
+    goals: [G14]
+    depends_on: []
+    nerva: "Die Versuchsdiagnose liefert keine solche Priorität als Lernsignal."
+    status: proved
+
+  - id: KM-1749
+    level: 3
+    category: LAW
+    title: "Obergrenze in einem Zyklus"
+    claim: "Nach Beginn einer Wiederholung der Länge p können beliebig viele weitere Schritte höchstens p unterschiedliche Ausgaben liefern."
+    lean: "Research.Conditioning.Explore.coverage_ceiling"
+    scope: "Deterministische Ausgabefolge mit nachgewiesener Periode."
+    assumptions: []
+    goals: [G14]
+    depends_on: []
+    nerva: "Vor dem Zyklus bereits besuchte Zustände zählen getrennt."
+    status: proved
+
+  - id: KM-1750
+    level: 3
+    category: IMP
+    title: "Keine direkte Wiederholung und doch ein Zyklus"
+    claim: "Eine Folge mit Änderungen bei jedem Schritt kann dauerhaft zwischen zwei Werten wechseln und einen dritten nie erreichen."
+    lean: "Research.Conditioning.Explore.alternating_trap"
+    scope: "Drei mögliche Ausgaben und deterministische Alternation."
+    assumptions: []
+    goals: [G14]
+    depends_on: []
+    nerva: "Nur die unmittelbare Wiederholungsquote zu messen genügt nicht."
+    status: proved
+
+  - id: KM-1751
+    level: 3
+    category: IMP
+    title: "Verschiedene Befehle mit gleicher Wirkung"
+    claim: "Alle Befehle einer binären Ausgabe können erreicht werden, obwohl nur eine Wirkung vorkommt."
+    lean: "Research.Conditioning.Explore.outcome_collapse"
+    scope: "Nichtinjektive Umweltreaktion."
+    assumptions: []
+    goals: [G14]
+    depends_on: []
+    nerva: "Realisierte Funktionen und ausgegebene Befehle getrennt zählen."
+    status: proved
+
+  - id: KM-1752
+    level: 3
+    category: SUF
+    title: "Abdeckung durch Fortschritt in Blöcken"
+    claim: "Ist je Block der Länge k bis zur Abdeckung wenigstens ein neuer Ausgang vorhanden, reichen k mal die Zahl der möglichen Ausgänge an Schritten."
+    lean: "Research.Conditioning.Explore.blocks_cover"
+    scope: "Feste endliche beobachtete Ergebnismenge."
+    assumptions: []
+    goals: [G14]
+    depends_on: []
+    nerva: "Hypothese über das Verhalten, kein Antrieb aus einem globalen Besuchsregister."
+    status: proved
+
+  - id: KM-1753
+    level: 3
+    category: IMP
+    title: "Abdeckung ohne Wiedergebrauch"
+    claim: "Ein Verlauf kann beide binären Alternativen besuchen und danach eine davon nie wieder verwenden."
+    lean: "Research.Conditioning.Explore.forgotten_after_coverage"
+    scope: "Kumulative Besuchsmenge."
+    assumptions: []
+    goals: [G2, G14]
+    depends_on: []
+    nerva: "Frühere Nutzung ersetzt keinen Erhaltstest."
+    status: proved
+
+  - id: KM-1754
+    level: 3
+    category: IMP
+    title: "Gleiche Einzelverteilung trotz unterschiedlicher Abdeckung"
+    claim: "Zwei Familien können je Zeitpunkt beide Ausgänge gleich häufig liefern, obwohl nur eine Familie je Sitzung beide nutzt."
+    lean: "Research.Conditioning.Explore.marginal_trap"
+    scope: "Zwei gleich gewichtete Anfangsfälle."
+    assumptions: []
+    goals: [G14]
+    depends_on: []
+    nerva: "Über die Zeit zusammenhängende Folgen auswerten."
+    status: proved
+
+  - id: KM-1755
+    level: 3
+    category: LAW
+    title: "Höchstens die Hälfte bei gleichen Häufigkeiten"
+    claim: "Bei gleicher Häufigkeit jedes Befehls in A und B und komplementären Wirkungen gelingen höchstens so viele Takte wie die Länge einer Hälfte."
+    lean: "Research.Conditioning.Evidence.unchanged_histogram"
+    scope: "Zwei gleich lange Teile, höchstens eine Ausgabe je Takt."
+    assumptions: []
+    goals: [G3, G14]
+    depends_on: []
+    nerva: "Höhere Anteile erfordern Unterschiede der Verteilung zwischen den Kontexten."
+    status: proved
+
+  - id: KM-1756
+    level: 3
+    category: IMP
+    title: "Zeitplan statt Kontextkopplung"
+    claim: "Ein reiner Taktzähler kann bei exakt wechselnden Phasen immer die erfolgreiche binäre Ausgabe liefern."
+    lean: "Research.Conditioning.Evidence.phase_only"
+    scope: "Beobachtermodell mit bekannter Blocklänge."
+    assumptions: []
+    goals: [G3, G12]
+    depends_on: []
+    nerva: "Blocklängen variieren und Abrufbilder bei identischer Vorgeschichte vertauschen."
+    status: proved
+
+  - id: KM-1757
+    level: 3
+    category: LAW
+    title: "Fünf Prozentpunkte in der Rückkehrphase"
+    claim: "Bei 240 Takten verlangt ein Unterschied von mindestens fünf Prozentpunkten mindestens zwölf zusätzliche wirksame Ausgaben."
+    lean: "Research.Conditioning.Evidence.tick_gate"
+    scope: "Gleiche Nenner und exakte Anteile."
+    assumptions: []
+    goals: [G14]
+    depends_on: []
+    nerva: "Die Intervallprüfung ist ein weiterer Auswertungsschritt."
+    status: proved
+
+  - id: KM-1758
+    level: 3
+    category: IMP
+    title: "Erneute Leistung trotz Zwischenverlust"
+    claim: "Zwei Verläufe können vor und nach einer Zwischenphase dieselben Ergebnisse haben, obwohl sich die mittleren Ergebnisse unterscheiden."
+    lean: "Research.Conditioning.Evidence.carried_or_relearned"
+    scope: "Drei Testzeitpunkte mit binären Urteilen."
+    assumptions: []
+    goals: [G2, G5]
+    depends_on: []
+    nerva: "Wiedererwerb und ununterbrochenen Erhalt getrennt untersuchen."
+    status: proved
+
+  - id: KM-1759
+    level: 3
+    category: IMP
+    title: "Vorteil durch einen einzelnen Start"
+    claim: "Eine zusätzliche Funktion im Mittel über vier Paare ist bereits mit nur einem verbesserten Start möglich."
+    lean: "Research.Conditioning.Evidence.single_outlier"
+    scope: "Vier Paare mit ganzzahligen Funktionszahlen."
+    assumptions: []
+    goals: [G14]
+    depends_on: []
+    nerva: "Mittlere Änderung und Anzahl positiver Paare gemeinsam berichten."
+    status: proved
+
+  - id: KM-1760
+    level: 3
+    category: IMP
+    title: "Mehrheit ohne positiven Mittelwert"
+    claim: "Drei von vier verbesserten Starts können mit einer kleineren Gesamtzahl erreichter Funktionen einhergehen."
+    lean: "Research.Conditioning.Evidence.many_small_wins"
+    scope: "Ein einzelner Verlust überwiegt drei kleine Gewinne."
+    assumptions: []
+    goals: [G14]
+    depends_on: []
+    nerva: "Richtungshäufigkeit allein belegt keinen mittleren Gewinn."
+    status: proved
+
+  - id: KM-1761
+    level: 3
+    category: IMP
+    title: "Zu wenige Plätze"
+    claim: "Unterhalb der notwendigen Kontaktzahl je Empfänger ist die Menge der entsprechend belegten Ziele leer."
+    lean: "Research.Conditioning.Allocation.impossible"
+    scope: "Gleiche obere Grenze des Eingangsgrads für alle betrachteten Ziele."
+    assumptions: []
+    goals: [G0, G1]
+    depends_on: []
+    nerva: "Unveränderte Wege zu anderen Zielen bleiben möglich."
+    status: proved
+
+  - id: KM-1762
+    level: 3
+    category: NEC
+    title: "Obere Belegungsgrenze"
+    claim: "Bei m aktiven Quellen mit je d Kontakten können höchstens das Minimum aus Zielzahl und abgerundetem md/t Empfänger mindestens t Kontakte erhalten."
+    lean: "Research.Conditioning.Allocation.packed_limit"
+    scope: "Alle übertragenen Inzidenzen werden einmal gezählt, t positiv."
+    assumptions: []
+    goals: [G1]
+    depends_on: []
+    nerva: "Die Schranke zählt mögliche Empfänger vor der Prüfung tatsächlicher Aktivität."
+    status: proved
+
+  - id: KM-1763
+    level: 3
+    category: SUF
+    title: "Erzwungene Mehrfachbelegung"
+    claim: "Bei k Plätzen je Ziel und Schwelle t kann der Überschuss über t−1 Kontakte je Ziel nur mit weiteren mindestens t-fach belegten Zielen verteilt werden."
+    lean: "Research.Conditioning.Allocation.forced_targets"
+    scope: "Positive Schwelle bis k, feste gesamte Kontaktsumme. Aufgerundete Grenze im Satz."
+    assumptions: []
+    goals: [G1]
+    depends_on: []
+    nerva: "Unabhängig von der räumlichen Verteilung wird die Mindestzahl erzwungen."
+    status: proved
+
+  - id: KM-1764
+    level: 3
+    category: IMP
+    title: "Gleiche Gesamtdosis und andere Koinzidenzzahl"
+    claim: "Acht Kontakte an vier Zielen können null oder zwei dreifach belegte Ziele liefern."
+    lean: "Research.Conditioning.Allocation.same_dose"
+    scope: "Höchstens vier Kontakte je Ziel."
+    assumptions: []
+    goals: [G1]
+    depends_on: []
+    nerva: "Die Verteilung ergänzt das reine Kontaktbudget."
+    status: proved
+
+  - id: KM-1765
+    level: 3
+    category: NEC
+    title: "Volle Kachel"
+    claim: "Aus 16 mal 16 übertragenen Kontakten entstehen höchstens 85 dreifach belegte Ziele."
+    lean: "Research.Conditioning.Allocation.full_tile"
+    scope: "16 aktive Quellen mit je 16 Kontakten."
+    assumptions: []
+    goals: [G1]
+    depends_on: [KM-1762]
+    nerva: "Die tatsächliche Zahl hängt von der Verdrahtung ab."
+    status: proved
+
+  - id: KM-1766
+    level: 3
+    category: NEC
+    title: "Verdeckte Kachel"
+    claim: "Aus zwölf mal 16 übertragenen Kontakten entstehen höchstens 64 dreifach belegte Ziele."
+    lean: "Research.Conditioning.Allocation.partial_tile"
+    scope: "Zwölf aktive Quellen mit je 16 Kontakten."
+    assumptions: []
+    goals: [G1]
+    depends_on: [KM-1762]
+    nerva: "Die rechnerische Obergrenze ist kein Erfolgsmaß."
+    status: proved
+
+  - id: KM-1767
+    level: 3
+    category: LAW
+    title: "Gewichtete regionale Rekrutierung"
+    claim: "Die mit Zugehörigkeiten gewichtete Aktivität bleibt zwischen null und der zugeordneten Masse."
+    lean: "Research.Conditioning.Regions.recruitment"
+    scope: "Normierte Zellaktivitäten und nichtnegative regionale Gewichte."
+    assumptions: []
+    goals: [G0, G20]
+    depends_on: []
+    nerva: "Bei Spitzenzählungen mit mehreren Spikes muss zuerst die passende Einheit feststehen."
+    status: proved
+
+  - id: KM-1768
+    level: 3
+    category: LAW
+    title: "Bilanz eingehender Kontakte"
+    claim: "Die Summe der gerichteten Übergangsmassen aller Quellen in ein Feld entspricht der gewichteten Zahl dort endender Kontakte."
+    lean: "Research.Conditioning.Regions.arrivals"
+    scope: "Zugehörigkeitsgewichte an jeder Quelle summieren sich zu eins."
+    assumptions: []
+    goals: [G20]
+    depends_on: []
+    nerva: "Überlappungen dürfen die Gesamtleistung nicht künstlich vervielfachen."
+    status: proved
+
+  - id: KM-1769
+    level: 3
+    category: LAW
+    title: "Vergleich regionaler Dichten"
+    claim: "Zwei Dichten stehen in derselben Ordnung wie die jeweiligen Massen multipliziert mit dem anderen Volumen."
+    lean: "Research.Conditioning.Regions.density_growth"
+    scope: "Beide messbaren Bezugsvolumina positiv und in gleicher Einheit."
+    assumptions: []
+    goals: [G20]
+    depends_on: []
+    nerva: "Masse und Volumen separat ausweisen."
+    status: proved
+
+  - id: KM-1770
+    level: 3
+    category: LAW
+    title: "Massegewichtete mittlere Eingänge"
+    claim: "Die Summe der Produkte aus regionaler Masse und zugehörigem Eingangsgrad ergibt die gesamte Kontaktzahl."
+    lean: "Research.Conditioning.Regions.weighted_degree"
+    scope: "Normierte Partition mit positiver Masse jeder einbezogenen Region."
+    assumptions: []
+    goals: [G20]
+    depends_on: []
+    nerva: "Regionale Mittelwerte erst nach Gewichtung zusammenfassen."
+    status: proved
+
+  - id: KM-1771
+    level: 3
+    category: NEC
+    title: "Gemeinsamer regionaler Deckel"
+    claim: "Wenn jedes Feld höchstens d eingehende Kontakte je Masseneinheit hat, liegen insgesamt höchstens d mal die Zellzahl an Kontakten vor."
+    lean: "Research.Conditioning.Regions.regional_ceiling"
+    scope: "Normierte fraktionale Partition, alle Kontakte werden erfasst."
+    assumptions: []
+    goals: [G20]
+    depends_on: []
+    nerva: "Andere Verteilung schafft keine zusätzliche Gesamtmasse."
+    status: proved
+
+  - id: KM-1772
+    level: 3
+    category: IMP
+    title: "Gleiche Regionalbilanz verschiedener Muster"
+    claim: "Vertauschte Aktivität zweier Zellen kann in allen überlappenden Feldern dieselbe Bilanz erzeugen."
+    lean: "Research.Conditioning.Regions.indistinct"
+    scope: "Zwei vollständig symmetrische Zugehörigkeitsprofile."
+    assumptions: []
+    goals: [G1, G20]
+    depends_on: []
+    nerva: "Spezialisierung an Zellidentitäten und Eingriffen prüfen."
+    status: proved
+
+  - id: KM-1773
+    level: 3
+    category: LAW
+    title: "Gemeinsame Zusatzlast"
+    claim: "Gleiche Zuwächse auf Erregung und Hemmung lassen den skalaren Saldo gleich."
+    lean: "Research.Conditioning.Balance.common_drive"
+    scope: "Additive Auswertung im selben Intervall."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Steigende Kosten sind bei unverändertem Saldo möglich."
+    status: proved
+
+  - id: KM-1774
+    level: 3
+    category: LAW
+    title: "Verdichtung bei überwiegender Hemmung"
+    claim: "Liegt die Bilanz unter der Schwelle und ist die Hemmung mindestens so groß wie die Erregung, hilft gemeinsames Verstärken nicht zur Aktivierung."
+    lean: "Research.Conditioning.Balance.dilution"
+    scope: "Beide Summen werden mit demselben Faktor von mindestens eins skaliert."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Andere Leitungszeiten oder Anteile verändern die Annahmen."
+    status: proved
+
+  - id: KM-1775
+    level: 3
+    category: IMP
+    title: "Zeitlich verschobene Hemmung"
+    claim: "Erregung und Hemmung derselben Gesamtmenge können bei zeitlicher Trennung anders über die Schwelle wirken als bei gemeinsamer Auswertung."
+    lean: "Research.Conditioning.Balance.phase_counterexample"
+    scope: "Zwei getrennte Messfenster, direkte Schwelle eins."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Zeitpunkt der Beiträge zusätzlich zum Saldo vergleichen."
+    status: proved
+
+  - id: KM-1776
+    level: 3
+    category: SUF
+    title: "Aktivitätsgrenze einer Vergleichsfolge"
+    claim: "Eine affine obere Schranke hält die Aktivität unter einer Obergrenze, wenn sie diese Obergrenze nicht erhöht."
+    lean: "Research.Conditioning.Balance.activity_box"
+    scope: "Nichtnegativer Verstärkungsfaktor, zulässiger Start und lokale Vergleichsungleichung in jedem Schritt."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Die Ungleichung muss für die betrachtete Dynamik gesondert begründet werden."
+    status: proved
+
+  - id: KM-1777
+    level: 3
+    category: IMP
+    title: "Dauerwechsel im beschränkten Intervall"
+    claim: "Eine beschränkte Folge kann trotz genauer deterministischer Vorschrift in jedem Schritt wechseln."
+    lean: "Research.Conditioning.Balance.clamped_oscillator"
+    scope: "Spiegelung zwischen null und eins."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Beschränktheit allein garantiert keinen Fixpunkt."
+    status: proved
+
+  - id: KM-1778
+    level: 3
+    category: LAW
+    title: "Erhaltene regionale Kosten"
+    claim: "Die Summe der regionalen Kosten ergibt die Gesamtkosten aus Zellen, eingehenden Kontakten und Aktivität."
+    lean: "Research.Conditioning.Resources.total"
+    scope: "Normierte Zugehörigkeiten, gleiche lineare Kostenkoeffizienten in gemeinsamer Einheit."
+    assumptions: []
+    goals: [G0, G20]
+    depends_on: []
+    nerva: "Regionale Doppelzählung vermeiden."
+    status: proved
+
+  - id: KM-1779
+    level: 3
+    category: LAW
+    title: "Leistbare Aktivität"
+    claim: "Nach Abzug der Zell- und Kontakterhaltung ergibt der Rest geteilt durch den positiven Aktivitätspreis die Obergrenze der Aktivität."
+    lean: "Research.Conditioning.Resources.maximum_activity"
+    scope: "Linearer Energiebedarf im einzelnen Messintervall."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Ein negativer Rest bedeutet fehlende Grunddeckung."
+    status: proved
+
+  - id: KM-1780
+    level: 3
+    category: LAW
+    title: "Volumen und Ressourcen"
+    claim: "Bei gegebener Dichte, mittlerem Grad und Aktivität je Zelle entspricht der Bedarf dem Produkt aus Volumen, Dichte und Kosten je Zelle."
+    lean: "Research.Conditioning.Resources.volume_budget"
+    scope: "Proportionales Referenzmodell ohne zusätzliche Raumkosten."
+    assumptions: []
+    goals: [G0, G20]
+    depends_on: []
+    nerva: "Die Formel dient der Versuchsplanung und ist keine biologische Allometrie."
+    status: proved
+
+  - id: KM-1781
+    level: 3
+    category: NEC
+    title: "Kumulative Aktivitätsgrenze"
+    claim: "Bei konstanter Erhaltung begrenzt Startvorrat plus Zufluss abzüglich Erhaltung die bezahlbare Aktivität über viele Takte."
+    lean: "Research.Conditioning.Resources.activity_horizon"
+    scope: "Positiver Aktivitätspreis, lokaler Speicher mit Kappung und tatsächlich gedeckte Kosten."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Verworfener Zufluss kann die nutzbare Grenze verkleinern."
+    status: proved
+
+  - id: KM-1782
+    level: 3
+    category: SUF
+    title: "Dauerhaft bezahlbares konstantes Profil"
+    claim: "Ein konstanter Verbrauch innerhalb von Speicherkapazität und Erneuerung lässt ein konstantes zulässiges Speicherprofil zu."
+    lean: "Research.Conditioning.Resources.sustainable"
+    scope: "Nichtnegative Kosten und Erneuerung vor der Bezahlung."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Dies ist ein Existenzsatz für die Ressourcenbuchhaltung."
     status: proved

@@ -12,6 +12,17 @@ Die neueren Versuchsberichte nennen die jeweils geprüften Versionen.
 > **Zur Wissenskarte.** Die [aktuelle Zählung](KNOWLEDGE_MAP.md) unterscheidet
 > katalogisierte Aussagen, Hilfssätze, Forschungserkenntnisse und Mechanismen.
 
+## Kontextabhängige Erfahrung
+
+[LR-0087](investigations/LR-0087.md) verbindet lokale Hemmung mit
+verschiedenen Zeitskalen und einer tonischen Kontextwahl. Bei
+Komponenten zwischen 165 und 255 beträgt die allgemeine untere
+Kosinusgrenze 187/205. Die Schwelle 0,85 reicht dann für kein zweites
+Feld. [142 Sätze und 46 Modellbeispiele](validation/Conditioning.md)
+sind von der Prüfung der exportierten Zählungen getrennt. Beobachtete
+Verbesserungen im synthetischen Raster übertragen sich bislang nicht
+zuverlässig auf die gemessenen Desktopfunktionen.
+
 ## Erfahrungsabhängige Handlungsauswahl
 
 [LR-0086](investigations/LR-0086.md) trennt einen lokalen Zusatzstrom

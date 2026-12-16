@@ -18,6 +18,15 @@ maschinell nachprüfbar.
 > * [`STATUS.md`](STATUS.md) — der aktuelle Forschungsstand
 > * [`ROADMAP.md`](ROADMAP.md) — priorisierte Aufgaben und Meilensteine
 
+## Kontextabhängige Erfahrung
+
+[LR-0087](investigations/LR-0087.md) untersucht die Wahl einer
+Handlung in verschiedenen Situationen. Die
+[mathematische Zuordnung](validation/Conditioning.md) umfasst
+Gedächtniszeiten, Ablauf und Unterbrechung von Schleifen, die
+Helligkeitsgrenze tonischer Muster sowie Modelle zur sensorischen
+und regionalen Dimensionierung.
+
 ## Erfahrungsabhängige Handlungsauswahl
 
 [LR-0086](investigations/LR-0086.md) untersucht NDM-1 und Baby-0.
@@ -299,6 +308,7 @@ der Bericht. Alle in den Berichten genannten Namen lassen sich mit
 | `Research.Scaling.*` | Kapazitäts-, Reichweiten- und Ausdrucksgrenzen | geprüft |
 | `Research.Temporal.*` | Zeitliche Integration, Paarung und neuerworbene Fälle | geprüft |
 | `Research.Allometry.*` | Räumliche Skalierung und optionale Regionsbeziehungen | geprüft |
+| `Research.Conditioning.*` | NDM-2, Kontextlernen, Schleifen und regionale Grenzen | geprüft |
 | `Research.ActionChoice.*` | NDM-1 und Baby-0, lokale Handlungsauswahl und Größenkontrollen | geprüft |
 | `Research.Integrated.*` | NDM-0, gemeinsame Befunde und Kontrollpaare | geprüft |
 | `Research.LocalDynamics.*` | Lokale Gewichtsbudgets, Aktivitätsregulation und Exploration | geprüft |
