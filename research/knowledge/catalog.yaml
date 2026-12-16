@@ -34,13 +34,13 @@
 
 meta:
   version: 1
-  theorem_total: 2467          # 123 (Bibliothek) + 2344 (Forschungsbereich)
-  research_theorems: 2344
+  theorem_total: 2504          # 123 (Bibliothek) + 2381 (Forschungsbereich)
+  research_theorems: 2381
   library_theorems: 123
   findings: 11
   note: >-
-    Von den 2344 Sätzen des Forschungsbereichs sind 1712 in der Wissenskarte
-    katalogisiert. Die übrigen 632 werden als Hilfssätze (LEM) gezählt.
+    Von den 2381 Sätzen des Forschungsbereichs sind 1738 in der Wissenskarte
+    katalogisiert. Die übrigen 643 werden als Hilfssätze (LEM) gezählt.
     Die Karte enthält 11 dokumentierte Forschungserkenntnisse (F-1 bis F-11)
     und 11 Mechanismen.
 
@@ -1163,6 +1163,18 @@ lemma_accounting:
   - module: "Research.Perception.LateralSeparation"
     theorems: 9
     cited: 6
+    helper: 3
+  - module: "Research.Perception.RateAccess"
+    theorems: 17
+    cited: 13
+    helper: 4
+  - module: "Research.Perception.RateControl"
+    theorems: 12
+    cited: 8
+    helper: 4
+  - module: "Research.Perception.RateStability"
+    theorems: 8
+    cited: 5
     helper: 3
 
 levels:
@@ -24770,4 +24782,342 @@ entries:
     goals: [G1, G2]
     depends_on: []
     nerva: "Den Referenzwechsel bei Adaptation zusätzlich zur Änderung der aktuellen Antwort messen."
+    status: proved
+
+  - id: KM-1849
+    level: 4
+    category: LAW
+    title: "Schritt der proportionalen Anpassung"
+    claim: "Innerhalb eines gültigen Intervalls ändert sich die gekappte Schwelle um höchstens die Lernrate mal dem Betrag der lokalen Ratenabweichung."
+    lean: "Research.Perception.RateControl.step_bound"
+    scope: "Nichtnegative Lernrate und gleiche Einheit von Beobachtung und Sollwert."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Bei unbeschränkten Raten ist zusätzlich eine Begrenzung je Schritt sinnvoll."
+    status: proved
+
+  - id: KM-1850
+    level: 4
+    category: LAW
+    title: "Fixpunkte der proportionalen Regel"
+    claim: "Ein Fixpunkt trifft die Zielrate oder liegt an einer Grenze, über die der angeforderte Schritt hinausgeht."
+    lean: "Research.Perception.RateControl.fixed_iff"
+    scope: "Positive Lernrate und gültiger Startwert, ohne zusätzliche Eingangssperre."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Eine konstante Schwelle kann eine unerreichte Zielrate verdecken."
+    status: proved
+
+  - id: KM-1851
+    level: 4
+    category: LAW
+    title: "Schwelle unter Stille"
+    claim: "Bei n Beobachtungen mit Rate null fällt die Schwelle um n mal Lernrate mal Zielrate bis zur unteren Grenze."
+    lean: "Research.Perception.RateControl.silent_run"
+    scope: "Nichtnegative Ziel- und Lernrate, keine zusätzliche Eingangssperre."
+    assumptions: []
+    goals: [G0, G1]
+    depends_on: []
+    nerva: "Eine stumme Ausgabe kann noch mit einer positiven Ratenspur einhergehen."
+    status: proved
+
+  - id: KM-1852
+    level: 4
+    category: IMP
+    title: "Dauerhafte Überschreitung der Zielrate"
+    claim: "Bei gleichbleibend zu hoher Aktivität kann die Schwelle dauerhaft am oberen Rand verbleiben."
+    lean: "Research.Perception.RateControl.saturated"
+    scope: "Ein zulässiger gemessener Verlauf ohne vorgegebene Rückwirkung der Schwelle auf die Rate."
+    assumptions: []
+    goals: [G0]
+    depends_on: [KM-1850]
+    nerva: "Die Schwellenkappung garantiert keine Erholung von Überaktivität."
+    status: proved
+
+  - id: KM-1853
+    level: 4
+    category: LAW
+    title: "Bilanz der Ratenfehler"
+    claim: "Die Lernrate mal der Summe der lokalen Ratenfehler ist gleich der Differenz zwischen End- und Startschwelle."
+    lean: "Research.Perception.RateControl.balance"
+    scope: "Im ganzen Beobachtungsabschnitt greifen weder Kappung noch zusätzliche Sperre."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Ein mittlerer Fehler nahe null kann zwischenzeitliche starke Abweichungen verdecken."
+    status: proved
+
+  - id: KM-1854
+    level: 4
+    category: LAW
+    title: "Beiträge zur exponentiellen Ratenspur"
+    claim: "Die mit dem Verlustfaktor gewichtete Summe der Endmessungen entspricht den neuen Beiträgen plus der übertragenen Differenz von Anfangs- und Endspur."
+    lean: "Research.Perception.RateControl.estimator_balance"
+    scope: "Gleich lange Fenster und konstanter Übertrag, Zeitpunkte innerhalb jedes Fensters in den Beiträgen erfasst."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Die rohe Spikezahl und die gemittelte Schätzung getrennt ausweisen."
+    status: proved
+
+  - id: KM-1855
+    level: 4
+    category: SUF
+    title: "Erreichbarkeitsgrenze bei seltenen Impulsen"
+    claim: "Unterschreiten neue Beiträge samt übertragener Startspur den geforderten Ersatz des Zerfalls, liegt die mittlere Endmessung unter dem Ziel."
+    lean: "Research.Perception.RateControl.rare_shortfall"
+    scope: "Übertrag zwischen null und eins ohne eins, nichtnegative Endspur und Vergleich über den gegebenen Horizont."
+    assumptions: []
+    goals: [G0, G1]
+    depends_on: [KM-1854]
+    nerva: "Für seltene Reize kann das Erreichen einer Zielrate zusätzliche Antworten auf andere Ereignisse erfordern."
+    status: proved
+
+  - id: KM-1856
+    level: 4
+    category: SUF
+    title: "Zu wenig Aktivität in zwanzig Fenstern"
+    claim: "Bei höchstens 70 Hz summierten Neubeiträgen liegt der Mittelwert der zwanzig Endmessungen unter 18 Hz."
+    lean: "Research.Perception.RateControl.sparse_example"
+    scope: "Anfangsspur null, nichtnegative Endspur, 25 ms Fenster und 100 ms exponentieller Zerfall."
+    assumptions: []
+    goals: [G0, G1]
+    depends_on: [KM-1855]
+    nerva: "Die Zahl der Eingangsbilder allein liefert diese Beitragsschranke nicht."
+    status: proved
+
+  - id: KM-1857
+    level: 4
+    category: LAW
+    title: "Lokale Fehlerfortpflanzung"
+    claim: "Der neue Schwellenabstand ist höchstens der alte Abstand mal q zuzüglich Lernrate mal Beobachtungsfehlergrenze."
+    lean: "Research.Perception.RateStability.contraction"
+    scope: "Erreichbarer Referenzpunkt, negative Rückkopplung mit Steigungsbetrag zwischen m und M und positiver Lernrate η mit ηM kleiner zwei."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Die obere Grenze q ist das Maximum aus 1−ηm und ηM−1."
+    status: proved
+
+  - id: KM-1858
+    level: 4
+    category: SUF
+    title: "Invarianter Fehlerbereich"
+    claim: "Ein Anfangsabstand bis ηε geteilt durch 1−q bleibt bei Fehlern bis ε in diesem Bereich."
+    lean: "Research.Perception.RateStability.tolerance"
+    scope: "Kontraktionsfaktor q kleiner eins für das lokale Antwortmodell in jedem Fenster."
+    assumptions: []
+    goals: [G0]
+    depends_on: [KM-1857]
+    nerva: "Eine schwankende Ratenschätzung muss die Fehlerannahme tatsächlich erfüllen."
+    status: proved
+
+  - id: KM-1859
+    level: 4
+    category: SUF
+    title: "Konvergenz der Schwelle"
+    claim: "Die proportionale Regel führt die Schwelle zum vorgegebenen Arbeitspunkt."
+    lean: "Research.Perception.RateStability.threshold_limit"
+    scope: "Arbeitspunkt im zulässigen Bereich, Steigungsbetrag in einem positiven begrenzten Intervall, ηM kleiner zwei und keine Zusatzfehler."
+    assumptions: []
+    goals: [G0]
+    depends_on: [KM-1857]
+    nerva: "Die Reaktion des restlichen Gewebes ist eine Voraussetzung der Rechnung."
+    status: proved
+
+  - id: KM-1860
+    level: 4
+    category: SUF
+    title: "Konvergenz der beobachteten Rate"
+    claim: "Unter derselben negativen Rückkopplung nähert sich die beobachtete Rate dem lokalen Zielwert."
+    lean: "Research.Perception.RateStability.activity_limit"
+    scope: "Über den ganzen Verlauf begrenzte Steigung relativ zum erreichbaren Arbeitspunkt und keine Zusatzfehler."
+    assumptions: []
+    goals: [G0]
+    depends_on: [KM-1859]
+    nerva: "Die Bedingung lässt sich aus einem beschränkten Schwellenverlauf allein nicht ableiten."
+    status: proved
+
+  - id: KM-1861
+    level: 4
+    category: IMP
+    title: "Periodischer Grenzfall"
+    claim: "Bei ηM gleich zwei und Antwortfunktion eins minus Schwelle wechseln zwei gültige Randwerte einander ab."
+    lean: "Research.Perception.RateStability.critical_cycle"
+    scope: "Zielwert ein Halb, Schwellenintervall ein Viertel bis drei Viertel und Lernrate zwei."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Schon eine exakt fallende Antwortkurve kann bei zu großer Lernrate eine Schwingung erzeugen."
+    status: proved
+
+  - id: KM-1862
+    level: 4
+    category: LAW
+    title: "Erlaubter Bereich der langsamen Schwelle"
+    claim: "Eine Wartung setzt die langsame Schwelle auf einen Wert zwischen 0,55 und 1,50."
+    lean: "Research.Perception.RateAccess.threshold_range"
+    scope: "Doppelt gekappte lokale Regel in exakter reeller Arithmetik."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Der schnelle spikeabhängige Überschuss wird gesondert addiert."
+    status: proved
+
+  - id: KM-1863
+    level: 4
+    category: LAW
+    title: "Höchstens 0,035 pro Wartung"
+    claim: "Der Betrag der Änderung der langsamen Schwelle ist höchstens 0,035."
+    lean: "Research.Perception.RateAccess.bounded_change"
+    scope: "Gültige Ausgangsschwelle, beliebige lokale Schätzwerte."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Die Begrenzung setzt eine Mindestzahl von Schritten für größere Verschiebungen."
+    status: proved
+
+  - id: KM-1864
+    level: 4
+    category: LAW
+    title: "Genaue Absenkbedingung"
+    claim: "Die Schwelle fällt genau für Rate unter 18 Hz, absolute Eingangsstärke mindestens vier pro Sekunde und Schwelle über 0,55."
+    lean: "Research.Perception.RateAccess.drop_iff"
+    scope: "Gültige Schwelle und positive Lernrate."
+    assumptions: []
+    goals: [G0, G1]
+    depends_on: []
+    nerva: "Die Messung muss sowohl den Schwellenrand als auch die Eingangssperre erfassen."
+    status: proved
+
+  - id: KM-1865
+    level: 4
+    category: LAW
+    title: "Erhöhung auch bei schwachem Eingang"
+    claim: "Die Schwelle steigt genau für Rate über 18 Hz und Schwelle unter 1,50."
+    lean: "Research.Perception.RateAccess.rise_iff"
+    scope: "Gültige Schwelle und positive Lernrate."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Die Eingangssperre betrifft ausschließlich negative Änderungen."
+    status: proved
+
+  - id: KM-1866
+    level: 4
+    category: SUF
+    title: "Anschluss an das proportionale Vergleichsmodell"
+    claim: "Schwelle und beobachtete Rate konvergieren zum Arbeitspunkt und zu 18 Hz, wenn der lineare Schritt stets zugelassen wird und die Rückkopplung die Kontraktionsannahmen erfüllt."
+    lean: "Research.Perception.RateAccess.conditional_limits"
+    scope: "Jeder angeforderte Schritt höchstens 0,035 im Betrag, jede notwendige Senkung zugelassen und gültige Steigungsgrenzen."
+    assumptions: []
+    goals: [G0]
+    depends_on: [KM-1859, KM-1860]
+    nerva: "Kappung und Sperre können den Nachweis im Versuch außer Kraft setzen."
+    status: proved
+
+  - id: KM-1867
+    level: 4
+    category: LAW
+    title: "Zeitfenster für eine Absenkung nach Ruhe"
+    claim: "Bei zwei abklingenden Spuren muss die Ausgangsrate unter der rückgerechneten oberen Grenze und die absolute Eingangsgröße mindestens auf ihrer rückgerechneten unteren Grenze liegen."
+    lean: "Research.Perception.RateAccess.rest_gate"
+    scope: "Schwelle über 0,55, positiver Lernfaktor, 100 ms Ratenzerfall und separat angegebene Eingangszeitkonstante ohne neue Beiträge."
+    assumptions: []
+    goals: [G0, G1]
+    depends_on: [KM-1864]
+    nerva: "Längere Ruhe kann auch die Eingangsfreigabe beenden."
+    status: proved
+
+  - id: KM-1868
+    level: 4
+    category: LAW
+    title: "Zahl der tatsächlich freigegebenen Schritte"
+    claim: "Bei durchgehend gemessener Nullrate fällt die Schwelle bis zum Boden um die Anzahl der freigegebenen Wartungen mal das Minimum aus 0,035 und 18η."
+    lean: "Research.Perception.RateAccess.quiet_run"
+    scope: "Nichtnegative Lernrate und gültige Startschwelle."
+    assumptions: []
+    goals: [G0, G1]
+    depends_on: []
+    nerva: "Die Zahl der Wartungen mit ausreichender Versorgung ist gesondert zu zählen."
+    status: proved
+
+  - id: KM-1869
+    level: 4
+    category: LAW
+    title: "Erste Antwort nach einer Folge ohne Aktivität"
+    claim: "Die Anregung abzüglich schneller Schwellenlast und Hemmung muss die Untergrenze und den um die verfügbaren Schritte gesenkten Ausgangswert erreichen."
+    lean: "Research.Perception.RateAccess.reopens_iff"
+    scope: "Fester skalarer Eingangsvergleich nach einer Folge gemessener Nullraten."
+    assumptions: []
+    goals: [G1]
+    depends_on: [KM-1868]
+    nerva: "Ein veränderter schneller Überschuss kann den Zugang trotz niedriger Grundschwelle sperren."
+    status: proved
+
+  - id: KM-1870
+    level: 4
+    category: IMP
+    title: "Gleiche Freigabe bei gegensätzlicher Wirkung"
+    claim: "Rein hemmende und rein erregende Eingänge können dieselbe Absenkung zulassen und beim Vergleich entgegengesetzte Antworten auslösen."
+    lean: "Research.Perception.RateAccess.unsigned_input"
+    scope: "Beide Beispiele verwenden denselben Absolutbetrag und dieselbe anfängliche Nullrate."
+    assumptions: []
+    goals: [G0, G1]
+    depends_on: []
+    nerva: "Die absolute Eingangsgröße belegt keine wirksame Nettoanregung."
+    status: proved
+
+  - id: KM-1871
+    level: 4
+    category: SUF
+    title: "Kein Ausschlag allein durch die abgesenkte Schwelle"
+    claim: "Nach der Wartung reicht Anregung null für den Auslösevergleich nicht aus."
+    lean: "Research.Perception.RateAccess.no_rest_spike"
+    scope: "Nichtnegative schnelle Zusatzschwelle und Hemmung ohne andere Antriebe."
+    assumptions: []
+    goals: [G0]
+    depends_on: [KM-1862]
+    nerva: "Restspannung und rekurrente Anregung sind gesonderte mögliche Ursachen einer Entladung."
+    status: proved
+
+  - id: KM-1872
+    level: 4
+    category: IMP
+    title: "Zu niedrige Schwellenuntergrenze"
+    claim: "Eine zulässige Absenkung bis null kann bei Anregung null den nichtstrikten Vergleich auslösen."
+    lean: "Research.Perception.RateAccess.induced_rest_response"
+    scope: "Vergleich wird ausgewertet, ohne schnelle Schwellenlast und ohne Hemmung."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Eine leere Ereigniswarteschlange löst nicht zwangsläufig eine Auswertung aus."
+    status: proved
+
+  - id: KM-1873
+    level: 4
+    category: IMP
+    title: "Gleiche Verteilung bei anderer Zellzuordnung"
+    claim: "Der Austausch zweier Schwellen zwischen Zellen kann die einzige aktive Antwort entfernen."
+    lean: "Research.Perception.RateAccess.reassignment"
+    scope: "Feste Antriebe und dieselben beiden Schwellenwerte vor und nach der Umordnung."
+    assumptions: []
+    goals: [G0, G1]
+    depends_on: []
+    nerva: "Die lokale Zuordnung erworbener Schwellen braucht einen eigenen Vergleich."
+    status: proved
+
+  - id: KM-1874
+    level: 4
+    category: LAW
+    title: "Langsame und schnelle Schwellen unter Hemmung"
+    claim: "Ein gewünschter Antrieb muss beide Schwellenanteile, Hemmung und Fehlerradius decken. Der Rivale muss selbst nach positiver Störung strikt unter seiner Gesamtgrenze bleiben."
+    lean: "Research.Perception.RateAccess.selective_iff"
+    scope: "Getrennte lokale Lasten und beschränkte additive Störungen beim festen Vergleich."
+    assumptions: []
+    goals: [G1]
+    depends_on: []
+    nerva: "Ein Gewinn bei der Rekrutierung kann gleichzeitig den Rivalen zulassen."
     status: proved

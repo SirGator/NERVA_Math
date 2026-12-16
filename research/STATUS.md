@@ -14,6 +14,13 @@ Die neueren Versuchsberichte nennen die jeweils geprüften Versionen.
 
 ## Vom Rezeptor zur Weiterleitung
 
+[LR-0090-B](investigations/LR-0090-B.md) zeigt, unter welchen
+Rückkopplungsbedingungen die lokale Rate und die Schwelle konvergieren.
+Ohne diese Bedingungen kann die Schwelle trotz Zielabweichung an einer
+Grenze stehen bleiben oder zwischen zwei zulässigen Werten wechseln.
+Die [Wissenskarte](KNOWLEDGE_MAP.md) ordnet die Ergebnisse in
+KM-1849 bis KM-1874 ein.
+
 [LR-0090-A](investigations/LR-0090-A.md) erweitert den Vergleich der
 Antwortmengen auf neu hinzukommende und ausfallende Zellen. Ein
 höherer Trennwert kann mit dem Verlust der ursprünglichen schwachen

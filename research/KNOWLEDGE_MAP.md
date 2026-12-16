@@ -26,7 +26,7 @@ Diese Karte trennt deshalb streng:
 
 | Frage | Beantwortet durch |
 |---|---|
-| **Was wissen wir?** | §5 — alle 1787 katalogisierten Aussagen mit Geltungsbereich |
+| **Was wissen wir?** | §5 — alle 1813 katalogisierten Aussagen mit Geltungsbereich |
 | **Woher wissen wir es?** | §5 (*Lean:*-Feld) — jeder Eintrag nennt den bewiesenen Satz |
 | **Unter welchen Bedingungen gilt es?** | §5 (*Geltung:*- und *Annahmen:*-Feld) |
 | **Was folgt daraus?** | §6 — die Abhängigkeitsketten von Definition zu Mechanismus |
@@ -57,11 +57,11 @@ eine eigene Frage und stützt sich auf die darunterliegende.
 | 1 | **Mathematische Grundlagen** | Was ist ein System, ein Zustand, ein Übergang, eine lokale Regel? | `Research.Framework` | 9 |
 | 2 | **Funktionale Sollzustände** | Was bedeutet Gedächtnis, Lernen, Vorhersage, Generalisierung? | `Research.Goals`, `Research.GoalsStrong`, `Research.Cognitive.*` | 37 |
 | 3 | **Allgemeine Systemgesetze** | Welche Eigenschaften folgen unabhängig von einer konkreten Implementierung? | `Research.Necessary`, `Research.Dependencies`, `Research.Counterexamples`, `Research.Scaling.*`, `Research.Temporal.*`, `Research.Allometry.*`, `Research.AESM.*`, `Research.Selectivity.*`, `Research.Regulation.*`, `Research.Ladder.*`, `Research.LinkStudy.*`, `Research.LocalDynamics.*`, `Research.Integrated.*`, `Research.ActionChoice.*`, `Research.Conditioning.*`, `Research.Integration.*` | 683 |
-| 4 | **Mathematische Systemmodelle** | Wie verhalten sich konkrete Kombinationen von Regeln? | `Research.Model.*`, `Research.Cognitive.*`, `Research.Integration.*`, `Research.Generalization.*`, `Research.Tissue.*`, `Research.Perception.*` | 1032 |
+| 4 | **Mathematische Systemmodelle** | Wie verhalten sich konkrete Kombinationen von Regeln? | `Research.Model.*`, `Research.Cognitive.*`, `Research.Integration.*`, `Research.Generalization.*`, `Research.Tissue.*`, `Research.Perception.*` | 1058 |
 | 5 | **Forschungserkenntnisse** | Was ist möglich, was ist unmöglich, was ist notwendig? | — (dokumentarisch) | 11 |
 | 6 | **Neue Mechanismen** | Was müssen wir entwickeln, damit das System seine Ziele erreicht? | — (dokumentarisch) | 15 |
 
-**Summe: 1787 Einträge.**
+**Summe: 1813 Einträge.**
 
 Die Ebenen 5 und 6 haben bewusst kein eigenes Lean-Modul: sie sind Verdichtungen
 der Ebenen 1–4 zu benannten, referenzierbaren Aussagen. Ebene 5 verdichtet zu
@@ -84,17 +84,17 @@ Nachweis dieser Voraussetzungen.
 Die Zahlen des Forschungsbereichs dürfen nicht miteinander verwechselt werden:
 
 ```text
- 2467  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
+ 2504  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
       ├── 123  in der Bibliotheksverifikation (NERVA/)
-      └── 2344  im Forschungsbereich (research/lean/)
-              ├── 1712  in der Wissenskarte zitierte Lean-Sätze
-              └── 632  Hilfssätze (LEM)
- 1787  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
+      └── 2381  im Forschungsbereich (research/lean/)
+              ├── 1738  in der Wissenskarte zitierte Lean-Sätze
+              └── 643  Hilfssätze (LEM)
+ 1813  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
   11  Forschungserkenntnisse (F-1 … F-11)
   11  Mechanismen (M-1 … M-11)
 ```
 
-Die 632 Hilfssätze werden nicht einzeln im Katalog geführt. Die Prüfung
+Die 643 Hilfssätze werden nicht einzeln im Katalog geführt. Die Prüfung
 `check_catalog.py` zählt Deklarationen mit `theorem` oder `lemma` in den
 Lean-Quellen und gleicht sie mit dem Katalog ab.
 
@@ -263,6 +263,9 @@ Lean-Quellen und gleicht sie mit dem Katalog ab.
 | `Research.Perception.LateralRecall` | 15 | 7 | 8 |
 | `Research.Perception.LateralReserve` | 12 | 7 | 5 |
 | `Research.Perception.LateralSeparation` | 9 | 6 | 3 |
+| `Research.Perception.RateAccess` | 17 | 13 | 4 |
+| `Research.Perception.RateControl` | 12 | 8 | 4 |
+| `Research.Perception.RateStability` | 8 | 5 | 3 |
 | `Research.Perception.RelayAdaptation` | 18 | 8 | 10 |
 | `Research.Perception.RelaySymmetry` | 12 | 6 | 6 |
 | `Research.Perception.RelayTransfer` | 17 | 9 | 8 |
@@ -381,7 +384,7 @@ Lean-Quellen und gleicht sie mit dem Katalog ab.
 | `Research.Conditioning.Resources` | 7 | 5 | 2 |
 | `Research.Conditioning.Timescales` | 14 | 8 | 6 |
 | `Research.Conditioning.Tonic` | 8 | 5 | 3 |
-| **Summe** | **2344** | **1712** | **632** |
+| **Summe** | **2381** | **1738** | **643** |
 
 ---
 
@@ -400,7 +403,7 @@ Frage, *was für eine Art von Aussage* das ist — nicht, in welcher Datei sie s
 | **IMP** | Unmöglichkeitsnachweis | Was kann *nicht* gelten? | Ist der Widerlegungsgegenstand präzise benannt? | `KM-078` TAM speichert A nicht dauerhaft |
 | **HYP** | Offene Hypothese | Was vermutet, aber unbewiesen ist? | Ist die Widerlegungsschwelle angebbar? | `KM-131` Kanalzuordnung kann emergieren |
 | **MEC** | Mechanismus | Welche konkrete lokale Regel erfüllt eine notwendige Bedingung? | Ist die notwendige Bedingung referenziert? | `KM-121` Spurenerhaltung |
-| **LEM** | Hilfssatz | Welcher Zwischenschritt trägt eine Aussage? | Wird er je einzeln geführt? **Nein** — je Modul gezählt. | 632 Stück |
+| **LEM** | Hilfssatz | Welcher Zwischenschritt trägt eine Aussage? | Wird er je einzeln geführt? **Nein** — je Modul gezählt. | 643 Stück |
 
 ### Die Nichtentartung der Kategorien
 
@@ -422,7 +425,7 @@ Damit die Karte keine neuen trivialen Aussagen aufnimmt, gilt je Kategorie:
 
 ## 5 Die Einträge Ebene für Ebene
 
-Die folgenden Abschnitte listen alle 1787 Einträge. Die Reihenfolge innerhalb einer
+Die folgenden Abschnitte listen alle 1813 Einträge. Die Reihenfolge innerhalb einer
 Ebene ist thematisch, nicht alphabetisch; die Ebene selbst ist die
 Gliederung, weil sie den Erkenntnisstand von unten nach oben abbildet.
 
@@ -14557,6 +14560,214 @@ Jeder Eintrag nennt:
 *Lean:* `Research.Perception.LateralRecall.moving_references` · *Geltung:* Normen der Änderung der Probe und der Änderung der normierten Referenzdifferenz sind bekannt. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G2 Gedächtnis · *Hängt ab von:* — · *Status:* bewiesen
 
 *NERVA:* Den Referenzwechsel bei Adaptation zusätzlich zur Änderung der aktuellen Antwort messen.
+
+**KM-1849 · LAW · Schritt der proportionalen Anpassung**
+
+> Innerhalb eines gültigen Intervalls ändert sich die gekappte Schwelle um höchstens die Lernrate mal dem Betrag der lokalen Ratenabweichung.
+
+*Lean:* `Research.Perception.RateControl.step_bound` · *Geltung:* Nichtnegative Lernrate und gleiche Einheit von Beobachtung und Sollwert. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Bei unbeschränkten Raten ist zusätzlich eine Begrenzung je Schritt sinnvoll.
+
+**KM-1850 · LAW · Fixpunkte der proportionalen Regel**
+
+> Ein Fixpunkt trifft die Zielrate oder liegt an einer Grenze, über die der angeforderte Schritt hinausgeht.
+
+*Lean:* `Research.Perception.RateControl.fixed_iff` · *Geltung:* Positive Lernrate und gültiger Startwert, ohne zusätzliche Eingangssperre. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Eine konstante Schwelle kann eine unerreichte Zielrate verdecken.
+
+**KM-1851 · LAW · Schwelle unter Stille**
+
+> Bei n Beobachtungen mit Rate null fällt die Schwelle um n mal Lernrate mal Zielrate bis zur unteren Grenze.
+
+*Lean:* `Research.Perception.RateControl.silent_run` · *Geltung:* Nichtnegative Ziel- und Lernrate, keine zusätzliche Eingangssperre. · *Annahmen:* — · *Ziele:* G0 Stabilität, G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Eine stumme Ausgabe kann noch mit einer positiven Ratenspur einhergehen.
+
+**KM-1852 · IMP · Dauerhafte Überschreitung der Zielrate**
+
+> Bei gleichbleibend zu hoher Aktivität kann die Schwelle dauerhaft am oberen Rand verbleiben.
+
+*Lean:* `Research.Perception.RateControl.saturated` · *Geltung:* Ein zulässiger gemessener Verlauf ohne vorgegebene Rückwirkung der Schwelle auf die Rate. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* KM-1850 · *Status:* bewiesen
+
+*NERVA:* Die Schwellenkappung garantiert keine Erholung von Überaktivität.
+
+**KM-1853 · LAW · Bilanz der Ratenfehler**
+
+> Die Lernrate mal der Summe der lokalen Ratenfehler ist gleich der Differenz zwischen End- und Startschwelle.
+
+*Lean:* `Research.Perception.RateControl.balance` · *Geltung:* Im ganzen Beobachtungsabschnitt greifen weder Kappung noch zusätzliche Sperre. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ein mittlerer Fehler nahe null kann zwischenzeitliche starke Abweichungen verdecken.
+
+**KM-1854 · LAW · Beiträge zur exponentiellen Ratenspur**
+
+> Die mit dem Verlustfaktor gewichtete Summe der Endmessungen entspricht den neuen Beiträgen plus der übertragenen Differenz von Anfangs- und Endspur.
+
+*Lean:* `Research.Perception.RateControl.estimator_balance` · *Geltung:* Gleich lange Fenster und konstanter Übertrag, Zeitpunkte innerhalb jedes Fensters in den Beiträgen erfasst. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die rohe Spikezahl und die gemittelte Schätzung getrennt ausweisen.
+
+**KM-1855 · SUF · Erreichbarkeitsgrenze bei seltenen Impulsen**
+
+> Unterschreiten neue Beiträge samt übertragener Startspur den geforderten Ersatz des Zerfalls, liegt die mittlere Endmessung unter dem Ziel.
+
+*Lean:* `Research.Perception.RateControl.rare_shortfall` · *Geltung:* Übertrag zwischen null und eins ohne eins, nichtnegative Endspur und Vergleich über den gegebenen Horizont. · *Annahmen:* — · *Ziele:* G0 Stabilität, G1 Repräsentation · *Hängt ab von:* KM-1854 · *Status:* bewiesen
+
+*NERVA:* Für seltene Reize kann das Erreichen einer Zielrate zusätzliche Antworten auf andere Ereignisse erfordern.
+
+**KM-1856 · SUF · Zu wenig Aktivität in zwanzig Fenstern**
+
+> Bei höchstens 70 Hz summierten Neubeiträgen liegt der Mittelwert der zwanzig Endmessungen unter 18 Hz.
+
+*Lean:* `Research.Perception.RateControl.sparse_example` · *Geltung:* Anfangsspur null, nichtnegative Endspur, 25 ms Fenster und 100 ms exponentieller Zerfall. · *Annahmen:* — · *Ziele:* G0 Stabilität, G1 Repräsentation · *Hängt ab von:* KM-1855 · *Status:* bewiesen
+
+*NERVA:* Die Zahl der Eingangsbilder allein liefert diese Beitragsschranke nicht.
+
+**KM-1857 · LAW · Lokale Fehlerfortpflanzung**
+
+> Der neue Schwellenabstand ist höchstens der alte Abstand mal q zuzüglich Lernrate mal Beobachtungsfehlergrenze.
+
+*Lean:* `Research.Perception.RateStability.contraction` · *Geltung:* Erreichbarer Referenzpunkt, negative Rückkopplung mit Steigungsbetrag zwischen m und M und positiver Lernrate η mit ηM kleiner zwei. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die obere Grenze q ist das Maximum aus 1−ηm und ηM−1.
+
+**KM-1858 · SUF · Invarianter Fehlerbereich**
+
+> Ein Anfangsabstand bis ηε geteilt durch 1−q bleibt bei Fehlern bis ε in diesem Bereich.
+
+*Lean:* `Research.Perception.RateStability.tolerance` · *Geltung:* Kontraktionsfaktor q kleiner eins für das lokale Antwortmodell in jedem Fenster. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* KM-1857 · *Status:* bewiesen
+
+*NERVA:* Eine schwankende Ratenschätzung muss die Fehlerannahme tatsächlich erfüllen.
+
+**KM-1859 · SUF · Konvergenz der Schwelle**
+
+> Die proportionale Regel führt die Schwelle zum vorgegebenen Arbeitspunkt.
+
+*Lean:* `Research.Perception.RateStability.threshold_limit` · *Geltung:* Arbeitspunkt im zulässigen Bereich, Steigungsbetrag in einem positiven begrenzten Intervall, ηM kleiner zwei und keine Zusatzfehler. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* KM-1857 · *Status:* bewiesen
+
+*NERVA:* Die Reaktion des restlichen Gewebes ist eine Voraussetzung der Rechnung.
+
+**KM-1860 · SUF · Konvergenz der beobachteten Rate**
+
+> Unter derselben negativen Rückkopplung nähert sich die beobachtete Rate dem lokalen Zielwert.
+
+*Lean:* `Research.Perception.RateStability.activity_limit` · *Geltung:* Über den ganzen Verlauf begrenzte Steigung relativ zum erreichbaren Arbeitspunkt und keine Zusatzfehler. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* KM-1859 · *Status:* bewiesen
+
+*NERVA:* Die Bedingung lässt sich aus einem beschränkten Schwellenverlauf allein nicht ableiten.
+
+**KM-1861 · IMP · Periodischer Grenzfall**
+
+> Bei ηM gleich zwei und Antwortfunktion eins minus Schwelle wechseln zwei gültige Randwerte einander ab.
+
+*Lean:* `Research.Perception.RateStability.critical_cycle` · *Geltung:* Zielwert ein Halb, Schwellenintervall ein Viertel bis drei Viertel und Lernrate zwei. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Schon eine exakt fallende Antwortkurve kann bei zu großer Lernrate eine Schwingung erzeugen.
+
+**KM-1862 · LAW · Erlaubter Bereich der langsamen Schwelle**
+
+> Eine Wartung setzt die langsame Schwelle auf einen Wert zwischen 0,55 und 1,50.
+
+*Lean:* `Research.Perception.RateAccess.threshold_range` · *Geltung:* Doppelt gekappte lokale Regel in exakter reeller Arithmetik. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Der schnelle spikeabhängige Überschuss wird gesondert addiert.
+
+**KM-1863 · LAW · Höchstens 0,035 pro Wartung**
+
+> Der Betrag der Änderung der langsamen Schwelle ist höchstens 0,035.
+
+*Lean:* `Research.Perception.RateAccess.bounded_change` · *Geltung:* Gültige Ausgangsschwelle, beliebige lokale Schätzwerte. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Begrenzung setzt eine Mindestzahl von Schritten für größere Verschiebungen.
+
+**KM-1864 · LAW · Genaue Absenkbedingung**
+
+> Die Schwelle fällt genau für Rate unter 18 Hz, absolute Eingangsstärke mindestens vier pro Sekunde und Schwelle über 0,55.
+
+*Lean:* `Research.Perception.RateAccess.drop_iff` · *Geltung:* Gültige Schwelle und positive Lernrate. · *Annahmen:* — · *Ziele:* G0 Stabilität, G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Messung muss sowohl den Schwellenrand als auch die Eingangssperre erfassen.
+
+**KM-1865 · LAW · Erhöhung auch bei schwachem Eingang**
+
+> Die Schwelle steigt genau für Rate über 18 Hz und Schwelle unter 1,50.
+
+*Lean:* `Research.Perception.RateAccess.rise_iff` · *Geltung:* Gültige Schwelle und positive Lernrate. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Eingangssperre betrifft ausschließlich negative Änderungen.
+
+**KM-1866 · SUF · Anschluss an das proportionale Vergleichsmodell**
+
+> Schwelle und beobachtete Rate konvergieren zum Arbeitspunkt und zu 18 Hz, wenn der lineare Schritt stets zugelassen wird und die Rückkopplung die Kontraktionsannahmen erfüllt.
+
+*Lean:* `Research.Perception.RateAccess.conditional_limits` · *Geltung:* Jeder angeforderte Schritt höchstens 0,035 im Betrag, jede notwendige Senkung zugelassen und gültige Steigungsgrenzen. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* KM-1859, KM-1860 · *Status:* bewiesen
+
+*NERVA:* Kappung und Sperre können den Nachweis im Versuch außer Kraft setzen.
+
+**KM-1867 · LAW · Zeitfenster für eine Absenkung nach Ruhe**
+
+> Bei zwei abklingenden Spuren muss die Ausgangsrate unter der rückgerechneten oberen Grenze und die absolute Eingangsgröße mindestens auf ihrer rückgerechneten unteren Grenze liegen.
+
+*Lean:* `Research.Perception.RateAccess.rest_gate` · *Geltung:* Schwelle über 0,55, positiver Lernfaktor, 100 ms Ratenzerfall und separat angegebene Eingangszeitkonstante ohne neue Beiträge. · *Annahmen:* — · *Ziele:* G0 Stabilität, G1 Repräsentation · *Hängt ab von:* KM-1864 · *Status:* bewiesen
+
+*NERVA:* Längere Ruhe kann auch die Eingangsfreigabe beenden.
+
+**KM-1868 · LAW · Zahl der tatsächlich freigegebenen Schritte**
+
+> Bei durchgehend gemessener Nullrate fällt die Schwelle bis zum Boden um die Anzahl der freigegebenen Wartungen mal das Minimum aus 0,035 und 18η.
+
+*Lean:* `Research.Perception.RateAccess.quiet_run` · *Geltung:* Nichtnegative Lernrate und gültige Startschwelle. · *Annahmen:* — · *Ziele:* G0 Stabilität, G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Zahl der Wartungen mit ausreichender Versorgung ist gesondert zu zählen.
+
+**KM-1869 · LAW · Erste Antwort nach einer Folge ohne Aktivität**
+
+> Die Anregung abzüglich schneller Schwellenlast und Hemmung muss die Untergrenze und den um die verfügbaren Schritte gesenkten Ausgangswert erreichen.
+
+*Lean:* `Research.Perception.RateAccess.reopens_iff` · *Geltung:* Fester skalarer Eingangsvergleich nach einer Folge gemessener Nullraten. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* KM-1868 · *Status:* bewiesen
+
+*NERVA:* Ein veränderter schneller Überschuss kann den Zugang trotz niedriger Grundschwelle sperren.
+
+**KM-1870 · IMP · Gleiche Freigabe bei gegensätzlicher Wirkung**
+
+> Rein hemmende und rein erregende Eingänge können dieselbe Absenkung zulassen und beim Vergleich entgegengesetzte Antworten auslösen.
+
+*Lean:* `Research.Perception.RateAccess.unsigned_input` · *Geltung:* Beide Beispiele verwenden denselben Absolutbetrag und dieselbe anfängliche Nullrate. · *Annahmen:* — · *Ziele:* G0 Stabilität, G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die absolute Eingangsgröße belegt keine wirksame Nettoanregung.
+
+**KM-1871 · SUF · Kein Ausschlag allein durch die abgesenkte Schwelle**
+
+> Nach der Wartung reicht Anregung null für den Auslösevergleich nicht aus.
+
+*Lean:* `Research.Perception.RateAccess.no_rest_spike` · *Geltung:* Nichtnegative schnelle Zusatzschwelle und Hemmung ohne andere Antriebe. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* KM-1862 · *Status:* bewiesen
+
+*NERVA:* Restspannung und rekurrente Anregung sind gesonderte mögliche Ursachen einer Entladung.
+
+**KM-1872 · IMP · Zu niedrige Schwellenuntergrenze**
+
+> Eine zulässige Absenkung bis null kann bei Anregung null den nichtstrikten Vergleich auslösen.
+
+*Lean:* `Research.Perception.RateAccess.induced_rest_response` · *Geltung:* Vergleich wird ausgewertet, ohne schnelle Schwellenlast und ohne Hemmung. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Eine leere Ereigniswarteschlange löst nicht zwangsläufig eine Auswertung aus.
+
+**KM-1873 · IMP · Gleiche Verteilung bei anderer Zellzuordnung**
+
+> Der Austausch zweier Schwellen zwischen Zellen kann die einzige aktive Antwort entfernen.
+
+*Lean:* `Research.Perception.RateAccess.reassignment` · *Geltung:* Feste Antriebe und dieselben beiden Schwellenwerte vor und nach der Umordnung. · *Annahmen:* — · *Ziele:* G0 Stabilität, G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die lokale Zuordnung erworbener Schwellen braucht einen eigenen Vergleich.
+
+**KM-1874 · LAW · Langsame und schnelle Schwellen unter Hemmung**
+
+> Ein gewünschter Antrieb muss beide Schwellenanteile, Hemmung und Fehlerradius decken. Der Rivale muss selbst nach positiver Störung strikt unter seiner Gesamtgrenze bleiben.
+
+*Lean:* `Research.Perception.RateAccess.selective_iff` · *Geltung:* Getrennte lokale Lasten und beschränkte additive Störungen beim festen Vergleich. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ein Gewinn bei der Rekrutierung kann gleichzeitig den Rivalen zulassen.
 
 ### 5.5 Forschungserkenntnisse
 

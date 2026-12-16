@@ -19,3 +19,7 @@ import Research.Perception.LateralPools
 import Research.Perception.LateralRecall
 import Research.Perception.LateralReserve
 import Research.Perception.LateralSeparation
+
+import Research.Perception.RateControl
+import Research.Perception.RateStability
+import Research.Perception.RateAccess

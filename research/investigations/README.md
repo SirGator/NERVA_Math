@@ -96,6 +96,7 @@ enthalten die formalen Aussagen und Beweise.
 | [`LR-0088`](LR-0088.md) | Rezeptoradaptation und räumlicher Kontrast | G0, G1 | `Research.Perception.SensoryAdaptation` | 20 Sätze und 9 Modelltests, separates empirisches Desktop-Kriterium |
 | [`LR-0089`](LR-0089.md) | Weiterleitung bei gleichem Zell- und Kontaktbudget | G0, G1 | `Research.Perception.RelayTransfer`, `RelaySymmetry`, `RelayAdaptation` | 47 Sätze und 22 Modelltests |
 | [`LR-0090-A`](LR-0090-A.md) | Laterale Hemmung und Erhalt schwacher Signale | G0–G2 | `Research.Perception` · `LateralPools`, `LateralField`, `LateralReserve`, `LateralSeparation`, `LateralRecall` | 61 Sätze und 34 Modelltests |
+| [`LR-0090-B`](LR-0090-B.md) | Lokale Aktivitätsregulation | G0, G1 | `Research.Perception` · `RateControl`, `RateStability`, `RateAccess` | 37 Sätze und 25 Modelltests |
 
 ## Vorlage
 

@@ -20,6 +20,11 @@ maschinell nachprüfbar.
 
 ## Kontextabhängige Erfahrung
 
+[LR-0090-B](investigations/LR-0090-B.md) untersucht lokale
+Aktivitätsregulation. Die [Modelltests](validation/CheckRateControl.lean)
+prüfen die Schrittbegrenzung, den Zugang schwacher Signale und den
+Einfluss der absoluten Eingangsstärke auf die Absenkung der Schwelle.
+
 [LR-0090-A](investigations/LR-0090-A.md) untersucht laterale Hemmung
 bei veränderter Reichweite, Laufzeit und Stärke. Die fünf
 Vergleichsmodelle trennen Rekrutierung, Ausfall schwacher Signale und

@@ -42,7 +42,7 @@ der beobachteten Bank. Die Gesamtaktivität blieb beim Banktausch gleich.
 | Geplante Reihe | Offene mathematische Frage |
 |---|---|
 | [LR-0090-A · Laterale Hemmung](investigations/LR-0090-A.md) | Die neue Trennbedingung erfasst auch zusätzliche Rekrutierung. Wann erzeugt das rückgekoppelte Gewebe selbst eine Hemmung, die Konkurrenz reduziert und die schwache Antwort auch bei neuen Darstellungen erhält? |
-| LR-0090-B · Lokale Aktivitätsregulation | Unter welchen Reizfolgen bleibt auch die Aktivität zwischen Stille und Sättigung? Die [Schranke für die lokale Zusatzschwelle](lean/Research/Perception/RelayAdaptation.lean) setzt die Spikefolge voraus. |
+| [LR-0090-B · Lokale Aktivitätsregulation](investigations/LR-0090-B.md) | Unter welchen Reizfolgen erfüllt das Gewebe die Bedingungen für stabile negative Rückkopplung? Bleiben seltene Signale bei veränderter Konkurrenz und nach Ruhe erreichbar? |
 | LR-0090-C · Neuronale Spezialisierung | Welche lokalen Regeln erzeugen [unterschiedliche Präferenzen](lean/Research/Perception/FunctionalSpecialization.lean), die bei Störung und neuen Reizen an denselben Zellen erhalten bleiben? |
 | LR-0090-D · Kontextabhängige Gedächtnisbildung | Wie können überlappende Muster getrennte Spuren bilden und nach Umlernen wieder abrufen, wenn die [Schlüssel für den Zugriff](lean/Research/Conditioning/Context.lean) selbst veränderlich sind? |
 | LR-0091 · Selbst entwickelte Verschaltung | Welche lokalen Umbauten erhalten bei [festen Zellorten](investigations/LR-0079.md) und gleichem Ressourcenbudget alte Übertragungswege und eröffnen neue? |
