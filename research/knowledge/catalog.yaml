@@ -34,13 +34,13 @@
 
 meta:
   version: 1
-  theorem_total: 2535          # 123 (Bibliothek) + 2412 (Forschungsbereich)
-  research_theorems: 2412
+  theorem_total: 2542          # 123 (Bibliothek) + 2419 (Forschungsbereich)
+  research_theorems: 2419
   library_theorems: 123
   findings: 11
   note: >-
-    Von den 2412 Sätzen des Forschungsbereichs sind 1762 in der Wissenskarte
-    katalogisiert. Die übrigen 650 werden als Hilfssätze (LEM) gezählt.
+    Von den 2419 Sätzen des Forschungsbereichs sind 1762 in der Wissenskarte
+    katalogisiert. Die übrigen 657 werden als Hilfssätze (LEM) gezählt.
     Die Karte enthält 11 dokumentierte Forschungserkenntnisse (F-1 bis F-11)
     und 11 Mechanismen.
 
@@ -1188,6 +1188,10 @@ lemma_accounting:
     theorems: 7
     cited: 5
     helper: 2
+  - module: "Research.Perception.PulseIntegration"
+    theorems: 7
+    cited: 0
+    helper: 7
 
 levels:
   1:

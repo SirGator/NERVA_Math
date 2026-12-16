@@ -99,6 +99,7 @@ enthalten die formalen Aussagen und Beweise.
 | [`LR-0090-B`](LR-0090-B.md) | Lokale Aktivitätsregulation | G0, G1 | `Research.Perception` · `RateControl`, `RateStability`, `RateAccess` | 37 Sätze und 25 Modelltests |
 | [`LR-0090-C/D`](LR-0090-C-D.md) | Ensembletrennung und kontextabhängiger Abruf | G0–G3 | `Research.Perception` · `EnsembleCompetition`, `ContextRouting` | 18 Sätze und 12 Modelltests |
 | [`LR-0090-E`](LR-0090-E.md) | Adressen, beobachtete Codes und nutzbare Kapazität | G0–G2, G6 | `Research.Scaling.CapacityAudit` | 13 Sätze und 12 Modelltests |
+| [`LR-0090-F`](LR-0090-F.md) | Impulsintegration, Laufzeit und robuste Schwellenauslese | G0, G1 | `Research.Perception.PulseIntegration` | 7 öffentliche Sätze und 7 Modelltests |
 
 ## Vorlage
 

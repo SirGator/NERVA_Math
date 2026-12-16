@@ -20,6 +20,11 @@ maschinell nachprüfbar.
 
 ## Kontextabhängige Erfahrung
 
+[LR-0090-F](investigations/LR-0090-F.md) untersucht die Wirkung
+von Laufzeit und Leckfaktor auf die Integration zweier Impulse.
+Die Modelltests prüfen Störreserven beim Schwellenvergleich
+und den Verlust positiver Zustandsunterschiede im Spike-Code.
+
 [LR-0090-E](investigations/LR-0090-E.md) formalisiert den Übergang
 von adressierten Signalen über beobachtete Codes zur robusten
 Auslese und funktionalen Verwendung. Die

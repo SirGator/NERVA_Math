@@ -26,3 +26,5 @@ import Research.Perception.RateAccess
 
 import Research.Perception.EnsembleCompetition
 import Research.Perception.ContextRouting
+
+import Research.Perception.PulseIntegration

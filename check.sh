@@ -28,6 +28,7 @@ lake env lean -DwarningAsError=true research/validation/CheckSensoryAdaptation.l
 lake env lean -DwarningAsError=true research/validation/CheckRelay.lean
 lake env lean -DwarningAsError=true research/validation/CheckLateral.lean
 lake env lean -DwarningAsError=true research/validation/CheckRateControl.lean
+lake env lean -DwarningAsError=true research/validation/CheckPulseIntegration.lean
 lake env lean -DwarningAsError=true research/validation/CheckEnsembleContext.lean
 lake env lean -DwarningAsError=true research/validation/CheckScaling.lean
 lake env lean -DwarningAsError=true research/validation/CheckCapacityAudit.lean
