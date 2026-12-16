@@ -26,7 +26,7 @@ Diese Karte trennt deshalb streng:
 
 | Frage | Beantwortet durch |
 |---|---|
-| **Was wissen wir?** | §5 — alle 1721 katalogisierten Aussagen mit Geltungsbereich |
+| **Was wissen wir?** | §5 — alle 1754 katalogisierten Aussagen mit Geltungsbereich |
 | **Woher wissen wir es?** | §5 (*Lean:*-Feld) — jeder Eintrag nennt den bewiesenen Satz |
 | **Unter welchen Bedingungen gilt es?** | §5 (*Geltung:*- und *Annahmen:*-Feld) |
 | **Was folgt daraus?** | §6 — die Abhängigkeitsketten von Definition zu Mechanismus |
@@ -56,12 +56,12 @@ eine eigene Frage und stützt sich auf die darunterliegende.
 |---|---|---|---|---|
 | 1 | **Mathematische Grundlagen** | Was ist ein System, ein Zustand, ein Übergang, eine lokale Regel? | `Research.Framework` | 9 |
 | 2 | **Funktionale Sollzustände** | Was bedeutet Gedächtnis, Lernen, Vorhersage, Generalisierung? | `Research.Goals`, `Research.GoalsStrong`, `Research.Cognitive.*` | 37 |
-| 3 | **Allgemeine Systemgesetze** | Welche Eigenschaften folgen unabhängig von einer konkreten Implementierung? | `Research.Necessary`, `Research.Dependencies`, `Research.Counterexamples`, `Research.Scaling.*`, `Research.Temporal.*`, `Research.Allometry.*`, `Research.AESM.*`, `Research.Selectivity.*`, `Research.Regulation.*`, `Research.Ladder.*`, `Research.LinkStudy.*`, `Research.LocalDynamics.*`, `Research.Integrated.*`, `Research.ActionChoice.*`, `Research.Conditioning.*`, `Research.Integration.*` | 673 |
-| 4 | **Mathematische Systemmodelle** | Wie verhalten sich konkrete Kombinationen von Regeln? | `Research.Model.*`, `Research.Cognitive.*`, `Research.Integration.*`, `Research.Generalization.*`, `Research.Tissue.*`, `Research.Perception.*` | 976 |
+| 3 | **Allgemeine Systemgesetze** | Welche Eigenschaften folgen unabhängig von einer konkreten Implementierung? | `Research.Necessary`, `Research.Dependencies`, `Research.Counterexamples`, `Research.Scaling.*`, `Research.Temporal.*`, `Research.Allometry.*`, `Research.AESM.*`, `Research.Selectivity.*`, `Research.Regulation.*`, `Research.Ladder.*`, `Research.LinkStudy.*`, `Research.LocalDynamics.*`, `Research.Integrated.*`, `Research.ActionChoice.*`, `Research.Conditioning.*`, `Research.Integration.*` | 683 |
+| 4 | **Mathematische Systemmodelle** | Wie verhalten sich konkrete Kombinationen von Regeln? | `Research.Model.*`, `Research.Cognitive.*`, `Research.Integration.*`, `Research.Generalization.*`, `Research.Tissue.*`, `Research.Perception.*` | 999 |
 | 5 | **Forschungserkenntnisse** | Was ist möglich, was ist unmöglich, was ist notwendig? | — (dokumentarisch) | 11 |
 | 6 | **Neue Mechanismen** | Was müssen wir entwickeln, damit das System seine Ziele erreicht? | — (dokumentarisch) | 15 |
 
-**Summe: 1721 Einträge.**
+**Summe: 1754 Einträge.**
 
 Die Ebenen 5 und 6 haben bewusst kein eigenes Lean-Modul: sie sind Verdichtungen
 der Ebenen 1–4 zu benannten, referenzierbaren Aussagen. Ebene 5 verdichtet zu
@@ -84,17 +84,17 @@ Nachweis dieser Voraussetzungen.
 Die Zahlen des Forschungsbereichs dürfen nicht miteinander verwechselt werden:
 
 ```text
- 2339  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
+ 2406  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
       ├── 123  in der Bibliotheksverifikation (NERVA/)
-      └── 2216  im Forschungsbereich (research/lean/)
-              ├── 1646  in der Wissenskarte zitierte Lean-Sätze
-              └── 570  Hilfssätze (LEM)
- 1721  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
+      └── 2283  im Forschungsbereich (research/lean/)
+              ├── 1679  in der Wissenskarte zitierte Lean-Sätze
+              └── 604  Hilfssätze (LEM)
+ 1754  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
   11  Forschungserkenntnisse (F-1 … F-11)
   11  Mechanismen (M-1 … M-11)
 ```
 
-Die 570 Hilfssätze werden nicht einzeln im Katalog geführt. Die Prüfung
+Die 604 Hilfssätze werden nicht einzeln im Katalog geführt. Die Prüfung
 `check_catalog.py` zählt Deklarationen mit `theorem` oder `lemma` in den
 Lean-Quellen und gleicht sie mit dem Katalog ab.
 
@@ -258,6 +258,10 @@ Lean-Quellen und gleicht sie mit dem Katalog ab.
 | `Research.Perception.InhibitoryDynamics` | 4 | 3 | 1 |
 | `Research.Perception.MemoryConsolidationDynamics` | 4 | 4 | 0 |
 | `Research.Perception.ReceptiveFieldDevelopment` | 6 | 6 | 0 |
+| `Research.Perception.RelayAdaptation` | 18 | 8 | 10 |
+| `Research.Perception.RelaySymmetry` | 12 | 6 | 6 |
+| `Research.Perception.RelayTransfer` | 17 | 9 | 8 |
+| `Research.Perception.SensoryAdaptation` | 20 | 10 | 10 |
 | `Research.Perception.SensorimotorPrediction` | 4 | 3 | 1 |
 | `Research.Perception.SpontaneousReactivation` | 3 | 2 | 1 |
 | `Research.Perception.TemporalSelectivity` | 3 | 3 | 0 |
@@ -372,7 +376,7 @@ Lean-Quellen und gleicht sie mit dem Katalog ab.
 | `Research.Conditioning.Resources` | 7 | 5 | 2 |
 | `Research.Conditioning.Timescales` | 14 | 8 | 6 |
 | `Research.Conditioning.Tonic` | 8 | 5 | 3 |
-| **Summe** | **2216** | **1646** | **570** |
+| **Summe** | **2283** | **1679** | **604** |
 
 ---
 
@@ -391,7 +395,7 @@ Frage, *was für eine Art von Aussage* das ist — nicht, in welcher Datei sie s
 | **IMP** | Unmöglichkeitsnachweis | Was kann *nicht* gelten? | Ist der Widerlegungsgegenstand präzise benannt? | `KM-078` TAM speichert A nicht dauerhaft |
 | **HYP** | Offene Hypothese | Was vermutet, aber unbewiesen ist? | Ist die Widerlegungsschwelle angebbar? | `KM-131` Kanalzuordnung kann emergieren |
 | **MEC** | Mechanismus | Welche konkrete lokale Regel erfüllt eine notwendige Bedingung? | Ist die notwendige Bedingung referenziert? | `KM-121` Spurenerhaltung |
-| **LEM** | Hilfssatz | Welcher Zwischenschritt trägt eine Aussage? | Wird er je einzeln geführt? **Nein** — je Modul gezählt. | 570 Stück |
+| **LEM** | Hilfssatz | Welcher Zwischenschritt trägt eine Aussage? | Wird er je einzeln geführt? **Nein** — je Modul gezählt. | 604 Stück |
 
 ### Die Nichtentartung der Kategorien
 
@@ -413,7 +417,7 @@ Damit die Karte keine neuen trivialen Aussagen aufnimmt, gilt je Kategorie:
 
 ## 5 Die Einträge Ebene für Ebene
 
-Die folgenden Abschnitte listen alle 1721 Einträge. Die Reihenfolge innerhalb einer
+Die folgenden Abschnitte listen alle 1754 Einträge. Die Reihenfolge innerhalb einer
 Ebene ist thematisch, nicht alphabetisch; die Ebene selbst ist die
 Gliederung, weil sie den Erkenntnisstand von unten nach oben abbildet.
 
@@ -6204,6 +6208,86 @@ Jeder Eintrag nennt:
 *Lean:* `Research.Conditioning.Resources.sustainable` · *Geltung:* Nichtnegative Kosten und Erneuerung vor der Bezahlung. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
 
 *NERVA:* Dies ist ein Existenzsatz für die Ressourcenbuchhaltung.
+
+**KM-1783 · LAW · Spur im Eingangsintervall**
+
+> Die lokale Hintergrundspur bleibt im gemeinsamen Intervall aus Startwert und Eingängen.
+
+*Lean:* `Research.Perception.SensoryAdaptation.trace_interval` · *Geltung:* Lernrate im abgeschlossenen Intervall von null bis eins, beliebige zeitliche Eingänge. · *Annahmen:* — · *Ziele:* G0 Stabilität, G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die reduzierte Regel hält den Wertebereich ohne Kappung ein.
+
+**KM-1784 · LAW · Vorzeichenbehaftetes Residuum**
+
+> Bei Eingängen und Spurstart zwischen null und eins liegt das Residuum zwischen minus eins und eins.
+
+*Lean:* `Research.Perception.SensoryAdaptation.signed_residual_bounds` · *Geltung:* Lokale Aktualisierung mit einer Rate zwischen null und eins. · *Annahmen:* — · *Ziele:* G0 Stabilität, G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Rezeptorsignale können Hellerwerden und Dunklerwerden getrennt übertragen.
+
+**KM-1785 · LAW · Residuum unter stationärem Reiz**
+
+> Bei konstantem Reiz wird das Residuum nach n Takten mit (1−α)^n skaliert.
+
+*Lean:* `Research.Perception.SensoryAdaptation.constant_residual` · *Geltung:* Exakte reelle Arithmetik und konstante lokale Lernrate. · *Annahmen:* — · *Ziele:* G0 Stabilität, G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Reine zeitliche Adaptation kann dauerhaft sichtbare Objekte leise machen.
+
+**KM-1786 · LAW · Konstanter Grundpegel**
+
+> Eine gleiche additive Verschiebung von Eingangsgeschichte und Startspur ändert das Residuum nicht.
+
+*Lean:* `Research.Perception.SensoryAdaptation.residual_fixed_shift` · *Geltung:* Fester Offset, keine Kappung oder Rundung. · *Annahmen:* — · *Ziele:* G0 Stabilität, G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Der Satz unterscheidet einen gemeinsamen Startpegel von einem späteren Helligkeitssprung.
+
+**KM-1787 · LAW · Lokaler Kontrast bei globalem Offset**
+
+> Ein räumlich gleichförmiger additiver Offset ändert die Differenz zu gleichkanaligen Nachbarn nicht.
+
+*Lean:* `Research.Perception.SensoryAdaptation.contrast_add_constant` · *Geltung:* Gegebene endliche Nachbarschaft und additive Helligkeit im Rechenmodell. · *Annahmen:* — · *Ziele:* G0 Stabilität, G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Der absolute RGB-Kanal kann den sonst verlorenen Grundpegel weitergeben.
+
+**KM-1788 · LAW · Räumlich zentrierte Verlaufsspur**
+
+> Die räumliche Kombination bleibt unter beliebig zeitlich wechselndem gemeinsamem Offset invariant.
+
+*Lean:* `Research.Perception.SensoryAdaptation.readout_common_history` · *Geltung:* Gleiche Lernrate je Rezeptor und gemeinsame additive Verschiebung der Startspuren. · *Annahmen:* — · *Ziele:* G0 Stabilität, G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Räumliche Zentrierung vor der Zusammenführung verhindert den gemeinsamen temporalen Sprung.
+
+**KM-1789 · LAW · Ruhender Kontrast**
+
+> Bei stationärem Bild und damit initialisierter Spur entspricht die Kombination dem räumlichen Kontrast.
+
+*Lean:* `Research.Perception.SensoryAdaptation.readout_persistent_spatial` · *Geltung:* Statischer Eingang und passende Startspur. · *Annahmen:* — · *Ziele:* G0 Stabilität, G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Unterschiede zu den Nachbarn bleiben nach zeitlicher Adaptation darstellbar.
+
+**KM-1790 · LAW · Verschiedene Lernraten**
+
+> Auch unter einem identischen Reiz kann die Differenz zweier Residuen proportional zur Differenz ihrer Lernraten sein.
+
+*Lean:* `Research.Perception.SensoryAdaptation.unequal_rates_one_step` · *Geltung:* Zwei Spuren starten bei null, danach ein identischer Reiz. · *Annahmen:* — · *Ziele:* G0 Stabilität, G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Variable Lernraten verdienen eine eigene Kontrolle auf künstliche Kontraste.
+
+**KM-1791 · LAW · Verwechslung bei Feldmittelung**
+
+> Die Vertauschung zweier abgetasteter Eingänge erhält ihren gemeinsamen Mittelwert.
+
+*Lean:* `Research.Perception.SensoryAdaptation.mean2_swap` · *Geltung:* Ein gleichgewichtetes Rezeptorfeld mit zwei Abtastwerten. · *Annahmen:* — · *Ziele:* G0 Stabilität, G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ungleichheit auf Pixelebene kann in der Rezeptorschicht verschwinden.
+
+**KM-1792 · LAW · Gemeinsame Trennschwelle**
+
+> Eine Schwelle trennt genau dann alle gemessenen Eigen- und Fremdwerte, wenn der kleinste Eigenwert über dem größten Fremdwert liegt.
+
+*Lean:* `Research.Perception.SensoryAdaptation.common_threshold_iff` · *Geltung:* Endliche Messmenge zusammengefasst durch zwei erreichte Extremwerte und strikte Ablehnung von Fremdwerten. · *Annahmen:* — · *Ziele:* G0 Stabilität, G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die nachträgliche Prüfung einer Schwelle an vorhandenen Bildern ersetzt keinen Test auf neuen Aufnahmen.
 
 ### 5.4 Mathematische Systemmodelle
 
@@ -14020,6 +14104,190 @@ Jeder Eintrag nennt:
 *Lean:* `Research.Perception.ReceptiveFieldDevelopment.drift_bound` · *Geltung:* Gleiche nichtnegative Anregung je korrespondierendem Zweig an beiden Orten. · *Annahmen:* — · *Ziele:* G5 kontinuierliches Lernen, G6 Generalisierung · *Hängt ab von:* — · *Status:* bewiesen
 
 *NERVA:* Vor der Schwellenbildung den Verlust der anfänglichen Symmetrie messen.
+
+**KM-1793 · LAW · Zell- und Kontaktbilanz der Spiegelanordnung**
+
+> Bei P Plätzen je Bank und K Zellen im gemeinsamen Hemmfeld sind genau 3P+K Zellen und 9P gerichtete Kontaktinzidenzen definiert.
+
+*Lean:* `Research.Perception.RelaySymmetry.resources` · *Geltung:* Zwei afferente Kontakte, einer ins Hemmfeld und sechs Rück- und Hemmwege je Platz. · *Annahmen:* — · *Ziele:* G0 Stabilität, G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Rechnung erfasst angelegte Kontakte, einschließlich möglicher Parallelkontakte.
+
+**KM-1794 · LAW · Paarweise gleiche Leitungsstrecken**
+
+> Alle gespiegelten Kontakte haben dieselbe euklidische Länge wie ihre Partner.
+
+*Lean:* `Research.Perception.RelaySymmetry.mirror_distance` · *Geltung:* Spiegelsymmetrische Einbettung beider Bänke und zugeordnete Kanten. · *Annahmen:* — · *Ziele:* G0 Stabilität, G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Für gleichartige Verzögerungen und Dämpfungen muss auch deren Längengesetz übereinstimmen.
+
+**KM-1795 · SUF · Austausch der vollständigen Verläufe**
+
+> Der Wechsel der Eingangsbank vertauscht beide Bankzustände in jedem Schritt und belässt die gemeinsamen Zellen unverändert.
+
+*Lean:* `Research.Perception.RelaySymmetry.mirror_trajectory` · *Geltung:* Passende Starts, spiegelgleiche lokale Übergänge und Beiträge, kommutative Addition. · *Annahmen:* — · *Ziele:* G0 Stabilität, G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Gleichheit ist an der Ereignisfolge zu kontrollieren. Gleitkommaaddition kann die Voraussetzung verletzen.
+
+**KM-1796 · LAW · Beobachtung der gewechselten Bank**
+
+> Jede identische Auswertung derselben Bankhistorie liefert im gespiegelten Arm den Wert der jeweils anderen Bank.
+
+*Lean:* `Research.Perception.RelaySymmetry.observation_exchange` · *Geltung:* Vollständige Spiegelsymmetrie der Zustandsverläufe. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* KM-1795 · *Status:* bewiesen
+
+*NERVA:* Zeitliche Auswertung an derselben benannten Bank vergleicht direkte und mittelbare Ansteuerung.
+
+**KM-1797 · SUF · Spiegelung gesperrter Kontakte**
+
+> Bei gespiegelten Unterbrechungen bleiben ursprünglich gleiche Beiträge paarweise gleich.
+
+*Lean:* `Research.Perception.RelaySymmetry.mirrored_cut` · *Geltung:* Sperre setzt den Kontaktbeitrag des jeweiligen Schritts auf null. · *Annahmen:* — · *Ziele:* G0 Stabilität, G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Aussage behandelt keine nachträgliche Löschung bereits versendeter Signale.
+
+**KM-1798 · IMP · Gleiche Sperrzahl ohne Spiegelpaarung**
+
+> Bereits eine exakt gleiche Sperre eines gerichteten Kontaktplatzes in beiden Armen kann die Paarungsbedingung verletzen.
+
+*Lean:* `Research.Perception.RelaySymmetry.equal_cuts_unpaired` · *Geltung:* Ein Platz und ein gerichteter reziproker Weg. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Anzahl und Identität der gesperrten Wege getrennt ausweisen.
+
+**KM-1799 · LAW · Erhaltene Zahl aktiver Zustellungen**
+
+> Gleiche Ausgangsgrade je Quelle erhalten für jede identische aktive Quellmenge die Zahl der erreichten Kontaktenden.
+
+*Lean:* `Research.Perception.RelayTransfer.equal_dose` · *Geltung:* Einfache bipartite Verschaltung mit einer Zustellung je aktivem Kontakt. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Verteilung der Zustellungen über Ziele bleibt offen.
+
+**KM-1800 · NEC · Grenze für gemeinsam erreichbare Ziele**
+
+> Bei m aktiven Quellen mit Ausgangsgrad d erreichen höchstens min(Z,⌊md/t⌋) von Z Zielen mindestens t Kontakte.
+
+*Lean:* `Research.Perception.RelayTransfer.transfer_ceiling` · *Geltung:* Positive Kontaktschwelle und eine ungestörte Zustellung je Kontakt. · *Annahmen:* — · *Ziele:* G0 Stabilität, G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Restladung, ungleich starke und verzögerte Beiträge müssen separat kontrolliert werden.
+
+**KM-1801 · IMP · Gleiche Zellzahl und gleiche Grade ohne Übertragungsgarantie**
+
+> Zwei aktive Quellpaare erreichen jeweils eigene Zielzellen oder bleiben beide stumm, obwohl alle Ein- und Ausgangsgrade gleich sind.
+
+*Lean:* `Research.Perception.RelayTransfer.contact_counterexample` · *Geltung:* Zwei disjunkte Vierergruppen, acht gleichwertige Kontakte, Schwelle zwei im selben Takt. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* KM-1799 · *Status:* bewiesen
+
+*NERVA:* Die relative Anordnung der Impulse zu den Kontakten kann trennend wirken.
+
+**KM-1802 · IMP · Rekrutierung ohne Unterscheidung**
+
+> Eine geringere Schwelle aktiviert auf beide Eingaben alle Zielzellen der verteilten Projektion.
+
+*Lean:* `Research.Perception.RelayTransfer.recruitment_collision` · *Geltung:* Vier Zielzellen mit je einer aktiven Quelle pro Reiz. · *Annahmen:* — · *Ziele:* G0 Stabilität, G1 Repräsentation · *Hängt ab von:* KM-1801 · *Status:* bewiesen
+
+*NERVA:* Mehr Empfängeraktivität genügt nicht für bessere Reiztrennung.
+
+**KM-1803 · IMP · Verlust der Quellidentität**
+
+> Gleiche Zählvektoren der beiden Eingaben bleiben bei jeder weiteren ausschließlich darauf aufbauenden Auswertung identisch.
+
+*Lean:* `Research.Perception.RelayTransfer.count_collision` · *Geltung:* Fester nachfolgender Zustand und keine weiteren Eingänge. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ein zusätzlicher Zeit- oder Quellenkanal ändert die Modellannahme.
+
+**KM-1804 · LAW · Störfeste selektive Übertragung**
+
+> Bei Störradius r genügt und erfordert die exklusive Weiterleitung eine Schwelle oberhalb von b+r und höchstens bei a−r.
+
+*Lean:* `Research.Perception.RelayTransfer.robust_cut` · *Geltung:* Unabhängig beschränkte additive Fehler an Nutz- und Vergleichseingang. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Gleichheit an der oberen Grenze ist zulässig.
+
+**KM-1805 · LAW · Gemeinsame Schwelle für zwei Kontexte**
+
+> Eine robuste gemeinsame Auslöseschwelle existiert genau dann, wenn der kleinere gewünschte Wert den größeren Gegenwert um mehr als zwei Fehlerradien übersteigt.
+
+*Lean:* `Research.Perception.RelayTransfer.shared_margin` · *Geltung:* Zwei Kontexte mit vertauschten gewünschten Antworten. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* KM-1804 · *Status:* bewiesen
+
+*NERVA:* Die Randwerte lassen sich mit einer festen Auswertungsmethode prüfen.
+
+**KM-1806 · IMP · Rangwechsel ohne gemeinsame Schwelle**
+
+> In jedem der beiden Kontexte reicht der Abstand für eine eigene robuste Schwelle. Selbst dann kann die gemeinsame Schwelle fehlen.
+
+*Lean:* `Research.Perception.RelayTransfer.ranking_insufficient` · *Geltung:* Wertepaare drei und zwei sowie zwei und eins, Fehlerradius ein Viertel. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* KM-1805 · *Status:* bewiesen
+
+*NERVA:* Ein Wechsel des Gewinners ist schwächer als exklusive Weiterleitung an einer festen Schwelle.
+
+**KM-1807 · IMP · Gleicher Zusatzstrom**
+
+> Der schwächere Eingang kann bei gleichem Versatz beider Ströme keine gemeinsame Schwelle exklusiv erreichen.
+
+*Lean:* `Research.Perception.RelayTransfer.common_drive_blocked` · *Geltung:* Störfester Vergleich bei gleichem Ausgangszustand. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Eine ungerichtete Rekrutierung erklärt keine kontextabhängige Auswahl.
+
+**KM-1808 · LAW · Lokale Schwellenänderung durch einen Spike**
+
+> Bei sonst gleichem Verlauf beträgt die zusätzliche Schwellenlast α mal exp(−Δ/8).
+
+*Lean:* `Research.Perception.RelayAdaptation.spike_gap` · *Geltung:* Ein Spike mit Anstieg α und anschließender Ruhezeit Δ in Millisekunden. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Eine lokale Schwellenverschiebung benötigt hier keine Änderung der Kontaktgewichte.
+
+**KM-1809 · LAW · Abklingen eines lokalen Schwellenrests**
+
+> Während ununterbrochener Stille verschwindet die Restschwelle im Grenzwert.
+
+*Lean:* `Research.Perception.RelayAdaptation.fades` · *Geltung:* Endlicher Startüberschuss und exponentieller Zerfall mit Zeitkonstante acht Millisekunden. · *Annahmen:* — · *Ziele:* G0 Stabilität, G2 Gedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Kurzzeitige Anpassung kann ohne neue Spikes abklingen.
+
+**KM-1810 · SUF · Beschränkte Schwelle bei Abstand**
+
+> Bei Mindestabstand τ und a = exp(−τ/8) liegt die Zusatzschwelle vor jedem betrachteten Ereignis zwischen null und αa/(1−a).
+
+*Lean:* `Research.Perception.RelayAdaptation.separated_events` · *Geltung:* Startwert null, τ positiv, Anstieg α nichtnegativ und höchstens ein Spike pro Schritt. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Schranke gilt zum Zeitpunkt vor dem Anstieg. Eine Anwendung auf Spikes erfordert ihren tatsächlichen Mindestabstand.
+
+**KM-1811 · IMP · Fehlender Abstand**
+
+> Ohne Zeitfortschritt erzeugen n angenommene Anstiege den Überschuss nα.
+
+*Lean:* `Research.Perception.RelayAdaptation.no_gap` · *Geltung:* Mathematische Iteration ohne Refraktärbedingung. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* KM-1810 · *Status:* bewiesen
+
+*NERVA:* Das Beispiel erklärt die Voraussetzung eines Mindestabstands.
+
+**KM-1812 · LAW · Verlust eines knappen Signals**
+
+> Ein sonst aktives Signal verstummt genau im halboffenen Bereich zwischen Grundschwelle plus Hemmung und diesem Wert plus Anpassung.
+
+*Lean:* `Research.Perception.RelayAdaptation.suppression_band` · *Geltung:* Ein skalarer Eingangsvergleich bei unverändertem Antrieb. · *Annahmen:* — · *Ziele:* G0 Stabilität, G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ein sinkender Stilleanteil ist keine zwingende Wirkung der Adaptation.
+
+**KM-1813 · LAW · Zeit bis zur erneuten Zulassung**
+
+> Bei Überschuss a und positiver Antriebsreserve m ist die gehaltene Schwelle nach Ruhezeit Δ genau für Δ ≥ 8 log(a/m) erreichbar.
+
+*Lean:* `Research.Perception.RelayAdaptation.release_time` · *Geltung:* Positive Werte und sonst unveränderte Spannung ohne Refraktärblock. · *Annahmen:* — · *Ziele:* G0 Stabilität, G1 Repräsentation · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Zeit ist in Millisekunden angegeben. Negative Grenzwerte erlauben sofortige Zulassung.
+
+**KM-1814 · LAW · Selektivität durch örtlich unterschiedliche Anpassung**
+
+> Für den schwächeren Eingang existiert eine robuste exklusive Schwelle genau dann, wenn die zusätzliche Anpassung des Rivalen die Antriebslücke plus zwei Fehlerradien übersteigt.
+
+*Lean:* `Research.Perception.RelayAdaptation.weaker_preferred` · *Geltung:* Zwei skalare Antriebe mit getrenntem Schwellenüberschuss, gemeinsamer Grundschwelle und additiven Fehlern. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* KM-1804 · *Status:* bewiesen
+
+*NERVA:* Die Existenz einer Schwelle garantiert keinen solchen Zustand im Gewebe.
+
+**KM-1815 · IMP · Zeitliche Lage statt bloßer Spikezahl**
+
+> Bei je einem Spike in zwei gleich langen Intervallen hinterlässt ein später Spike strikt mehr Zusatzschwelle als ein früher.
+
+*Lean:* `Research.Perception.RelayAdaptation.early_late` · *Geltung:* Positiver Anstieg, positive Intervalldauer und gleicher Start bei null. · *Annahmen:* — · *Ziele:* G0 Stabilität, G1 Repräsentation · *Hängt ab von:* KM-1808 · *Status:* bewiesen
+
+*NERVA:* Die Zahl der Spikes legt den Rest der Anpassung am Prüfzeitpunkt nicht fest.
 
 ### 5.5 Forschungserkenntnisse
 

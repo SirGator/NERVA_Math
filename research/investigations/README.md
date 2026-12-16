@@ -93,6 +93,8 @@ enthalten die formalen Aussagen und Beweise.
 | [`LR-0085`](LR-0085.md) | NDM-0 im fortgesetzten Lauf | G0–G3, G5, G12, G14 | `Research.Integrated` | 18 Sätze und 14 Kleinsttests geprüft |
 | [`LR-0086`](LR-0086.md) | Erfahrungsabhängige Handlungsauswahl und Baby-0 | G0–G5, G12–G14, G18 | `Research.ActionChoice` | 82 Sätze und 34 Kleinsttests geprüft |
 | [`LR-0087`](LR-0087.md) | NDM-2, kontextabhängige Erfahrung und Stabilität | G0–G6, G12–G14, G18, G20 | `Research.Conditioning` | 142 Sätze, 46 Modelltests und getrennte Zählprüfung |
+| [`LR-0088`](LR-0088.md) | Rezeptoradaptation und räumlicher Kontrast | G0, G1 | `Research.Perception.SensoryAdaptation` | 20 Sätze und 9 Modelltests, separates empirisches Desktop-Kriterium |
+| [`LR-0089`](LR-0089.md) | Weiterleitung bei gleichem Zell- und Kontaktbudget | G0, G1 | `Research.Perception.RelayTransfer`, `RelaySymmetry`, `RelayAdaptation` | 47 Sätze und 22 Modelltests |
 
 ## Vorlage
 

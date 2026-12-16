@@ -20,6 +20,14 @@ maschinell nachprüfbar.
 
 ## Kontextabhängige Erfahrung
 
+[LR-0089](investigations/LR-0089.md) prüft die Symmetrie zweier
+gekoppelter Empfängerbänke, ein Gegenbeispiel zu festen Kontaktbudgets
+und lokale Schwellenanpassung bei konkurrierenden Signalen.
+
+[LR-0088](investigations/LR-0088.md) untersucht lokale Hintergrundspuren,
+räumlichen Kontrast und die Grenzen einer gemeinsamen Ausleseschwelle.
+Der Modellvergleich behandelt Raster und neue Debian-Aufnahmen getrennt.
+
 [LR-0087](investigations/LR-0087.md) untersucht die Wahl einer
 Handlung in verschiedenen Situationen. Die
 [mathematische Zuordnung](validation/Conditioning.md) umfasst

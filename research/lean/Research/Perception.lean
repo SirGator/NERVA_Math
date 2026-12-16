@@ -8,3 +8,8 @@ import Research.Perception.ReceptiveFieldDevelopment
 import Research.Perception.SensorimotorPrediction
 import Research.Perception.SpontaneousReactivation
 import Research.Perception.TemporalSelectivity
+import Research.Perception.SensoryAdaptation
+
+import Research.Perception.RelayTransfer
+import Research.Perception.RelaySymmetry
+import Research.Perception.RelayAdaptation

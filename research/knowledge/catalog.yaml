@@ -34,13 +34,13 @@
 
 meta:
   version: 1
-  theorem_total: 2339          # 123 (Bibliothek) + 2216 (Forschungsbereich)
-  research_theorems: 2216
+  theorem_total: 2406          # 123 (Bibliothek) + 2283 (Forschungsbereich)
+  research_theorems: 2283
   library_theorems: 123
   findings: 11
   note: >-
-    Von den 2216 Sätzen des Forschungsbereichs sind 1646 in der Wissenskarte
-    katalogisiert. Die übrigen 570 werden als Hilfssätze (LEM) gezählt.
+    Von den 2283 Sätzen des Forschungsbereichs sind 1679 in der Wissenskarte
+    katalogisiert. Die übrigen 604 werden als Hilfssätze (LEM) gezählt.
     Die Karte enthält 11 dokumentierte Forschungserkenntnisse (F-1 bis F-11)
     und 11 Mechanismen.
 
@@ -672,6 +672,10 @@ lemma_accounting:
     theorems: 6
     cited: 6
     helper: 0
+  - module: "Research.Perception.SensoryAdaptation"
+    theorems: 20
+    cited: 10
+    helper: 10
   - module: "Research.Perception.SensorimotorPrediction"
     theorems: 4
     cited: 3
@@ -1128,6 +1132,18 @@ lemma_accounting:
     theorems: 8
     cited: 5
     helper: 3
+  - module: "Research.Perception.RelayAdaptation"
+    theorems: 18
+    cited: 8
+    helper: 10
+  - module: "Research.Perception.RelaySymmetry"
+    theorems: 12
+    cited: 6
+    helper: 6
+  - module: "Research.Perception.RelayTransfer"
+    theorems: 17
+    cited: 9
+    helper: 8
 
 levels:
   1:
@@ -23876,4 +23892,433 @@ entries:
     goals: [G0]
     depends_on: []
     nerva: "Dies ist ein Existenzsatz für die Ressourcenbuchhaltung."
+    status: proved
+
+  - id: KM-1783
+    level: 3
+    category: LAW
+    title: "Spur im Eingangsintervall"
+    claim: "Die lokale Hintergrundspur bleibt im gemeinsamen Intervall aus Startwert und Eingängen."
+    lean: "Research.Perception.SensoryAdaptation.trace_interval"
+    scope: "Lernrate im abgeschlossenen Intervall von null bis eins, beliebige zeitliche Eingänge."
+    assumptions: []
+    goals: [G0, G1]
+    depends_on: []
+    nerva: "Die reduzierte Regel hält den Wertebereich ohne Kappung ein."
+    status: proved
+
+  - id: KM-1784
+    level: 3
+    category: LAW
+    title: "Vorzeichenbehaftetes Residuum"
+    claim: "Bei Eingängen und Spurstart zwischen null und eins liegt das Residuum zwischen minus eins und eins."
+    lean: "Research.Perception.SensoryAdaptation.signed_residual_bounds"
+    scope: "Lokale Aktualisierung mit einer Rate zwischen null und eins."
+    assumptions: []
+    goals: [G0, G1]
+    depends_on: []
+    nerva: "Die Rezeptorsignale können Hellerwerden und Dunklerwerden getrennt übertragen."
+    status: proved
+
+  - id: KM-1785
+    level: 3
+    category: LAW
+    title: "Residuum unter stationärem Reiz"
+    claim: "Bei konstantem Reiz wird das Residuum nach n Takten mit (1−α)^n skaliert."
+    lean: "Research.Perception.SensoryAdaptation.constant_residual"
+    scope: "Exakte reelle Arithmetik und konstante lokale Lernrate."
+    assumptions: []
+    goals: [G0, G1]
+    depends_on: []
+    nerva: "Reine zeitliche Adaptation kann dauerhaft sichtbare Objekte leise machen."
+    status: proved
+
+  - id: KM-1786
+    level: 3
+    category: LAW
+    title: "Konstanter Grundpegel"
+    claim: "Eine gleiche additive Verschiebung von Eingangsgeschichte und Startspur ändert das Residuum nicht."
+    lean: "Research.Perception.SensoryAdaptation.residual_fixed_shift"
+    scope: "Fester Offset, keine Kappung oder Rundung."
+    assumptions: []
+    goals: [G0, G1]
+    depends_on: []
+    nerva: "Der Satz unterscheidet einen gemeinsamen Startpegel von einem späteren Helligkeitssprung."
+    status: proved
+
+  - id: KM-1787
+    level: 3
+    category: LAW
+    title: "Lokaler Kontrast bei globalem Offset"
+    claim: "Ein räumlich gleichförmiger additiver Offset ändert die Differenz zu gleichkanaligen Nachbarn nicht."
+    lean: "Research.Perception.SensoryAdaptation.contrast_add_constant"
+    scope: "Gegebene endliche Nachbarschaft und additive Helligkeit im Rechenmodell."
+    assumptions: []
+    goals: [G0, G1]
+    depends_on: []
+    nerva: "Der absolute RGB-Kanal kann den sonst verlorenen Grundpegel weitergeben."
+    status: proved
+
+  - id: KM-1788
+    level: 3
+    category: LAW
+    title: "Räumlich zentrierte Verlaufsspur"
+    claim: "Die räumliche Kombination bleibt unter beliebig zeitlich wechselndem gemeinsamem Offset invariant."
+    lean: "Research.Perception.SensoryAdaptation.readout_common_history"
+    scope: "Gleiche Lernrate je Rezeptor und gemeinsame additive Verschiebung der Startspuren."
+    assumptions: []
+    goals: [G0, G1]
+    depends_on: []
+    nerva: "Räumliche Zentrierung vor der Zusammenführung verhindert den gemeinsamen temporalen Sprung."
+    status: proved
+
+  - id: KM-1789
+    level: 3
+    category: LAW
+    title: "Ruhender Kontrast"
+    claim: "Bei stationärem Bild und damit initialisierter Spur entspricht die Kombination dem räumlichen Kontrast."
+    lean: "Research.Perception.SensoryAdaptation.readout_persistent_spatial"
+    scope: "Statischer Eingang und passende Startspur."
+    assumptions: []
+    goals: [G0, G1]
+    depends_on: []
+    nerva: "Unterschiede zu den Nachbarn bleiben nach zeitlicher Adaptation darstellbar."
+    status: proved
+
+  - id: KM-1790
+    level: 3
+    category: LAW
+    title: "Verschiedene Lernraten"
+    claim: "Auch unter einem identischen Reiz kann die Differenz zweier Residuen proportional zur Differenz ihrer Lernraten sein."
+    lean: "Research.Perception.SensoryAdaptation.unequal_rates_one_step"
+    scope: "Zwei Spuren starten bei null, danach ein identischer Reiz."
+    assumptions: []
+    goals: [G0, G1]
+    depends_on: []
+    nerva: "Variable Lernraten verdienen eine eigene Kontrolle auf künstliche Kontraste."
+    status: proved
+
+  - id: KM-1791
+    level: 3
+    category: LAW
+    title: "Verwechslung bei Feldmittelung"
+    claim: "Die Vertauschung zweier abgetasteter Eingänge erhält ihren gemeinsamen Mittelwert."
+    lean: "Research.Perception.SensoryAdaptation.mean2_swap"
+    scope: "Ein gleichgewichtetes Rezeptorfeld mit zwei Abtastwerten."
+    assumptions: []
+    goals: [G0, G1]
+    depends_on: []
+    nerva: "Ungleichheit auf Pixelebene kann in der Rezeptorschicht verschwinden."
+    status: proved
+
+  - id: KM-1792
+    level: 3
+    category: LAW
+    title: "Gemeinsame Trennschwelle"
+    claim: "Eine Schwelle trennt genau dann alle gemessenen Eigen- und Fremdwerte, wenn der kleinste Eigenwert über dem größten Fremdwert liegt."
+    lean: "Research.Perception.SensoryAdaptation.common_threshold_iff"
+    scope: "Endliche Messmenge zusammengefasst durch zwei erreichte Extremwerte und strikte Ablehnung von Fremdwerten."
+    assumptions: []
+    goals: [G0, G1]
+    depends_on: []
+    nerva: "Die nachträgliche Prüfung einer Schwelle an vorhandenen Bildern ersetzt keinen Test auf neuen Aufnahmen."
+    status: proved
+
+  - id: KM-1793
+    level: 4
+    category: LAW
+    title: "Zell- und Kontaktbilanz der Spiegelanordnung"
+    claim: "Bei P Plätzen je Bank und K Zellen im gemeinsamen Hemmfeld sind genau 3P+K Zellen und 9P gerichtete Kontaktinzidenzen definiert."
+    lean: "Research.Perception.RelaySymmetry.resources"
+    scope: "Zwei afferente Kontakte, einer ins Hemmfeld und sechs Rück- und Hemmwege je Platz."
+    assumptions: []
+    goals: [G0, G1]
+    depends_on: []
+    nerva: "Die Rechnung erfasst angelegte Kontakte, einschließlich möglicher Parallelkontakte."
+    status: proved
+
+  - id: KM-1794
+    level: 4
+    category: LAW
+    title: "Paarweise gleiche Leitungsstrecken"
+    claim: "Alle gespiegelten Kontakte haben dieselbe euklidische Länge wie ihre Partner."
+    lean: "Research.Perception.RelaySymmetry.mirror_distance"
+    scope: "Spiegelsymmetrische Einbettung beider Bänke und zugeordnete Kanten."
+    assumptions: []
+    goals: [G0, G1]
+    depends_on: []
+    nerva: "Für gleichartige Verzögerungen und Dämpfungen muss auch deren Längengesetz übereinstimmen."
+    status: proved
+
+  - id: KM-1795
+    level: 4
+    category: SUF
+    title: "Austausch der vollständigen Verläufe"
+    claim: "Der Wechsel der Eingangsbank vertauscht beide Bankzustände in jedem Schritt und belässt die gemeinsamen Zellen unverändert."
+    lean: "Research.Perception.RelaySymmetry.mirror_trajectory"
+    scope: "Passende Starts, spiegelgleiche lokale Übergänge und Beiträge, kommutative Addition."
+    assumptions: []
+    goals: [G0, G1]
+    depends_on: []
+    nerva: "Die Gleichheit ist an der Ereignisfolge zu kontrollieren. Gleitkommaaddition kann die Voraussetzung verletzen."
+    status: proved
+
+  - id: KM-1796
+    level: 4
+    category: LAW
+    title: "Beobachtung der gewechselten Bank"
+    claim: "Jede identische Auswertung derselben Bankhistorie liefert im gespiegelten Arm den Wert der jeweils anderen Bank."
+    lean: "Research.Perception.RelaySymmetry.observation_exchange"
+    scope: "Vollständige Spiegelsymmetrie der Zustandsverläufe."
+    assumptions: []
+    goals: [G1]
+    depends_on: [KM-1795]
+    nerva: "Zeitliche Auswertung an derselben benannten Bank vergleicht direkte und mittelbare Ansteuerung."
+    status: proved
+
+  - id: KM-1797
+    level: 4
+    category: SUF
+    title: "Spiegelung gesperrter Kontakte"
+    claim: "Bei gespiegelten Unterbrechungen bleiben ursprünglich gleiche Beiträge paarweise gleich."
+    lean: "Research.Perception.RelaySymmetry.mirrored_cut"
+    scope: "Sperre setzt den Kontaktbeitrag des jeweiligen Schritts auf null."
+    assumptions: []
+    goals: [G0, G1]
+    depends_on: []
+    nerva: "Die Aussage behandelt keine nachträgliche Löschung bereits versendeter Signale."
+    status: proved
+
+  - id: KM-1798
+    level: 4
+    category: IMP
+    title: "Gleiche Sperrzahl ohne Spiegelpaarung"
+    claim: "Bereits eine exakt gleiche Sperre eines gerichteten Kontaktplatzes in beiden Armen kann die Paarungsbedingung verletzen."
+    lean: "Research.Perception.RelaySymmetry.equal_cuts_unpaired"
+    scope: "Ein Platz und ein gerichteter reziproker Weg."
+    assumptions: []
+    goals: [G1]
+    depends_on: []
+    nerva: "Anzahl und Identität der gesperrten Wege getrennt ausweisen."
+    status: proved
+
+  - id: KM-1799
+    level: 4
+    category: LAW
+    title: "Erhaltene Zahl aktiver Zustellungen"
+    claim: "Gleiche Ausgangsgrade je Quelle erhalten für jede identische aktive Quellmenge die Zahl der erreichten Kontaktenden."
+    lean: "Research.Perception.RelayTransfer.equal_dose"
+    scope: "Einfache bipartite Verschaltung mit einer Zustellung je aktivem Kontakt."
+    assumptions: []
+    goals: [G1]
+    depends_on: []
+    nerva: "Die Verteilung der Zustellungen über Ziele bleibt offen."
+    status: proved
+
+  - id: KM-1800
+    level: 4
+    category: NEC
+    title: "Grenze für gemeinsam erreichbare Ziele"
+    claim: "Bei m aktiven Quellen mit Ausgangsgrad d erreichen höchstens min(Z,⌊md/t⌋) von Z Zielen mindestens t Kontakte."
+    lean: "Research.Perception.RelayTransfer.transfer_ceiling"
+    scope: "Positive Kontaktschwelle und eine ungestörte Zustellung je Kontakt."
+    assumptions: []
+    goals: [G0, G1]
+    depends_on: []
+    nerva: "Restladung, ungleich starke und verzögerte Beiträge müssen separat kontrolliert werden."
+    status: proved
+
+  - id: KM-1801
+    level: 4
+    category: IMP
+    title: "Gleiche Zellzahl und gleiche Grade ohne Übertragungsgarantie"
+    claim: "Zwei aktive Quellpaare erreichen jeweils eigene Zielzellen oder bleiben beide stumm, obwohl alle Ein- und Ausgangsgrade gleich sind."
+    lean: "Research.Perception.RelayTransfer.contact_counterexample"
+    scope: "Zwei disjunkte Vierergruppen, acht gleichwertige Kontakte, Schwelle zwei im selben Takt."
+    assumptions: []
+    goals: [G1]
+    depends_on: [KM-1799]
+    nerva: "Die relative Anordnung der Impulse zu den Kontakten kann trennend wirken."
+    status: proved
+
+  - id: KM-1802
+    level: 4
+    category: IMP
+    title: "Rekrutierung ohne Unterscheidung"
+    claim: "Eine geringere Schwelle aktiviert auf beide Eingaben alle Zielzellen der verteilten Projektion."
+    lean: "Research.Perception.RelayTransfer.recruitment_collision"
+    scope: "Vier Zielzellen mit je einer aktiven Quelle pro Reiz."
+    assumptions: []
+    goals: [G0, G1]
+    depends_on: [KM-1801]
+    nerva: "Mehr Empfängeraktivität genügt nicht für bessere Reiztrennung."
+    status: proved
+
+  - id: KM-1803
+    level: 4
+    category: IMP
+    title: "Verlust der Quellidentität"
+    claim: "Gleiche Zählvektoren der beiden Eingaben bleiben bei jeder weiteren ausschließlich darauf aufbauenden Auswertung identisch."
+    lean: "Research.Perception.RelayTransfer.count_collision"
+    scope: "Fester nachfolgender Zustand und keine weiteren Eingänge."
+    assumptions: []
+    goals: [G1]
+    depends_on: []
+    nerva: "Ein zusätzlicher Zeit- oder Quellenkanal ändert die Modellannahme."
+    status: proved
+
+  - id: KM-1804
+    level: 4
+    category: LAW
+    title: "Störfeste selektive Übertragung"
+    claim: "Bei Störradius r genügt und erfordert die exklusive Weiterleitung eine Schwelle oberhalb von b+r und höchstens bei a−r."
+    lean: "Research.Perception.RelayTransfer.robust_cut"
+    scope: "Unabhängig beschränkte additive Fehler an Nutz- und Vergleichseingang."
+    assumptions: []
+    goals: [G1]
+    depends_on: []
+    nerva: "Die Gleichheit an der oberen Grenze ist zulässig."
+    status: proved
+
+  - id: KM-1805
+    level: 4
+    category: LAW
+    title: "Gemeinsame Schwelle für zwei Kontexte"
+    claim: "Eine robuste gemeinsame Auslöseschwelle existiert genau dann, wenn der kleinere gewünschte Wert den größeren Gegenwert um mehr als zwei Fehlerradien übersteigt."
+    lean: "Research.Perception.RelayTransfer.shared_margin"
+    scope: "Zwei Kontexte mit vertauschten gewünschten Antworten."
+    assumptions: []
+    goals: [G1]
+    depends_on: [KM-1804]
+    nerva: "Die Randwerte lassen sich mit einer festen Auswertungsmethode prüfen."
+    status: proved
+
+  - id: KM-1806
+    level: 4
+    category: IMP
+    title: "Rangwechsel ohne gemeinsame Schwelle"
+    claim: "In jedem der beiden Kontexte reicht der Abstand für eine eigene robuste Schwelle. Selbst dann kann die gemeinsame Schwelle fehlen."
+    lean: "Research.Perception.RelayTransfer.ranking_insufficient"
+    scope: "Wertepaare drei und zwei sowie zwei und eins, Fehlerradius ein Viertel."
+    assumptions: []
+    goals: [G1]
+    depends_on: [KM-1805]
+    nerva: "Ein Wechsel des Gewinners ist schwächer als exklusive Weiterleitung an einer festen Schwelle."
+    status: proved
+
+  - id: KM-1807
+    level: 4
+    category: IMP
+    title: "Gleicher Zusatzstrom"
+    claim: "Der schwächere Eingang kann bei gleichem Versatz beider Ströme keine gemeinsame Schwelle exklusiv erreichen."
+    lean: "Research.Perception.RelayTransfer.common_drive_blocked"
+    scope: "Störfester Vergleich bei gleichem Ausgangszustand."
+    assumptions: []
+    goals: [G1]
+    depends_on: []
+    nerva: "Eine ungerichtete Rekrutierung erklärt keine kontextabhängige Auswahl."
+    status: proved
+
+  - id: KM-1808
+    level: 4
+    category: LAW
+    title: "Lokale Schwellenänderung durch einen Spike"
+    claim: "Bei sonst gleichem Verlauf beträgt die zusätzliche Schwellenlast α mal exp(−Δ/8)."
+    lean: "Research.Perception.RelayAdaptation.spike_gap"
+    scope: "Ein Spike mit Anstieg α und anschließender Ruhezeit Δ in Millisekunden."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Eine lokale Schwellenverschiebung benötigt hier keine Änderung der Kontaktgewichte."
+    status: proved
+
+  - id: KM-1809
+    level: 4
+    category: LAW
+    title: "Abklingen eines lokalen Schwellenrests"
+    claim: "Während ununterbrochener Stille verschwindet die Restschwelle im Grenzwert."
+    lean: "Research.Perception.RelayAdaptation.fades"
+    scope: "Endlicher Startüberschuss und exponentieller Zerfall mit Zeitkonstante acht Millisekunden."
+    assumptions: []
+    goals: [G0, G2]
+    depends_on: []
+    nerva: "Kurzzeitige Anpassung kann ohne neue Spikes abklingen."
+    status: proved
+
+  - id: KM-1810
+    level: 4
+    category: SUF
+    title: "Beschränkte Schwelle bei Abstand"
+    claim: "Bei Mindestabstand τ und a = exp(−τ/8) liegt die Zusatzschwelle vor jedem betrachteten Ereignis zwischen null und αa/(1−a)."
+    lean: "Research.Perception.RelayAdaptation.separated_events"
+    scope: "Startwert null, τ positiv, Anstieg α nichtnegativ und höchstens ein Spike pro Schritt."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Die Schranke gilt zum Zeitpunkt vor dem Anstieg. Eine Anwendung auf Spikes erfordert ihren tatsächlichen Mindestabstand."
+    status: proved
+
+  - id: KM-1811
+    level: 4
+    category: IMP
+    title: "Fehlender Abstand"
+    claim: "Ohne Zeitfortschritt erzeugen n angenommene Anstiege den Überschuss nα."
+    lean: "Research.Perception.RelayAdaptation.no_gap"
+    scope: "Mathematische Iteration ohne Refraktärbedingung."
+    assumptions: []
+    goals: [G0]
+    depends_on: [KM-1810]
+    nerva: "Das Beispiel erklärt die Voraussetzung eines Mindestabstands."
+    status: proved
+
+  - id: KM-1812
+    level: 4
+    category: LAW
+    title: "Verlust eines knappen Signals"
+    claim: "Ein sonst aktives Signal verstummt genau im halboffenen Bereich zwischen Grundschwelle plus Hemmung und diesem Wert plus Anpassung."
+    lean: "Research.Perception.RelayAdaptation.suppression_band"
+    scope: "Ein skalarer Eingangsvergleich bei unverändertem Antrieb."
+    assumptions: []
+    goals: [G0, G1]
+    depends_on: []
+    nerva: "Ein sinkender Stilleanteil ist keine zwingende Wirkung der Adaptation."
+    status: proved
+
+  - id: KM-1813
+    level: 4
+    category: LAW
+    title: "Zeit bis zur erneuten Zulassung"
+    claim: "Bei Überschuss a und positiver Antriebsreserve m ist die gehaltene Schwelle nach Ruhezeit Δ genau für Δ ≥ 8 log(a/m) erreichbar."
+    lean: "Research.Perception.RelayAdaptation.release_time"
+    scope: "Positive Werte und sonst unveränderte Spannung ohne Refraktärblock."
+    assumptions: []
+    goals: [G0, G1]
+    depends_on: []
+    nerva: "Die Zeit ist in Millisekunden angegeben. Negative Grenzwerte erlauben sofortige Zulassung."
+    status: proved
+
+  - id: KM-1814
+    level: 4
+    category: LAW
+    title: "Selektivität durch örtlich unterschiedliche Anpassung"
+    claim: "Für den schwächeren Eingang existiert eine robuste exklusive Schwelle genau dann, wenn die zusätzliche Anpassung des Rivalen die Antriebslücke plus zwei Fehlerradien übersteigt."
+    lean: "Research.Perception.RelayAdaptation.weaker_preferred"
+    scope: "Zwei skalare Antriebe mit getrenntem Schwellenüberschuss, gemeinsamer Grundschwelle und additiven Fehlern."
+    assumptions: []
+    goals: [G1]
+    depends_on: [KM-1804]
+    nerva: "Die Existenz einer Schwelle garantiert keinen solchen Zustand im Gewebe."
+    status: proved
+
+  - id: KM-1815
+    level: 4
+    category: IMP
+    title: "Zeitliche Lage statt bloßer Spikezahl"
+    claim: "Bei je einem Spike in zwei gleich langen Intervallen hinterlässt ein später Spike strikt mehr Zusatzschwelle als ein früher."
+    lean: "Research.Perception.RelayAdaptation.early_late"
+    scope: "Positiver Anstieg, positive Intervalldauer und gleicher Start bei null."
+    assumptions: []
+    goals: [G0, G1]
+    depends_on: [KM-1808]
+    nerva: "Die Zahl der Spikes legt den Rest der Anpassung am Prüfzeitpunkt nicht fest."
     status: proved

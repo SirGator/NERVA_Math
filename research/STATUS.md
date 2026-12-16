@@ -12,6 +12,17 @@ Die neueren Versuchsberichte nennen die jeweils geprüften Versionen.
 > **Zur Wissenskarte.** Die [aktuelle Zählung](KNOWLEDGE_MAP.md) unterscheidet
 > katalogisierte Aussagen, Hilfssätze, Forschungserkenntnisse und Mechanismen.
 
+## Vom Rezeptor zur Weiterleitung
+
+[LR-0088](investigations/LR-0088.md) prüft in 20 Sätzen und
+[neun Beispielen](validation/CheckSensoryAdaptation.lean), welche
+Darstellungen eine gemeinsame Helligkeitsänderung ausblenden.
+[LR-0089](investigations/LR-0089.md) untersucht die nachfolgende
+Übertragung in 47 Sätzen und [22 Beispielen](validation/CheckRelay.lean).
+Gleiche Zellzahl und gleiche Ein- und Ausgangsgrade lassen verschiedene
+Antworten zu. Unter vollständiger Spiegelsymmetrie vertauscht ein
+Wechsel der Eingangsbank die Verläufe der beiden Zielbänke.
+
 ## Kontextabhängige Erfahrung
 
 [LR-0087](investigations/LR-0087.md) verbindet lokale Hemmung mit
