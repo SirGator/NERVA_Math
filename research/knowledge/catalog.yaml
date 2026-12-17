@@ -34,13 +34,13 @@
 
 meta:
   version: 1
-  theorem_total: 2686          # 123 (Bibliothek) + 2563 (Forschungsbereich)
-  research_theorems: 2563
+  theorem_total: 2695          # 123 (Bibliothek) + 2572 (Forschungsbereich)
+  research_theorems: 2572
   library_theorems: 123
   findings: 11
   note: >-
-    Von den 2530 Sätzen des Forschungsbereichs sind 1790 in der Wissenskarte
-    katalogisiert. Die übrigen 740 werden als Hilfssätze (LEM) gezählt.
+    Von den 2572 Sätzen des Forschungsbereichs sind 1809 in der Wissenskarte
+    katalogisiert. Die übrigen 763 werden als Hilfssätze (LEM) gezählt.
     Die Karte enthält 11 dokumentierte Forschungserkenntnisse (F-1 bis F-11)
     und 11 Mechanismen.
 
@@ -1100,6 +1100,10 @@ lemma_accounting:
     theorems: 6
     cited: 0
     helper: 6
+  - module: "Research.ActionChoice.AbsentEvidence"
+    theorems: 9
+    cited: 4
+    helper: 5
   - module: "Research.ActionChoice.SensoryTimeout"
     theorems: 5
     cited: 0
@@ -26075,4 +26079,56 @@ entries:
     goals: [G1, G4]
     depends_on: []
     nerva: "Ein nachgelagerter Zählvergleich kann trotz Aktivität an beiden Orten die zuvor unterscheidbare Bewegungsreihenfolge verlieren."
+    status: proved
+
+  - id: KM-1942
+    level: 3
+    category: LAW
+    title: "Lücken zwischen abgeschlossenen lokalen Beobachtungen"
+    claim: "Beliebig viele eingefügte unbekannte Ausgänge zwischen zwei Teilfolgen ändern die additive Bilanz aus Bestätigungen und beobachteten Widersprüchen nicht."
+    lean: "Research.ActionChoice.AbsentEvidence.insert_missing"
+    scope: "Zwei einander ausschließende positive Signale, fehlende Beobachtung, konstante Schritte und abgeschlossene Aktualisierungen."
+    assumptions: []
+    goals: [G1, G2]
+    depends_on: []
+    nerva: "Ein unbekannter Ausgang kann in dieser Regel ohne zusätzlichen Gewichtsabzug verbucht werden."
+    status: proved
+
+  - id: KM-1943
+    level: 3
+    category: LAW
+    title: "Preis einer fehlenden Bestätigung"
+    claim: "Die Abwertung auch unbekannter Ausgänge mindert die additive Bilanz um genau das Produkt aus Abzug und Zahl der unbekannten Ausgänge."
+    lean: "Research.ActionChoice.AbsentEvidence.penalty_gap"
+    scope: "Dieselben endlichen Anzahlen, reelle Schritte ohne Begrenzung oder gewichtsabhängige Dämpfung."
+    assumptions: []
+    goals: [G1, G2]
+    depends_on: []
+    nerva: "Der Unterschied lässt sich pro Kontakt berechnen, wenn unbekannte und widersprechende Beobachtungen getrennt gezählt werden."
+    status: proved
+
+  - id: KM-1944
+    level: 3
+    category: LAW
+    title: "Strikter Vorzeichenwechsel der additiven Lernbilanz"
+    claim: "Die Bilanz wechselt von positiv zu negativ genau dann, wenn der Zuwachs strikt zwischen dem Abzug für Widersprüche und dem Abzug für sämtliche fehlenden Bestätigungen liegt."
+    lean: "Research.ActionChoice.AbsentEvidence.sign_reversal_iff"
+    scope: "Bereits abgeschlossene Aktualisierungen mit gleicher Schrittweite je Bestätigung bzw. Abwertung."
+    assumptions: []
+    goals: [G1, G2]
+    depends_on: []
+    nerva: "Der Vorzeichenwechsel begründet eine kontrollierte Prüfung des Umgangs mit unbekannten Ausgängen."
+    status: proved
+
+  - id: KM-1945
+    level: 3
+    category: IMP
+    title: "Einzeln bestätigte Wege können gemeinsam die Schwelle erreichen"
+    claim: "Bei vier abwechselnden Bestätigungen zweier Alternativen erreichen beide Gewichte nach reiner Verstärkung die Schwelle. Mit Abzug bei beobachtetem Widerspruch bleiben in diesem Beispiel beide darunter."
+    lean: "Research.ActionChoice.AbsentEvidence.alternating_both_ready"
+    scope: "Zwei Alternativen, additive Bilanz ab 0,005, Schritte +0,030 und −0,022, Schwelle 0,050."
+    assumptions: []
+    goals: [G1, G2]
+    depends_on: []
+    nerva: "Das Auslassen jeder Abwertung garantiert keine eindeutige Wegauswahl."
     status: proved

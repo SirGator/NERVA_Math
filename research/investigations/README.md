@@ -117,6 +117,7 @@ enthalten die formalen Aussagen und Beweise.
 | [Baby-1 · Bildverschiebung bei Kameradrehung](Baby1YawAmbiguity.md) | Verschiedene Bildgeschwindigkeiten bei gleicher Tiefe und mehrdeutige Kamerabewegung | G1, G4 | `Research.Perception.YawAmbiguity` | 4 Sätze und 4 Modelltests |
 | [Baby-1 · Beidseitige Querparallaxe und Rotation](Baby1SymmetricParallax.md) | Tiefenreihenfolge für beide Bewegungsrichtungen, Drehkontrollen und Fehlermargen | G1, G4 | `Research.Perception.SymmetricParallax` | 14 Sätze und 9 Modelltests |
 | [Baby-1 · Belegte Ankunftsfenster](Baby1ArrivalBins.md) | Lokale Fensterkollisionen, exakte Zählung und Erhalt relativer Bewegungsordnung | G1, G4 | `Research.Perception.ArrivalBins` | 12 Sätze und 10 Modelltests |
+| [Baby-1 · Ausbleibende Bestätigung](Baby1AbsentEvidence.md) | Beobachteter Widerspruch, unbekannter Ausgang und konkurrierende Wege | G1, G2 | `Research.ActionChoice.AbsentEvidence` | 9 Sätze und 9 Modelltests |
 | [Baby-1 · Sichtbare Versatzpaare im retinalen Raster](Baby1RetinalOffset.md) | Versatzvergleich unter Translation, Sichtfenster, Korrespondenz und Richtungssignale | G1, G4 | `Research.Perception.RetinalOffset` | 12 Sätze und 8 Modelltests |
 
 ## Vorlage

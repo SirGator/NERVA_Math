@@ -6753,6 +6753,38 @@ Jeder Eintrag nennt:
 
 *NERVA:* Ein nachgelagerter Zählvergleich kann trotz Aktivität an beiden Orten die zuvor unterscheidbare Bewegungsreihenfolge verlieren.
 
+**KM-1942 · LAW · Lücken zwischen abgeschlossenen lokalen Beobachtungen**
+
+> Beliebig viele eingefügte unbekannte Ausgänge zwischen zwei Teilfolgen ändern die additive Bilanz aus Bestätigungen und beobachteten Widersprüchen nicht.
+
+*Lean:* `Research.ActionChoice.AbsentEvidence.insert_missing` · *Geltung:* Zwei einander ausschließende positive Signale, fehlende Beobachtung, konstante Schritte und abgeschlossene Aktualisierungen. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G2 Gedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ein unbekannter Ausgang kann in dieser Regel ohne zusätzlichen Gewichtsabzug verbucht werden.
+
+**KM-1943 · LAW · Preis einer fehlenden Bestätigung**
+
+> Die Abwertung auch unbekannter Ausgänge mindert die additive Bilanz um genau das Produkt aus Abzug und Zahl der unbekannten Ausgänge.
+
+*Lean:* `Research.ActionChoice.AbsentEvidence.penalty_gap` · *Geltung:* Dieselben endlichen Anzahlen, reelle Schritte ohne Begrenzung oder gewichtsabhängige Dämpfung. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G2 Gedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Der Unterschied lässt sich pro Kontakt berechnen, wenn unbekannte und widersprechende Beobachtungen getrennt gezählt werden.
+
+**KM-1944 · LAW · Strikter Vorzeichenwechsel der additiven Lernbilanz**
+
+> Die Bilanz wechselt von positiv zu negativ genau dann, wenn der Zuwachs strikt zwischen dem Abzug für Widersprüche und dem Abzug für sämtliche fehlenden Bestätigungen liegt.
+
+*Lean:* `Research.ActionChoice.AbsentEvidence.sign_reversal_iff` · *Geltung:* Bereits abgeschlossene Aktualisierungen mit gleicher Schrittweite je Bestätigung bzw. Abwertung. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G2 Gedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Der Vorzeichenwechsel begründet eine kontrollierte Prüfung des Umgangs mit unbekannten Ausgängen.
+
+**KM-1945 · IMP · Einzeln bestätigte Wege können gemeinsam die Schwelle erreichen**
+
+> Bei vier abwechselnden Bestätigungen zweier Alternativen erreichen beide Gewichte nach reiner Verstärkung die Schwelle. Mit Abzug bei beobachtetem Widerspruch bleiben in diesem Beispiel beide darunter.
+
+*Lean:* `Research.ActionChoice.AbsentEvidence.alternating_both_ready` · *Geltung:* Zwei Alternativen, additive Bilanz ab 0,005, Schritte +0,030 und −0,022, Schwelle 0,050. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G2 Gedächtnis · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Das Auslassen jeder Abwertung garantiert keine eindeutige Wegauswahl.
+
 ### 5.4 Mathematische Systemmodelle
 
 *Wie verhalten sich konkrete Kombinationen von Regeln?*
