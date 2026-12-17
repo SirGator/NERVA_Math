@@ -9,6 +9,7 @@ import Research.ActionChoice.ArrivalLearning
 import Research.ActionChoice.SensoryTimeout
 import Research.ActionChoice.EffectProtection
 import Research.ActionChoice.DirectedReturn
+import Research.ActionChoice.OpponentArbitration
 import Research.ActionChoice.Dendrite
 import Research.ActionChoice.Current
 import Research.ActionChoice.Comparison

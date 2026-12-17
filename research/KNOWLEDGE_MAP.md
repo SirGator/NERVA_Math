@@ -84,17 +84,17 @@ Nachweis dieser Voraussetzungen.
 Die Zahlen des Forschungsbereichs dürfen nicht miteinander verwechselt werden:
 
 ```text
- 2606  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
+ 2613  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
       ├── 123  in der Bibliotheksverifikation (NERVA/)
-      └── 2483  im Forschungsbereich (research/lean/)
-              ├── 1770  in der Wissenskarte zitierte Lean-Sätze
-              └── 713  Hilfssätze (LEM)
- 1845  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
+      └── 2490  im Forschungsbereich (research/lean/)
+              ├── 1773  in der Wissenskarte zitierte Lean-Sätze
+              └── 717  Hilfssätze (LEM)
+ 1848  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
   11  Forschungserkenntnisse (F-1 … F-11)
   11  Mechanismen (M-1 … M-11)
 ```
 
-Die 713 Hilfssätze werden nicht einzeln im Katalog geführt. Die Prüfung
+Die 717 Hilfssätze werden nicht einzeln im Katalog geführt. Die Prüfung
 `check_catalog.py` zählt Deklarationen mit `theorem` oder `lemma` in den
 Lean-Quellen und gleicht sie mit dem Katalog ab.
 
@@ -379,6 +379,7 @@ Lean-Quellen und gleicht sie mit dem Katalog ab.
 | `Research.ActionChoice.SensoryTimeout` | 5 | 0 | 5 |
 | `Research.ActionChoice.EffectProtection` | 8 | 0 | 8 |
 | `Research.ActionChoice.DirectedReturn` | 6 | 2 | 4 |
+| `Research.ActionChoice.OpponentArbitration` | 7 | 3 | 4 |
 | `Research.ActionChoice.Pilot` | 8 | 7 | 1 |
 | `Research.ActionChoice.Relay` | 5 | 5 | 0 |
 | `Research.ActionChoice.Scale` | 7 | 6 | 1 |
@@ -6463,6 +6464,30 @@ Jeder Eintrag nennt:
 *Lean:* `Research.ActionChoice.DirectedReturn.projected_return_collision` · *Geltung:* Konkrete Zustandsfolge in zwei Dimensionen mit einem unbeobachteten Freiheitsgrad. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
 
 *NERVA:* Ein Rückkehrtest auf Rezeptorcodes kann Veränderungen in einem vom Encoder entfernten Merkmal übersehen.
+
+**KM-1907 · LAW · Wechselschwelle bei selektiver Hemmung**
+
+> Die Alternative gewinnt streng, wenn und nur wenn sie trotz Mithemmung die Schwelle erreicht und die Bremsdifferenz ihren ursprünglichen Antriebsrückstand übersteigt.
+
+*Lean:* `Research.ActionChoice.OpponentArbitration.switch_iff` · *Geltung:* Zwei Kandidaten mit skalaren Antrieben, additiven Abzügen und gemeinsamer Schwelle zu einem gewählten Vergleichszeitpunkt. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Eine gezielte Bremse setzt für eine neue Wahl eine weiterhin verfügbare Alternative voraus.
+
+**KM-1908 · SUF · Wiederverfügbarkeit nach geometrischem Abklingen**
+
+> Bei konstanten Antrieben, positiver Schwellen- und Rangreserve sowie geometrisch abklingender einmaliger Bremse gewinnt der ursprüngliche Anführer ab einem endlichen Schritt in jedem weiteren Vergleich wieder streng.
+
+*Lean:* `Research.ActionChoice.OpponentArbitration.eventually_recovers` · *Geltung:* Zwei Kandidaten mit konstanter Schwelle und konstanter Fortsetzung des nicht gebremsten Antriebs. Die Bremse wird in der Zwischenzeit nicht erneut ausgelöst. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Eine vorübergehende Unterdrückung kann die Wahl ändern und zugleich die spätere Rückkehr ermöglichen, sofern der Rückweg genügend Antriebsreserve behält.
+
+**KM-1909 · IMP · Mehrdeutigkeit additiv zusammengeführter Vorhersagen**
+
+> Summierte Codes eines passenden und eines nicht passenden Kandidaten bleiben beim Tausch der Quellen gleich. Aus der Summe allein kann keine deterministische Zuordnung für beide Fälle den passenden Kandidaten wählen.
+
+*Lean:* `Research.ActionChoice.OpponentArbitration.merged_forecasts_cannot_attribute` · *Geltung:* Zwei simultane Vorhersagen in einer additiven kommutativen Gruppe und eine Beobachtung ausschließlich ihrer Summe. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Zuordnung einer Bremse zum richtigen Kandidaten benötigt ein beobachtbares Unterscheidungsmerkmal der jeweiligen Vorhersagequelle.
 
 ### 5.4 Mathematische Systemmodelle
 

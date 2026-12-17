@@ -34,13 +34,13 @@
 
 meta:
   version: 1
-  theorem_total: 2606          # 123 (Bibliothek) + 2483 (Forschungsbereich)
-  research_theorems: 2483
+  theorem_total: 2613          # 123 (Bibliothek) + 2490 (Forschungsbereich)
+  research_theorems: 2490
   library_theorems: 123
   findings: 11
   note: >-
-    Von den 2483 Sätzen des Forschungsbereichs sind 1770 in der Wissenskarte
-    katalogisiert. Die übrigen 713 werden als Hilfssätze (LEM) gezählt.
+    Von den 2490 Sätzen des Forschungsbereichs sind 1773 in der Wissenskarte
+    katalogisiert. Die übrigen 717 werden als Hilfssätze (LEM) gezählt.
     Die Karte enthält 11 dokumentierte Forschungserkenntnisse (F-1 bis F-11)
     und 11 Mechanismen.
 
@@ -1099,6 +1099,10 @@ lemma_accounting:
   - module: "Research.ActionChoice.DirectedReturn"
     theorems: 6
     cited: 2
+    helper: 4
+  - module: "Research.ActionChoice.OpponentArbitration"
+    theorems: 7
+    cited: 3
     helper: 4
   - module: "Research.ActionChoice.Pilot"
     theorems: 8
@@ -25596,4 +25600,43 @@ entries:
     goals: [G4, G5]
     depends_on: []
     nerva: "Ein Rückkehrtest auf Rezeptorcodes kann Veränderungen in einem vom Encoder entfernten Merkmal übersehen."
+    status: proved
+
+  - id: KM-1907
+    level: 3
+    category: LAW
+    title: "Wechselschwelle bei selektiver Hemmung"
+    claim: "Die Alternative gewinnt streng, wenn und nur wenn sie trotz Mithemmung die Schwelle erreicht und die Bremsdifferenz ihren ursprünglichen Antriebsrückstand übersteigt."
+    lean: "Research.ActionChoice.OpponentArbitration.switch_iff"
+    scope: "Zwei Kandidaten mit skalaren Antrieben, additiven Abzügen und gemeinsamer Schwelle zu einem gewählten Vergleichszeitpunkt."
+    assumptions: []
+    goals: [G4, G5]
+    depends_on: []
+    nerva: "Eine gezielte Bremse setzt für eine neue Wahl eine weiterhin verfügbare Alternative voraus."
+    status: proved
+
+  - id: KM-1908
+    level: 3
+    category: SUF
+    title: "Wiederverfügbarkeit nach geometrischem Abklingen"
+    claim: "Bei konstanten Antrieben, positiver Schwellen- und Rangreserve sowie geometrisch abklingender einmaliger Bremse gewinnt der ursprüngliche Anführer ab einem endlichen Schritt in jedem weiteren Vergleich wieder streng."
+    lean: "Research.ActionChoice.OpponentArbitration.eventually_recovers"
+    scope: "Zwei Kandidaten mit konstanter Schwelle und konstanter Fortsetzung des nicht gebremsten Antriebs. Die Bremse wird in der Zwischenzeit nicht erneut ausgelöst."
+    assumptions: []
+    goals: [G4, G5]
+    depends_on: []
+    nerva: "Eine vorübergehende Unterdrückung kann die Wahl ändern und zugleich die spätere Rückkehr ermöglichen, sofern der Rückweg genügend Antriebsreserve behält."
+    status: proved
+
+  - id: KM-1909
+    level: 3
+    category: IMP
+    title: "Mehrdeutigkeit additiv zusammengeführter Vorhersagen"
+    claim: "Summierte Codes eines passenden und eines nicht passenden Kandidaten bleiben beim Tausch der Quellen gleich. Aus der Summe allein kann keine deterministische Zuordnung für beide Fälle den passenden Kandidaten wählen."
+    lean: "Research.ActionChoice.OpponentArbitration.merged_forecasts_cannot_attribute"
+    scope: "Zwei simultane Vorhersagen in einer additiven kommutativen Gruppe und eine Beobachtung ausschließlich ihrer Summe."
+    assumptions: []
+    goals: [G4, G5]
+    depends_on: []
+    nerva: "Die Zuordnung einer Bremse zum richtigen Kandidaten benötigt ein beobachtbares Unterscheidungsmerkmal der jeweiligen Vorhersagequelle."
     status: proved
