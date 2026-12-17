@@ -51,6 +51,7 @@ lake env lean -DwarningAsError=true research/validation/CheckActionCopy.lean
 lake env lean -DwarningAsError=true research/validation/CheckMotorRace.lean
 lake env lean -DwarningAsError=true research/validation/CheckMotorInput.lean
 lake env lean -DwarningAsError=true research/validation/CheckPairedTiming.lean
+lake env lean -DwarningAsError=true research/validation/CheckQuorumInterference.lean
 lake env lean -DwarningAsError=true research/validation/CheckConditioning.lean
 lake env lean -DwarningAsError=true research/validation/CheckContextData.lean
 lake env lean -DwarningAsError=true research/validation/CheckChoiceData.lean

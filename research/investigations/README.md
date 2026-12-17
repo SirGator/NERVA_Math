@@ -103,6 +103,7 @@ enthalten die formalen Aussagen und Beweise.
 | [`LR-0090-G`](LR-0090-G.md) | Beobachtungssymmetrie und Laufzeitdifferenz | G0, G1 | `Research.AESM.ConductionSymmetry` | 6 Sätze und 6 Modelltests |
 | [`LR-0090-H`](LR-0090-H.md) | Aktionskopie, kontrollierte Wirkungsbeobachtung, Zeitfenster und [motorische Ankunftspakete](Baby1MotorInput.md) | G4, G12 | `Research.ActionChoice.ActionCopy`, `MotorInput` | 11 Sätze und 13 Modelltests zur Aktionskopie, 7 Sätze und 6 Modelltests zum Paketeinfluss |
 | [Baby-1 · Relative Rezeptorzeiten](Baby1PairedTiming.md) | Zwei Erstankünfte bei gleicher Ladung, unabhängiger und gemeinsamer Zeitfehler, passive Koinzidenz | G4, G12 | `Research.ActionChoice.PairedTiming` | 5 Sätze und 7 Modelltests |
+| [Baby-1 · Doppelte Motorquoren](Baby1QuorumInterference.md) | Persistenz bei nicht abnehmender Schwellreserve und Mindestverlust rivalisierender Stimmen | G4, G5 | `Research.ActionChoice.QuorumInterference` | 5 Sätze und 3 Modelltests |
 
 ## Vorlage
 
