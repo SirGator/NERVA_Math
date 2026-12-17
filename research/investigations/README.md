@@ -106,6 +106,7 @@ enthalten die formalen Aussagen und Beweise.
 | [Baby-1 · Doppelte Motorquoren](Baby1QuorumInterference.md) | Persistenz bei nicht abnehmender Schwellreserve und Mindestverlust rivalisierender Stimmen | G4, G5 | `Research.ActionChoice.QuorumInterference` | 5 Sätze und 3 Modelltests |
 | [Baby-1 · Abdeckung eigener Handlungen](Baby1ActionExposure.md) | Beobachtungsäquivalenz bei nicht ausgeführten Handlungen und Eindeutigkeit auf besuchten Alternativen | G4, G12 | `Research.ActionChoice.Exposure` | 2 Sätze und 2 Modelltests |
 | [Baby-1 · Verzögerte Gewichtsänderung](Baby1ArrivalLearning.md) | Vollständige Ankunftsfenster, beschränkte Ein-Kontakt-Dynamik und Reihenfolgeeffekte beim Umlernen | G3–G5 | `Research.ActionChoice.ArrivalLearning` | 6 Sätze und 4 Modelltests |
+| [Baby-1 · Lokale Rückmeldefrist](Baby1SensoryTimeout.md) | Kontextgebundene Aktionsbremse, Verzögerung und Grenzen der Herkunftserkennung | G4, G5, G12 | `Research.ActionChoice.SensoryTimeout` | 5 Sätze und 5 Modelltests |
 
 ## Vorlage
 

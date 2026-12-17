@@ -34,13 +34,13 @@
 
 meta:
   version: 1
-  theorem_total: 2587          # 123 (Bibliothek) + 2464 (Forschungsbereich)
-  research_theorems: 2464
+  theorem_total: 2592          # 123 (Bibliothek) + 2469 (Forschungsbereich)
+  research_theorems: 2469
   library_theorems: 123
   findings: 11
   note: >-
-    Von den 2464 Sätzen des Forschungsbereichs sind 1768 in der Wissenskarte
-    katalogisiert. Die übrigen 696 werden als Hilfssätze (LEM) gezählt.
+    Von den 2469 Sätzen des Forschungsbereichs sind 1768 in der Wissenskarte
+    katalogisiert. Die übrigen 701 werden als Hilfssätze (LEM) gezählt.
     Die Karte enthält 11 dokumentierte Forschungserkenntnisse (F-1 bis F-11)
     und 11 Mechanismen.
 
@@ -1088,6 +1088,10 @@ lemma_accounting:
     theorems: 6
     cited: 0
     helper: 6
+  - module: "Research.ActionChoice.SensoryTimeout"
+    theorems: 5
+    cited: 0
+    helper: 5
   - module: "Research.ActionChoice.Pilot"
     theorems: 8
     cited: 7

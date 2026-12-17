@@ -54,6 +54,7 @@ lake env lean -DwarningAsError=true research/validation/CheckPairedTiming.lean
 lake env lean -DwarningAsError=true research/validation/CheckQuorumInterference.lean
 lake env lean -DwarningAsError=true research/validation/CheckActionExposure.lean
 lake env lean -DwarningAsError=true research/validation/CheckArrivalLearning.lean
+lake env lean -DwarningAsError=true research/validation/CheckSensoryTimeout.lean
 lake env lean -DwarningAsError=true research/validation/CheckConditioning.lean
 lake env lean -DwarningAsError=true research/validation/CheckContextData.lean
 lake env lean -DwarningAsError=true research/validation/CheckChoiceData.lean
