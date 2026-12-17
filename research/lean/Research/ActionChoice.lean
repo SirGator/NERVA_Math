@@ -7,6 +7,7 @@ import Research.ActionChoice.QuorumInterference
 import Research.ActionChoice.Exposure
 import Research.ActionChoice.ArrivalLearning
 import Research.ActionChoice.SensoryTimeout
+import Research.ActionChoice.EffectProtection
 import Research.ActionChoice.Dendrite
 import Research.ActionChoice.Current
 import Research.ActionChoice.Comparison
