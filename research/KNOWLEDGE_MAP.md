@@ -84,17 +84,17 @@ Nachweis dieser Voraussetzungen.
 Die Zahlen des Forschungsbereichs dürfen nicht miteinander verwechselt werden:
 
 ```text
- 2660  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
+ 2674  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
       ├── 123  in der Bibliotheksverifikation (NERVA/)
-      └── 2537  im Forschungsbereich (research/lean/)
-              ├── 1794  in der Wissenskarte zitierte Lean-Sätze
-              └── 743  Hilfssätze (LEM)
- 1869  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
+      └── 2551  im Forschungsbereich (research/lean/)
+              ├── 1800  in der Wissenskarte zitierte Lean-Sätze
+              └── 751  Hilfssätze (LEM)
+ 1875  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
   11  Forschungserkenntnisse (F-1 … F-11)
   11  Mechanismen (M-1 … M-11)
 ```
 
-Die 743 Hilfssätze werden nicht einzeln im Katalog geführt. Die Prüfung
+Die 751 Hilfssätze werden nicht einzeln im Katalog geführt. Die Prüfung
 `check_catalog.py` zählt Deklarationen mit `theorem` oder `lemma` in den
 Lean-Quellen und gleicht sie mit dem Katalog ab.
 
@@ -258,6 +258,7 @@ Lean-Quellen und gleicht sie mit dem Katalog ab.
 | `Research.Perception.InformationPreservation` | 4 | 4 | 0 |
 | `Research.Perception.MonocularParallax` | 10 | 4 | 6 |
 | `Research.Perception.YawAmbiguity` | 4 | 2 | 2 |
+| `Research.Perception.SymmetricParallax` | 14 | 6 | 8 |
 | `Research.Perception.RetinalOffset` | 12 | 5 | 7 |
 | `Research.Perception.InhibitoryDynamics` | 4 | 3 | 1 |
 | `Research.Perception.MemoryConsolidationDynamics` | 4 | 4 | 0 |
@@ -6662,6 +6663,54 @@ Jeder Eintrag nennt:
 *Lean:* `Research.ActionChoice.RecencySupport.sparse_pressure_collision` · *Geltung:* Konkretes endliches Beispiel mit einheitlichen Gewichten und einem skalaren additiven Kanal. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
 
 *NERVA:* Sparsame unterscheidbare Aktivierungen erfordern am jeweiligen Empfänger eine Projektion, die ihren Unterschied erhält.
+
+**KM-1931 · LAW · Tiefenordnung aus Verschiebungsbeträgen beider Querbewegungsrichtungen**
+
+> Bei gleicher positiver Brennweite und gemeinsamer lateraler Bewegung ungleich null hat genau der nähere Punkt den größeren horizontalen Verschiebungsbetrag.
+
+*Lean:* `Research.Perception.SymmetricParallax.absolute_shift_order` · *Geltung:* Lochkamera mit fester Blickrichtung, ruhende sichtbar zugeordnete Punkte, positive axiale Tiefen. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ein neuronaler Vergleich von Verschiebungsbeträgen kann unter den Modellannahmen dieselbe Tiefenordnung für linke und rechte Eigenbewegung nutzen.
+
+**KM-1932 · LAW · Relatives Tiefenverhältnis aus beidseitiger Querparallaxe**
+
+> Das Verhältnis zweier Disparitäten zwischen denselben äußeren Kamerapositionen ist das inverse Verhältnis der axialen Tiefen.
+
+*Lean:* `Research.Perception.SymmetricParallax.relative_depth` · *Geltung:* Gemeinsame positive Brennweite und von null verschiedene seitliche Basis. Positive Tiefe und feste Orientierung. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ein geometrisch verwertbarer Disparitätsquotient kann relative Tiefe ohne metrische Kalibrierung der gemeinsamen Weglänge liefern.
+
+**KM-1933 · IMP · Gemeinsame Skalierung erhält die äußeren Ansichten**
+
+> Eine positive gemeinsame Skalierung von Szene und lateraler Kamerabasis erhält beide horizontalen Projektionen.
+
+*Lean:* `Research.Perception.SymmetricParallax.symmetric_views_scale` · *Geltung:* Horizontale Punktprojektionen einer Lochkamera mit festgehaltener Orientierung. Die physische Auslegung verlangt sichtbar zugeordnete Punkte vor der Kamera. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Aus den horizontalen Bildlagen bleiben absolute Tiefen ohne äußeren Längenmaßstab mehrdeutig.
+
+**KM-1934 · IMP · Tiefenmehrdeutigkeit in beiden Richtungen reiner Kameradrehung**
+
+> Bei einem sichtbaren Anfangsstrahl bleiben das Mittelbild und die beiden durch entgegengesetzte reine Drehungen erzeugten horizontalen Bildlagen beim Wechsel der positiven axialen Tiefe gleich.
+
+*Lean:* `Research.Perception.SymmetricParallax.yawSweep_depth_independent` · *Geltung:* Festes optisches Zentrum, gültige vordere Tangenscharts, horizontale Apertur und beobachtbarer Punkt in beiden Drehrichtungen. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Auswertung beobachteter Kameradrehungen erfordert zusätzliche Hinweise, bevor aus dieser Bildbewegung Tiefenordnung abgeleitet wird.
+
+**KM-1935 · LAW · Gleiche symmetrische Drehdisparität an gespiegelten Bildlagen**
+
+> Die Differenz der horizontalen Projektionen bei zwei entgegengesetzten reinen Drehungen ist für spiegelbildliche Anfangsstrahlen gleich.
+
+*Lean:* `Research.Perception.SymmetricParallax.yaw_mirror_disparity` · *Geltung:* Normierte horizontale Lochkamerakoordinaten bei festem optischem Zentrum. Die physische Auslegung verlangt gültige Projektionen beider Strahlen in beiden Drehrichtungen. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Eine symmetrische Drehkontrolle prüft, ob die beobachtete Differenz spezifisch zur seitlichen Eigenbewegung gehört.
+
+**KM-1936 · SUF · Robuste Disparitätsordnung bei vier fehlerbehafteten Bildkoordinaten**
+
+> Die Disparitätsreihenfolge bleibt erhalten, wenn der wahre Vorsprung größer als das Vierfache der gemeinsamen absoluten Fehlerobergrenze jeder der vier Koordinaten ist.
+
+*Lean:* `Research.Perception.SymmetricParallax.measured_order` · *Geltung:* Zwei zugeordnete horizontale Disparitäten. Deterministische Einzelfehler mit gemeinsamer Betragsobergrenze, ohne statistische Fehlerannahmen. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Eine experimentelle Tiefenentscheidung braucht eine Separationsmarge, die die Unsicherheit der visuellen Zuordnung übersteigt.
 
 ### 5.4 Mathematische Systemmodelle
 

@@ -34,8 +34,8 @@
 
 meta:
   version: 1
-  theorem_total: 2660          # 123 (Bibliothek) + 2537 (Forschungsbereich)
-  research_theorems: 2537
+  theorem_total: 2674          # 123 (Bibliothek) + 2551 (Forschungsbereich)
+  research_theorems: 2551
   library_theorems: 123
   findings: 11
   note: >-
@@ -25932,4 +25932,82 @@ entries:
     goals: [G4, G5]
     depends_on: []
     nerva: "Sparsame unterscheidbare Aktivierungen erfordern am jeweiligen Empfänger eine Projektion, die ihren Unterschied erhält."
+    status: proved
+
+  - id: KM-1931
+    level: 3
+    category: LAW
+    title: "Tiefenordnung aus Verschiebungsbeträgen beider Querbewegungsrichtungen"
+    claim: "Bei gleicher positiver Brennweite und gemeinsamer lateraler Bewegung ungleich null hat genau der nähere Punkt den größeren horizontalen Verschiebungsbetrag."
+    lean: "Research.Perception.SymmetricParallax.absolute_shift_order"
+    scope: "Lochkamera mit fester Blickrichtung, ruhende sichtbar zugeordnete Punkte, positive axiale Tiefen."
+    assumptions: []
+    goals: [G1, G4]
+    depends_on: []
+    nerva: "Ein neuronaler Vergleich von Verschiebungsbeträgen kann unter den Modellannahmen dieselbe Tiefenordnung für linke und rechte Eigenbewegung nutzen."
+    status: proved
+
+  - id: KM-1932
+    level: 3
+    category: LAW
+    title: "Relatives Tiefenverhältnis aus beidseitiger Querparallaxe"
+    claim: "Das Verhältnis zweier Disparitäten zwischen denselben äußeren Kamerapositionen ist das inverse Verhältnis der axialen Tiefen."
+    lean: "Research.Perception.SymmetricParallax.relative_depth"
+    scope: "Gemeinsame positive Brennweite und von null verschiedene seitliche Basis. Positive Tiefe und feste Orientierung."
+    assumptions: []
+    goals: [G1, G4]
+    depends_on: []
+    nerva: "Ein geometrisch verwertbarer Disparitätsquotient kann relative Tiefe ohne metrische Kalibrierung der gemeinsamen Weglänge liefern."
+    status: proved
+
+  - id: KM-1933
+    level: 3
+    category: IMP
+    title: "Gemeinsame Skalierung erhält die äußeren Ansichten"
+    claim: "Eine positive gemeinsame Skalierung von Szene und lateraler Kamerabasis erhält beide horizontalen Projektionen."
+    lean: "Research.Perception.SymmetricParallax.symmetric_views_scale"
+    scope: "Horizontale Punktprojektionen einer Lochkamera mit festgehaltener Orientierung. Die physische Auslegung verlangt sichtbar zugeordnete Punkte vor der Kamera."
+    assumptions: []
+    goals: [G1, G4]
+    depends_on: []
+    nerva: "Aus den horizontalen Bildlagen bleiben absolute Tiefen ohne äußeren Längenmaßstab mehrdeutig."
+    status: proved
+
+  - id: KM-1934
+    level: 3
+    category: IMP
+    title: "Tiefenmehrdeutigkeit in beiden Richtungen reiner Kameradrehung"
+    claim: "Bei einem sichtbaren Anfangsstrahl bleiben das Mittelbild und die beiden durch entgegengesetzte reine Drehungen erzeugten horizontalen Bildlagen beim Wechsel der positiven axialen Tiefe gleich."
+    lean: "Research.Perception.SymmetricParallax.yawSweep_depth_independent"
+    scope: "Festes optisches Zentrum, gültige vordere Tangenscharts, horizontale Apertur und beobachtbarer Punkt in beiden Drehrichtungen."
+    assumptions: []
+    goals: [G1, G4]
+    depends_on: []
+    nerva: "Die Auswertung beobachteter Kameradrehungen erfordert zusätzliche Hinweise, bevor aus dieser Bildbewegung Tiefenordnung abgeleitet wird."
+    status: proved
+
+  - id: KM-1935
+    level: 3
+    category: LAW
+    title: "Gleiche symmetrische Drehdisparität an gespiegelten Bildlagen"
+    claim: "Die Differenz der horizontalen Projektionen bei zwei entgegengesetzten reinen Drehungen ist für spiegelbildliche Anfangsstrahlen gleich."
+    lean: "Research.Perception.SymmetricParallax.yaw_mirror_disparity"
+    scope: "Normierte horizontale Lochkamerakoordinaten bei festem optischem Zentrum. Die physische Auslegung verlangt gültige Projektionen beider Strahlen in beiden Drehrichtungen."
+    assumptions: []
+    goals: [G1, G4]
+    depends_on: []
+    nerva: "Eine symmetrische Drehkontrolle prüft, ob die beobachtete Differenz spezifisch zur seitlichen Eigenbewegung gehört."
+    status: proved
+
+  - id: KM-1936
+    level: 3
+    category: SUF
+    title: "Robuste Disparitätsordnung bei vier fehlerbehafteten Bildkoordinaten"
+    claim: "Die Disparitätsreihenfolge bleibt erhalten, wenn der wahre Vorsprung größer als das Vierfache der gemeinsamen absoluten Fehlerobergrenze jeder der vier Koordinaten ist."
+    lean: "Research.Perception.SymmetricParallax.measured_order"
+    scope: "Zwei zugeordnete horizontale Disparitäten. Deterministische Einzelfehler mit gemeinsamer Betragsobergrenze, ohne statistische Fehlerannahmen."
+    assumptions: []
+    goals: [G1, G4]
+    depends_on: []
+    nerva: "Eine experimentelle Tiefenentscheidung braucht eine Separationsmarge, die die Unsicherheit der visuellen Zuordnung übersteigt."
     status: proved
