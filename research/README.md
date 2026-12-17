@@ -85,6 +85,9 @@ Die [motorische Gegenhemmung in Baby-1](investigations/Baby1MotorRace.md)
 hängt von beiden synaptischen Laufzeiten, dem Vorlauf des Motor-Spikes
 und dem Abstand zum Rivalenquorum ab. Die Prüfung umfasst die
 Schwelle für einzelne Ankünfte bei ruhender Hemmzelle.
+Die [Analyse der Ankunftspakete](investigations/Baby1MotorInput.md)
+bestimmt die Schwellreserve im passiven Modell und prüft, wann
+gleiche Ladung bei veränderten Ankunftszeiten verschiedene Spikes ergibt.
 
 [LR-0086](investigations/LR-0086.md) untersucht NDM-1 und Baby-0.
 Die [82 Sätze und 34 Kleinsttests](validation/ActionChoice.md)

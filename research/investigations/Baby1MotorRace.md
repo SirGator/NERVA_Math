@@ -48,3 +48,7 @@ sind gesonderte Zustandsgrößen des nativen Experiments.
 [Lean-Modell](../lean/Research/ActionChoice/MotorRace.lean) ·
 [Modelltests](../validation/CheckMotorRace.lean) ·
 [Versuchsplan in NERVA_Modell](https://github.com/SirGator/NERVA_Modell/blob/main/research/baby1_native/competition/PLAN.md)
+
+Die [ergänzende Untersuchung der Ankunftspakete](Baby1MotorInput.md)
+prüft die Schwellreserve bei rechtzeitig wirksamer Hemmung und die
+Trennung von afferenter Dosis und Ankunftszeiten.
