@@ -84,17 +84,17 @@ Nachweis dieser Voraussetzungen.
 Die Zahlen des Forschungsbereichs dürfen nicht miteinander verwechselt werden:
 
 ```text
- 2569  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
+ 2574  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
       ├── 123  in der Bibliotheksverifikation (NERVA/)
-      └── 2446  im Forschungsbereich (research/lean/)
+      └── 2451  im Forschungsbereich (research/lean/)
               ├── 1768  in der Wissenskarte zitierte Lean-Sätze
-              └── 678  Hilfssätze (LEM)
+              └── 683  Hilfssätze (LEM)
  1843  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
   11  Forschungserkenntnisse (F-1 … F-11)
   11  Mechanismen (M-1 … M-11)
 ```
 
-Die 678 Hilfssätze werden nicht einzeln im Katalog geführt. Die Prüfung
+Die 683 Hilfssätze werden nicht einzeln im Katalog geführt. Die Prüfung
 `check_catalog.py` zählt Deklarationen mit `theorem` oder `lemma` in den
 Lean-Quellen und gleicht sie mit dem Katalog ab.
 
@@ -372,6 +372,7 @@ Lean-Quellen und gleicht sie mit dem Katalog ab.
 | `Research.ActionChoice.ActionCopy` | 11 | 4 | 7 |
 | `Research.ActionChoice.MotorRace` | 3 | 2 | 1 |
 | `Research.ActionChoice.MotorInput` | 7 | 0 | 7 |
+| `Research.ActionChoice.PairedTiming` | 5 | 0 | 5 |
 | `Research.ActionChoice.Pilot` | 8 | 7 | 1 |
 | `Research.ActionChoice.Relay` | 5 | 5 | 0 |
 | `Research.ActionChoice.Scale` | 7 | 6 | 1 |

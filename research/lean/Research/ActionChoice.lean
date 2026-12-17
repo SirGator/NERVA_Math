@@ -2,6 +2,7 @@ import Research.ActionChoice.History
 import Research.ActionChoice.ActionCopy
 import Research.ActionChoice.MotorRace
 import Research.ActionChoice.MotorInput
+import Research.ActionChoice.PairedTiming
 import Research.ActionChoice.Dendrite
 import Research.ActionChoice.Current
 import Research.ActionChoice.Comparison
