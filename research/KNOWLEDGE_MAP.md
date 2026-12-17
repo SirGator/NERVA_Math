@@ -84,17 +84,17 @@ Nachweis dieser Voraussetzungen.
 Die Zahlen des Forschungsbereichs dürfen nicht miteinander verwechselt werden:
 
 ```text
- 2623  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
+ 2635  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
       ├── 123  in der Bibliotheksverifikation (NERVA/)
-      └── 2500  im Forschungsbereich (research/lean/)
-              ├── 1777  in der Wissenskarte zitierte Lean-Sätze
-              └── 723  Hilfssätze (LEM)
- 1852  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
+      └── 2512  im Forschungsbereich (research/lean/)
+              ├── 1782  in der Wissenskarte zitierte Lean-Sätze
+              └── 730  Hilfssätze (LEM)
+ 1857  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
   11  Forschungserkenntnisse (F-1 … F-11)
   11  Mechanismen (M-1 … M-11)
 ```
 
-Die 723 Hilfssätze werden nicht einzeln im Katalog geführt. Die Prüfung
+Die 730 Hilfssätze werden nicht einzeln im Katalog geführt. Die Prüfung
 `check_catalog.py` zählt Deklarationen mit `theorem` oder `lemma` in den
 Lean-Quellen und gleicht sie mit dem Katalog ab.
 
@@ -257,6 +257,7 @@ Lean-Quellen und gleicht sie mit dem Katalog ab.
 | `Research.Perception.FunctionalSpecialization` | 3 | 2 | 1 |
 | `Research.Perception.InformationPreservation` | 4 | 4 | 0 |
 | `Research.Perception.MonocularParallax` | 10 | 4 | 6 |
+| `Research.Perception.RetinalOffset` | 12 | 5 | 7 |
 | `Research.Perception.InhibitoryDynamics` | 4 | 3 | 1 |
 | `Research.Perception.MemoryConsolidationDynamics` | 4 | 4 | 0 |
 | `Research.Perception.ReceptiveFieldDevelopment` | 6 | 6 | 0 |
@@ -6521,6 +6522,46 @@ Jeder Eintrag nennt:
 *Lean:* `Research.Perception.MonocularParallax.orthographic_shift` · *Geltung:* Orthografische horizontale Punktprojektion bei reiner Querbewegung und unveränderter Sichtbarkeit. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
 
 *NERVA:* Ein orthografischer Vergleich kann tiefenabhängige Bildverschiebung von gleichförmiger Verschiebung trennen.
+
+**KM-1914 · LAW · Äquivarianz sichtbarer retinaler Versatzpaare**
+
+> Eine gemeinsame Translation der beiden Eingaben und des Suchankers erhält für denselben Versatz die Anzahl exakter Treffer, sofern alle getesteten Endpunkte an beiden Ankerpositionen im Sichtfenster liegen.
+
+*Lean:* `Research.Perception.RetinalOffset.joint_visible_score` · *Geltung:* Endliches Suchfeld mit kanalgleichen lokalen Vergleichen auf einem additiven Gitter. Der Sichtbarkeitsnachweis betrifft beide Bilder. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Referenz trennt räumlichen Transfer an sichtbaren Orten von Informationsverlust am Bildrand.
+
+**KM-1915 · SUF · Eindeutiger Volltreffer in der Versatzsuche**
+
+> Wenn der beobachtete Ausschnitt über den möglichen Versätzen injektiv ist, bestimmt ein vollständiger Trefferwert höchstens einen Versatz.
+
+*Lean:* `Research.Perception.RetinalOffset.unique_perfect` · *Geltung:* Exakte Vergleiche an den gemeinsamen Stichproben eines endlichen Suchfeldes. Die Aussage verwendet die gesamte beobachtete Stichprobenfolge. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Zwei gleich gute unvollständige Treffer können getrennte Kandidaten bleiben. Kartenweite Merkmalsinformation kann zusätzliche Eindeutigkeit liefern.
+
+**KM-1916 · IMP · Mehrdeutige Versätze in einer zyklischen Textur**
+
+> Eine zyklische Textur auf vier Orten mit Periode zwei liefert bei den verschiedenen Versätzen null und zwei jeweils vier exakte Treffer.
+
+*Lean:* `Research.Perception.RetinalOffset.cyclic_ambiguity` · *Geltung:* Konkrete vierstellige zyklische Vergleichsdomäne mit einem Kanal und vollständig sichtbarer Textur. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Wiederkehrende Strukturen können auch beim Vergleich des ganzen verfügbaren Feldes eine eindeutige Bewegungszuordnung verhindern.
+
+**KM-1917 · IMP · Gleiche Ausschnitte trotz verschiedener Translation**
+
+> Zwei Translationen einer einzelnen Marke sind als vollständige Modelleingabe verschieden. Nach dem Zuschnitt auf dasselbe zusammenhängende Sichtfenster liefern sie dieselbe Beobachtung.
+
+*Lean:* `Research.Perception.RetinalOffset.crop_collision` · *Geltung:* Ganzzahliges Gitter, zusammenhängendes endliches Fenster und ein sichtbarer Grundwert innerhalb des Fensters. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Bei Bewegung an einem Sichtfeldrand kann der unterscheidende Träger aus beiden Beobachtungen verschwinden.
+
+**KM-1918 · LAW · Stummer Richtungsvergleich bei gleichen Zeitbildern**
+
+> Bei zwei gleichen Eingabebildern stimmen die Trefferbits beider lokalen Paarorientierungen überein. Nach gegenseitiger Unterdrückung bleiben beide Richtungsbits aus.
+
+*Lean:* `Research.Perception.RetinalOffset.stationary_silence` · *Geltung:* Idealisierter lokaler Vergleich zweier exakt beobachteter Zeitbilder mit Unterdrückung bei reziprokem Treffer. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Der reduzierte Vergleich liefert für eine unveränderte Eingabe eine prüfbare Nullbedingung.
 
 ### 5.4 Mathematische Systemmodelle
 

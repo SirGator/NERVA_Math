@@ -34,13 +34,13 @@
 
 meta:
   version: 1
-  theorem_total: 2623          # 123 (Bibliothek) + 2500 (Forschungsbereich)
-  research_theorems: 2500
+  theorem_total: 2635          # 123 (Bibliothek) + 2512 (Forschungsbereich)
+  research_theorems: 2512
   library_theorems: 123
   findings: 11
   note: >-
-    Von den 2500 Sätzen des Forschungsbereichs sind 1777 in der Wissenskarte
-    katalogisiert. Die übrigen 723 werden als Hilfssätze (LEM) gezählt.
+    Von den 2512 Sätzen des Forschungsbereichs sind 1782 in der Wissenskarte
+    katalogisiert. Die übrigen 730 werden als Hilfssätze (LEM) gezählt.
     Die Karte enthält 11 dokumentierte Forschungserkenntnisse (F-1 bis F-11)
     und 11 Mechanismen.
 
@@ -664,6 +664,10 @@ lemma_accounting:
     theorems: 10
     cited: 4
     helper: 6
+  - module: "Research.Perception.RetinalOffset"
+    theorems: 12
+    cited: 5
+    helper: 7
   - module: "Research.Perception.InhibitoryDynamics"
     theorems: 4
     cited: 3
@@ -25695,4 +25699,69 @@ entries:
     goals: [G1, G4]
     depends_on: []
     nerva: "Ein orthografischer Vergleich kann tiefenabhängige Bildverschiebung von gleichförmiger Verschiebung trennen."
+    status: proved
+
+  - id: KM-1914
+    level: 3
+    category: LAW
+    title: "Äquivarianz sichtbarer retinaler Versatzpaare"
+    claim: "Eine gemeinsame Translation der beiden Eingaben und des Suchankers erhält für denselben Versatz die Anzahl exakter Treffer, sofern alle getesteten Endpunkte an beiden Ankerpositionen im Sichtfenster liegen."
+    lean: "Research.Perception.RetinalOffset.joint_visible_score"
+    scope: "Endliches Suchfeld mit kanalgleichen lokalen Vergleichen auf einem additiven Gitter. Der Sichtbarkeitsnachweis betrifft beide Bilder."
+    assumptions: []
+    goals: [G1, G4]
+    depends_on: []
+    nerva: "Die Referenz trennt räumlichen Transfer an sichtbaren Orten von Informationsverlust am Bildrand."
+    status: proved
+
+  - id: KM-1915
+    level: 3
+    category: SUF
+    title: "Eindeutiger Volltreffer in der Versatzsuche"
+    claim: "Wenn der beobachtete Ausschnitt über den möglichen Versätzen injektiv ist, bestimmt ein vollständiger Trefferwert höchstens einen Versatz."
+    lean: "Research.Perception.RetinalOffset.unique_perfect"
+    scope: "Exakte Vergleiche an den gemeinsamen Stichproben eines endlichen Suchfeldes. Die Aussage verwendet die gesamte beobachtete Stichprobenfolge."
+    assumptions: []
+    goals: [G1, G4]
+    depends_on: []
+    nerva: "Zwei gleich gute unvollständige Treffer können getrennte Kandidaten bleiben. Kartenweite Merkmalsinformation kann zusätzliche Eindeutigkeit liefern."
+    status: proved
+
+  - id: KM-1916
+    level: 3
+    category: IMP
+    title: "Mehrdeutige Versätze in einer zyklischen Textur"
+    claim: "Eine zyklische Textur auf vier Orten mit Periode zwei liefert bei den verschiedenen Versätzen null und zwei jeweils vier exakte Treffer."
+    lean: "Research.Perception.RetinalOffset.cyclic_ambiguity"
+    scope: "Konkrete vierstellige zyklische Vergleichsdomäne mit einem Kanal und vollständig sichtbarer Textur."
+    assumptions: []
+    goals: [G1, G4]
+    depends_on: []
+    nerva: "Wiederkehrende Strukturen können auch beim Vergleich des ganzen verfügbaren Feldes eine eindeutige Bewegungszuordnung verhindern."
+    status: proved
+
+  - id: KM-1917
+    level: 3
+    category: IMP
+    title: "Gleiche Ausschnitte trotz verschiedener Translation"
+    claim: "Zwei Translationen einer einzelnen Marke sind als vollständige Modelleingabe verschieden. Nach dem Zuschnitt auf dasselbe zusammenhängende Sichtfenster liefern sie dieselbe Beobachtung."
+    lean: "Research.Perception.RetinalOffset.crop_collision"
+    scope: "Ganzzahliges Gitter, zusammenhängendes endliches Fenster und ein sichtbarer Grundwert innerhalb des Fensters."
+    assumptions: []
+    goals: [G1, G4]
+    depends_on: []
+    nerva: "Bei Bewegung an einem Sichtfeldrand kann der unterscheidende Träger aus beiden Beobachtungen verschwinden."
+    status: proved
+
+  - id: KM-1918
+    level: 3
+    category: LAW
+    title: "Stummer Richtungsvergleich bei gleichen Zeitbildern"
+    claim: "Bei zwei gleichen Eingabebildern stimmen die Trefferbits beider lokalen Paarorientierungen überein. Nach gegenseitiger Unterdrückung bleiben beide Richtungsbits aus."
+    lean: "Research.Perception.RetinalOffset.stationary_silence"
+    scope: "Idealisierter lokaler Vergleich zweier exakt beobachteter Zeitbilder mit Unterdrückung bei reziprokem Treffer."
+    assumptions: []
+    goals: [G1, G4]
+    depends_on: []
+    nerva: "Der reduzierte Vergleich liefert für eine unveränderte Eingabe eine prüfbare Nullbedingung."
     status: proved
