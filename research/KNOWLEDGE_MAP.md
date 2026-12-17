@@ -84,17 +84,17 @@ Nachweis dieser Voraussetzungen.
 Die Zahlen des Forschungsbereichs dürfen nicht miteinander verwechselt werden:
 
 ```text
- 2653  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
+ 2660  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
       ├── 123  in der Bibliotheksverifikation (NERVA/)
-      └── 2530  im Forschungsbereich (research/lean/)
-              ├── 1790  in der Wissenskarte zitierte Lean-Sätze
-              └── 740  Hilfssätze (LEM)
- 1865  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
+      └── 2537  im Forschungsbereich (research/lean/)
+              ├── 1794  in der Wissenskarte zitierte Lean-Sätze
+              └── 743  Hilfssätze (LEM)
+ 1869  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
   11  Forschungserkenntnisse (F-1 … F-11)
   11  Mechanismen (M-1 … M-11)
 ```
 
-Die 740 Hilfssätze werden nicht einzeln im Katalog geführt. Die Prüfung
+Die 743 Hilfssätze werden nicht einzeln im Katalog geführt. Die Prüfung
 `check_catalog.py` zählt Deklarationen mit `theorem` oder `lemma` in den
 Lean-Quellen und gleicht sie mit dem Katalog ab.
 
@@ -382,6 +382,7 @@ Lean-Quellen und gleicht sie mit dem Katalog ab.
 | `Research.ActionChoice.SensoryTimeout` | 5 | 0 | 5 |
 | `Research.ActionChoice.CameraEndpoint` | 8 | 3 | 5 |
 | `Research.ActionChoice.RecencyLatency` | 6 | 3 | 3 |
+| `Research.ActionChoice.RecencySupport` | 7 | 4 | 3 |
 | `Research.ActionChoice.EffectProtection` | 8 | 0 | 8 |
 | `Research.ActionChoice.DirectedReturn` | 6 | 2 | 4 |
 | `Research.ActionChoice.OpponentArbitration` | 7 | 3 | 4 |
@@ -6629,6 +6630,38 @@ Jeder Eintrag nennt:
 *Lean:* `Research.ActionChoice.RecencyLatency.vertical_pose_cycle` · *Geltung:* Konkrete Bewegungsfolge in einer deterministischen 5×5-Kameraebene. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
 
 *NERVA:* Abwechslung zwischen genutzten Anschlüssen bestimmt nicht allein die räumliche Abdeckung.
+
+**KM-1927 · LAW · Grenze kontextabhängiger Hemmungsunterschiede**
+
+> Der Betrag des Unterschieds zweier additiver Hemmungswerte ist höchstens die Zahl der nur einseitig aktiven Kontakte mal ihrer Betragsobergrenze.
+
+*Lean:* `Research.ActionChoice.RecencySupport.gap_le_exclusive` · *Geltung:* Derselbe Motorpfad, fester Gewichtszustand und additive Beiträge gleich starker Aktivierung pro Kontakt. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Viel gemeinsam aktive Evidenz belegt keine feine Kontexttrennung an diesem Motorpfad.
+
+**KM-1928 · IMP · Gemeinsamer Abzug unterhalb des benötigten Signalabstands**
+
+> Kein gemeinsamer Abzug ermöglicht robuste Schwellentrennung, wenn zwei Fehleramplituden die maximal mögliche Differenz aus exklusiven Kontakten erreichen oder überschreiten.
+
+*Lean:* `Research.ActionChoice.RecencySupport.no_robust_cut_below_gap` · *Geltung:* Additiver Rezeptorfenster-Vergleich desselben Motorpfads mit unabhängigen, betragsbeschränkten Störungen. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G5 kontinuierliches Lernen · *Hängt ab von:* KM-1927 · *Status:* bewiesen
+
+*NERVA:* Überlappende Codes benötigen zusätzliche unterscheidbare lokale Evidenz, sobald die verbleibende Marge zu klein ist.
+
+**KM-1929 · SUF · Selektive Freigabe nach Subtraktion gemeinsamer Aktivität**
+
+> Wenn gemeinsame Hemmung zuvor beide Kontexte sperrt und die exklusiven Beiträge die robusten Schwellmargen erfüllen, öffnet das Entfernen der gemeinsamen Hemmung genau den weniger hemmenden Kontext.
+
+*Lean:* `Research.ActionChoice.RecencySupport.cancellation_restores_cut` · *Geltung:* Feste Hemmschwelle eines reduzierten frühen Motorwegs. Beide Kontexte teilen Gewichte, Auswertungsfenster und sonstigen Antrieb. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ein geeigneter lokaler Abzug lässt einen vorhandenen Kontextabstand an der Schwelle wirksam werden.
+
+**KM-1930 · IMP · Kollision zweier sparsamer Aktivierungen bei additiver Projektion**
+
+> In einem Feld aus hundert Merkmalen können zwei verschiedene Einzelaktivierungen dieselbe Summe an einen Motorpfad liefern.
+
+*Lean:* `Research.ActionChoice.RecencySupport.sparse_pressure_collision` · *Geltung:* Konkretes endliches Beispiel mit einheitlichen Gewichten und einem skalaren additiven Kanal. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Sparsame unterscheidbare Aktivierungen erfordern am jeweiligen Empfänger eine Projektion, die ihren Unterschied erhält.
 
 ### 5.4 Mathematische Systemmodelle
 

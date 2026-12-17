@@ -34,8 +34,8 @@
 
 meta:
   version: 1
-  theorem_total: 2653          # 123 (Bibliothek) + 2530 (Forschungsbereich)
-  research_theorems: 2530
+  theorem_total: 2660          # 123 (Bibliothek) + 2537 (Forschungsbereich)
+  research_theorems: 2537
   library_theorems: 123
   findings: 11
   note: >-
@@ -25880,4 +25880,56 @@ entries:
     goals: [G4, G5]
     depends_on: []
     nerva: "Abwechslung zwischen genutzten Anschlüssen bestimmt nicht allein die räumliche Abdeckung."
+    status: proved
+
+  - id: KM-1927
+    level: 3
+    category: LAW
+    title: "Grenze kontextabhängiger Hemmungsunterschiede"
+    claim: "Der Betrag des Unterschieds zweier additiver Hemmungswerte ist höchstens die Zahl der nur einseitig aktiven Kontakte mal ihrer Betragsobergrenze."
+    lean: "Research.ActionChoice.RecencySupport.gap_le_exclusive"
+    scope: "Derselbe Motorpfad, fester Gewichtszustand und additive Beiträge gleich starker Aktivierung pro Kontakt."
+    assumptions: []
+    goals: [G4, G5]
+    depends_on: []
+    nerva: "Viel gemeinsam aktive Evidenz belegt keine feine Kontexttrennung an diesem Motorpfad."
+    status: proved
+
+  - id: KM-1928
+    level: 3
+    category: IMP
+    title: "Gemeinsamer Abzug unterhalb des benötigten Signalabstands"
+    claim: "Kein gemeinsamer Abzug ermöglicht robuste Schwellentrennung, wenn zwei Fehleramplituden die maximal mögliche Differenz aus exklusiven Kontakten erreichen oder überschreiten."
+    lean: "Research.ActionChoice.RecencySupport.no_robust_cut_below_gap"
+    scope: "Additiver Rezeptorfenster-Vergleich desselben Motorpfads mit unabhängigen, betragsbeschränkten Störungen."
+    assumptions: []
+    goals: [G4, G5]
+    depends_on: [KM-1927]
+    nerva: "Überlappende Codes benötigen zusätzliche unterscheidbare lokale Evidenz, sobald die verbleibende Marge zu klein ist."
+    status: proved
+
+  - id: KM-1929
+    level: 3
+    category: SUF
+    title: "Selektive Freigabe nach Subtraktion gemeinsamer Aktivität"
+    claim: "Wenn gemeinsame Hemmung zuvor beide Kontexte sperrt und die exklusiven Beiträge die robusten Schwellmargen erfüllen, öffnet das Entfernen der gemeinsamen Hemmung genau den weniger hemmenden Kontext."
+    lean: "Research.ActionChoice.RecencySupport.cancellation_restores_cut"
+    scope: "Feste Hemmschwelle eines reduzierten frühen Motorwegs. Beide Kontexte teilen Gewichte, Auswertungsfenster und sonstigen Antrieb."
+    assumptions: []
+    goals: [G4, G5]
+    depends_on: []
+    nerva: "Ein geeigneter lokaler Abzug lässt einen vorhandenen Kontextabstand an der Schwelle wirksam werden."
+    status: proved
+
+  - id: KM-1930
+    level: 3
+    category: IMP
+    title: "Kollision zweier sparsamer Aktivierungen bei additiver Projektion"
+    claim: "In einem Feld aus hundert Merkmalen können zwei verschiedene Einzelaktivierungen dieselbe Summe an einen Motorpfad liefern."
+    lean: "Research.ActionChoice.RecencySupport.sparse_pressure_collision"
+    scope: "Konkretes endliches Beispiel mit einheitlichen Gewichten und einem skalaren additiven Kanal."
+    assumptions: []
+    goals: [G4, G5]
+    depends_on: []
+    nerva: "Sparsame unterscheidbare Aktivierungen erfordern am jeweiligen Empfänger eine Projektion, die ihren Unterschied erhält."
     status: proved

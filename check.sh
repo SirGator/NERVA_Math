@@ -60,6 +60,7 @@ lake env lean -DwarningAsError=true research/validation/CheckArrivalLearning.lea
 lake env lean -DwarningAsError=true research/validation/CheckSensoryTimeout.lean
 lake env lean -DwarningAsError=true research/validation/CheckCameraEndpoint.lean
 lake env lean -DwarningAsError=true research/validation/CheckRecencyLatency.lean
+lake env lean -DwarningAsError=true research/validation/CheckRecencySupport.lean
 lake env lean -DwarningAsError=true research/validation/CheckEffectProtection.lean
 lake env lean -DwarningAsError=true research/validation/CheckDirectedReturn.lean
 lake env lean -DwarningAsError=true research/validation/CheckOpponentArbitration.lean
