@@ -111,6 +111,7 @@ enthalten die formalen Aussagen und Beweise.
 | [Baby-1 · Gerichtete sensorische Rückkehr](Baby1DirectedReturn.md) | Rückkehrkriterium für ausgerichtete Differenzen und Grenzen unter Projektion | G4, G5 | `Research.ActionChoice.DirectedReturn` | 6 Sätze und 5 Modelltests |
 | [Baby-1 · Selektive Hemmung vor der Handlung](Baby1OpponentArbitration.md) | Entscheidungsmarge, Abklingen und Mehrdeutigkeit zusammengeführter Vorhersagen | G4, G5 | `Research.ActionChoice.OpponentArbitration` | 7 Sätze und 7 Modelltests |
 | [Baby-1 · Monokulare Tiefeninformation durch Eigenbewegung](Baby1MonocularParallax.md) | Kalibrierte Querparallaxe, Tiefenordnung und Gegenbeispiele unter Projektion | G1, G4 | `Research.Perception.MonocularParallax` | 10 Sätze und 7 Modelltests |
+| [Baby-1 · Bildverschiebung bei Kameradrehung](Baby1YawAmbiguity.md) | Verschiedene Bildgeschwindigkeiten bei gleicher Tiefe und mehrdeutige Kamerabewegung | G1, G4 | `Research.Perception.YawAmbiguity` | 4 Sätze und 4 Modelltests |
 | [Baby-1 · Sichtbare Versatzpaare im retinalen Raster](Baby1RetinalOffset.md) | Versatzvergleich unter Translation, Sichtfenster, Korrespondenz und Richtungssignale | G1, G4 | `Research.Perception.RetinalOffset` | 12 Sätze und 8 Modelltests |
 
 ## Vorlage

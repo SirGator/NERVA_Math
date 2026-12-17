@@ -34,13 +34,13 @@
 
 meta:
   version: 1
-  theorem_total: 2635          # 123 (Bibliothek) + 2512 (Forschungsbereich)
-  research_theorems: 2512
+  theorem_total: 2639          # 123 (Bibliothek) + 2516 (Forschungsbereich)
+  research_theorems: 2516
   library_theorems: 123
   findings: 11
   note: >-
-    Von den 2512 Sätzen des Forschungsbereichs sind 1782 in der Wissenskarte
-    katalogisiert. Die übrigen 730 werden als Hilfssätze (LEM) gezählt.
+    Von den 2516 Sätzen des Forschungsbereichs sind 1784 in der Wissenskarte
+    katalogisiert. Die übrigen 732 werden als Hilfssätze (LEM) gezählt.
     Die Karte enthält 11 dokumentierte Forschungserkenntnisse (F-1 bis F-11)
     und 11 Mechanismen.
 
@@ -664,6 +664,10 @@ lemma_accounting:
     theorems: 10
     cited: 4
     helper: 6
+  - module: "Research.Perception.YawAmbiguity"
+    theorems: 4
+    cited: 2
+    helper: 2
   - module: "Research.Perception.RetinalOffset"
     theorems: 12
     cited: 5
@@ -25764,4 +25768,30 @@ entries:
     goals: [G1, G4]
     depends_on: []
     nerva: "Der reduzierte Vergleich liefert für eine unveränderte Eingabe eine prüfbare Nullbedingung."
+    status: proved
+
+  - id: KM-1919
+    level: 3
+    category: IMP
+    title: "Mehrdeutige horizontale Bildbewegung bei unbekannter Kamerabewegung"
+    claim: "Für eine positive Drehung im vorderen Tangenschart lässt sich bei einem vorgegebenen positiven Querweg eine positive Tiefe wählen, die beide horizontalen Bildkoordinaten erklärt."
+    lean: "Research.Perception.YawAmbiguity.yaw_as_translation"
+    scope: "Normierte horizontale Lochkamerakoordinaten eines sichtbar zugeordneten Punkts. Die Kameraorientierung und die räumliche Szene dürfen sich zwischen den Erklärungen unterscheiden."
+    assumptions: []
+    goals: [G1, G4]
+    depends_on: []
+    nerva: "Die Richtung der horizontalen Wirkung allein kann die Kamerabewegung und die metrische Tiefe nicht gleichzeitig bestimmen."
+    status: proved
+
+  - id: KM-1920
+    level: 3
+    category: IMP
+    title: "Doppelte Bildverschiebung bei gleicher Tiefe"
+    claim: "Zwei gleich tiefe Punkte können bei reiner Drehung Verschiebungen im Betragsverhältnis zwei zeigen. Eine Querbewegung mit zwei verschieden tiefen Punkten liefert dieselben Anfangs- und Endkoordinaten."
+    lean: "Research.Perception.YawAmbiguity.mixed_speed_counterexample"
+    scope: "Konkrete Lochkamerakonstruktion bei horizontaler normierter Aperturhalbbreite 5/4."
+    assumptions: []
+    goals: [G1, G4]
+    depends_on: []
+    nerva: "Zwei korrekt erkannte horizontale Geschwindigkeitsbereiche belegen für sich allein keine unterschiedlichen Tiefen."
     status: proved

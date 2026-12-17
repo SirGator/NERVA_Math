@@ -84,17 +84,17 @@ Nachweis dieser Voraussetzungen.
 Die Zahlen des Forschungsbereichs dürfen nicht miteinander verwechselt werden:
 
 ```text
- 2635  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
+ 2639  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
       ├── 123  in der Bibliotheksverifikation (NERVA/)
-      └── 2512  im Forschungsbereich (research/lean/)
-              ├── 1782  in der Wissenskarte zitierte Lean-Sätze
-              └── 730  Hilfssätze (LEM)
- 1857  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
+      └── 2516  im Forschungsbereich (research/lean/)
+              ├── 1784  in der Wissenskarte zitierte Lean-Sätze
+              └── 732  Hilfssätze (LEM)
+ 1859  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
   11  Forschungserkenntnisse (F-1 … F-11)
   11  Mechanismen (M-1 … M-11)
 ```
 
-Die 730 Hilfssätze werden nicht einzeln im Katalog geführt. Die Prüfung
+Die 732 Hilfssätze werden nicht einzeln im Katalog geführt. Die Prüfung
 `check_catalog.py` zählt Deklarationen mit `theorem` oder `lemma` in den
 Lean-Quellen und gleicht sie mit dem Katalog ab.
 
@@ -257,6 +257,7 @@ Lean-Quellen und gleicht sie mit dem Katalog ab.
 | `Research.Perception.FunctionalSpecialization` | 3 | 2 | 1 |
 | `Research.Perception.InformationPreservation` | 4 | 4 | 0 |
 | `Research.Perception.MonocularParallax` | 10 | 4 | 6 |
+| `Research.Perception.YawAmbiguity` | 4 | 2 | 2 |
 | `Research.Perception.RetinalOffset` | 12 | 5 | 7 |
 | `Research.Perception.InhibitoryDynamics` | 4 | 3 | 1 |
 | `Research.Perception.MemoryConsolidationDynamics` | 4 | 4 | 0 |
@@ -6562,6 +6563,22 @@ Jeder Eintrag nennt:
 *Lean:* `Research.Perception.RetinalOffset.stationary_silence` · *Geltung:* Idealisierter lokaler Vergleich zweier exakt beobachteter Zeitbilder mit Unterdrückung bei reziprokem Treffer. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
 
 *NERVA:* Der reduzierte Vergleich liefert für eine unveränderte Eingabe eine prüfbare Nullbedingung.
+
+**KM-1919 · IMP · Mehrdeutige horizontale Bildbewegung bei unbekannter Kamerabewegung**
+
+> Für eine positive Drehung im vorderen Tangenschart lässt sich bei einem vorgegebenen positiven Querweg eine positive Tiefe wählen, die beide horizontalen Bildkoordinaten erklärt.
+
+*Lean:* `Research.Perception.YawAmbiguity.yaw_as_translation` · *Geltung:* Normierte horizontale Lochkamerakoordinaten eines sichtbar zugeordneten Punkts. Die Kameraorientierung und die räumliche Szene dürfen sich zwischen den Erklärungen unterscheiden. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Richtung der horizontalen Wirkung allein kann die Kamerabewegung und die metrische Tiefe nicht gleichzeitig bestimmen.
+
+**KM-1920 · IMP · Doppelte Bildverschiebung bei gleicher Tiefe**
+
+> Zwei gleich tiefe Punkte können bei reiner Drehung Verschiebungen im Betragsverhältnis zwei zeigen. Eine Querbewegung mit zwei verschieden tiefen Punkten liefert dieselben Anfangs- und Endkoordinaten.
+
+*Lean:* `Research.Perception.YawAmbiguity.mixed_speed_counterexample` · *Geltung:* Konkrete Lochkamerakonstruktion bei horizontaler normierter Aperturhalbbreite 5/4. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Zwei korrekt erkannte horizontale Geschwindigkeitsbereiche belegen für sich allein keine unterschiedlichen Tiefen.
 
 ### 5.4 Mathematische Systemmodelle
 
