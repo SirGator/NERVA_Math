@@ -34,13 +34,13 @@
 
 meta:
   version: 1
-  theorem_total: 2647          # 123 (Bibliothek) + 2524 (Forschungsbereich)
-  research_theorems: 2524
+  theorem_total: 2653          # 123 (Bibliothek) + 2530 (Forschungsbereich)
+  research_theorems: 2530
   library_theorems: 123
   findings: 11
   note: >-
-    Von den 2524 Sätzen des Forschungsbereichs sind 1787 in der Wissenskarte
-    katalogisiert. Die übrigen 737 werden als Hilfssätze (LEM) gezählt.
+    Von den 2530 Sätzen des Forschungsbereichs sind 1790 in der Wissenskarte
+    katalogisiert. Die übrigen 740 werden als Hilfssätze (LEM) gezählt.
     Die Karte enthält 11 dokumentierte Forschungserkenntnisse (F-1 bis F-11)
     und 11 Mechanismen.
 
@@ -1108,6 +1108,10 @@ lemma_accounting:
     theorems: 8
     cited: 3
     helper: 5
+  - module: "Research.ActionChoice.RecencyLatency"
+    theorems: 6
+    cited: 3
+    helper: 3
   - module: "Research.ActionChoice.EffectProtection"
     theorems: 8
     cited: 0
@@ -25837,4 +25841,43 @@ entries:
     goals: [G4, G5]
     depends_on: []
     nerva: "Die Wirkung eines Aktionswechsels auf Abdeckung hängt von der verfügbaren Pfadlänge und der Vorgeschichte ab."
+    status: proved
+
+  - id: KM-1924
+    level: 3
+    category: LAW
+    title: "Mindestverzögerung für die alternative Motorwahl"
+    claim: "Ein ausschließlich verzögerter früherer Anführer hat den nötigen Rückstand genau dann, wenn seine Verzögerung mindestens der Basisdifferenz zuzüglich des Entscheidungsvorsprungs entspricht."
+    lean: "Research.ActionChoice.RecencyLatency.least_delay"
+    scope: "Paarvergleich mit ganzzahligen Zeitstempeln. Beide benötigten Quoren müssen tatsächlich vorhanden sein, um die Rangordnung im Fenster zu beurteilen."
+    assumptions: []
+    goals: [G4, G5]
+    depends_on: []
+    nerva: "Eine relative Zeitänderung lässt sich unabhängig von ausbleibender Rekrutierung messen."
+    status: proved
+
+  - id: KM-1925
+    level: 3
+    category: SUF
+    title: "Endliche Schranke für wiederholte motorische Dominanz"
+    claim: "Bei positiver Verzögerungszunahme pro Bestätigung, hinreichender Obergrenze und einem verfügbaren anderen Kandidaten gewinnt dieser den Paarvergleich nach einer endlichen Zahl von Bestätigungen."
+    lean: "Research.ActionChoice.RecencyLatency.recency_switch"
+    scope: "Fester Kontext, begrenzter Basisabstand, begrenzte Eigenverzögerung des anderen Quorums und positive Leaddifferenz im beobachteten Fenster."
+    assumptions: []
+    goals: [G4, G5]
+    depends_on: []
+    nerva: "Eine lokal akkumulierte Verzögerung kann feste Prioritätsunterschiede mit einer messbaren oberen Schranke überwinden."
+    status: proved
+
+  - id: KM-1926
+    level: 3
+    category: IMP
+    title: "Räumliche Zweierschleife trotz Wechsel der Motorwahl"
+    claim: "Abwechselnde Wahl der beiden senkrechten Kamerabewegungen kann in einem zweidimensionalen Gesichtsfeld auf zwei Positionen beschränkt bleiben."
+    lean: "Research.ActionChoice.RecencyLatency.vertical_pose_cycle"
+    scope: "Konkrete Bewegungsfolge in einer deterministischen 5×5-Kameraebene."
+    assumptions: []
+    goals: [G4, G5]
+    depends_on: []
+    nerva: "Abwechslung zwischen genutzten Anschlüssen bestimmt nicht allein die räumliche Abdeckung."
     status: proved

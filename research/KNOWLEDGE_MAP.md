@@ -84,17 +84,17 @@ Nachweis dieser Voraussetzungen.
 Die Zahlen des Forschungsbereichs dürfen nicht miteinander verwechselt werden:
 
 ```text
- 2647  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
+ 2653  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
       ├── 123  in der Bibliotheksverifikation (NERVA/)
-      └── 2524  im Forschungsbereich (research/lean/)
-              ├── 1787  in der Wissenskarte zitierte Lean-Sätze
-              └── 737  Hilfssätze (LEM)
- 1862  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
+      └── 2530  im Forschungsbereich (research/lean/)
+              ├── 1790  in der Wissenskarte zitierte Lean-Sätze
+              └── 740  Hilfssätze (LEM)
+ 1865  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
   11  Forschungserkenntnisse (F-1 … F-11)
   11  Mechanismen (M-1 … M-11)
 ```
 
-Die 737 Hilfssätze werden nicht einzeln im Katalog geführt. Die Prüfung
+Die 740 Hilfssätze werden nicht einzeln im Katalog geführt. Die Prüfung
 `check_catalog.py` zählt Deklarationen mit `theorem` oder `lemma` in den
 Lean-Quellen und gleicht sie mit dem Katalog ab.
 
@@ -381,6 +381,7 @@ Lean-Quellen und gleicht sie mit dem Katalog ab.
 | `Research.ActionChoice.ArrivalLearning` | 6 | 0 | 6 |
 | `Research.ActionChoice.SensoryTimeout` | 5 | 0 | 5 |
 | `Research.ActionChoice.CameraEndpoint` | 8 | 3 | 5 |
+| `Research.ActionChoice.RecencyLatency` | 6 | 3 | 3 |
 | `Research.ActionChoice.EffectProtection` | 8 | 0 | 8 |
 | `Research.ActionChoice.DirectedReturn` | 6 | 2 | 4 |
 | `Research.ActionChoice.OpponentArbitration` | 7 | 3 | 4 |
@@ -6604,6 +6605,30 @@ Jeder Eintrag nennt:
 *Lean:* `Research.ActionChoice.CameraEndpoint.turn_reaches_new` · *Geltung:* Diskrete Kameralinie, feste Übergänge, bekannte Schranke der tatsächlich besuchten Stellungen und eine ausgeführte Folge von Linksaktionen. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
 
 *NERVA:* Die Wirkung eines Aktionswechsels auf Abdeckung hängt von der verfügbaren Pfadlänge und der Vorgeschichte ab.
+
+**KM-1924 · LAW · Mindestverzögerung für die alternative Motorwahl**
+
+> Ein ausschließlich verzögerter früherer Anführer hat den nötigen Rückstand genau dann, wenn seine Verzögerung mindestens der Basisdifferenz zuzüglich des Entscheidungsvorsprungs entspricht.
+
+*Lean:* `Research.ActionChoice.RecencyLatency.least_delay` · *Geltung:* Paarvergleich mit ganzzahligen Zeitstempeln. Beide benötigten Quoren müssen tatsächlich vorhanden sein, um die Rangordnung im Fenster zu beurteilen. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Eine relative Zeitänderung lässt sich unabhängig von ausbleibender Rekrutierung messen.
+
+**KM-1925 · SUF · Endliche Schranke für wiederholte motorische Dominanz**
+
+> Bei positiver Verzögerungszunahme pro Bestätigung, hinreichender Obergrenze und einem verfügbaren anderen Kandidaten gewinnt dieser den Paarvergleich nach einer endlichen Zahl von Bestätigungen.
+
+*Lean:* `Research.ActionChoice.RecencyLatency.recency_switch` · *Geltung:* Fester Kontext, begrenzter Basisabstand, begrenzte Eigenverzögerung des anderen Quorums und positive Leaddifferenz im beobachteten Fenster. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Eine lokal akkumulierte Verzögerung kann feste Prioritätsunterschiede mit einer messbaren oberen Schranke überwinden.
+
+**KM-1926 · IMP · Räumliche Zweierschleife trotz Wechsel der Motorwahl**
+
+> Abwechselnde Wahl der beiden senkrechten Kamerabewegungen kann in einem zweidimensionalen Gesichtsfeld auf zwei Positionen beschränkt bleiben.
+
+*Lean:* `Research.ActionChoice.RecencyLatency.vertical_pose_cycle` · *Geltung:* Konkrete Bewegungsfolge in einer deterministischen 5×5-Kameraebene. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Abwechslung zwischen genutzten Anschlüssen bestimmt nicht allein die räumliche Abdeckung.
 
 ### 5.4 Mathematische Systemmodelle
 

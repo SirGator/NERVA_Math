@@ -8,6 +8,7 @@ import Research.ActionChoice.Exposure
 import Research.ActionChoice.ArrivalLearning
 import Research.ActionChoice.SensoryTimeout
 import Research.ActionChoice.CameraEndpoint
+import Research.ActionChoice.RecencyLatency
 import Research.ActionChoice.EffectProtection
 import Research.ActionChoice.DirectedReturn
 import Research.ActionChoice.OpponentArbitration
