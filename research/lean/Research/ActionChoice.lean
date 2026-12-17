@@ -14,6 +14,7 @@ import Research.ActionChoice.RecencySupport
 import Research.ActionChoice.EffectProtection
 import Research.ActionChoice.DirectedReturn
 import Research.ActionChoice.OpponentArbitration
+import Research.ActionChoice.BalancedMotor
 import Research.ActionChoice.Dendrite
 import Research.ActionChoice.Current
 import Research.ActionChoice.Comparison

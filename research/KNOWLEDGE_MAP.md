@@ -6785,6 +6785,46 @@ Jeder Eintrag nennt:
 
 *NERVA:* Das Auslassen jeder Abwertung garantiert keine eindeutige Wegauswahl.
 
+**KM-1946 · LAW · Paarweise Aufhebung gleichzeitig eintreffender Beiträge**
+
+> Erregende und hemmende Beiträge gleicher Stärke mit paarweise gleichen Ankunftszeiten und gleicher zeitlicher Gewichtung heben sich in der passiven Differenz am Stichtag auf.
+
+*Lean:* `Research.ActionChoice.BalancedMotor.matched_cancel` · *Geltung:* Gemeinsame Paarindizes, lineare Integration bis zum Messzeitpunkt und keine vorzeitige Auslösung oder Rücksetzung. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Kontaktzahlen allein sichern keine Aufhebung. Entscheidend sind die zugestellten Beiträge und deren zeitliche Lage.
+
+**KM-1947 · LAW · Von der lokalen Antriebsdifferenz zur Motorwahl**
+
+> Bei entgegengesetzten Antrieben und positiver Schwelle erreicht ein Motorweg den geforderten Zeitvorsprung genau dann, wenn sein früher Nettoantrieb die Schwelle erreicht und den anderen Nettoantrieb übersteigt.
+
+*Lean:* `Research.ActionChoice.BalancedMotor.selection_iff` · *Geltung:* Zwei vorbereitete Motorwege mit gleicher früher und später Quorumzeit. Der geforderte Vorsprung ist positiv und höchstens die Zeitdifferenz der Quoren. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die extern beobachtete erste Quorumzeit lässt sich unter diesen Bedingungen mit den Zustellungen an die Vergleichszellen abgleichen.
+
+**KM-1948 · LAW · Warten innerhalb der offenen Vergleichsmarge**
+
+> Keiner der beiden Motorwege erreicht den geforderten Zeitvorsprung genau dann, wenn der Betrag der Antriebsdifferenz kleiner als die positive Schwelle ist.
+
+*Lean:* `Research.ActionChoice.BalancedMotor.wait_iff` · *Geltung:* Gespiegelte Zustellungen und gleiche frühe und späte Quorumzeiten mit ausreichender zeitlicher Trennung. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G5 kontinuierliches Lernen · *Hängt ab von:* KM-1947 · *Status:* bewiesen
+
+*NERVA:* Auch bei verschiedenen Nettoeingängen ist Warten möglich. Auf der positiven oder negativen Grenze gewinnt bereits ein Weg.
+
+**KM-1949 · IMP · Eine verspätete Gegenhemmung kann einen frühen Vorsprung erzeugen**
+
+> Trotz je zweier gleich starker Impulse gewinnt eine Seite früh, wenn nur die Gegenhemmung dieser Seite erst einen Zeitschritt nach der Entscheidung ankommt.
+
+*Lean:* `Research.ActionChoice.BalancedMotor.late_cross_false_lead` · *Geltung:* Zwei Beiträge zu je 0,125 pro Weg, Schwelle 0,18, inklusiver Stichtag und einmalige Entscheidung über das erste Quorum. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Eine Laufzeitverschiebung kann einen Unterschied in der erlernten Vorhersagestärke vortäuschen.
+
+**KM-1950 · IMP · Der Stichtag kann die Rangfolge zweier Impulsfolgen umkehren**
+
+> Zwei frühe Impulse gewinnen vor Ankunft von vier späteren Impulsen. Nach Ankunft beider Gruppen gewinnt im passiven Vergleich die andere Seite.
+
+*Lean:* `Research.ActionChoice.BalancedMotor.raw_order_reversal` · *Geltung:* Gleiche gelieferte Einzelstärken, zwei getrennte Stichtage, kein Abklingen und keine Rücksetzung zwischen den betrachteten Zeitpunkten. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Gesamtzahl der gesendeten Ereignisse bestimmt vor Ende des Zustellfensters die erste Motorwahl nicht eindeutig.
+
 ### 5.4 Mathematische Systemmodelle
 
 *Wie verhalten sich konkrete Kombinationen von Regeln?*

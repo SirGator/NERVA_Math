@@ -34,13 +34,13 @@
 
 meta:
   version: 1
-  theorem_total: 2695          # 123 (Bibliothek) + 2572 (Forschungsbereich)
-  research_theorems: 2572
+  theorem_total: 2707          # 123 (Bibliothek) + 2584 (Forschungsbereich)
+  research_theorems: 2584
   library_theorems: 123
   findings: 11
   note: >-
-    Von den 2572 Sätzen des Forschungsbereichs sind 1809 in der Wissenskarte
-    katalogisiert. Die übrigen 763 werden als Hilfssätze (LEM) gezählt.
+    Von den 2584 Sätzen des Forschungsbereichs sind 1814 in der Wissenskarte
+    katalogisiert. Die übrigen 770 werden als Hilfssätze (LEM) gezählt.
     Die Karte enthält 11 dokumentierte Forschungserkenntnisse (F-1 bis F-11)
     und 11 Mechanismen.
 
@@ -1128,6 +1128,10 @@ lemma_accounting:
     theorems: 7
     cited: 3
     helper: 4
+  - module: "Research.ActionChoice.BalancedMotor"
+    theorems: 12
+    cited: 5
+    helper: 7
   - module: "Research.ActionChoice.Pilot"
     theorems: 8
     cited: 7
@@ -26131,4 +26135,69 @@ entries:
     goals: [G1, G2]
     depends_on: []
     nerva: "Das Auslassen jeder Abwertung garantiert keine eindeutige Wegauswahl."
+    status: proved
+
+  - id: KM-1946
+    level: 3
+    category: LAW
+    title: "Paarweise Aufhebung gleichzeitig eintreffender Beiträge"
+    claim: "Erregende und hemmende Beiträge gleicher Stärke mit paarweise gleichen Ankunftszeiten und gleicher zeitlicher Gewichtung heben sich in der passiven Differenz am Stichtag auf."
+    lean: "Research.ActionChoice.BalancedMotor.matched_cancel"
+    scope: "Gemeinsame Paarindizes, lineare Integration bis zum Messzeitpunkt und keine vorzeitige Auslösung oder Rücksetzung."
+    assumptions: []
+    goals: [G4, G5]
+    depends_on: []
+    nerva: "Kontaktzahlen allein sichern keine Aufhebung. Entscheidend sind die zugestellten Beiträge und deren zeitliche Lage."
+    status: proved
+
+  - id: KM-1947
+    level: 3
+    category: LAW
+    title: "Von der lokalen Antriebsdifferenz zur Motorwahl"
+    claim: "Bei entgegengesetzten Antrieben und positiver Schwelle erreicht ein Motorweg den geforderten Zeitvorsprung genau dann, wenn sein früher Nettoantrieb die Schwelle erreicht und den anderen Nettoantrieb übersteigt."
+    lean: "Research.ActionChoice.BalancedMotor.selection_iff"
+    scope: "Zwei vorbereitete Motorwege mit gleicher früher und später Quorumzeit. Der geforderte Vorsprung ist positiv und höchstens die Zeitdifferenz der Quoren."
+    assumptions: []
+    goals: [G4, G5]
+    depends_on: []
+    nerva: "Die extern beobachtete erste Quorumzeit lässt sich unter diesen Bedingungen mit den Zustellungen an die Vergleichszellen abgleichen."
+    status: proved
+
+  - id: KM-1948
+    level: 3
+    category: LAW
+    title: "Warten innerhalb der offenen Vergleichsmarge"
+    claim: "Keiner der beiden Motorwege erreicht den geforderten Zeitvorsprung genau dann, wenn der Betrag der Antriebsdifferenz kleiner als die positive Schwelle ist."
+    lean: "Research.ActionChoice.BalancedMotor.wait_iff"
+    scope: "Gespiegelte Zustellungen und gleiche frühe und späte Quorumzeiten mit ausreichender zeitlicher Trennung."
+    assumptions: []
+    goals: [G4, G5]
+    depends_on: [KM-1947]
+    nerva: "Auch bei verschiedenen Nettoeingängen ist Warten möglich. Auf der positiven oder negativen Grenze gewinnt bereits ein Weg."
+    status: proved
+
+  - id: KM-1949
+    level: 3
+    category: IMP
+    title: "Eine verspätete Gegenhemmung kann einen frühen Vorsprung erzeugen"
+    claim: "Trotz je zweier gleich starker Impulse gewinnt eine Seite früh, wenn nur die Gegenhemmung dieser Seite erst einen Zeitschritt nach der Entscheidung ankommt."
+    lean: "Research.ActionChoice.BalancedMotor.late_cross_false_lead"
+    scope: "Zwei Beiträge zu je 0,125 pro Weg, Schwelle 0,18, inklusiver Stichtag und einmalige Entscheidung über das erste Quorum."
+    assumptions: []
+    goals: [G4, G5]
+    depends_on: []
+    nerva: "Eine Laufzeitverschiebung kann einen Unterschied in der erlernten Vorhersagestärke vortäuschen."
+    status: proved
+
+  - id: KM-1950
+    level: 3
+    category: IMP
+    title: "Der Stichtag kann die Rangfolge zweier Impulsfolgen umkehren"
+    claim: "Zwei frühe Impulse gewinnen vor Ankunft von vier späteren Impulsen. Nach Ankunft beider Gruppen gewinnt im passiven Vergleich die andere Seite."
+    lean: "Research.ActionChoice.BalancedMotor.raw_order_reversal"
+    scope: "Gleiche gelieferte Einzelstärken, zwei getrennte Stichtage, kein Abklingen und keine Rücksetzung zwischen den betrachteten Zeitpunkten."
+    assumptions: []
+    goals: [G4, G5]
+    depends_on: []
+    nerva: "Die Gesamtzahl der gesendeten Ereignisse bestimmt vor Ende des Zustellfensters die erste Motorwahl nicht eindeutig."
     status: proved
