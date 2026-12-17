@@ -58,6 +58,7 @@ lake env lean -DwarningAsError=true research/validation/CheckQuorumInterference.
 lake env lean -DwarningAsError=true research/validation/CheckActionExposure.lean
 lake env lean -DwarningAsError=true research/validation/CheckArrivalLearning.lean
 lake env lean -DwarningAsError=true research/validation/CheckSensoryTimeout.lean
+lake env lean -DwarningAsError=true research/validation/CheckCameraEndpoint.lean
 lake env lean -DwarningAsError=true research/validation/CheckEffectProtection.lean
 lake env lean -DwarningAsError=true research/validation/CheckDirectedReturn.lean
 lake env lean -DwarningAsError=true research/validation/CheckOpponentArbitration.lean

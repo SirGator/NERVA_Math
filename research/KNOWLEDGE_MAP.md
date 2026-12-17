@@ -84,17 +84,17 @@ Nachweis dieser Voraussetzungen.
 Die Zahlen des Forschungsbereichs dürfen nicht miteinander verwechselt werden:
 
 ```text
- 2639  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
+ 2647  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
       ├── 123  in der Bibliotheksverifikation (NERVA/)
-      └── 2516  im Forschungsbereich (research/lean/)
-              ├── 1784  in der Wissenskarte zitierte Lean-Sätze
-              └── 732  Hilfssätze (LEM)
- 1859  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
+      └── 2524  im Forschungsbereich (research/lean/)
+              ├── 1787  in der Wissenskarte zitierte Lean-Sätze
+              └── 737  Hilfssätze (LEM)
+ 1862  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
   11  Forschungserkenntnisse (F-1 … F-11)
   11  Mechanismen (M-1 … M-11)
 ```
 
-Die 732 Hilfssätze werden nicht einzeln im Katalog geführt. Die Prüfung
+Die 737 Hilfssätze werden nicht einzeln im Katalog geführt. Die Prüfung
 `check_catalog.py` zählt Deklarationen mit `theorem` oder `lemma` in den
 Lean-Quellen und gleicht sie mit dem Katalog ab.
 
@@ -380,6 +380,7 @@ Lean-Quellen und gleicht sie mit dem Katalog ab.
 | `Research.ActionChoice.Exposure` | 2 | 0 | 2 |
 | `Research.ActionChoice.ArrivalLearning` | 6 | 0 | 6 |
 | `Research.ActionChoice.SensoryTimeout` | 5 | 0 | 5 |
+| `Research.ActionChoice.CameraEndpoint` | 8 | 3 | 5 |
 | `Research.ActionChoice.EffectProtection` | 8 | 0 | 8 |
 | `Research.ActionChoice.DirectedReturn` | 6 | 2 | 4 |
 | `Research.ActionChoice.OpponentArbitration` | 7 | 3 | 4 |
@@ -6579,6 +6580,30 @@ Jeder Eintrag nennt:
 *Lean:* `Research.Perception.YawAmbiguity.mixed_speed_counterexample` · *Geltung:* Konkrete Lochkamerakonstruktion bei horizontaler normierter Aperturhalbbreite 5/4. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
 
 *NERVA:* Zwei korrekt erkannte horizontale Geschwindigkeitsbereiche belegen für sich allein keine unterschiedlichen Tiefen.
+
+**KM-1921 · IMP · Identische Vorgeschichte an verschiedenen Kameragrenzen**
+
+> Zwei benachbarte obere Grenzen lassen eine Folge erfolgreicher Rechtsaktionen bis zur niedrigeren Grenze gleich aussehen. Erst die nächste identische Aktion unterscheidet die Welten.
+
+*Lean:* `Research.ActionChoice.CameraEndpoint.hidden_limit_prefix` · *Geltung:* Deterministische diskrete Kamerastellungen mit einer festen Grenze je Welt und demselben Start und derselben beobachteten Bewegung. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Auch ein erfolgreicher endlicher Aktionsverlauf kann die Wirksamkeit der nächsten Wiederholung offenlassen.
+
+**KM-1922 · SUF · Quittierter Stillstand an der verborgenen Grenze**
+
+> Eine erhaltene Beobachtung derselben Stellung nach der Rechtsaktion belegt die obere Grenze, sofern ein erlaubter nächster Schritt im Beobachtungscode unterscheidbar wäre.
+
+*Lean:* `Research.ActionChoice.CameraEndpoint.confirmed_limit` · *Geltung:* Diskretes Modell mit fester oberer Grenze. Die Rückmeldung stammt aus der tatsächlich ausgeführten Aktion. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Eine verlässliche Rückmeldung nach eigener Aktion kann eine zuvor verborgene Grenze identifizieren.
+
+**KM-1923 · SUF · Neuer Zustand nach endlicher Folge einer Alternative**
+
+> Vom oberen Anschlag erreicht eine ausreichend lange Folge ausführbarer Linksaktionen eine neue Stellung, wenn zuvor alle besuchten Stellungen auf oder oberhalb einer positiven unteren Schranke lagen.
+
+*Lean:* `Research.ActionChoice.CameraEndpoint.turn_reaches_new` · *Geltung:* Diskrete Kameralinie, feste Übergänge, bekannte Schranke der tatsächlich besuchten Stellungen und eine ausgeführte Folge von Linksaktionen. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Wirkung eines Aktionswechsels auf Abdeckung hängt von der verfügbaren Pfadlänge und der Vorgeschichte ab.
 
 ### 5.4 Mathematische Systemmodelle
 

@@ -34,13 +34,13 @@
 
 meta:
   version: 1
-  theorem_total: 2639          # 123 (Bibliothek) + 2516 (Forschungsbereich)
-  research_theorems: 2516
+  theorem_total: 2647          # 123 (Bibliothek) + 2524 (Forschungsbereich)
+  research_theorems: 2524
   library_theorems: 123
   findings: 11
   note: >-
-    Von den 2516 Sätzen des Forschungsbereichs sind 1784 in der Wissenskarte
-    katalogisiert. Die übrigen 732 werden als Hilfssätze (LEM) gezählt.
+    Von den 2524 Sätzen des Forschungsbereichs sind 1787 in der Wissenskarte
+    katalogisiert. Die übrigen 737 werden als Hilfssätze (LEM) gezählt.
     Die Karte enthält 11 dokumentierte Forschungserkenntnisse (F-1 bis F-11)
     und 11 Mechanismen.
 
@@ -1103,6 +1103,10 @@ lemma_accounting:
   - module: "Research.ActionChoice.SensoryTimeout"
     theorems: 5
     cited: 0
+    helper: 5
+  - module: "Research.ActionChoice.CameraEndpoint"
+    theorems: 8
+    cited: 3
     helper: 5
   - module: "Research.ActionChoice.EffectProtection"
     theorems: 8
@@ -25794,4 +25798,43 @@ entries:
     goals: [G1, G4]
     depends_on: []
     nerva: "Zwei korrekt erkannte horizontale Geschwindigkeitsbereiche belegen für sich allein keine unterschiedlichen Tiefen."
+    status: proved
+
+  - id: KM-1921
+    level: 3
+    category: IMP
+    title: "Identische Vorgeschichte an verschiedenen Kameragrenzen"
+    claim: "Zwei benachbarte obere Grenzen lassen eine Folge erfolgreicher Rechtsaktionen bis zur niedrigeren Grenze gleich aussehen. Erst die nächste identische Aktion unterscheidet die Welten."
+    lean: "Research.ActionChoice.CameraEndpoint.hidden_limit_prefix"
+    scope: "Deterministische diskrete Kamerastellungen mit einer festen Grenze je Welt und demselben Start und derselben beobachteten Bewegung."
+    assumptions: []
+    goals: [G4, G5]
+    depends_on: []
+    nerva: "Auch ein erfolgreicher endlicher Aktionsverlauf kann die Wirksamkeit der nächsten Wiederholung offenlassen."
+    status: proved
+
+  - id: KM-1922
+    level: 3
+    category: SUF
+    title: "Quittierter Stillstand an der verborgenen Grenze"
+    claim: "Eine erhaltene Beobachtung derselben Stellung nach der Rechtsaktion belegt die obere Grenze, sofern ein erlaubter nächster Schritt im Beobachtungscode unterscheidbar wäre."
+    lean: "Research.ActionChoice.CameraEndpoint.confirmed_limit"
+    scope: "Diskretes Modell mit fester oberer Grenze. Die Rückmeldung stammt aus der tatsächlich ausgeführten Aktion."
+    assumptions: []
+    goals: [G4, G5]
+    depends_on: []
+    nerva: "Eine verlässliche Rückmeldung nach eigener Aktion kann eine zuvor verborgene Grenze identifizieren."
+    status: proved
+
+  - id: KM-1923
+    level: 3
+    category: SUF
+    title: "Neuer Zustand nach endlicher Folge einer Alternative"
+    claim: "Vom oberen Anschlag erreicht eine ausreichend lange Folge ausführbarer Linksaktionen eine neue Stellung, wenn zuvor alle besuchten Stellungen auf oder oberhalb einer positiven unteren Schranke lagen."
+    lean: "Research.ActionChoice.CameraEndpoint.turn_reaches_new"
+    scope: "Diskrete Kameralinie, feste Übergänge, bekannte Schranke der tatsächlich besuchten Stellungen und eine ausgeführte Folge von Linksaktionen."
+    assumptions: []
+    goals: [G4, G5]
+    depends_on: []
+    nerva: "Die Wirkung eines Aktionswechsels auf Abdeckung hängt von der verfügbaren Pfadlänge und der Vorgeschichte ab."
     status: proved
