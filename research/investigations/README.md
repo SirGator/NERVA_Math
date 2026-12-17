@@ -110,6 +110,7 @@ enthalten die formalen Aussagen und Beweise.
 | [Baby-1 · Zeitlich begrenzter Wirkungsschutz](Baby1EffectProtection.md) | Beschränkte Hemmung, Ablauf von Schutzkrediten und Grenzen geteilter lokaler Spuren | G4, G5 | `Research.ActionChoice.EffectProtection` | 8 Sätze und 5 Modelltests |
 | [Baby-1 · Gerichtete sensorische Rückkehr](Baby1DirectedReturn.md) | Rückkehrkriterium für ausgerichtete Differenzen und Grenzen unter Projektion | G4, G5 | `Research.ActionChoice.DirectedReturn` | 6 Sätze und 5 Modelltests |
 | [Baby-1 · Selektive Hemmung vor der Handlung](Baby1OpponentArbitration.md) | Entscheidungsmarge, Abklingen und Mehrdeutigkeit zusammengeführter Vorhersagen | G4, G5 | `Research.ActionChoice.OpponentArbitration` | 7 Sätze und 7 Modelltests |
+| [Baby-1 · Monokulare Tiefeninformation durch Eigenbewegung](Baby1MonocularParallax.md) | Kalibrierte Querparallaxe, Tiefenordnung und Gegenbeispiele unter Projektion | G1, G4 | `Research.Perception.MonocularParallax` | 10 Sätze und 7 Modelltests |
 
 ## Vorlage
 

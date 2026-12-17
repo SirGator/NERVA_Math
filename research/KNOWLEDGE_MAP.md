@@ -84,17 +84,17 @@ Nachweis dieser Voraussetzungen.
 Die Zahlen des Forschungsbereichs dürfen nicht miteinander verwechselt werden:
 
 ```text
- 2613  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
+ 2623  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
       ├── 123  in der Bibliotheksverifikation (NERVA/)
-      └── 2490  im Forschungsbereich (research/lean/)
-              ├── 1773  in der Wissenskarte zitierte Lean-Sätze
-              └── 717  Hilfssätze (LEM)
- 1848  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
+      └── 2500  im Forschungsbereich (research/lean/)
+              ├── 1777  in der Wissenskarte zitierte Lean-Sätze
+              └── 723  Hilfssätze (LEM)
+ 1852  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
   11  Forschungserkenntnisse (F-1 … F-11)
   11  Mechanismen (M-1 … M-11)
 ```
 
-Die 717 Hilfssätze werden nicht einzeln im Katalog geführt. Die Prüfung
+Die 723 Hilfssätze werden nicht einzeln im Katalog geführt. Die Prüfung
 `check_catalog.py` zählt Deklarationen mit `theorem` oder `lemma` in den
 Lean-Quellen und gleicht sie mit dem Katalog ab.
 
@@ -256,6 +256,7 @@ Lean-Quellen und gleicht sie mit dem Katalog ab.
 | `Research.Perception.DevelopmentalIntegration` | 3 | 3 | 0 |
 | `Research.Perception.FunctionalSpecialization` | 3 | 2 | 1 |
 | `Research.Perception.InformationPreservation` | 4 | 4 | 0 |
+| `Research.Perception.MonocularParallax` | 10 | 4 | 6 |
 | `Research.Perception.InhibitoryDynamics` | 4 | 3 | 1 |
 | `Research.Perception.MemoryConsolidationDynamics` | 4 | 4 | 0 |
 | `Research.Perception.ReceptiveFieldDevelopment` | 6 | 6 | 0 |
@@ -6488,6 +6489,38 @@ Jeder Eintrag nennt:
 *Lean:* `Research.ActionChoice.OpponentArbitration.merged_forecasts_cannot_attribute` · *Geltung:* Zwei simultane Vorhersagen in einer additiven kommutativen Gruppe und eine Beobachtung ausschließlich ihrer Summe. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
 
 *NERVA:* Die Zuordnung einer Bremse zum richtigen Kandidaten benötigt ein beobachtbares Unterscheidungsmerkmal der jeweiligen Vorhersagequelle.
+
+**KM-1910 · LAW · Tiefenordnung aus kalibrierter Querparallaxe**
+
+> Bei gemeinsamer positiver Brennweite und seitlicher Bewegung nach rechts ist die signierte Verschiebung des horizontalen Bildpunkts genau dann kleiner, wenn dessen axiale Tiefe kleiner ist.
+
+*Lean:* `Research.Perception.MonocularParallax.depth_order` · *Geltung:* Lochkamera mit fester Blickrichtung, ruhende Punkte bei positiver Tiefe und exakt zugeordnete Projektionskoordinaten. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Eine kontrollierte Eigenbewegung liefert unter diesen Bedingungen eine unterscheidbare geometrische Referenz für die relative Tiefe.
+
+**KM-1911 · NEC · Verhältnis von Bewegung und Tiefe**
+
+> Bei bekannter gleicher Brennweite ungleich null stimmen zwei signierte Bildverschiebungen genau dann überein, wenn ihre Verhältnisse von Basislänge zu Tiefe gleich sind.
+
+*Lean:* `Research.Perception.MonocularParallax.unknown_baseline` · *Geltung:* Kalibrierte horizontale Projektion und Translation, physisch interpretiert bei positiver Tiefe. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Absolute Tiefenmessung aus dieser Verschiebung benötigt eine kalibrierte Bewegungsstrecke oder eine weitere Information zur Skala.
+
+**KM-1912 · IMP · Unveränderte Bildpunkte bei vertauschter Tiefe**
+
+> Zwei Szenen mit vertauschter Tiefenordnung können dieselben beiden punktweisen Projektionen in einer festen Kamera liefern.
+
+*Lean:* `Research.Perception.MonocularParallax.same_image_depth_swap` · *Geltung:* Konkretes Lochkamerabeispiel mit zwei Bildpunktkoordinaten. Weitere Bildhinweise wie bekannte Objektgröße bleiben außerhalb des Modells. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ein Einzelbildvergleich auf Grundlage bloßer Bildpunktlagen kann die Tiefenordnung nicht allgemein festlegen.
+
+**KM-1913 · LAW · Tiefenunabhängige orthografische Verschiebung**
+
+> Bei fester Orientierung ist die orthografische Verschiebung auf der horizontalen Achse das negative Produkt aus Auslesemaßstab und Querbewegung und unabhängig von der Tiefe.
+
+*Lean:* `Research.Perception.MonocularParallax.orthographic_shift` · *Geltung:* Orthografische horizontale Punktprojektion bei reiner Querbewegung und unveränderter Sichtbarkeit. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ein orthografischer Vergleich kann tiefenabhängige Bildverschiebung von gleichförmiger Verschiebung trennen.
 
 ### 5.4 Mathematische Systemmodelle
 

@@ -34,13 +34,13 @@
 
 meta:
   version: 1
-  theorem_total: 2613          # 123 (Bibliothek) + 2490 (Forschungsbereich)
-  research_theorems: 2490
+  theorem_total: 2623          # 123 (Bibliothek) + 2500 (Forschungsbereich)
+  research_theorems: 2500
   library_theorems: 123
   findings: 11
   note: >-
-    Von den 2490 Sätzen des Forschungsbereichs sind 1773 in der Wissenskarte
-    katalogisiert. Die übrigen 717 werden als Hilfssätze (LEM) gezählt.
+    Von den 2500 Sätzen des Forschungsbereichs sind 1777 in der Wissenskarte
+    katalogisiert. Die übrigen 723 werden als Hilfssätze (LEM) gezählt.
     Die Karte enthält 11 dokumentierte Forschungserkenntnisse (F-1 bis F-11)
     und 11 Mechanismen.
 
@@ -660,6 +660,10 @@ lemma_accounting:
     theorems: 4
     cited: 4
     helper: 0
+  - module: "Research.Perception.MonocularParallax"
+    theorems: 10
+    cited: 4
+    helper: 6
   - module: "Research.Perception.InhibitoryDynamics"
     theorems: 4
     cited: 3
@@ -25639,4 +25643,56 @@ entries:
     goals: [G4, G5]
     depends_on: []
     nerva: "Die Zuordnung einer Bremse zum richtigen Kandidaten benötigt ein beobachtbares Unterscheidungsmerkmal der jeweiligen Vorhersagequelle."
+    status: proved
+
+  - id: KM-1910
+    level: 3
+    category: LAW
+    title: "Tiefenordnung aus kalibrierter Querparallaxe"
+    claim: "Bei gemeinsamer positiver Brennweite und seitlicher Bewegung nach rechts ist die signierte Verschiebung des horizontalen Bildpunkts genau dann kleiner, wenn dessen axiale Tiefe kleiner ist."
+    lean: "Research.Perception.MonocularParallax.depth_order"
+    scope: "Lochkamera mit fester Blickrichtung, ruhende Punkte bei positiver Tiefe und exakt zugeordnete Projektionskoordinaten."
+    assumptions: []
+    goals: [G1, G4]
+    depends_on: []
+    nerva: "Eine kontrollierte Eigenbewegung liefert unter diesen Bedingungen eine unterscheidbare geometrische Referenz für die relative Tiefe."
+    status: proved
+
+  - id: KM-1911
+    level: 3
+    category: NEC
+    title: "Verhältnis von Bewegung und Tiefe"
+    claim: "Bei bekannter gleicher Brennweite ungleich null stimmen zwei signierte Bildverschiebungen genau dann überein, wenn ihre Verhältnisse von Basislänge zu Tiefe gleich sind."
+    lean: "Research.Perception.MonocularParallax.unknown_baseline"
+    scope: "Kalibrierte horizontale Projektion und Translation, physisch interpretiert bei positiver Tiefe."
+    assumptions: []
+    goals: [G1, G4]
+    depends_on: []
+    nerva: "Absolute Tiefenmessung aus dieser Verschiebung benötigt eine kalibrierte Bewegungsstrecke oder eine weitere Information zur Skala."
+    status: proved
+
+  - id: KM-1912
+    level: 3
+    category: IMP
+    title: "Unveränderte Bildpunkte bei vertauschter Tiefe"
+    claim: "Zwei Szenen mit vertauschter Tiefenordnung können dieselben beiden punktweisen Projektionen in einer festen Kamera liefern."
+    lean: "Research.Perception.MonocularParallax.same_image_depth_swap"
+    scope: "Konkretes Lochkamerabeispiel mit zwei Bildpunktkoordinaten. Weitere Bildhinweise wie bekannte Objektgröße bleiben außerhalb des Modells."
+    assumptions: []
+    goals: [G1, G4]
+    depends_on: []
+    nerva: "Ein Einzelbildvergleich auf Grundlage bloßer Bildpunktlagen kann die Tiefenordnung nicht allgemein festlegen."
+    status: proved
+
+  - id: KM-1913
+    level: 3
+    category: LAW
+    title: "Tiefenunabhängige orthografische Verschiebung"
+    claim: "Bei fester Orientierung ist die orthografische Verschiebung auf der horizontalen Achse das negative Produkt aus Auslesemaßstab und Querbewegung und unabhängig von der Tiefe."
+    lean: "Research.Perception.MonocularParallax.orthographic_shift"
+    scope: "Orthografische horizontale Punktprojektion bei reiner Querbewegung und unveränderter Sichtbarkeit."
+    assumptions: []
+    goals: [G1, G4]
+    depends_on: []
+    nerva: "Ein orthografischer Vergleich kann tiefenabhängige Bildverschiebung von gleichförmiger Verschiebung trennen."
     status: proved
