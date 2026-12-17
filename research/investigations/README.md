@@ -101,6 +101,7 @@ enthalten die formalen Aussagen und Beweise.
 | [`LR-0090-E`](LR-0090-E.md) | Adressen, beobachtete Codes und nutzbare Kapazität | G0–G2, G6 | `Research.Scaling.CapacityAudit` | 13 Sätze und 12 Modelltests |
 | [`LR-0090-F`](LR-0090-F.md) | Impulsintegration, Laufzeit und robuste Schwellenauslese | G0, G1 | `Research.Perception.PulseIntegration` | 7 öffentliche Sätze und 7 Modelltests |
 | [`LR-0090-G`](LR-0090-G.md) | Beobachtungssymmetrie und Laufzeitdifferenz | G0, G1 | `Research.AESM.ConductionSymmetry` | 6 Sätze und 6 Modelltests |
+| [`LR-0090-H`](LR-0090-H.md) | Aktionskopie, kontrollierte Wirkungsbeobachtung und Zeitfenster | G4, G12 | `Research.ActionChoice.ActionCopy` | 11 Sätze und 13 Modelltests |
 
 ## Vorlage
 

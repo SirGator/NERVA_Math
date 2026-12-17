@@ -84,17 +84,17 @@ Nachweis dieser Voraussetzungen.
 Die Zahlen des Forschungsbereichs dürfen nicht miteinander verwechselt werden:
 
 ```text
- 2548  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
+ 2562  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
       ├── 123  in der Bibliotheksverifikation (NERVA/)
-      └── 2425  im Forschungsbereich (research/lean/)
-              ├── 1762  in der Wissenskarte zitierte Lean-Sätze
-              └── 663  Hilfssätze (LEM)
- 1837  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
+      └── 2439  im Forschungsbereich (research/lean/)
+              ├── 1768  in der Wissenskarte zitierte Lean-Sätze
+              └── 671  Hilfssätze (LEM)
+ 1843  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
   11  Forschungserkenntnisse (F-1 … F-11)
   11  Mechanismen (M-1 … M-11)
 ```
 
-Die 663 Hilfssätze werden nicht einzeln im Katalog geführt. Die Prüfung
+Die 671 Hilfssätze werden nicht einzeln im Katalog geführt. Die Prüfung
 `check_catalog.py` zählt Deklarationen mit `theorem` oder `lemma` in den
 Lean-Quellen und gleicht sie mit dem Katalog ab.
 
@@ -369,6 +369,8 @@ Lean-Quellen und gleicht sie mit dem Katalog ab.
 | `Research.ActionChoice.Dendrite` | 11 | 7 | 4 |
 | `Research.ActionChoice.Gates` | 4 | 4 | 0 |
 | `Research.ActionChoice.History` | 5 | 5 | 0 |
+| `Research.ActionChoice.ActionCopy` | 11 | 4 | 7 |
+| `Research.ActionChoice.MotorRace` | 3 | 2 | 1 |
 | `Research.ActionChoice.Pilot` | 8 | 7 | 1 |
 | `Research.ActionChoice.Relay` | 5 | 5 | 0 |
 | `Research.ActionChoice.Scale` | 7 | 6 | 1 |
@@ -6389,6 +6391,54 @@ Jeder Eintrag nennt:
 *Lean:* `Research.Scaling.CapacityAudit.time_aggregation_loses_codes` · *Geltung:* Einzeiliges Zwei-Zeitfenster-Raster mit beobachteter Anzahl pro Raster. · *Annahmen:* — · *Ziele:* G1 Repräsentation · *Hängt ab von:* KM-1889 · *Status:* bewiesen
 
 *NERVA:* Aggregierte Antworten können zeitliche Unterschiede verdecken.
+
+**KM-1899 · IMP · Gleiche Aktionskopien bei verschiedenen Wirkungsursachen**
+
+> Ein Test auf dem beobachteten Paar aus ausgeführter Handlung und Ergebnis kann kausale Wirkungen nicht in allen Welten identifizieren. Der Kontext kann sowohl die Handlung als auch die Beobachtung bestimmen.
+
+*Lean:* `Research.ActionChoice.ActionCopy.no_observational_effect_test` · *Geltung:* Binärer Kontext, binäre Handlung und binäre Wirkung. Beobachtet wird in jedem Kontext die Handlung mit demselben Bit. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G12 Kausaler Wissenserwerb · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Eine gepaarte Intervention ändert die ausgeführte Handlung bei gleichem Kontext.
+
+**KM-1900 · LAW · Robuster Zeitabstand von Aktionskopie und Wirkung**
+
+> Bei unabhängig begrenzten Zeitfehlern liegt die Wirkung unter allen zugelassenen Fehlern im lokalen Fenster, wenn und nur wenn beide nominellen Fensterränder mindestens die Summe der beiden Fehlerbudgets abdecken.
+
+*Lean:* `Research.ActionChoice.ActionCopy.robust_window_iff` · *Geltung:* Ganzzahlige Zeitstempel, geschlossenes Zeitfenster und unabhängig symmetrisch beschränkte Zeitfehler. · *Annahmen:* — · *Ziele:* G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Bedingung lässt sich mit lokalen Ankunftszeiten und kontrolliert verschobener Aktionskopie prüfen.
+
+**KM-1901 · LAW · Umkehr der erworbenen Wirkungsvorliebe**
+
+> Ein Tausch der beiden Wirkungskanäle bei gleich gehaltenen Ankunftszeiten kehrt die Änderung ihrer Gewichtsdifferenz gegenüber dem Anfangswert exakt um.
+
+*Lean:* `Research.ActionChoice.ActionCopy.flipped_effect_drift` · *Geltung:* Additives, unbeschränktes Paarmodell mit identischem Zeitkern, aufgelöster Paarbildung und zwei Wirkungskanälen. · *Annahmen:* — · *Ziele:* G3 Assoziation, G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Umkehrkontrolle vergleicht dieselben Startgewichte und beobachtet zusätzlich die tatsächlich entstandenen lokalen Paarabstände.
+
+**KM-1902 · LAW · Erhalt der Präferenz bei zeitlich gepaarten Wirkungen**
+
+> Jede Paarung im Block erhält eine zweite Paarung mit vertauschtem Wirkungskanal und gleichem Ankunftsabstand. Die anfängliche Gewichtsdifferenz bleibt je Handlung erhalten.
+
+*Lean:* `Research.ActionChoice.ActionCopy.crossed_effect_preserves_preference` · *Geltung:* Additives, unbeschränktes Paarmodell mit identischem Zeitkern, aufgelöster Paarbildung und zwei Wirkungskanälen. · *Annahmen:* — · *Ziele:* G3 Assoziation, G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Zeitlich unausgewogene Wirkungspaarungen können trotz gleicher Häufigkeiten eine gelernte Präferenz erzeugen.
+
+**KM-1903 · NEC · Laufzeiten, Motorvorlauf und Rivalenquorum**
+
+> Frische Hemmung kann im Laufzeitmodell bis zum Rivalenquorum eintreffen, wenn und nur wenn die Summe der beiden Laufzeiten höchstens dem Vorlauf des auslösenden Motor-Spikes zuzüglich des Abstands der Quoren entspricht.
+
+*Lean:* `Research.ActionChoice.MotorRace.quorum_deadline_iff` · *Geltung:* Ganzzahlige Zeitstempel und ein gerichteter Pfad mit zwei synaptischen Laufzeituntergrenzen. Die zeitliche Möglichkeit setzt keine tatsächliche Entladung des Inhibitors voraus. · *Annahmen:* — · *Ziele:* G0 Stabilität, G14 Intrinsische Exploration · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ein Quorumabstand allein bestimmt nicht, ob die aktuelle Gegenhemmung eintreffen kann.
+
+**KM-1904 · SUF · Subthreshold-Einzelankunft bei ruhender Hemmzelle**
+
+> Eine einzelne erregende Ankunft unterhalb der festen relativen Schwelle bleibt unterhalb der Schwelle, wenn der passive Erhaltungsfaktor höchstens eins ist.
+
+*Lean:* `Research.ActionChoice.MotorRace.single_passive_pulse_quiet` · *Geltung:* Skala relativ zum Ruhepotential. Ein erregender Impuls mit passiver Integration und fester Schwelle. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ein Puls von 0,58 aus Ruhe erfordert bei Schwelle 1,0 zusätzliche Erregung. Bei Schwelle 0,55 reicht dieselbe Einzelankunft.
 
 ### 5.4 Mathematische Systemmodelle
 

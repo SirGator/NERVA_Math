@@ -20,6 +20,13 @@ maschinell nachprüfbar.
 
 ## Kontextabhängige Erfahrung
 
+[LR-0090-H](investigations/LR-0090-H.md) untersucht gleiche
+Aktionskopien bei verschiedenen Wirkungsursachen, gepaarte
+Interventionen und robuste Zeitfenster für den beobachteten Effekt.
+Das additive Paarmodell erklärt, wann eine gekreuzte Wirkung
+die anfängliche Präferenz erhält und vertauschte Wirkungen die
+erworbene Präferenzänderung umkehren.
+
 [LR-0090-G](investigations/LR-0090-G.md) prüft, wann gleiche
 lokale Beobachtungen Laufzeiten gleich halten und wie Schrittgrenzen
 die Differenz über mehrere Beobachtungsfenster begrenzen.
@@ -73,6 +80,11 @@ Helligkeitsgrenze tonischer Muster sowie Modelle zur sensorischen
 und regionalen Dimensionierung.
 
 ## Erfahrungsabhängige Handlungsauswahl
+
+Die [motorische Gegenhemmung in Baby-1](investigations/Baby1MotorRace.md)
+hängt von beiden synaptischen Laufzeiten, dem Vorlauf des Motor-Spikes
+und dem Abstand zum Rivalenquorum ab. Die Prüfung umfasst die
+Schwelle für einzelne Ankünfte bei ruhender Hemmzelle.
 
 [LR-0086](investigations/LR-0086.md) untersucht NDM-1 und Baby-0.
 Die [82 Sätze und 34 Kleinsttests](validation/ActionChoice.md)

@@ -34,13 +34,13 @@
 
 meta:
   version: 1
-  theorem_total: 2548          # 123 (Bibliothek) + 2425 (Forschungsbereich)
-  research_theorems: 2425
+  theorem_total: 2562          # 123 (Bibliothek) + 2439 (Forschungsbereich)
+  research_theorems: 2439
   library_theorems: 123
   findings: 11
   note: >-
-    Von den 2425 Sätzen des Forschungsbereichs sind 1762 in der Wissenskarte
-    katalogisiert. Die übrigen 663 werden als Hilfssätze (LEM) gezählt.
+    Von den 2439 Sätzen des Forschungsbereichs sind 1768 in der Wissenskarte
+    katalogisiert. Die übrigen 671 werden als Hilfssätze (LEM) gezählt.
     Die Karte enthält 11 dokumentierte Forschungserkenntnisse (F-1 bis F-11)
     und 11 Mechanismen.
 
@@ -1060,6 +1060,14 @@ lemma_accounting:
     theorems: 5
     cited: 5
     helper: 0
+  - module: "Research.ActionChoice.ActionCopy"
+    theorems: 11
+    cited: 4
+    helper: 7
+  - module: "Research.ActionChoice.MotorRace"
+    theorems: 3
+    cited: 2
+    helper: 1
   - module: "Research.ActionChoice.Pilot"
     theorems: 8
     cited: 7
@@ -25452,4 +25460,82 @@ entries:
     goals: [G1]
     depends_on: [KM-1889]
     nerva: "Aggregierte Antworten können zeitliche Unterschiede verdecken."
+    status: proved
+
+  - id: KM-1899
+    level: 3
+    category: IMP
+    title: "Gleiche Aktionskopien bei verschiedenen Wirkungsursachen"
+    claim: "Ein Test auf dem beobachteten Paar aus ausgeführter Handlung und Ergebnis kann kausale Wirkungen nicht in allen Welten identifizieren. Der Kontext kann sowohl die Handlung als auch die Beobachtung bestimmen."
+    lean: "Research.ActionChoice.ActionCopy.no_observational_effect_test"
+    scope: "Binärer Kontext, binäre Handlung und binäre Wirkung. Beobachtet wird in jedem Kontext die Handlung mit demselben Bit."
+    assumptions: []
+    goals: [G4, G12]
+    depends_on: []
+    nerva: "Eine gepaarte Intervention ändert die ausgeführte Handlung bei gleichem Kontext."
+    status: proved
+
+  - id: KM-1900
+    level: 3
+    category: LAW
+    title: "Robuster Zeitabstand von Aktionskopie und Wirkung"
+    claim: "Bei unabhängig begrenzten Zeitfehlern liegt die Wirkung unter allen zugelassenen Fehlern im lokalen Fenster, wenn und nur wenn beide nominellen Fensterränder mindestens die Summe der beiden Fehlerbudgets abdecken."
+    lean: "Research.ActionChoice.ActionCopy.robust_window_iff"
+    scope: "Ganzzahlige Zeitstempel, geschlossenes Zeitfenster und unabhängig symmetrisch beschränkte Zeitfehler."
+    assumptions: []
+    goals: [G4]
+    depends_on: []
+    nerva: "Die Bedingung lässt sich mit lokalen Ankunftszeiten und kontrolliert verschobener Aktionskopie prüfen."
+    status: proved
+
+  - id: KM-1901
+    level: 3
+    category: LAW
+    title: "Umkehr der erworbenen Wirkungsvorliebe"
+    claim: "Ein Tausch der beiden Wirkungskanäle bei gleich gehaltenen Ankunftszeiten kehrt die Änderung ihrer Gewichtsdifferenz gegenüber dem Anfangswert exakt um."
+    lean: "Research.ActionChoice.ActionCopy.flipped_effect_drift"
+    scope: "Additives, unbeschränktes Paarmodell mit identischem Zeitkern, aufgelöster Paarbildung und zwei Wirkungskanälen."
+    assumptions: []
+    goals: [G3, G4]
+    depends_on: []
+    nerva: "Die Umkehrkontrolle vergleicht dieselben Startgewichte und beobachtet zusätzlich die tatsächlich entstandenen lokalen Paarabstände."
+    status: proved
+
+  - id: KM-1902
+    level: 3
+    category: LAW
+    title: "Erhalt der Präferenz bei zeitlich gepaarten Wirkungen"
+    claim: "Jede Paarung im Block erhält eine zweite Paarung mit vertauschtem Wirkungskanal und gleichem Ankunftsabstand. Die anfängliche Gewichtsdifferenz bleibt je Handlung erhalten."
+    lean: "Research.ActionChoice.ActionCopy.crossed_effect_preserves_preference"
+    scope: "Additives, unbeschränktes Paarmodell mit identischem Zeitkern, aufgelöster Paarbildung und zwei Wirkungskanälen."
+    assumptions: []
+    goals: [G3, G4]
+    depends_on: []
+    nerva: "Zeitlich unausgewogene Wirkungspaarungen können trotz gleicher Häufigkeiten eine gelernte Präferenz erzeugen."
+    status: proved
+
+  - id: KM-1903
+    level: 3
+    category: NEC
+    title: "Laufzeiten, Motorvorlauf und Rivalenquorum"
+    claim: "Frische Hemmung kann im Laufzeitmodell bis zum Rivalenquorum eintreffen, wenn und nur wenn die Summe der beiden Laufzeiten höchstens dem Vorlauf des auslösenden Motor-Spikes zuzüglich des Abstands der Quoren entspricht."
+    lean: "Research.ActionChoice.MotorRace.quorum_deadline_iff"
+    scope: "Ganzzahlige Zeitstempel und ein gerichteter Pfad mit zwei synaptischen Laufzeituntergrenzen. Die zeitliche Möglichkeit setzt keine tatsächliche Entladung des Inhibitors voraus."
+    assumptions: []
+    goals: [G0, G14]
+    depends_on: []
+    nerva: "Ein Quorumabstand allein bestimmt nicht, ob die aktuelle Gegenhemmung eintreffen kann."
+    status: proved
+
+  - id: KM-1904
+    level: 3
+    category: SUF
+    title: "Subthreshold-Einzelankunft bei ruhender Hemmzelle"
+    claim: "Eine einzelne erregende Ankunft unterhalb der festen relativen Schwelle bleibt unterhalb der Schwelle, wenn der passive Erhaltungsfaktor höchstens eins ist."
+    lean: "Research.ActionChoice.MotorRace.single_passive_pulse_quiet"
+    scope: "Skala relativ zum Ruhepotential. Ein erregender Impuls mit passiver Integration und fester Schwelle."
+    assumptions: []
+    goals: [G0]
+    depends_on: []
+    nerva: "Ein Puls von 0,58 aus Ruhe erfordert bei Schwelle 1,0 zusätzliche Erregung. Bei Schwelle 0,55 reicht dieselbe Einzelankunft."
     status: proved
