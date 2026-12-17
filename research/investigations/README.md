@@ -104,6 +104,7 @@ enthalten die formalen Aussagen und Beweise.
 | [`LR-0090-H`](LR-0090-H.md) | Aktionskopie, kontrollierte Wirkungsbeobachtung, Zeitfenster und [motorische Ankunftspakete](Baby1MotorInput.md) | G4, G12 | `Research.ActionChoice.ActionCopy`, `MotorInput` | 11 Sätze und 13 Modelltests zur Aktionskopie, 7 Sätze und 6 Modelltests zum Paketeinfluss |
 | [Baby-1 · Relative Rezeptorzeiten](Baby1PairedTiming.md) | Zwei Erstankünfte bei gleicher Ladung, unabhängiger und gemeinsamer Zeitfehler, passive Koinzidenz | G4, G12 | `Research.ActionChoice.PairedTiming` | 5 Sätze und 7 Modelltests |
 | [Baby-1 · Doppelte Motorquoren](Baby1QuorumInterference.md) | Persistenz bei nicht abnehmender Schwellreserve und Mindestverlust rivalisierender Stimmen | G4, G5 | `Research.ActionChoice.QuorumInterference` | 5 Sätze und 3 Modelltests |
+| [Baby-1 · Abdeckung eigener Handlungen](Baby1ActionExposure.md) | Beobachtungsäquivalenz bei nicht ausgeführten Handlungen und Eindeutigkeit auf besuchten Alternativen | G4, G12 | `Research.ActionChoice.Exposure` | 2 Sätze und 2 Modelltests |
 
 ## Vorlage
 

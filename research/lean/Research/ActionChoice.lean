@@ -4,6 +4,7 @@ import Research.ActionChoice.MotorRace
 import Research.ActionChoice.MotorInput
 import Research.ActionChoice.PairedTiming
 import Research.ActionChoice.QuorumInterference
+import Research.ActionChoice.Exposure
 import Research.ActionChoice.Dendrite
 import Research.ActionChoice.Current
 import Research.ActionChoice.Comparison
