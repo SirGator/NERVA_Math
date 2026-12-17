@@ -35,6 +35,7 @@ lake env lean -DwarningAsError=true research/validation/CheckCapacityAudit.lean
 lake env lean -DwarningAsError=true research/validation/CheckTemporal.lean
 lake env lean -DwarningAsError=true research/validation/CheckAllometry.lean
 lake env lean -DwarningAsError=true research/validation/CheckAESM.lean
+lake env lean -DwarningAsError=true research/validation/CheckConductionSymmetry.lean
 printf "%s\n" "8 1 0 0 16 0 16 0 16 128 16 128 16 128 16 128 16 128 16 128" | lake env lean -DwarningAsError=true --run research/validation/ReplayAESM.lean
 lake env lean -DwarningAsError=true research/validation/CheckSelectivity.lean
 python3 -c 'print(8,0,0,1,0,1,0,1,1,*([1,2]*18),1,2,1,2,1,2,1,0,0,1,0)' | lake env lean -DwarningAsError=true --run research/validation/ReplaySelectivity.lean

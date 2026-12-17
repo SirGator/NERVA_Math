@@ -84,17 +84,17 @@ Nachweis dieser Voraussetzungen.
 Die Zahlen des Forschungsbereichs dürfen nicht miteinander verwechselt werden:
 
 ```text
- 2542  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
+ 2548  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
       ├── 123  in der Bibliotheksverifikation (NERVA/)
-      └── 2419  im Forschungsbereich (research/lean/)
+      └── 2425  im Forschungsbereich (research/lean/)
               ├── 1762  in der Wissenskarte zitierte Lean-Sätze
-              └── 657  Hilfssätze (LEM)
+              └── 663  Hilfssätze (LEM)
  1837  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
   11  Forschungserkenntnisse (F-1 … F-11)
   11  Mechanismen (M-1 … M-11)
 ```
 
-Die 657 Hilfssätze werden nicht einzeln im Katalog geführt. Die Prüfung
+Die 663 Hilfssätze werden nicht einzeln im Katalog geführt. Die Prüfung
 `check_catalog.py` zählt Deklarationen mit `theorem` oder `lemma` in den
 Lean-Quellen und gleicht sie mit dem Katalog ab.
 
@@ -305,6 +305,7 @@ Lean-Quellen und gleicht sie mit dem Katalog ab.
 | `Research.Temporal.Integration` | 7 | 7 | 0 |
 | `Research.Temporal.Plasticity` | 6 | 5 | 1 |
 | `Research.AESM.ConductionPlasticity` | 10 | 8 | 2 |
+| `Research.AESM.ConductionSymmetry` | 6 | 0 | 6 |
 | `Research.AESM.DynamicGeometry` | 4 | 3 | 1 |
 | `Research.AESM.EnergeticStability` | 8 | 7 | 1 |
 | `Research.AESM.GrowthEfficiency` | 6 | 5 | 1 |

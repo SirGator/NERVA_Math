@@ -20,6 +20,10 @@ maschinell nachprüfbar.
 
 ## Kontextabhängige Erfahrung
 
+[LR-0090-G](investigations/LR-0090-G.md) prüft, wann gleiche
+lokale Beobachtungen Laufzeiten gleich halten und wie Schrittgrenzen
+die Differenz über mehrere Beobachtungsfenster begrenzen.
+
 [LR-0090-F](investigations/LR-0090-F.md) untersucht die Wirkung
 von Laufzeit und Leckfaktor auf die Integration zweier Impulse.
 Die Modelltests prüfen Störreserven beim Schwellenvergleich
