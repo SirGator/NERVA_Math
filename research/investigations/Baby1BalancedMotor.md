@@ -1,6 +1,6 @@
 # Wann eine Vorhersage die erste Motorwahl bestimmt
 
-Bei zwei vorbereiteten Motorwegen kann bereits eine kleine Differenz der zugestellten Beiträge einen großen Vorsprung im ersten Quorum erzeugen. Das [Lean-Modell](../lean/Research/ActionChoice/BalancedMotor.lean) bestimmt die Bedingungen dafür. Im [diagnostischen Blender-Replay](https://github.com/SirGator/NERVA_Modell/blob/f6b436db23cad6748b3f323b47ec95cb09cb8771/research/action_effect/active_blender/debian_viewport/parallax/PROSPECTIVE_COMPARISON.md) änderte eine vertauschte Erwerbsbindung bei drei der vier bereits bekannten Bildpräfixe die Wahl. Das vierte führte in beiden Armen zu Warten.
+Bei zwei vorbereiteten Motorwegen kann bereits eine kleine Differenz der zugestellten Beiträge einen großen Vorsprung im ersten Quorum erzeugen. Das [Lean-Modell](../lean/Research/ActionChoice/BalancedMotor.lean) bestimmt die Bedingungen dafür. Im [diagnostischen Blender-Replay](https://github.com/SirGator/NERVA_Modell/blob/8522777a2c7ed3c8924c1171dc000057da878bc2/research/action_effect/active_blender/debian_viewport/parallax/PROSPECTIVE_COMPARISON.md) änderte eine vertauschte Erwerbsbindung bei drei der vier bereits bekannten Bildpräfixe die Wahl. Das vierte führte in beiden Armen zu Warten.
 
 ## Vom einzelnen Impuls zur Entscheidung
 
@@ -26,7 +26,7 @@ Die [zwölf Lean-Prüffälle](../validation/CheckBalancedMotor.lean) verwenden u
 | Nah rechts, rechter Anschlag | 26 / 33 | P1 führt um mindestens 0,710 | −0,853314 | 1 / 0 |
 | Nah rechts, linker Anschlag | 28 / 28 | Betrag höchstens 0,140 | +0,004691 | Warten / Warten |
 
-Die Messwerte sind aus dem [archivierten nativen Lauf](https://github.com/SirGator/NERVA_Modell/blob/f6b436db23cad6748b3f323b47ec95cb09cb8771/research/action_effect/active_blender/debian_viewport/parallax/step_confirmation/results/prospective_balanced.json) entnommen. Die Differenz ist für die ursprüngliche Bindung angegeben. Beim Tauschen kehrte sich ihr Vorzeichen um. Die vier Bildpräfixe sind Diagnosefälle. Die Identität der erwarteten Wirkung wurde nur außen bewertet.
+Die Messwerte sind aus dem [archivierten nativen Lauf](https://github.com/SirGator/NERVA_Modell/blob/8522777a2c7ed3c8924c1171dc000057da878bc2/research/action_effect/active_blender/debian_viewport/parallax/step_confirmation/results/prospective_balanced.json) entnommen. Die Differenz ist für die ursprüngliche Bindung angegeben. Beim Tauschen kehrte sich ihr Vorzeichen um. Die vier Bildpräfixe sind Diagnosefälle. Die Identität der erwarteten Wirkung wurde nur außen bewertet.
 
 Im Archiv stimmen die Erregungssummen des einen vorbereiteten Ports und die Hemmungssummen des anderen exakt überein. Das wurde in den vier Bedingungen mit je vier Präfixen und jeweils intaktem und unterbrochenem Weg geprüft. Die 32 Auswertungen sind abhängige Vergleiche. Die gespeicherten Summen erlauben eine Prüfung der Intervallgrenzen der Gesamtladung, aber keine direkte Prüfung jedes Einzelkontakts. Die [Rust-Verschaltung](https://github.com/SirGator/NERVA_Modell/blob/42a3c5aa8d2fb35fa8c436d13a6830713a459467/research/action_effect/active_blender/local_motion/parallax_forecast/src/prospective_motor.rs) sieht einen gemeinsamen Eingang bei 20.400 µs, E = 22.000 µs, F = 38.000 µs und p = 50 µs vor. Alle 32 archivierten Wahlen stimmen mit der Modellentscheidung bei θ = 0,18 überein.
 
