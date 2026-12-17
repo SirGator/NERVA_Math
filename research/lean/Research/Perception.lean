@@ -5,6 +5,7 @@ import Research.Perception.InformationPreservation
 import Research.Perception.MonocularParallax
 import Research.Perception.YawAmbiguity
 import Research.Perception.SymmetricParallax
+import Research.Perception.ArrivalBins
 import Research.Perception.RetinalOffset
 import Research.Perception.InhibitoryDynamics
 import Research.Perception.MemoryConsolidationDynamics

@@ -84,17 +84,17 @@ Nachweis dieser Voraussetzungen.
 Die Zahlen des Forschungsbereichs dürfen nicht miteinander verwechselt werden:
 
 ```text
- 2674  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
+ 2686  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
       ├── 123  in der Bibliotheksverifikation (NERVA/)
-      └── 2551  im Forschungsbereich (research/lean/)
-              ├── 1800  in der Wissenskarte zitierte Lean-Sätze
-              └── 751  Hilfssätze (LEM)
- 1875  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
+      └── 2563  im Forschungsbereich (research/lean/)
+              ├── 1805  in der Wissenskarte zitierte Lean-Sätze
+              └── 758  Hilfssätze (LEM)
+ 1880  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
   11  Forschungserkenntnisse (F-1 … F-11)
   11  Mechanismen (M-1 … M-11)
 ```
 
-Die 751 Hilfssätze werden nicht einzeln im Katalog geführt. Die Prüfung
+Die 758 Hilfssätze werden nicht einzeln im Katalog geführt. Die Prüfung
 `check_catalog.py` zählt Deklarationen mit `theorem` oder `lemma` in den
 Lean-Quellen und gleicht sie mit dem Katalog ab.
 
@@ -259,6 +259,7 @@ Lean-Quellen und gleicht sie mit dem Katalog ab.
 | `Research.Perception.MonocularParallax` | 10 | 4 | 6 |
 | `Research.Perception.YawAmbiguity` | 4 | 2 | 2 |
 | `Research.Perception.SymmetricParallax` | 14 | 6 | 8 |
+| `Research.Perception.ArrivalBins` | 12 | 5 | 7 |
 | `Research.Perception.RetinalOffset` | 12 | 5 | 7 |
 | `Research.Perception.InhibitoryDynamics` | 4 | 3 | 1 |
 | `Research.Perception.MemoryConsolidationDynamics` | 4 | 4 | 0 |
@@ -6711,6 +6712,46 @@ Jeder Eintrag nennt:
 *Lean:* `Research.Perception.SymmetricParallax.measured_order` · *Geltung:* Zwei zugeordnete horizontale Disparitäten. Deterministische Einzelfehler mit gemeinsamer Betragsobergrenze, ohne statistische Fehlerannahmen. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
 
 *NERVA:* Eine experimentelle Tiefenentscheidung braucht eine Separationsmarge, die die Unsicherheit der visuellen Zuordnung übersteigt.
+
+**KM-1937 · LAW · Exakte Binärzählung bei unterscheidbaren Ankunftsfenstern**
+
+> Die Zahl binärer Beobachtungen ist genau dann gleich der Zahl eingehender Ereignisse, wenn deren Zuordnung zu den gezählten Fenstern auf der Ereignismenge injektiv ist.
+
+*Lean:* `Research.Perception.ArrivalBins.exact_count_iff` · *Geltung:* Endliche Ereignismenge, je eine Beobachtung pro belegtem Schlüssel aus Empfänger und Zeitfenster. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Die Gleichheit der Zahl erregender Kontakte garantiert bei mehrfach belegten Fenstern keine gleich große beobachtete Spikezahl.
+
+**KM-1938 · SUF · Lokale Staffelung erhält die Zahl eingehender Ereignisse**
+
+> Wenn sich die Ankunftsfenster der Ereignisse an jedem einzelnen Empfänger unterscheiden, stimmt die Gesamtzahl belegter Empfänger-Zeit-Paare mit der Ereigniszahl überein.
+
+*Lean:* `Research.Perception.ArrivalBins.local_slots_preserve_count` · *Geltung:* Binäres Zählmodell. Verschiedene Empfänger dürfen ihre Ankunftsfenster zeitlich teilen. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G4 Vorhersage · *Hängt ab von:* KM-1937 · *Status:* bewiesen
+
+*NERVA:* Ein zeitlicher Versuchsaufbau kann die Zählung lokal erhalten, ohne alle Ankünfte im gesamten Gewebe zeitlich zu trennen.
+
+**KM-1939 · LAW · Simultane Ankunft erhält nur die Zahl belegter Empfänger**
+
+> Liegen alle Ankünfte im selben Zeitfenster, entspricht die Zahl beobachteter Spikes der Anzahl verschiedener Empfänger mit mindestens einem eingehenden Ereignis.
+
+*Lean:* `Research.Perception.ArrivalBins.simultaneous_receivers` · *Geltung:* Endliche Menge, ein binärer Wert pro Empfänger und Fenster. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Gleichzeitige Eingänge können unter dem Zählmodell Aktivität weitergeben und dabei die lokalen Ankunftszahlen verwerfen.
+
+**KM-1940 · SUF · Erhalt der Ordnung schneller Anteile**
+
+> Werden an zwei Orten die jeweiligen Verhältnisse schneller und langsamer Ereignisse erhalten, bleibt die Ordnung der schnellen Anteile erhalten.
+
+*Lean:* `Research.Perception.ArrivalBins.preserved_share_order` · *Geltung:* Positive Eingangs- und Ausgangsgesamtzahlen. Erhalt der Verhältnisse als Gleichheit der Kreuzprodukte, auch bei leerem langsamem Kanal. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Eine Übertragung kann relative Bewegungsinformation erhalten, obwohl die absoluten Ereigniszahlen skaliert werden.
+
+**KM-1941 · IMP · Zählgleichstand nach simultaner Ankunft beider Geschwindigkeiten**
+
+> Die Eingangspaare drei zu eins und eins zu drei ergeben unter getrennten Fenstern schnelle Anteile drei Viertel und ein Viertel. Unter simultaner Ankunft ergeben beide ein Halb.
+
+*Lean:* `Research.Perception.ArrivalBins.simultaneous_order_collision` · *Geltung:* Konkretes Zählbeispiel mit je einem Empfänger pro Geschwindigkeit und Ort und einem binären Spike pro belegtem Fenster. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ein nachgelagerter Zählvergleich kann trotz Aktivität an beiden Orten die zuvor unterscheidbare Bewegungsreihenfolge verlieren.
 
 ### 5.4 Mathematische Systemmodelle
 

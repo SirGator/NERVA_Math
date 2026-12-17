@@ -34,8 +34,8 @@
 
 meta:
   version: 1
-  theorem_total: 2674          # 123 (Bibliothek) + 2551 (Forschungsbereich)
-  research_theorems: 2551
+  theorem_total: 2686          # 123 (Bibliothek) + 2563 (Forschungsbereich)
+  research_theorems: 2563
   library_theorems: 123
   findings: 11
   note: >-
@@ -26010,4 +26010,69 @@ entries:
     goals: [G1, G4]
     depends_on: []
     nerva: "Eine experimentelle Tiefenentscheidung braucht eine Separationsmarge, die die Unsicherheit der visuellen Zuordnung übersteigt."
+    status: proved
+
+  - id: KM-1937
+    level: 3
+    category: LAW
+    title: "Exakte Binärzählung bei unterscheidbaren Ankunftsfenstern"
+    claim: "Die Zahl binärer Beobachtungen ist genau dann gleich der Zahl eingehender Ereignisse, wenn deren Zuordnung zu den gezählten Fenstern auf der Ereignismenge injektiv ist."
+    lean: "Research.Perception.ArrivalBins.exact_count_iff"
+    scope: "Endliche Ereignismenge, je eine Beobachtung pro belegtem Schlüssel aus Empfänger und Zeitfenster."
+    assumptions: []
+    goals: [G1, G4]
+    depends_on: []
+    nerva: "Die Gleichheit der Zahl erregender Kontakte garantiert bei mehrfach belegten Fenstern keine gleich große beobachtete Spikezahl."
+    status: proved
+
+  - id: KM-1938
+    level: 3
+    category: SUF
+    title: "Lokale Staffelung erhält die Zahl eingehender Ereignisse"
+    claim: "Wenn sich die Ankunftsfenster der Ereignisse an jedem einzelnen Empfänger unterscheiden, stimmt die Gesamtzahl belegter Empfänger-Zeit-Paare mit der Ereigniszahl überein."
+    lean: "Research.Perception.ArrivalBins.local_slots_preserve_count"
+    scope: "Binäres Zählmodell. Verschiedene Empfänger dürfen ihre Ankunftsfenster zeitlich teilen."
+    assumptions: []
+    goals: [G1, G4]
+    depends_on: [KM-1937]
+    nerva: "Ein zeitlicher Versuchsaufbau kann die Zählung lokal erhalten, ohne alle Ankünfte im gesamten Gewebe zeitlich zu trennen."
+    status: proved
+
+  - id: KM-1939
+    level: 3
+    category: LAW
+    title: "Simultane Ankunft erhält nur die Zahl belegter Empfänger"
+    claim: "Liegen alle Ankünfte im selben Zeitfenster, entspricht die Zahl beobachteter Spikes der Anzahl verschiedener Empfänger mit mindestens einem eingehenden Ereignis."
+    lean: "Research.Perception.ArrivalBins.simultaneous_receivers"
+    scope: "Endliche Menge, ein binärer Wert pro Empfänger und Fenster."
+    assumptions: []
+    goals: [G1, G4]
+    depends_on: []
+    nerva: "Gleichzeitige Eingänge können unter dem Zählmodell Aktivität weitergeben und dabei die lokalen Ankunftszahlen verwerfen."
+    status: proved
+
+  - id: KM-1940
+    level: 3
+    category: SUF
+    title: "Erhalt der Ordnung schneller Anteile"
+    claim: "Werden an zwei Orten die jeweiligen Verhältnisse schneller und langsamer Ereignisse erhalten, bleibt die Ordnung der schnellen Anteile erhalten."
+    lean: "Research.Perception.ArrivalBins.preserved_share_order"
+    scope: "Positive Eingangs- und Ausgangsgesamtzahlen. Erhalt der Verhältnisse als Gleichheit der Kreuzprodukte, auch bei leerem langsamem Kanal."
+    assumptions: []
+    goals: [G1, G4]
+    depends_on: []
+    nerva: "Eine Übertragung kann relative Bewegungsinformation erhalten, obwohl die absoluten Ereigniszahlen skaliert werden."
+    status: proved
+
+  - id: KM-1941
+    level: 3
+    category: IMP
+    title: "Zählgleichstand nach simultaner Ankunft beider Geschwindigkeiten"
+    claim: "Die Eingangspaare drei zu eins und eins zu drei ergeben unter getrennten Fenstern schnelle Anteile drei Viertel und ein Viertel. Unter simultaner Ankunft ergeben beide ein Halb."
+    lean: "Research.Perception.ArrivalBins.simultaneous_order_collision"
+    scope: "Konkretes Zählbeispiel mit je einem Empfänger pro Geschwindigkeit und Ort und einem binären Spike pro belegtem Fenster."
+    assumptions: []
+    goals: [G1, G4]
+    depends_on: []
+    nerva: "Ein nachgelagerter Zählvergleich kann trotz Aktivität an beiden Orten die zuvor unterscheidbare Bewegungsreihenfolge verlieren."
     status: proved
