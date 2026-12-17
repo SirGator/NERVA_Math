@@ -60,3 +60,18 @@ example : preference timingCredit (paired.map fun pair => { pair with
 -- Both effects occur once for this action. Their local arrival intervals differ.
 example : preference timingCredit [⟨some true, true, 0, 2⟩, ⟨some true, false, 10, 14⟩]
     (fun _ => 0) true = 2 := by decide
+
+-- First impulses of the signed receptor experiment, in microseconds.
+example : (∀ c e, -3 ≤ c → c ≤ 3 → -3 ≤ e → e ≤ 3 →
+    window (1175 + c) (1248 + e) 67 79) ∧
+    (∀ c e, -3 ≤ c → c ≤ 3 → -3 ≤ e → e ≤ 3 →
+      window (1129 + c) (1217 + e) 82 94) := by
+  rw [robust_window_iff 1175 1248 67 79 3 3 (by decide) (by decide),
+    robust_window_iff 1129 1217 82 94 3 3 (by decide) (by decide)]
+  decide
+
+example : ∃ ca ea cb eb : ℤ,
+    -4 ≤ ca ∧ ca ≤ 4 ∧ -4 ≤ ea ∧ ea ≤ 4 ∧
+      -4 ≤ cb ∧ cb ≤ 4 ∧ -4 ≤ eb ∧ eb ≤ 4 ∧
+      (1248 + ea) - (1175 + ca) = (1217 + eb) - (1129 + cb) :=
+  ⟨-3, 4, 4, -4, by decide⟩
