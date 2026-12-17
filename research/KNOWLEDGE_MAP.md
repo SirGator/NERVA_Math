@@ -6825,6 +6825,30 @@ Jeder Eintrag nennt:
 
 *NERVA:* Die Gesamtzahl der gesendeten Ereignisse bestimmt vor Ende des Zustellfensters die erste Motorwahl nicht eindeutig.
 
+**KM-1951 · LAW · Exakte Übernahme einer Verschiebungsweite**
+
+> Der Betrag der Bildverschiebung eines festen Punktes bleibt in zwei aufeinanderfolgenden Kameraschritten genau dann gleich, wenn die seitlichen Schrittweiten im Betrag übereinstimmen.
+
+*Lean:* `Research.Perception.StepTransfer.magnitude_transfer_iff` · *Geltung:* Lochkamera, konstante positive Brennweite und Tiefe, reine Querbewegung und derselbe sichtbare Punkt in allen drei Bildern. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G4 Vorhersage · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Eine exakte Vorhersage des Verschiebungsbetrags muss einen Wechsel der Schrittlänge berücksichtigen.
+
+**KM-1952 · IMP · Richtiger Tiefenrang trotz zweier falscher Beträge**
+
+> Bei zwei positiven verschiedenen Tiefen und zwei von null verschiedenen Querbewegungen ungleicher Länge bleiben die Verschiebungsbeträge gleich geordnet, obwohl sich beide Beträge ändern.
+
+*Lean:* `Research.Perception.StepTransfer.rank_without_size` · *Geltung:* Zwei feste, in drei Bildern korrekt zugeordnete Punkte einer seitlich verschobenen Lochkamera mit konstanter positiver Brennweite. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G4 Vorhersage · *Hängt ab von:* KM-1931, KM-1951 · *Status:* bewiesen
+
+*NERVA:* Zusätzlich zum Tiefenrang sollte die Abweichung der vorhergesagten Verschiebungsweiten gemessen werden.
+
+**KM-1953 · IMP · Gleiches mittleres Bild und gleiche Aktion bei vertauschtem Rang**
+
+> Wenn Bild und Aktion im Paar übereinstimmen, die Zielränge aber verschieden sind, kann kein deterministischer Leser dieser beiden Angaben beide Fälle treffen.
+
+*Lean:* `Research.Perception.StepTransfer.middle_action_exclusion` · *Geltung:* Zwei Fälle mit identischem vollständigem Beobachtungsschlüssel ohne abweichenden internen Zustand oder zusätzliche Auswahl der Messorte. · *Annahmen:* — · *Ziele:* G1 Repräsentation, G4 Vorhersage · *Hängt ab von:* KM-363 · *Status:* bewiesen
+
+*NERVA:* Beide richtigen Rangentscheidungen in einem solchen Paar erfordern eine weitere unterscheidende Information.
+
 ### 5.4 Mathematische Systemmodelle
 
 *Wie verhalten sich konkrete Kombinationen von Regeln?*

@@ -34,13 +34,13 @@
 
 meta:
   version: 1
-  theorem_total: 2707          # 123 (Bibliothek) + 2584 (Forschungsbereich)
-  research_theorems: 2584
+  theorem_total: 2711          # 123 (Bibliothek) + 2588 (Forschungsbereich)
+  research_theorems: 2588
   library_theorems: 123
   findings: 11
   note: >-
-    Von den 2584 Sätzen des Forschungsbereichs sind 1814 in der Wissenskarte
-    katalogisiert. Die übrigen 770 werden als Hilfssätze (LEM) gezählt.
+    Von den 2588 Sätzen des Forschungsbereichs sind 1817 in der Wissenskarte
+    katalogisiert. Die übrigen 771 werden als Hilfssätze (LEM) gezählt.
     Die Karte enthält 11 dokumentierte Forschungserkenntnisse (F-1 bis F-11)
     und 11 Mechanismen.
 
@@ -668,6 +668,10 @@ lemma_accounting:
     theorems: 4
     cited: 2
     helper: 2
+  - module: "Research.Perception.StepTransfer"
+    theorems: 4
+    cited: 3
+    helper: 1
   - module: "Research.Perception.RetinalOffset"
     theorems: 12
     cited: 5
@@ -26200,4 +26204,43 @@ entries:
     goals: [G4, G5]
     depends_on: []
     nerva: "Die Gesamtzahl der gesendeten Ereignisse bestimmt vor Ende des Zustellfensters die erste Motorwahl nicht eindeutig."
+    status: proved
+
+  - id: KM-1951
+    level: 3
+    category: LAW
+    title: "Exakte Übernahme einer Verschiebungsweite"
+    claim: "Der Betrag der Bildverschiebung eines festen Punktes bleibt in zwei aufeinanderfolgenden Kameraschritten genau dann gleich, wenn die seitlichen Schrittweiten im Betrag übereinstimmen."
+    lean: "Research.Perception.StepTransfer.magnitude_transfer_iff"
+    scope: "Lochkamera, konstante positive Brennweite und Tiefe, reine Querbewegung und derselbe sichtbare Punkt in allen drei Bildern."
+    assumptions: []
+    goals: [G1, G4]
+    depends_on: []
+    nerva: "Eine exakte Vorhersage des Verschiebungsbetrags muss einen Wechsel der Schrittlänge berücksichtigen."
+    status: proved
+
+  - id: KM-1952
+    level: 3
+    category: IMP
+    title: "Richtiger Tiefenrang trotz zweier falscher Beträge"
+    claim: "Bei zwei positiven verschiedenen Tiefen und zwei von null verschiedenen Querbewegungen ungleicher Länge bleiben die Verschiebungsbeträge gleich geordnet, obwohl sich beide Beträge ändern."
+    lean: "Research.Perception.StepTransfer.rank_without_size"
+    scope: "Zwei feste, in drei Bildern korrekt zugeordnete Punkte einer seitlich verschobenen Lochkamera mit konstanter positiver Brennweite."
+    assumptions: []
+    goals: [G1, G4]
+    depends_on: [KM-1931, KM-1951]
+    nerva: "Zusätzlich zum Tiefenrang sollte die Abweichung der vorhergesagten Verschiebungsweiten gemessen werden."
+    status: proved
+
+  - id: KM-1953
+    level: 3
+    category: IMP
+    title: "Gleiches mittleres Bild und gleiche Aktion bei vertauschtem Rang"
+    claim: "Wenn Bild und Aktion im Paar übereinstimmen, die Zielränge aber verschieden sind, kann kein deterministischer Leser dieser beiden Angaben beide Fälle treffen."
+    lean: "Research.Perception.StepTransfer.middle_action_exclusion"
+    scope: "Zwei Fälle mit identischem vollständigem Beobachtungsschlüssel ohne abweichenden internen Zustand oder zusätzliche Auswahl der Messorte."
+    assumptions: []
+    goals: [G1, G4]
+    depends_on: [KM-363]
+    nerva: "Beide richtigen Rangentscheidungen in einem solchen Paar erfordern eine weitere unterscheidende Information."
     status: proved
