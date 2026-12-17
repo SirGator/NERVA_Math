@@ -75,3 +75,21 @@ example : ∃ ca ea cb eb : ℤ,
       -4 ≤ cb ∧ cb ≤ 4 ∧ -4 ≤ eb ∧ eb ≤ 4 ∧
       (1248 + ea) - (1175 + ca) = (1217 + eb) - (1129 + cb) :=
   ⟨-3, 4, 4, -4, by decide⟩
+
+private noncomputable def localThreshold (θ input firing η : ℝ) : ℝ :=
+  if input < 2 ∨ η = 0 then θ else
+    max 0.84 (min 1.04 (θ + max (-0.025) (min 0.025 (η * (firing - 4)))))
+
+example (θ input firing η : ℝ) (start : θ ∈ Set.Icc (0.84 : ℝ) 1.04) :
+    localThreshold θ input firing η ∈ Set.Icc (0.84 : ℝ) 1.04 := by
+  unfold localThreshold
+  split
+  · exact start
+  · exact ⟨le_max_left _ _, max_le (by norm_num) (min_le_left _ _)⟩
+
+private noncomputable def switchedRate (θ : ℝ) : ℝ := if θ < 1 then 8 else 0
+
+-- A bounded local rule can oscillate under a discontinuous rate response.
+example : localThreshold 0.99 2 (switchedRate 0.99) 0.004 = 1.006 ∧
+    localThreshold 1.006 2 (switchedRate 1.006) 0.004 = 0.99 := by
+  norm_num [localThreshold, switchedRate, min_def, max_def]
