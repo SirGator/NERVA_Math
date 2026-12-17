@@ -84,17 +84,17 @@ Nachweis dieser Voraussetzungen.
 Die Zahlen des Forschungsbereichs dürfen nicht miteinander verwechselt werden:
 
 ```text
- 2600  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
+ 2606  bewiesene Sätze in Bibliotheksverifikation und Forschungsbereich
       ├── 123  in der Bibliotheksverifikation (NERVA/)
-      └── 2477  im Forschungsbereich (research/lean/)
-              ├── 1768  in der Wissenskarte zitierte Lean-Sätze
-              └── 709  Hilfssätze (LEM)
- 1843  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
+      └── 2483  im Forschungsbereich (research/lean/)
+              ├── 1770  in der Wissenskarte zitierte Lean-Sätze
+              └── 713  Hilfssätze (LEM)
+ 1845  katalogisierte Einträge (DEF/ASM/LAW/NEC/SUF/IMP/HYP/MEC)
   11  Forschungserkenntnisse (F-1 … F-11)
   11  Mechanismen (M-1 … M-11)
 ```
 
-Die 709 Hilfssätze werden nicht einzeln im Katalog geführt. Die Prüfung
+Die 713 Hilfssätze werden nicht einzeln im Katalog geführt. Die Prüfung
 `check_catalog.py` zählt Deklarationen mit `theorem` oder `lemma` in den
 Lean-Quellen und gleicht sie mit dem Katalog ab.
 
@@ -378,6 +378,7 @@ Lean-Quellen und gleicht sie mit dem Katalog ab.
 | `Research.ActionChoice.ArrivalLearning` | 6 | 0 | 6 |
 | `Research.ActionChoice.SensoryTimeout` | 5 | 0 | 5 |
 | `Research.ActionChoice.EffectProtection` | 8 | 0 | 8 |
+| `Research.ActionChoice.DirectedReturn` | 6 | 2 | 4 |
 | `Research.ActionChoice.Pilot` | 8 | 7 | 1 |
 | `Research.ActionChoice.Relay` | 5 | 5 | 0 |
 | `Research.ActionChoice.Scale` | 7 | 6 | 1 |
@@ -6446,6 +6447,22 @@ Jeder Eintrag nennt:
 *Lean:* `Research.ActionChoice.MotorRace.single_passive_pulse_quiet` · *Geltung:* Skala relativ zum Ruhepotential. Ein erregender Impuls mit passiver Integration und fester Schwelle. · *Annahmen:* — · *Ziele:* G0 Stabilität · *Hängt ab von:* — · *Status:* bewiesen
 
 *NERVA:* Ein Puls von 0,58 aus Ruhe erfordert bei Schwelle 1,0 zusätzliche Erregung. Bei Schwelle 0,55 reicht dieselbe Einzelankunft.
+
+**KM-1905 · LAW · Exakte Umkehr einer gerichteten Reizdifferenz**
+
+> Bei gemeinsamem mittlerem Zustand ist die nachfolgende signierte Differenz genau dann die additive Inverse der vorherigen Differenz, wenn ihre äußeren Endpunkte denselben Code haben.
+
+*Lean:* `Research.ActionChoice.DirectedReturn.projected_return_iff` · *Geltung:* Exakt ausgerichtete vollständige Differenzen in einer additiven kommutativen Gruppe. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Eine ausgerichtete exakte Vorhersage kann die Rückkehr zum vorherigen beobachteten Code kennzeichnen. Zustandsgleichheit erfordert eine injektive Abbildung.
+
+**KM-1906 · IMP · Projektionskollision bei sensorischer Rückkehr**
+
+> Eine Projektion auf die erste von zwei ganzzahligen Koordinaten kann eine exakte Inverse der vorherigen Differenz liefern, obwohl der Endpunkt verschieden ist.
+
+*Lean:* `Research.ActionChoice.DirectedReturn.projected_return_collision` · *Geltung:* Konkrete Zustandsfolge in zwei Dimensionen mit einem unbeobachteten Freiheitsgrad. · *Annahmen:* — · *Ziele:* G4 Vorhersage, G5 kontinuierliches Lernen · *Hängt ab von:* — · *Status:* bewiesen
+
+*NERVA:* Ein Rückkehrtest auf Rezeptorcodes kann Veränderungen in einem vom Encoder entfernten Merkmal übersehen.
 
 ### 5.4 Mathematische Systemmodelle
 

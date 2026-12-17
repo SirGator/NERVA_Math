@@ -108,6 +108,7 @@ enthalten die formalen Aussagen und Beweise.
 | [Baby-1 · Verzögerte Gewichtsänderung](Baby1ArrivalLearning.md) | Vollständige Ankunftsfenster, beschränkte Ein-Kontakt-Dynamik und Reihenfolgeeffekte beim Umlernen | G3–G5 | `Research.ActionChoice.ArrivalLearning` | 6 Sätze und 4 Modelltests |
 | [Baby-1 · Lokale Rückmeldefrist](Baby1SensoryTimeout.md) | Kontextgebundene Aktionsbremse, Verzögerung und Grenzen der Herkunftserkennung | G4, G5, G12 | `Research.ActionChoice.SensoryTimeout` | 5 Sätze und 5 Modelltests |
 | [Baby-1 · Zeitlich begrenzter Wirkungsschutz](Baby1EffectProtection.md) | Beschränkte Hemmung, Ablauf von Schutzkrediten und Grenzen geteilter lokaler Spuren | G4, G5 | `Research.ActionChoice.EffectProtection` | 8 Sätze und 5 Modelltests |
+| [Baby-1 · Gerichtete sensorische Rückkehr](Baby1DirectedReturn.md) | Rückkehrkriterium für ausgerichtete Differenzen und Grenzen unter Projektion | G4, G5 | `Research.ActionChoice.DirectedReturn` | 6 Sätze und 5 Modelltests |
 
 ## Vorlage
 
