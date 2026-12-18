@@ -15,8 +15,8 @@ if ! command -v lake >/dev/null 2>&1; then
   exit 1
 fi
 
-echo "== Übersetze NERVA, Research, Knowledge und Reference =="
-lake --log-level=error build NERVA Research Knowledge:elabArts Reference NERVAKnowledge:elabArts
+echo "== Übersetze NERVA, Token, Research, Knowledge und Reference =="
+lake --log-level=error build NERVA Token Research Knowledge:elabArts Reference NERVAKnowledge:elabArts
 
 echo "== Prüfe die NERVA-Beweistests =="
 lake --log-level=error test
@@ -159,7 +159,7 @@ lake env lean research/validation/CheckDelayedObservation.lean
 lake env lean research/validation/CheckLab.lean
 python3 research/validation/check_discovery.py
 
-proof_paths=(src research/lean research/validation knowledge/lean reference/lean tests/lean)
+proof_paths=(src Token Token.lean research/lean research/validation knowledge/lean reference/lean tests/lean)
 echo "== Prüfe, dass kein 'sorry' oder 'admit' enthalten ist =="
 if grep -rn --include='*.lean' -E '\bsorry\b|\badmit\b' "${proof_paths[@]}"; then
   echo "Unvollständige Beweise gefunden." >&2

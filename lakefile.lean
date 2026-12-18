@@ -17,6 +17,13 @@ lean_lib «Research» where
   srcDir := "research/lean"
   globs := #[Glob.andSubmodules `Research]
 
+/-- Token Math: diskrete Zustandsübergänge, Routing-Gates, Terminierung und
+Skalierungsgrößen der iterativen Token-Verarbeitung. Baut auf `NERVA` auf und
+definiert bewusst keine zweite Neuronenphysik. -/
+lean_lib «Token» where
+  srcDir := "."
+  globs := #[Glob.andSubmodules `Token]
+
 /-- Die Wissenssammlung nutzt denselben Mathlib-Build wie die NERVA-Verifikation. -/
 lean_lib «Knowledge» where
   srcDir := "knowledge/lean"
