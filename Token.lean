@@ -1,9 +1,14 @@
+import Token.Foundations.MetaModel
 import Token.Neurons.StateTransitions
 import Token.Routing.Gating
 import Token.Execution.Termination
 import Token.Complexity.Parameters
 import Token.Complexity.Operations
 import Token.Scaling.LoopGain
+import Token.Stability.Contraction
+import Token.Optimization.Pareto
+import Token.Research.Variants
+import Token.Research.Series
 
 /-!
 # NERVA Token — mathematische Grundlage
@@ -13,10 +18,17 @@ Token-Verarbeitung. Bestehende Definitionen (`decayTowards`, `decayFactor`,
 `Weight`, `Polarity`) werden wiederverwendet; es gibt keine zweite Neuronenphysik
 und keine eigene Iterationsdefinition.
 
+* `Token.Foundations.MetaModel` — das gemeinsame Modell `M = (G, S, F, R, P, L, D, H)`
+  und die allgemeine Neuronengleichung des Forschungsplans.
 * `Token.Neurons.StateTransitions` — diskreter Übergang `Φ`, Kontraktion, Splitting.
 * `Token.Routing.Gating` — weiche Routing-Gates und ihre Schranken.
 * `Token.Execution.Termination` — hartes Schrittlimit in allen Modi.
 * `Token.Complexity.Parameters` — Parameterzahl unabhängig von der Schrittzahl.
-* `Token.Complexity.Operations` — Rechenaufwand pro Token (Plan §13).
+* `Token.Complexity.Operations` — Rechenaufwand pro Token (Plan §13 und §7).
 * `Token.Scaling.LoopGain` — Gewichtsschranke und gemeinsame Gewichtsskalierung.
+* `Token.Stability.Contraction` — Kontraktion der ganzen Schleife, Eindeutigkeit des
+  Fixpunkts, `L_φ · ‖W‖ < 1` in der skalaren Fassung.
+* `Token.Optimization.Pareto` — Mehrziel-Bewertung und Pareto-Optimalität.
+* `Token.Research.Variants` — der Variantenraum des Forschungsplans (A–I).
+* `Token.Research.Series` — Forschungsreihen, Testaufgaben und Forschungsfragen.
 -/

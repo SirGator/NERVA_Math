@@ -40,4 +40,24 @@ theorem example_updates : neuronUpdates planExample = 16384 := by decide
 
 theorem example_signal_operations : signalOperations planExample = 1048576 := by decide
 
+/-- Die Skalierungsstufe aus Plan §7: 1000 Neuronen, 32 ausgehende Verbindungen pro
+Neuron, 4 interne Schritte. -/
+def scalingExample : Architecture := ⟨1, 1000, 32, 4⟩
+
+theorem scaling_neurons : neuronCount scalingExample = 1000 := by decide
+
+theorem scaling_connections : connectionCount scalingExample = 32000 := by decide
+
+theorem scaling_updates : neuronUpdates scalingExample = 4000 := by decide
+
+theorem scaling_signal_operations : signalOperations scalingExample = 128000 := by decide
+
+/-- **Quadratisches Wachstum.** Bei vollständig dichter Vernetzung wächst die
+Verbindungszahl quadratisch mit der Neuronenzahl — der Grund für dünn besetzte
+Verbindungen (Plan §2, A8 und I12). -/
+theorem connectionCount_dense (a : Architecture) (h : a.connectionsPerNeuron = neuronCount a) :
+    connectionCount a = neuronCount a ^ 2 := by
+  unfold connectionCount
+  rw [h, sq]
+
 end NERVA.Token
