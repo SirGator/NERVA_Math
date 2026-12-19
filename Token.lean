@@ -3,6 +3,7 @@ import Token.Routing.Gating
 import Token.Execution.Termination
 import Token.Complexity.Parameters
 import Token.Complexity.Operations
+import Token.Scaling.LoopGain
 
 /-!
 # NERVA Token — mathematische Grundlage
@@ -17,4 +18,5 @@ und keine eigene Iterationsdefinition.
 * `Token.Execution.Termination` — hartes Schrittlimit in allen Modi.
 * `Token.Complexity.Parameters` — Parameterzahl unabhängig von der Schrittzahl.
 * `Token.Complexity.Operations` — Rechenaufwand pro Token (Plan §13).
+* `Token.Scaling.LoopGain` — Gewichtsschranke und gemeinsame Gewichtsskalierung.
 -/
