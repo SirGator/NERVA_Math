@@ -15,16 +15,104 @@ sie zu wiederholen.
 | --- | --- |
 | `Token.lean` | Wurzelmodul, importiert alle Teilmodule |
 | `Foundations/MetaModel.lean` | `M = (G, S, F, R, P, L, D, H)`, allgemeine Neuronengleichung, Determinismus bei `σ = 0`, statisches Routing, Zustandslosigkeit, Rauschschranke, garantierte Terminierung |
+| `Foundations/Goal.lean` | die Zieldefinition als Modellvertrag: Kontextfenster → nächstes Token, begrenzte interne Berechnung, keine autonome Aktivität, kein Lernen und keine Strukturänderung während der Inferenz |
 | `Neurons/StateTransitions.lean` | `transition` = `decayTowards`; Fixpunkt, Kontraktion, Zeit-Splitting, `unroll_contract` über `k` Schritte, Stabilität |
 | `Routing/Gating.lean` | weiche Gates in `[0,1]`, gated Aggregat, termweise Schranke, statisches Routing als Spezialfall |
 | `Execution/Termination.lean` | hartes Schrittlimit in allen Modi (`execute_steps_le`), Fixed-Modus exakt am Limit |
 | `Complexity/Parameters.lean` | Neuronen-, Verbindungs- und Parameterzahl; Parameterzahl unabhängig von der Schrittzahl |
 | `Complexity/Operations.lean` | Neuron-Updates und Signaloperationen pro Token; Zahlen aus Plan §13 und §7; quadratisches Wachstum bei dichter Vernetzung |
 | `Scaling/LoopGain.lean` | Budget der eingehenden Gewichte, Linearität der gemeinsamen Gewichtsskala, Schranke des Aggregats |
+| `Scaling/ModelSize.lean` | die Grundvariablen `M(N, L, d, K, C, V)`, `P_synapses = O(N·d)`, `C_backbone = O(N·d·K)`, Kostentabelle für `d = 64` und `K = 4` |
 | `Stability/Contraction.lean` | Kontraktion der ganzen Schleife, geometrische Schranke über `k` Schritte, Konvergenz, Eindeutigkeit des Fixpunkts, `L_φ · ‖W‖ < 1` in der skalaren Fassung, Brücke zur bestehenden NERVA-Zelle |
 | `Optimization/Pareto.lean` | Mehrziel-Bewertung (Plan §5): Dominanz, Pareto-Optimalität, Nichtleere der Pareto-Front |
 | `Research/Variants.lean` | Variantenraum A–I (Plan §2) als Katalog mit `decide`-Beweisen für Länge, Vollständigkeit und Duplikatfreiheit |
 | `Research/Series.lean` | Forschungsreihen R01–R15, Testaufgaben und mathematische Forschungsbereiche (Plan §4, §6) |
+
+## Zieldefinition des fertigen Modells
+
+Das Modell ist ein vollwertiges, theoretisch skalierbares LLM mit alternativer
+neuronaler Architektur — kein zweites NERVA Sensory mit Sprachausgabe. Festgelegt
+ist, **was** das Modell ist; offen sind die neuronale Architektur und die
+Trainingsmethode.
+
+| Eigenschaft | Festlegung | Abgedeckt durch |
+| --- | --- | --- |
+| Langzeitwissen | in den trainierten Parametern | Parameter und Topologie stecken im `backbone` |
+| Kurzzeitgedächtnis | Token-Kontext | `encode` liest das Kontextfenster, `stateAfter` startet bei `initial` |
+| Kontextlänge | konfigurierbar | `C` in `ModelSize` |
+| Neuronenanzahl | nach dem Pretraining fest | Phasen-Scheduler im Framework (`PhaseSettings::inference`) |
+| Netzwerkstruktur | nach der Konsolidierung fest | ebenda |
+| Gewichte | während der Inferenz fest | `stateAfter_withLearning`, `next_withLearning`, `generate_withLearning` |
+| Autonome Aktivität | keine | `generate_zero` |
+| Kontinuierliches Lernen | nein | `generate_withLearning`, `generate_withDevelopment` |
+| Generierung | autoregressiv | `generate_append`, `generate_length` |
+| Neuronenwiederverwendung | ja | `parameterCount_ne_steps` in `Complexity/Parameters.lean` |
+| Interne Berechnung | garantiert begrenzt | `steps_le`, `steps_le_size` |
+| Skalierbarkeit | grundlegende Anforderung | `Scaling/ModelSize.lean` |
+
+### Gedächtnis ist keine eigene neuronale Region
+
+```
+Kontextfenster → Kontextverarbeitung → festes NERVA-Netzwerk →
+Token-Wahrscheinlichkeiten → nächstes Token
+```
+
+Kein Hippocampus, keine Gehirnregionen, kein autonomes Langzeitgedächtnis. Die
+Kontextverarbeitung ist im Modellvertrag bewusst eine beliebige Funktion des
+Fensters (`encode`): ob Attention oder eine mathematisch geeignete Alternative,
+ist noch offen. Zustände dürfen innerhalb eines Tokens und innerhalb einer Sequenz
+fortbestehen, aber nicht über das Kontextfenster hinaus.
+
+### Die Grundvariablen
+
+`M(N, L, d, K, C, V)` — Neuronen, Schichten, Verbindungen pro Neuron, interne
+Schritte, Kontextlänge, Vokabular. `Θ = f(N, L, d, K, C, V)` soll die übrigen
+Einstellungen ableiten. Heute ableitbar sind die Kosten des Backbones:
+
+| Neuronen | Synapsengewichte | Kantenoperationen/Token |
+| --- | --- | --- |
+| 1.000 | 64.000 | 256.000 |
+| 100.000 | 6,4 Mio. | 25,6 Mio. |
+| 1 Mio. | 64 Mio. | 256 Mio. |
+| 10 Mio. | 640 Mio. | 2,56 Mrd. |
+| 100 Mio. | 6,4 Mrd. | 25,6 Mrd. |
+
+`d = 64`, `K = 4`. Es gilt `P_synapses = O(N·d)` und `C_backbone = O(N·d·K)`: bei
+konstantem `d` und `K` wachsen die Backbone-Kosten linear mit `N`
+(`synapses_withNeurons`, `backboneOps_withNeurons`, `backboneOps_eq`, `ladder_*`).
+Kontextverarbeitung, Embeddings und Ausgabeschicht kommen getrennt hinzu
+(`backboneOps_withContext`, `backboneOps_withVocab`). Lineare Rechenkomplexität ist
+kein Nachweis für linear wachsende Modellqualität.
+
+Nicht ableitbar sind bisher: Gewichtsgrenzen, Aktivierungsschwellen, Lernraten,
+Routingfaktoren und die Skalierung der Kontextverarbeitung.
+
+### Forschungsprioritäten
+
+| Forschungsgegenstand | Priorität |
+| --- | --- |
+| Neuronale Ausdrucksstärke | sehr hoch |
+| Parameterwiederverwendung | sehr hoch |
+| Skalierungsgesetze | sehr hoch |
+| Trainingsstabilität | sehr hoch |
+| Kontextverarbeitung | sehr hoch |
+| GPU-Durchsatz | sehr hoch |
+| Neurogenese beim Pretraining | hoch |
+| Stochastische Verarbeitung | experimentell |
+| Biologische Neuronenphysik | gering |
+| Autonomes Denken | ausgeschlossen |
+| Eigenständiges Langzeitgedächtnis | ausgeschlossen |
+
+### Zentrale Forschungshypothese
+
+Kann ein festes generatives Sprachmodell durch die mehrfache Verwendung einzelner
+Neuronen, optimierte Synapsenstrukturen und dynamisches Pretraining bei gleicher
+Modellqualität weniger Parameter und Rechenressourcen benötigen als ein klassischer
+Transformer?
+
+Das LLM-Prinzip ist festgelegt; die neuronale Architektur und die Trainingsmethode
+sind der offene Forschungsgegenstand. Die konkrete Kontextarchitektur und die
+optimale Verbindungsdichte sind noch zu bestimmen.
 
 ## Das gemeinsame Modell
 
@@ -52,13 +140,13 @@ innerhalb eines Schritts (`step_withLearning`, `step_withDevelopment`).
 
 | Bereich | Stand in `Token` |
 | --- | --- |
-| Foundations | `Foundations/MetaModel.lean` |
+| Foundations | `Foundations/MetaModel.lean`, `Foundations/Goal.lean` |
 | Neurons | `Neurons/StateTransitions.lean` |
 | Topology | keine Datei: Schichtverbindungen sind Konstruktion (`NERVA/src/framework/layered`); der Graph steckt im Metamodell in `sources` |
 | Recurrence | `Stability/Contraction.lean` zusammen mit `Neurons/StateTransitions.lean` |
 | Routing | `Routing/Gating.lean` |
-| Attention | offen |
-| Memory | offen |
+| Attention | offen — im Modellvertrag ist die Kontextverarbeitung `encode` |
+| Memory | Kurzzeitgedächtnis ist der Token-Kontext (`Foundations/Goal.lean`); ein eigenständiges Langzeitgedächtnis ist ausgeschlossen |
 | Stochastic | Grundlagen in `Foundations/MetaModel.lean` (`σ`, `ε`, Determinismus, Rauschschranke) |
 | Learning | offen — exakte Gradienten der Zellendynamik fehlen |
 | Neurogenesis | offen |
@@ -67,7 +155,7 @@ innerhalb eines Schritts (`step_withLearning`, `step_withDevelopment`).
 | Stability | `Stability/Contraction.lean`, `Scaling/LoopGain.lean` |
 | Expressivity | offen |
 | Complexity | `Complexity/Parameters.lean`, `Complexity/Operations.lean` |
-| Scaling | `Scaling/LoopGain.lean`, Skalierungsstufe und quadratisches Wachstum in `Complexity/Operations.lean`; Schwellen, Lernraten und Routingfaktoren offen |
+| Scaling | `Scaling/ModelSize.lean` (Grundvariablen, lineare Backbone-Kosten), `Scaling/LoopGain.lean`; Schwellen, Lernraten, Routingfaktoren und Kontextkosten offen |
 | Termination | `Execution/Termination.lean` |
 | Optimization | `Optimization/Pareto.lean` — das Auswahlkriterium, nicht das Training |
 
@@ -121,7 +209,10 @@ abgedeckt oder noch offen:
   `src/NERVA/Dynamics/`; der Graph des Metamodells ist `sources`.
 - `Topology/*` — Schichtverbindungen sind Konstruktion, keine neue Mathematik.
 - `Attention/*`, `Memory/*`, `Learning/*`, `Neurogenesis/*`, `Plasticity/*`,
-  `Consolidation/*`, `Expressivity/*` — offene Forschungsfragen.
+  `Consolidation/*`, `Expressivity/*` — offene Forschungsfragen. Der
+  Variantenkatalog in `Research/Variants.lean` bleibt trotzdem vollständig: er
+  beschreibt den Lösungsraum des Plans, nicht die mit der Zieldefinition
+  verträglichen Varianten.
 - `Routing/Sparsity`, `Complexity/Memory`, `Complexity/Reuse` — offen bzw. durch
   `Complexity/Parameters` und `Complexity/Operations` abgedeckt.
 - `Scaling/*` — Budget, gemeinsame Gewichtsskala und quadratisches Wachstum sind
