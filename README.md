@@ -41,6 +41,7 @@ LEAN
 | [`src/NERVAKnowledge/`](src/NERVAKnowledge/) | `NERVAKnowledge` | Beweise, die die Wissensbibliothek mit NERVA-Regeln verbinden |
 | [`knowledge/lean/`](knowledge/lean/) | `Knowledge` | Kompilierbare Fachmodule, ergänzt durch den [Katalog](knowledge/INDEX.md) |
 | [`research/lean/`](research/lean/) | `Research` | Forschungsmodelle, Ziele und Gegenbeispiele |
+| [`Token/`](Token/) | `Token` | Diskrete Token-Verarbeitung und Lösungsraum des Forschungsplans |
 | [`reference/lean/`](reference/lean/) | `Reference` | Von den NERVA-Regeln unabhängige mathematische Referenzmodelle |
 | [`tests/lean/`](tests/lean/) | `lake test` | Beweistests |
 
