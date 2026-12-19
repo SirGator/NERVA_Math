@@ -80,4 +80,11 @@ theorem execute_fixed_state {S : Type} (limit : ℕ) (step : S → S) (s : S) :
     simp
     rw [h]
 
+/-- Sind die Schrittfunktionen gleich, sind es auch die Läufe. -/
+theorem execute_congr {S : Type} (limit : ℕ) {step step' : S → S} (h : step = step')
+    (keepGoing : S → Bool) (s : S) :
+    execute limit step keepGoing s = execute limit step' keepGoing s := by
+  subst h
+  rfl
+
 end NERVA.Token

@@ -1,10 +1,12 @@
 import Token.Foundations.MetaModel
+import Token.Foundations.Goal
 import Token.Neurons.StateTransitions
 import Token.Routing.Gating
 import Token.Execution.Termination
 import Token.Complexity.Parameters
 import Token.Complexity.Operations
 import Token.Scaling.LoopGain
+import Token.Scaling.ModelSize
 import Token.Stability.Contraction
 import Token.Optimization.Pareto
 import Token.Research.Variants
@@ -20,12 +22,17 @@ und keine eigene Iterationsdefinition.
 
 * `Token.Foundations.MetaModel` — das gemeinsame Modell `M = (G, S, F, R, P, L, D, H)`
   und die allgemeine Neuronengleichung des Forschungsplans.
+* `Token.Foundations.Goal` — die Zieldefinition als Modellvertrag: Kontextfenster →
+  nächstes Token, garantiert begrenzte interne Berechnung, keine autonome
+  Aktivität, kein Lernen und keine Strukturänderung während der Inferenz.
 * `Token.Neurons.StateTransitions` — diskreter Übergang `Φ`, Kontraktion, Splitting.
 * `Token.Routing.Gating` — weiche Routing-Gates und ihre Schranken.
 * `Token.Execution.Termination` — hartes Schrittlimit in allen Modi.
 * `Token.Complexity.Parameters` — Parameterzahl unabhängig von der Schrittzahl.
 * `Token.Complexity.Operations` — Rechenaufwand pro Token (Plan §13 und §7).
 * `Token.Scaling.LoopGain` — Gewichtsschranke und gemeinsame Gewichtsskalierung.
+* `Token.Scaling.ModelSize` — die Grundvariablen `M(N, L, d, K, C, V)` und die
+  linearen Backbone-Kosten `O(N·d)` bzw. `O(N·d·K)`.
 * `Token.Stability.Contraction` — Kontraktion der ganzen Schleife, Eindeutigkeit des
   Fixpunkts, `L_φ · ‖W‖ < 1` in der skalaren Fassung.
 * `Token.Optimization.Pareto` — Mehrziel-Bewertung und Pareto-Optimalität.
