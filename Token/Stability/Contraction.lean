@@ -72,6 +72,17 @@ theorem dist_iterate_tendsto {S : Type} [MetricSpace S] {q : ℝ} {step : S → 
   rw [zero_mul] at hmul
   exact squeeze_zero (fun _ => dist_nonneg) (fun k => dist_iterate_le h hq0 k s s') hmul
 
+/-- A posteriori error after the last transition of a contraction. -/
+theorem fixedPoint_error_after_step {S : Type} [MetricSpace S]
+    {q : ℝ} {step : S → S} (h : IsContraction q step)
+    (hq0 : 0 ≤ q) (hq1 : q < 1) (s fixed : S) (hf : step fixed = fixed) :
+    dist (step s) fixed ≤ q / (1 - q) * dist s (step s) := by
+  have hc := h s fixed
+  rw [hf] at hc
+  have ht := mul_le_mul_of_nonneg_left (dist_triangle s (step s) fixed) hq0
+  rw [div_mul_eq_mul_div, le_div_iff₀ (sub_pos.mpr hq1)]
+  linarith
+
 /-- **Eindeutigkeit des Fixpunkts.** Eine Kontraktion mit `q < 1` hat höchstens
 einen Fixpunkt. -/
 theorem fixedPoint_unique {S : Type} [MetricSpace S] {q : ℝ} {step : S → S}

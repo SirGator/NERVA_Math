@@ -8,6 +8,9 @@ import Token.Complexity.Operations
 import Token.Scaling.LoopGain
 import Token.Scaling.ModelSize
 import Token.Stability.Contraction
+import Token.Stability.Continuous
+import Token.Stability.Attention
+import Token.Stability.Perturbation
 import Token.Optimization.Pareto
 import Token.Research.Variants
 import Token.Research.Series
@@ -35,6 +38,12 @@ und keine eigene Iterationsdefinition.
   linearen Backbone-Kosten `O(N·d)` bzw. `O(N·d·K)`.
 * `Token.Stability.Contraction` — Kontraktion der ganzen Schleife, Eindeutigkeit des
   Fixpunkts, `L_φ · ‖W‖ < 1` in der skalaren Fassung.
+* `Token.Stability.Continuous` — Gain-Schranken für glattes Routing, Tanh,
+  den langsamen Zustand und das Update-Gate.
+* `Token.Stability.Attention` — Intervall- und Störungsschranken für
+  kausale Softmax-Fenster und die Readout-Mischung.
+* `Token.Stability.Perturbation` — Fehlerfortpflanzung über
+  zeitabhängige Übergänge und lokale Schranken für Gewichtsabweichungen.
 * `Token.Optimization.Pareto` — Mehrziel-Bewertung und Pareto-Optimalität.
 * `Token.Research.Variants` — der Variantenraum des Forschungsplans (A–I).
 * `Token.Research.Series` — Forschungsreihen, Testaufgaben und Forschungsfragen.

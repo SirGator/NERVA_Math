@@ -10,8 +10,9 @@ Zentrale Sätze:
 
 * `incomingBudget_scaleWeights` — das Budget skaliert exakt mit dem Faktor.
 * `gatedAggregate_scaleWeights` — das Aggregat skaliert exakt mit dem Faktor.
-  Das ist die Rechtfertigung der Bisektion: der Antrieb ist linear in der
-  gemeinsamen Gewichtsskala.
+  Die Linearität gilt bei festgehaltenen Gates und Quellausgaben. In einem
+  rekurrenten Lauf ändern sich beide mit der Gewichtsskala; die Messfunktion
+  der Kalibrierung braucht daher eine eigene Prüfung.
 * `abs_gatedAggregate_le_budget` — bei beschränkten Ausgaben und beschränkter
   Summe der eingehenden Gewichte bleibt das Aggregat eines Neurons beschränkt.
 * `abs_gatedAggregate_scale_le_budget` — dieselbe Schranke für skalierte
