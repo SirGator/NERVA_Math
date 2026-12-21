@@ -18,6 +18,7 @@ import Token.Memory.Associative
 import Token.Memory.Delta
 import Token.Complexity.Parameters
 import Token.Complexity.Operations
+import Token.Complexity.PackedContinuation
 import Token.Scaling.LoopGain
 import Token.Scaling.ModelSize
 import Token.Stability.Contraction
