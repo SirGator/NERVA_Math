@@ -15,6 +15,7 @@ import Token.Memory.InputSensitivity
 import Token.Memory.Reverse
 import Token.Memory.Window
 import Token.Memory.Associative
+import Token.Memory.Capacity
 import Token.Memory.Delta
 import Token.Complexity.Parameters
 import Token.Complexity.Operations
