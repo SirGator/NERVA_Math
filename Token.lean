@@ -3,6 +3,7 @@ import Token.Foundations.Goal
 import Token.Neurons.StateTransitions
 import Token.Routing.Gating
 import Token.Execution.Termination
+import Token.Execution.Composition
 import Token.Complexity.Parameters
 import Token.Complexity.Operations
 import Token.Scaling.LoopGain
@@ -31,6 +32,7 @@ und keine eigene Iterationsdefinition.
 * `Token.Neurons.StateTransitions` — diskreter Übergang `Φ`, Kontraktion, Splitting.
 * `Token.Routing.Gating` — weiche Routing-Gates und ihre Schranken.
 * `Token.Execution.Termination` — hartes Schrittlimit in allen Modi.
+* `Token.Execution.Composition` — Zustand und Aufrufgrenze bedingter Komposition.
 * `Token.Complexity.Parameters` — Parameterzahl unabhängig von der Schrittzahl.
 * `Token.Complexity.Operations` — Rechenaufwand pro Token (Plan §13 und §7).
 * `Token.Scaling.LoopGain` — Gewichtsschranke und gemeinsame Gewichtsskalierung.
