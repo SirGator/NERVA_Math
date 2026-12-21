@@ -21,6 +21,10 @@ Zentrale Sätze:
   `q^k · d(s₀, s₀')` auseinander.
 * `dist_iterate_tendsto` — für `q < 1` konvergieren die beiden Läufe
   gegeneinander.
+* `dist_foldl_shared_inputs_le` / `dist_read_foldl_shared_inputs_le` — gleiche,
+  wechselnde Eingaben schwächen unter gleichmäßiger Zustandskontraktion die
+  Differenz zwischen früheren Zuständen geometrisch ab. Für einen Lipschitz-
+  Readout kommt dessen Verstärkungsfaktor hinzu.
 * `fixedPoint_unique` — eine Kontraktion mit `q < 1` hat höchstens einen Fixpunkt.
 * `isContraction_linearStep` — die skalare Fassung von `L_φ · ‖W‖ < 1`.
 * `abs_linearStep_iterate_le` — dieselbe Bedingung als Schranke über `k` Schritte.
@@ -60,6 +64,39 @@ theorem dist_iterate_le {S : Type} [MetricSpace S] {q : ℝ} {step : S → S}
         ≤ q * dist (step^[k] s) (step^[k] s') := h _ _
       _ ≤ q * (q ^ k * dist s s') := mul_le_mul_of_nonneg_left (ih s s') hq
       _ = q ^ (k + 1) * dist s s' := by rw [pow_succ]; ring
+
+/-- A common input suffix attenuates the difference caused by two
+different prefixes if each input-conditioned transition contracts
+in the state with a uniform factor. The inputs may vary over time. -/
+theorem dist_foldl_shared_inputs_le {S I : Type} [MetricSpace S]
+    {q : ℝ} {step : S → I → S}
+    (h : ∀ input, IsContraction q (fun state => step state input))
+    (hq : 0 ≤ q) (suffix : List I) (left right : S) :
+    dist (suffix.foldl step left) (suffix.foldl step right) ≤
+      q ^ suffix.length * dist left right := by
+  induction suffix generalizing left right with
+  | nil => simp
+  | cons input rest ih =>
+    simp only [List.foldl_cons, List.length_cons]
+    calc
+      dist (rest.foldl step (step left input)) (rest.foldl step (step right input))
+          ≤ q ^ rest.length * dist (step left input) (step right input) := ih _ _
+      _ ≤ q ^ rest.length * (q * dist left right) :=
+        mul_le_mul_of_nonneg_left (h input left right) (pow_nonneg hq _)
+      _ = q ^ (rest.length + 1) * dist left right := by rw [pow_succ, mul_assoc]
+
+/-- A readout with state Lipschitz constant `gain` preserves the
+geometric upper bound up to that constant. -/
+theorem dist_read_foldl_shared_inputs_le {S I O : Type} [MetricSpace S] [MetricSpace O]
+    {q gain : ℝ} {step : S → I → S} {read : S → O}
+    (h : ∀ input, IsContraction q (fun state => step state input))
+    (hq : 0 ≤ q) (hGain : 0 ≤ gain)
+    (hRead : ∀ left right, dist (read left) (read right) ≤ gain * dist left right)
+    (suffix : List I) (left right : S) :
+    dist (read (suffix.foldl step left)) (read (suffix.foldl step right)) ≤
+      gain * (q ^ suffix.length * dist left right) := by
+  exact (hRead _ _).trans
+    (mul_le_mul_of_nonneg_left (dist_foldl_shared_inputs_le h hq suffix left right) hGain)
 
 /-- **Konvergenz.** Für `q < 1` konvergieren zwei Läufe gegeneinander. -/
 theorem dist_iterate_tendsto {S : Type} [MetricSpace S] {q : ℝ} {step : S → S}
