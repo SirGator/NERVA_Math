@@ -9,6 +9,7 @@ import Token.Composition.Compression
 import Token.Composition.Selection
 import Token.Memory.Diagonal
 import Token.Memory.Reverse
+import Token.Memory.Window
 import Token.Memory.Associative
 import Token.Complexity.Parameters
 import Token.Complexity.Operations
@@ -49,6 +50,8 @@ und keine eigene Iterationsdefinition.
   Fixpunkts, `L_φ · ‖W‖ < 1` in der skalaren Fassung.
 * `Token.Stability.Continuous` — Gain-Schranken für glattes Routing, Tanh,
   den langsamen Zustand und das Update-Gate.
+* `Token.Memory.Window` — transponierte Cache-Updates und endlicher
+  Rückwärtshorizont eines terminalen Cache-Signals.
 * `Token.Stability.Attention` — Intervall- und Störungsschranken für
   kausale Softmax-Fenster und die Readout-Mischung.
 * `Token.Stability.SparseAttention` — Randabstand für stabile Top-k-Auswahl
