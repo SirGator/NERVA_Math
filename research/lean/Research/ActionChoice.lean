@@ -25,3 +25,4 @@ import Research.ActionChoice.Pilot
 import Research.ActionChoice.Slow
 import Research.ActionChoice.Relay
 import Research.ActionChoice.Triples
+import Research.ActionChoice.EffectiveVariety
