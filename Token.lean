@@ -4,6 +4,7 @@ import Token.Neurons.StateTransitions
 import Token.Routing.Gating
 import Token.Execution.Termination
 import Token.Execution.Composition
+import Token.Composition.Fusion
 import Token.Memory.Diagonal
 import Token.Memory.Reverse
 import Token.Memory.Associative
