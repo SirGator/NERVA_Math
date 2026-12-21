@@ -24,6 +24,7 @@ import Token.Scaling.LoopGain
 import Token.Scaling.ModelSize
 import Token.Stability.Contraction
 import Token.Stability.ExcitationInhibition
+import Token.Stability.IntervalMatrix
 import Token.Stability.Continuous
 import Token.Stability.Attention
 import Token.Stability.SparseAttention
