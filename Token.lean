@@ -11,6 +11,7 @@ import Token.Composition.Compression
 import Token.Composition.AffineCompression
 import Token.Composition.Selection
 import Token.Memory.Diagonal
+import Token.Memory.InputSensitivity
 import Token.Memory.Reverse
 import Token.Memory.Window
 import Token.Memory.Associative
