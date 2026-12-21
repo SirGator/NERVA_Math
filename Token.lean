@@ -11,6 +11,7 @@ import Token.Memory.Diagonal
 import Token.Memory.Reverse
 import Token.Memory.Window
 import Token.Memory.Associative
+import Token.Memory.Delta
 import Token.Complexity.Parameters
 import Token.Complexity.Operations
 import Token.Scaling.LoopGain
@@ -50,6 +51,8 @@ und keine eigene Iterationsdefinition.
   Fixpunkts, `L_φ · ‖W‖ < 1` in der skalaren Fassung.
 * `Token.Stability.Continuous` — Gain-Schranken für glattes Routing, Tanh,
   den langsamen Zustand und das Update-Gate.
+* `Token.Memory.Delta` — exakte Residualkorrektur und Stabilität
+  bei gleichen Schreibfolgen im assoziativen Speicher.
 * `Token.Memory.Window` — transponierte Cache-Updates und endlicher
   Rückwärtshorizont eines terminalen Cache-Signals.
 * `Token.Stability.Attention` — Intervall- und Störungsschranken für
