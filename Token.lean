@@ -20,6 +20,7 @@ import Token.Memory.Delta
 import Token.Memory.DeltaRead
 import Token.Complexity.Parameters
 import Token.Complexity.Operations
+import Token.Complexity.GenerationProjection
 import Token.Complexity.PackedContinuation
 import Token.Scaling.LoopGain
 import Token.Scaling.ModelSize
@@ -55,6 +56,8 @@ und keine eigene Iterationsdefinition.
 * `Token.Execution.Composition` — Zustand und Aufrufgrenze bedingter Komposition.
 * `Token.Complexity.Parameters` — Parameterzahl unabhängig von der Schrittzahl.
 * `Token.Complexity.Operations` — Rechenaufwand pro Token (Plan §13 und §7).
+* `Token.Complexity.GenerationProjection` — gleiche Greedy-Ausgabe bei
+  aufgeschobener Vokabularprojektion und Anzahl eingesparter Projektionen.
 * `Token.Scaling.LoopGain` — Gewichtsschranke und gemeinsame Gewichtsskalierung.
 * `Token.Scaling.ModelSize` — die Grundvariablen `M(N, L, d, K, C, V)` und die
   linearen Backbone-Kosten `O(N·d)` bzw. `O(N·d·K)`.
