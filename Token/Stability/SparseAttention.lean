@@ -95,6 +95,58 @@ noncomputable section
 def attentionReadout {ι : Type} (keys : Finset ι) (score value : ι → ℝ) : ℝ :=
   ∑ i ∈ keys, maskedSoftmax keys score i * value i
 
+/-- The preferred key is strictly selected exactly when its positional
+advantage beats each rival's content advantage. -/
+theorem strictTopOne_additiveBias_iff {ι : Type} [DecidableEq ι]
+    (visible : Finset ι) (preferred : ι) (content bias : ι → ℝ)
+    (hvisible : preferred ∈ visible) :
+    StrictTopK visible {preferred} 1 (fun i => content i + bias i) ↔
+      ∀ j ∈ visible, j ≠ preferred → content j - content preferred < bias preferred - bias j := by
+  constructor
+  · intro h j hj hne
+    have ranked := h.2.2 preferred (by simp) j hj (by simpa using hne)
+    linarith
+  · intro margin
+    refine ⟨by simpa using hvisible, by simp, ?_⟩
+    intro i hi j hj hout
+    have heq : i = preferred := Finset.mem_singleton.mp hi
+    subst i
+    have ranked := margin j hj (by simpa using hout)
+    linarith
+
+/-- If the positional gap dominates twice the uniform content bound,
+any ranked singleton selects the preferred value. -/
+theorem topOne_readout_eq_of_biasGap {ι : Type} [DecidableEq ι]
+    (visible selected : Finset ι) (preferred : ι) (content bias value : ι → ℝ)
+    (bound : ℝ) (hvisible : preferred ∈ visible)
+    (hcontent : ∀ i ∈ visible, |content i| ≤ bound)
+    (hgap : ∀ j ∈ visible, j ≠ preferred → 2 * bound < bias preferred - bias j)
+    (hsub : selected ⊆ visible) (hsize : selected.card = 1)
+    (hrank : ∀ j ∈ selected, ∀ i ∈ visible, i ∉ selected →
+      content i + bias i ≤ content j + bias j) :
+    attentionReadout selected (fun i => content i + bias i) value = value preferred := by
+  have strict := (strictTopOne_additiveBias_iff visible preferred content bias hvisible).2
+    (fun j hj hne => by
+      linarith [(abs_le.mp (hcontent j hj)).2,
+        (abs_le.mp (hcontent preferred hvisible)).1, hgap j hj hne])
+  rw [← strict.eq_of_ranked hsub hsize hrank]
+  exact singleton_attention_eq_value _ _ _
+
+/-- The uniform content bound is sharp as a worst-case criterion.
+If the gap is at most twice the bound, some admissible content makes
+the rival tie with or outrank the preferred key. -/
+theorem rival_can_match_of_biasGap_le {ι : Type} [DecidableEq ι]
+    (preferred rival : ι) (hne : rival ≠ preferred) (bias : ι → ℝ)
+    (bound : ℝ) (hnonneg : 0 ≤ bound)
+    (hgap : bias preferred - bias rival ≤ 2 * bound) :
+    ∃ content : ι → ℝ, (∀ i, |content i| ≤ bound) ∧
+      content preferred + bias preferred ≤ content rival + bias rival := by
+  refine ⟨fun i => if i = preferred then -bound else bound, ?_, ?_⟩
+  · intro i
+    by_cases h : i = preferred <;> simp [h, abs_of_nonneg hnonneg]
+  · simp [hne]
+    linarith
+
 /-- Probability assigned to discarded keys before renormalization. -/
 def discardedAttentionMass {ι : Type} [DecidableEq ι] (visible selected : Finset ι)
     (score : ι → ℝ) : ℝ :=
