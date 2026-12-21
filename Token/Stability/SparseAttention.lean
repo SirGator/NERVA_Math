@@ -89,4 +89,100 @@ theorem tied_pair_can_reverse (score : Bool → ℝ) (radius : ℝ)
     · simpa using hradius
   · cases preferred <;> simp [htie] <;> linarith
 
+noncomputable section
+
+/-- Scalar softmax attention readout on a set of keys. -/
+def attentionReadout {ι : Type} (keys : Finset ι) (score value : ι → ℝ) : ℝ :=
+  ∑ i ∈ keys, maskedSoftmax keys score i * value i
+
+/-- Probability assigned to discarded keys before renormalization. -/
+def discardedAttentionMass {ι : Type} [DecidableEq ι] (visible selected : Finset ι)
+    (score : ι → ℝ) : ℝ :=
+  ∑ i ∈ visible \ selected, maskedSoftmax visible score i
+
+private theorem attentionReadout_eq_ratio {ι : Type} (keys : Finset ι)
+    (score value : ι → ℝ) :
+    attentionReadout keys score value =
+      (∑ i ∈ keys, Real.exp (score i) * value i) / ∑ i ∈ keys, Real.exp (score i) := by
+  rw [Finset.sum_div]
+  unfold attentionReadout maskedSoftmax
+  apply Finset.sum_congr rfl
+  intro i _
+  ring
+
+/-- Dense attention is a mixture of the conditional readouts on the kept
+and discarded sets. An empty discarded set has weight zero. -/
+theorem attentionReadout_split {ι : Type} [DecidableEq ι]
+    (visible selected : Finset ι) (score value : ι → ℝ)
+    (hsub : selected ⊆ visible) (hne : selected.Nonempty) :
+    attentionReadout visible score value =
+      (1 - discardedAttentionMass visible selected score) * attentionReadout selected score value +
+        discardedAttentionMass visible selected score *
+          attentionReadout (visible \ selected) score value := by
+  let discarded := visible \ selected
+  let weight (keys : Finset ι) := ∑ i ∈ keys, Real.exp (score i)
+  let weighted (keys : Finset ι) := ∑ i ∈ keys, Real.exp (score i) * value i
+  have hw : weight discarded + weight selected = weight visible := Finset.sum_sdiff hsub
+  have hv : weighted discarded + weighted selected = weighted visible := Finset.sum_sdiff hsub
+  have hp (keys : Finset ι) (h : keys.Nonempty) : 0 < weight keys :=
+    Finset.sum_pos (fun i _ => Real.exp_pos (score i)) h
+  have hmass : discardedAttentionMass visible selected score = weight discarded / weight visible := by
+    simp only [discardedAttentionMass, maskedSoftmax, ← Finset.sum_div]
+    rfl
+  simp only [attentionReadout_eq_ratio, hmass]
+  change weighted visible / weight visible =
+    (1 - weight discarded / weight visible) * (weighted selected / weight selected) +
+      (weight discarded / weight visible) * (weighted discarded / weight discarded)
+  by_cases hd : discarded.Nonempty
+  · have hs := (hp selected hne).ne'
+    have htotal := (hp visible (hne.mono hsub)).ne'
+    have hdrop := (hp discarded hd).ne'
+    field_simp [hs, htotal, hdrop]
+    rw [← hw, ← hv]
+    ring
+  · have hempty := Finset.not_nonempty_iff_eq_empty.mp hd
+    have hz : weight discarded = 0 := by simp [weight, hempty]
+    have hz' : weighted discarded = 0 := by simp [weighted, hempty]
+    simp [hz, hz', ← hv, ← hw]
+
+/-- Top-k context error in one value coordinate is bounded by the omitted
+dense probability times the range of that coordinate. The result holds
+for any nonempty selected subset, including a score-ranked top-k set. -/
+theorem attentionReadout_truncation_error {ι : Type} [DecidableEq ι]
+    (visible selected : Finset ι) (score value : ι → ℝ) (lower upper : ℝ)
+    (hsub : selected ⊆ visible) (hne : selected.Nonempty)
+    (hvalue : ∀ i ∈ visible, lower ≤ value i ∧ value i ≤ upper) :
+    |attentionReadout visible score value - attentionReadout selected score value| ≤
+      discardedAttentionMass visible selected score * (upper - lower) := by
+  let discarded := visible \ selected
+  let mass := discardedAttentionMass visible selected score
+  have hmass : 0 ≤ mass := Finset.sum_nonneg fun i _ => maskedSoftmax_nonneg visible score i
+  rw [attentionReadout_split visible selected score value hsub hne]
+  change |(1 - mass) * attentionReadout selected score value +
+    mass * attentionReadout discarded score value - attentionReadout selected score value| ≤ _
+  rw [show (1 - mass) * attentionReadout selected score value +
+    mass * attentionReadout discarded score value - attentionReadout selected score value =
+      mass * (attentionReadout discarded score value - attentionReadout selected score value)
+      by ring, abs_mul, abs_of_nonneg hmass]
+  by_cases hd : discarded.Nonempty
+  · have hb (keys : Finset ι) (hkeys : keys ⊆ visible) (hn : keys.Nonempty) :=
+      weighted_readout_mem_interval keys (maskedSoftmax keys score) value lower upper
+        (fun i _ => maskedSoftmax_nonneg keys score i) (sum_maskedSoftmax keys score hn)
+        (fun i hi => hvalue i (hkeys hi))
+    have hkept := hb selected hsub hne
+    have hdrop := hb discarded Finset.sdiff_subset hd
+    apply mul_le_mul_of_nonneg_left _ hmass
+    apply abs_le.mpr
+    change -(upper - lower) ≤ attentionReadout discarded score value -
+      attentionReadout selected score value ∧
+        attentionReadout discarded score value - attentionReadout selected score value ≤ upper - lower
+    unfold attentionReadout
+    constructor <;> linarith [hkept.1, hkept.2, hdrop.1, hdrop.2]
+  · have hz : mass = 0 := by
+      change ∑ i ∈ discarded, maskedSoftmax visible score i = 0
+      rw [Finset.not_nonempty_iff_eq_empty.mp hd, Finset.sum_empty]
+    rw [show discardedAttentionMass visible selected score = mass from rfl, hz, zero_mul, zero_mul]
+
+end
+
 end NERVA.Token
