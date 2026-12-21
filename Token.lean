@@ -17,6 +17,7 @@ import Token.Scaling.ModelSize
 import Token.Stability.Contraction
 import Token.Stability.Continuous
 import Token.Stability.Attention
+import Token.Stability.SparseAttention
 import Token.Stability.Perturbation
 import Token.Optimization.Pareto
 import Token.Research.Variants
@@ -50,6 +51,8 @@ und keine eigene Iterationsdefinition.
   den langsamen Zustand und das Update-Gate.
 * `Token.Stability.Attention` — Intervall- und Störungsschranken für
   kausale Softmax-Fenster und die Readout-Mischung.
+* `Token.Stability.SparseAttention` — Randabstand für stabile Top-k-Auswahl
+  und beliebig kleine Rangwechsel bei Gleichstand.
 * `Token.Stability.Perturbation` — Fehlerfortpflanzung über
   zeitabhängige Übergänge und lokale Schranken für Gewichtsabweichungen.
 * `Token.Optimization.Pareto` — Mehrziel-Bewertung und Pareto-Optimalität.
