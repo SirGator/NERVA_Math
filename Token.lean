@@ -5,6 +5,7 @@ import Token.Routing.Gating
 import Token.Execution.Termination
 import Token.Execution.Composition
 import Token.Memory.Diagonal
+import Token.Memory.Reverse
 import Token.Memory.Associative
 import Token.Complexity.Parameters
 import Token.Complexity.Operations
