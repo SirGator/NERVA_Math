@@ -1,5 +1,5 @@
 import Mathlib
-import Token.Memory.Associative
+import Token.Memory.Delta
 
 namespace NERVA.Token
 
@@ -41,5 +41,62 @@ theorem additive_recall_of_orthonormal_keys {k d : ℕ}
     (values : Fin k → ℝ) (i : Fin k) :
     associationRead (keysᵀ *ᵥ values) (keys i) = values i := by
   rw [additive_recall_is_gram, orthonormal, Matrix.one_mulVec]
+
+private noncomputable def deltaWriteLinear {k d : ℕ}
+    (r : ℝ) (key : Fin d → ℝ) (index : Fin k)
+    (previous : (Fin k → ℝ) →ₗ[ℝ] (Fin d → ℝ)) :
+    (Fin k → ℝ) →ₗ[ℝ] (Fin d → ℝ) where
+  toFun values := associationDeltaWrite r (values index) (previous values) key
+  map_add' x y := by
+    funext j
+    simp only [map_add, Pi.add_apply, associationDeltaWrite, associationWrite, associationRead,
+      add_mul, Finset.sum_add_distrib]
+    ring
+  map_smul' c x := by
+    funext j
+    simp only [map_smul, Pi.smul_apply, smul_eq_mul, RingHom.id_apply,
+      associationDeltaWrite, associationWrite, associationRead, mul_assoc, ← Finset.mul_sum]
+    ring
+
+private noncomputable def deltaEncoding {k d : ℕ} (r : ℝ)
+    (keys : Matrix (Fin k) (Fin d) ℝ) (schedule : List (Fin k)) :
+    (Fin k → ℝ) →ₗ[ℝ] (Fin d → ℝ) :=
+  schedule.foldl (fun previous index => deltaWriteLinear r (keys index) index previous) 0
+
+/-- Apply normalized delta writes in the specified order from a zero state.
+The key rows, retention and write order are fixed across assignments. -/
+noncomputable def deltaRecallState {k d : ℕ} (r : ℝ)
+    (keys : Matrix (Fin k) (Fin d) ℝ) (schedule : List (Fin k))
+    (values : Fin k → ℝ) : Fin d → ℝ :=
+  schedule.foldl (fun row i => associationDeltaWrite r (values i) row (keys i)) 0
+
+private theorem deltaEncoding_eval {k d : ℕ} (r : ℝ)
+    (keys : Matrix (Fin k) (Fin d) ℝ) (schedule : List (Fin k))
+    (values : Fin k → ℝ) :
+    deltaEncoding r keys schedule values = deltaRecallState r keys schedule values := by
+  unfold deltaEncoding deltaRecallState
+  suffices general : ∀ (initial : (Fin k → ℝ) →ₗ[ℝ] (Fin d → ℝ)),
+      (schedule.foldl (fun previous index => deltaWriteLinear r (keys index) index previous)
+        initial) values =
+      schedule.foldl (fun row i => associationDeltaWrite r (values i) row (keys i))
+        (initial values) by
+    exact general 0
+  induction schedule with
+  | nil => intro initial; rfl
+  | cons i rest ih =>
+    intro initial
+    simp only [List.foldl_cons]
+    exact ih (deltaWriteLinear r (keys i) i initial)
+
+/-- Exact recovery of arbitrary real assignments using any fixed delta
+write schedule and a linear read still requires at least one dimension
+per independently recoverable key. -/
+theorem keyWidth_ge_of_exact_delta_recall {k d : ℕ} (r : ℝ)
+    (keys : Matrix (Fin k) (Fin d) ℝ) (schedule : List (Fin k))
+    (read : Matrix (Fin k) (Fin d) ℝ)
+    (exactRecall : ∀ values, read *ᵥ deltaRecallState r keys schedule values = values) : k ≤ d := by
+  apply keyWidth_ge_of_exact_linear_recall (deltaEncoding r keys schedule).toMatrix' read
+  intro values
+  rw [LinearMap.toMatrix'_mulVec, deltaEncoding_eval, exactRecall]
 
 end NERVA.Token
