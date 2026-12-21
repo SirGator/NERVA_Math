@@ -126,4 +126,47 @@ theorem associationDeltaWrite_fold_distance {n : ℕ} (r : ℝ)
     rw [pow_succ (r ^ 2) rest.length, mul_assoc]
     exact mul_le_mul_of_nonneg_left hstep (pow_nonneg (sq_nonneg r) _)
 
+open Function in
+/-- Repeated writes of the same value at unit retention contract the
+residual on that key by the inverse delta divisor at every write. -/
+theorem repeated_delta_residual {n : ℕ} (value : ℝ) (row key : Fin n → ℝ)
+    (writes : ℕ) :
+    value - associationRead ((fun state => associationDeltaWrite 1 value state key)^[writes] row) key =
+      (associationDeltaDivisor key)⁻¹ ^ writes * (value - associationRead row key) := by
+  induction writes with
+  | zero => simp
+  | succ writes ih =>
+    rw [Function.iterate_succ_apply', associationRead_delta_residual, one_mul, ih, pow_succ]
+    rw [div_eq_mul_inv]
+    ring
+
+open Function in
+/-- At unit retention two histories with different initial predictions
+retain that difference after any number of identical additive writes. -/
+theorem repeated_additive_preserves_read_difference {n : ℕ} (value : ℝ)
+    (left right key : Fin n → ℝ) (writes : ℕ) :
+    associationRead ((fun state => associationWrite 1 value state key)^[writes] left) key -
+      associationRead ((fun state => associationWrite 1 value state key)^[writes] right) key =
+      associationRead left key - associationRead right key := by
+  induction writes with
+  | zero => simp
+  | succ writes ih =>
+    simp only [Function.iterate_succ_apply', associationRead_write, one_mul]
+    linarith only [ih]
+
+open Function in
+/-- Repeated updates of an orthogonal key change this query only through
+the shared retention factor. At unit retention its read is unchanged. -/
+theorem repeated_delta_orthogonal_read {n : ℕ} (r value : ℝ)
+    (row key query : Fin n → ℝ) (orthogonal : associationRead key query = 0)
+    (writes : ℕ) :
+    associationRead ((fun state => associationDeltaWrite r value state key)^[writes] row) query =
+      r ^ writes * associationRead row query := by
+  induction writes with
+  | zero => simp
+  | succ writes ih =>
+    rw [Function.iterate_succ_apply', associationRead_delta_orthogonal _ _ _ _ _ orthogonal,
+      ih, pow_succ]
+    ring
+
 end NERVA.Token
