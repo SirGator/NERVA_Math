@@ -38,6 +38,7 @@ lake env lean -DwarningAsError=true research/validation/CheckPulseIntegration.le
 lake env lean -DwarningAsError=true research/validation/CheckEnsembleContext.lean
 lake env lean -DwarningAsError=true research/validation/CheckScaling.lean
 lake env lean -DwarningAsError=true research/validation/CheckCapacityAudit.lean
+lake env lean -DwarningAsError=true research/validation/CheckDeltaRead.lean
 lake env lean -DwarningAsError=true research/validation/CheckTemporal.lean
 lake env lean -DwarningAsError=true research/validation/CheckAllometry.lean
 lake env lean -DwarningAsError=true research/validation/CheckAESM.lean

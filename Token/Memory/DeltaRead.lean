@@ -1,0 +1,103 @@
+import Token.Memory.Delta
+
+namespace NERVA.Token
+
+/-- History distance bounds the difference in a fixed associative query. -/
+theorem associationRead_difference_sq_le {n : ℕ} (left right query : Fin n → ℝ) :
+    (associationRead left query - associationRead right query) ^ 2 ≤
+      associationDistanceSq left right * associationRead query query := by
+  convert Finset.sum_mul_sq_le_sq_mul_sq Finset.univ (fun i => left i - right i) query using 1
+  · simp only [associationRead, sub_mul, Finset.sum_sub_distrib]
+  · simp only [associationDistanceSq, associationRead, pow_two]
+
+/-- Under a common write suffix, a subsequent shared read can retain at
+most a geometric fraction of the initial state difference. The bound is
+for the real-valued associative map, with no restriction on the shared
+keys or values. -/
+theorem associationDeltaRead_fold_difference_sq_le {n : ℕ} (retention : ℝ)
+    (writes : List (ℝ × (Fin n → ℝ))) (left right query : Fin n → ℝ) :
+    let step := fun row (write : ℝ × (Fin n → ℝ)) =>
+      associationDeltaWrite retention write.1 row write.2
+    (associationRead (writes.foldl step left) query -
+        associationRead (writes.foldl step right) query) ^ 2 ≤
+      (retention ^ 2) ^ writes.length * associationDistanceSq left right *
+        associationRead query query := by
+  dsimp only
+  refine (associationRead_difference_sq_le _ _ _).trans ?_
+  exact mul_le_mul_of_nonneg_right
+    (associationDeltaWrite_fold_distance retention writes left right)
+    (associationRead_self_nonneg query)
+
+/-- Orthogonal writes leave the retention-only expression exact for a
+fixed query, even when the keys and values vary over the suffix. -/
+theorem associationDeltaRead_fold_orthogonal {n : ℕ} (retention : ℝ)
+    (writes : List (ℝ × (Fin n → ℝ))) (initial query : Fin n → ℝ)
+    (orthogonal : ∀ write ∈ writes, associationRead write.2 query = 0) :
+    let step := fun row (write : ℝ × (Fin n → ℝ)) =>
+      associationDeltaWrite retention write.1 row write.2
+    associationRead (writes.foldl step initial) query =
+      retention ^ writes.length * associationRead initial query := by
+  dsimp only
+  induction writes generalizing initial with
+  | nil => simp
+  | cons write rest ih =>
+    simp only [List.foldl_cons, List.length_cons]
+    rw [ih _ (fun entry member => orthogonal entry (List.mem_cons_of_mem _ member)),
+      associationRead_delta_orthogonal retention write.1 initial write.2 query
+        (orthogonal write (List.mem_cons_self ..)), pow_succ, mul_assoc]
+
+/-- With a query of squared norm at most one, the raw read difference
+has no larger squared magnitude than the retained state distance. -/
+theorem associationDeltaRead_unit_query_bound {n : ℕ} (retention : ℝ)
+    (writes : List (ℝ × (Fin n → ℝ))) (left right query : Fin n → ℝ)
+    (normalized : associationRead query query ≤ 1) :
+    let step := fun row (write : ℝ × (Fin n → ℝ)) =>
+      associationDeltaWrite retention write.1 row write.2
+    (associationRead (writes.foldl step left) query -
+        associationRead (writes.foldl step right) query) ^ 2 ≤
+      (retention ^ 2) ^ writes.length * associationDistanceSq left right := by
+  dsimp only
+  refine (associationDeltaRead_fold_difference_sq_le retention writes left right query).trans ?_
+  exact mul_le_of_le_one_right
+    (mul_nonneg (pow_nonneg (sq_nonneg _) _) (associationRead_self_nonneg _)) normalized
+
+/-- The immediate features are shared. Interpolation scales the
+squared historical contribution by the squared readout mix. -/
+theorem associationDeltaRead_mixed_difference_sq_le {n : ℕ} (retention mix base : ℝ)
+    (writes : List (ℝ × (Fin n → ℝ))) (left right query : Fin n → ℝ)
+    (normalized : associationRead query query ≤ 1) :
+    let step := fun row (write : ℝ × (Fin n → ℝ)) =>
+      associationDeltaWrite retention write.1 row write.2
+    ((1 - mix) * base + mix * associationRead (writes.foldl step left) query -
+        ((1 - mix) * base + mix * associationRead (writes.foldl step right) query)) ^ 2 ≤
+      mix ^ 2 * ((retention ^ 2) ^ writes.length * associationDistanceSq left right) := by
+  dsimp only
+  rw [show ∀ x y : ℝ, ((1 - mix) * base + mix * x - ((1 - mix) * base + mix * y)) ^ 2 =
+      mix ^ 2 * (x - y) ^ 2 by intros; ring]
+  exact mul_le_mul_of_nonneg_left
+    (associationDeltaRead_unit_query_bound retention writes left right query normalized)
+    (sq_nonneg _)
+
+/-- The row-wise mixed bound also controls the squared output-vector
+distance using the initial squared Frobenius distance between matrices. -/
+theorem associationDeltaRead_mixed_matrix_difference_sq_le {d n : ℕ}
+    (retention mix : ℝ) (base : Fin d → ℝ)
+    (writes : List ((Fin d → ℝ) × (Fin n → ℝ)))
+    (left right : Fin d → Fin n → ℝ) (query : Fin n → ℝ)
+    (normalized : associationRead query query ≤ 1) :
+    let output := fun (state : Fin d → Fin n → ℝ) i =>
+      (1 - mix) * base i + mix * associationRead
+        (writes.foldl (fun row (write : (Fin d → ℝ) × (Fin n → ℝ)) =>
+          associationDeltaWrite retention (write.1 i) row write.2) (state i)) query
+    (∑ i, (output left i - output right i) ^ 2) ≤
+      mix ^ 2 * ((retention ^ 2) ^ writes.length *
+        ∑ i, associationDistanceSq (left i) (right i)) := by
+  dsimp only
+  rw [Finset.mul_sum, Finset.mul_sum]
+  apply Finset.sum_le_sum
+  intro i _
+  have mapped := associationDeltaRead_mixed_difference_sq_le retention mix (base i)
+    (writes.map fun write => (write.1 i, write.2)) (left i) (right i) query normalized
+  simpa only [List.foldl_map, List.length_map, Function.comp_def] using mapped
+
+end NERVA.Token

@@ -17,6 +17,7 @@ import Token.Memory.Window
 import Token.Memory.Associative
 import Token.Memory.Capacity
 import Token.Memory.Delta
+import Token.Memory.DeltaRead
 import Token.Complexity.Parameters
 import Token.Complexity.Operations
 import Token.Complexity.PackedContinuation
@@ -63,6 +64,8 @@ und keine eigene Iterationsdefinition.
   den langsamen Zustand und das Update-Gate.
 * `Token.Memory.Delta` — exakte Residualkorrektur und Stabilität
   bei gleichen Schreibfolgen im assoziativen Speicher.
+* `Token.Memory.DeltaRead` — geometrische Schranke für den Anteil
+  der Vorgeschichte am gemischten Readout nach gemeinsamen Schreibschritten.
 * `Token.Memory.Window` — transponierte Cache-Updates und endlicher
   Rückwärtshorizont eines terminalen Cache-Signals.
 * `Token.Stability.Attention` — Intervall- und Störungsschranken für
