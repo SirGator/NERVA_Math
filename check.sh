@@ -62,6 +62,9 @@ lake env lean -DwarningAsError=true research/validation/CheckActionExposure.lean
 lake env lean -DwarningAsError=true research/validation/CheckArrivalLearning.lean
 lake env lean -DwarningAsError=true research/validation/CheckAbsentEvidence.lean
 lake env lean -DwarningAsError=true research/validation/CheckSensoryTimeout.lean
+lake env lean -DwarningAsError=true research/validation/CheckBoundedRecovery.lean
+printf "%s\n" "a a 1" "a a 0" "a a 0" "a a 0" "a a 0" "a b 1" "b b 0" |
+  lake env lean -DwarningAsError=true --run research/validation/ReplayBoundedRecovery.lean
 lake env lean -DwarningAsError=true research/validation/CheckCameraEndpoint.lean
 lake env lean -DwarningAsError=true research/validation/CheckRecencyLatency.lean
 lake env lean -DwarningAsError=true research/validation/CheckRecencySupport.lean
