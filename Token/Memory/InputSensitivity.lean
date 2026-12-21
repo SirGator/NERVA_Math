@@ -36,4 +36,42 @@ theorem memoryStep_fold_error_le (r bound : ℝ) (hr₀ : 0 ≤ r) (hr₁ : r �
         add_le_add (mul_le_mul_of_nonneg_left initial hr₀) (mul_le_mul_of_nonneg_left head hw)
       _ = bound := by ring
 
+open scoped BigOperators in
+/-- Uniform averaging followed by a convex mix with the raw coordinate
+preserves the shared error bound across all scales and the raw readout. -/
+theorem multiScale_readout_error_le (n : ℕ) (hn : 0 < n)
+    (a b : Fin n → ℝ) (x y mix bound : ℝ) (hm₀ : 0 ≤ mix) (hm₁ : mix ≤ 1)
+    (hraw : |x - y| ≤ bound) (hbank : ∀ i, |a i - b i| ≤ bound) :
+    |memoryStep (1 - mix) x ((∑ i, a i) / n) -
+      memoryStep (1 - mix) y ((∑ i, b i) / n)| ≤ bound := by
+  have hn' : 0 < (n : ℝ) := by exact_mod_cast hn
+  have havg : |(∑ i, a i) / n - (∑ i, b i) / n| ≤ bound := by
+    rw [← sub_div, ← Finset.sum_sub_distrib, abs_div, abs_of_pos hn']
+    apply (div_le_iff₀ hn').mpr
+    calc
+      |∑ i, (a i - b i)| ≤ ∑ i, |a i - b i| := Finset.abs_sum_le_sum_abs _ _
+      _ ≤ ∑ _ : Fin n, bound := Finset.sum_le_sum (fun i _ => hbank i)
+      _ = bound * n := by simp [mul_comm]
+  simpa only [List.foldl_cons, List.foldl_nil] using
+    memoryStep_fold_error_le (1 - mix) bound (sub_nonneg.mpr hm₁) (by linarith)
+      (.cons havg .nil) hraw
+
+open scoped BigOperators in
+/-- End-to-end bound through a diagonal bank and its mixed readout, including
+the current input in both the final memory update and the raw readout. -/
+theorem multiScale_sequence_error_le (n : ℕ) (hn : 0 < n)
+    (r a b : Fin n → ℝ) (mix bound x y : ℝ)
+    (hr₀ : ∀ i, 0 ≤ r i) (hr₁ : ∀ i, r i ≤ 1)
+    (hm₀ : 0 ≤ mix) (hm₁ : mix ≤ 1)
+    {xs ys : List ℝ} (inputs : List.Forall₂ (fun u v => |u - v| ≤ bound) xs ys)
+    (hraw : |x - y| ≤ bound) (initial : ∀ i, |a i - b i| ≤ bound) :
+    |memoryStep (1 - mix) x
+        ((∑ i, memoryStep (r i) (xs.foldl (memoryStep (r i)) (a i)) x) / n) -
+      memoryStep (1 - mix) y
+        ((∑ i, memoryStep (r i) (ys.foldl (memoryStep (r i)) (b i)) y) / n)| ≤ bound := by
+  apply multiScale_readout_error_le n hn _ _ x y mix bound hm₀ hm₁ hraw
+  intro i
+  exact memoryStep_fold_error_le (r i) bound (hr₀ i) (hr₁ i) (.cons hraw .nil)
+    (memoryStep_fold_error_le (r i) bound (hr₀ i) (hr₁ i) inputs (initial i))
+
 end NERVA.Token
