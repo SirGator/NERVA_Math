@@ -24,6 +24,7 @@ import Token.Stability.Continuous
 import Token.Stability.Attention
 import Token.Stability.SparseAttention
 import Token.Stability.Perturbation
+import Token.Stability.HardRouting
 import Token.Optimization.Pareto
 import Token.Research.Variants
 import Token.Research.Series
