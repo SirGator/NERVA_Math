@@ -33,6 +33,24 @@ theorem ModelSize.edgeTapeFieldsBytes_replay_le (model : ModelSize)
     model.edgeTapeFieldsBytes segment replayTapes ≤ model.edgeTapeFieldsBytes context batch := by
   exact Nat.mul_le_mul (Nat.mul_le_mul_left _ hsegment) htapes
 
+/-- For a fixed number of simultaneously retained tapes, invert the budget
+for the two dense edge fields. A zero per-token count leaves the segment
+unconstrained by this particular budget. -/
+theorem ModelSize.edgeTapeFieldsBytes_budget_iff (model : ModelSize)
+    (segment tapes capacity : ℕ) :
+    model.edgeTapeFieldsBytes segment tapes ≤ capacity ↔
+      8 * model.backboneOps * tapes = 0 ∨
+        segment ≤ capacity / (8 * model.backboneOps * tapes) := by
+  let perToken := 8 * model.backboneOps * tapes
+  have hcount : model.edgeTapeFieldsBytes segment tapes = segment * perToken := by
+    unfold ModelSize.edgeTapeFieldsBytes perToken
+    ac_rfl
+  change _ ↔ perToken = 0 ∨ segment ≤ capacity / perToken
+  rw [hcount]
+  by_cases h : perToken = 0
+  · simp [h]
+  · simp [h, Nat.le_div_iff_mul_le (Nat.pos_of_ne_zero h)]
+
 /-- Candidate edge slots in a fixed-depth training run with one pruning event.
 All updates use the same number of target tokens and internal steps. The removed
 edges are present through the update at whose end they are removed. Routing,
