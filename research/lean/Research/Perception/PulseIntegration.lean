@@ -43,6 +43,32 @@ theorem delayed_order {spacing relaxation a b : ℝ}
     (sub_pos.mpr (Real.exp_lt_one_iff.mpr (neg_neg_of_pos (div_pos delay decay))))
     (sub_pos.mpr larger)
 
+/-- The measured pulse budget retains time and the receptor's class,
+but omits its spatial address. The class can encode colour and polarity. -/
+def groupedPulses {Address Class : Type*} (group : Address → Class)
+    (pulses : List (ℕ × Address)) : List (ℕ × Class) :=
+  pulses.map fun pulse => (pulse.1, group pulse.2)
+
+/-- Readdressing within a class preserves the budget including timing and
+multiplicity. Physical delivery may sort the remapped pulses again. -/
+theorem grouped_pulses_readdress {Address Class : Type*}
+    (group : Address → Class) (destination : Address → Address)
+    (withinClass : ∀ a, group (destination a) = group a)
+    {original remapped : List (ℕ × Address)}
+    (order : remapped.Perm (original.map fun pulse => (pulse.1, destination pulse.2))) :
+    (groupedPulses group remapped).Perm (groupedPulses group original) := by
+  have projected := order.map (fun pulse => (pulse.1, group pulse.2))
+  simpa [groupedPulses, List.map_map, Function.comp_def, withinClass] using projected
+
+/-- Class budgets can coincide even when a particular spatial site
+receives two arrivals in one trial and none in the other. -/
+theorem same_grouped_pulses_different_site :
+    ∃ a b : List (ℕ × ℕ),
+      groupedPulses (· % 6) a = groupedPulses (· % 6) b ∧
+      a.countP (fun pulse => pulse.2 == 0) = 2 ∧
+      b.countP (fun pulse => pulse.2 == 0) = 0 := by
+  exact ⟨[(1, 0), (2, 0)], [(1, 6), (2, 6)], rfl, rfl, rfl⟩
+
 /-- A positive first input makes the two second-sample decisions
 equivalent to a half-open interval for the required retention. -/
 theorem retention_band {first : ℝ} (positive : 0 < first)
