@@ -74,4 +74,27 @@ theorem multiScale_sequence_error_le (n : ℕ) (hn : 0 < n)
   exact memoryStep_fold_error_le (r i) bound (hr₀ i) (hr₁ i) (.cons hraw .nil)
     (memoryStep_fold_error_le (r i) bound (hr₀ i) (hr₁ i) inputs (initial i))
 
+open scoped BigOperators in
+/-- Once the raw readout and input suffix agree, the remaining readout
+difference is the average of each scale's retained initial difference,
+weighted by the memory mix. -/
+theorem multiScale_readout_shared_suffix_difference (n : ℕ)
+    (r a b : Fin n → ℝ) (mix raw : ℝ) (suffix : List ℝ) :
+    memoryStep (1 - mix) raw ((∑ i, suffix.foldl (memoryStep (r i)) (a i)) / n) -
+      memoryStep (1 - mix) raw ((∑ i, suffix.foldl (memoryStep (r i)) (b i)) / n) =
+      (mix / n) * ∑ i, r i ^ suffix.length * (a i - b i) := by
+  have total :
+      (∑ i, suffix.foldl (memoryStep (r i)) (a i)) -
+        (∑ i, suffix.foldl (memoryStep (r i)) (b i)) =
+        ∑ i, r i ^ suffix.length * (a i - b i) := by
+    rw [← Finset.sum_sub_distrib]
+    exact Finset.sum_congr rfl fun i _ =>
+      memoryStep_fold_difference (r i) suffix (a i) (b i)
+  rw [← total]
+  change
+    (1 - mix) * raw + (1 - (1 - mix)) * ((∑ i, suffix.foldl (memoryStep (r i)) (a i)) / n) -
+      ((1 - mix) * raw + (1 - (1 - mix)) *
+        ((∑ i, suffix.foldl (memoryStep (r i)) (b i)) / n)) = _
+  ring
+
 end NERVA.Token
