@@ -272,6 +272,24 @@ theorem associationRead_normalized_delta_orthogonal {n : ℕ} (value : ℝ)
   unfold associationNormalizedDeltaWrite
   rw [associationRead_write_orthogonal _ _ _ _ _ orthogonal, one_mul]
 
+/-- With retention one, two full-strength normalized delta writes at
+orthogonal keys commute, independently of their lengths and values. -/
+theorem associationNormalizedDeltaWrite_comm_of_orthogonal {n : ℕ}
+    (first second : ℝ) (row left right : Fin n → ℝ)
+    (orthogonal : associationRead left right = 0) :
+    associationNormalizedDeltaWrite 1 second
+        (associationNormalizedDeltaWrite 1 first row left) right =
+      associationNormalizedDeltaWrite 1 first
+        (associationNormalizedDeltaWrite 1 second row right) left := by
+  have reverse : associationRead right left = 0 := by
+    rw [associationRead_comm right left, orthogonal]
+  unfold associationNormalizedDeltaWrite
+  rw [associationRead_write_orthogonal _ _ _ _ _ orthogonal,
+    associationRead_write_orthogonal _ _ _ _ _ reverse]
+  funext i
+  simp only [associationWrite, one_mul]
+  ring
+
 /-- A common full-strength normalized delta write contracts squared row
 distance by the squared retention factor. The key need not be normalized. -/
 theorem associationNormalizedDeltaWrite_difference_energy {n : ℕ} (r value : ℝ)
