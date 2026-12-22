@@ -17,6 +17,33 @@ open NERVA
 
 def drive (s : Finset ℕ) (w x : ℕ → ℝ) := ∑ i ∈ s, w i * x i
 
+def restoreFraction {ι : Type*} (current initial : ι → ℝ) (amount : ℝ) (i : ι) :=
+  current i + amount * (initial i - current i)
+
+/-- Interpolation between two admissible weights stays in the allowed interval. -/
+theorem restoreFraction_bounds {ι : Type*} (current initial : ι → ℝ) (i : ι)
+    (amount lo hi : ℝ) (fraction : 0 ≤ amount ∧ amount ≤ 1)
+    (hc : lo ≤ current i ∧ current i ≤ hi) (hi₀ : lo ≤ initial i ∧ initial i ≤ hi) :
+    lo ≤ restoreFraction current initial amount i ∧
+      restoreFraction current initial amount i ≤ hi := by
+  have rest : 0 ≤ 1 - amount := sub_nonneg.mpr fraction.2
+  have lower := add_le_add (mul_le_mul_of_nonneg_left hc.1 rest)
+    (mul_le_mul_of_nonneg_left hi₀.1 fraction.1)
+  have upper := add_le_add (mul_le_mul_of_nonneg_left hc.2 rest)
+    (mul_le_mul_of_nonneg_left hi₀.2 fraction.1)
+  unfold restoreFraction
+  exact ⟨by linarith only [lower], by linarith only [upper]⟩
+
+/-- On a held arrival sample, the excitatory drive also interpolates linearly. -/
+theorem restoreFraction_drive (s : Finset ℕ) (current initial x : ℕ → ℝ) (amount : ℝ) :
+    drive s (restoreFraction current initial amount) x =
+      (1 - amount) * drive s current x + amount * drive s initial x := by
+  unfold drive
+  calc
+    _ = ∑ i ∈ s, ((1 - amount) * (current i * x i) + amount * (initial i * x i)) :=
+      Finset.sum_congr rfl fun i _ => by unfold restoreFraction; ring
+    _ = _ := by rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum]
+
 section Row
 variable (s : Finset ℕ) (w : ℕ → ℝ) (M : ℝ)
 
@@ -115,6 +142,23 @@ end Row
 threshold. This criterion does not model a population vote across time. -/
 def uniqueCrossing (d : Bool → ℝ) (θ : ℝ) (p : Bool) :=
   θ ≤ d p ∧ d (!p) < θ
+
+/-- If both drives increase under restoration, a unique crossing exists
+at this sample precisely between the two cells' crossing fractions.
+The lower endpoint includes the target's threshold equality. The upper
+endpoint excludes the competitor's threshold equality. -/
+theorem restoration_crossing (current initial : Bool → ℝ) (θ amount : ℝ) (p : Bool)
+    (rises : ∀ q, current q < initial q) :
+    uniqueCrossing (restoreFraction current initial amount) θ p ↔
+      (θ - current p) / (initial p - current p) ≤ amount ∧
+        amount < (θ - current (!p)) / (initial (!p) - current (!p)) := by
+  unfold uniqueCrossing restoreFraction
+  rw [div_le_iff₀ (sub_pos.mpr (rises p)), lt_div_iff₀ (sub_pos.mpr (rises (!p)))]
+  constructor
+  · intro h
+    constructor <;> linarith only [h.1, h.2]
+  · intro h
+    constructor <;> linarith only [h.1, h.2]
 
 theorem tie (d : Bool → ℝ) (θ : ℝ) (p : Bool) (equal : d p = d (!p)) :
     ¬ uniqueCrossing d θ p := by
