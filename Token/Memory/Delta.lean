@@ -272,4 +272,58 @@ theorem associationRead_normalized_delta_orthogonal {n : ℕ} (value : ℝ)
   unfold associationNormalizedDeltaWrite
   rw [associationRead_write_orthogonal _ _ _ _ _ orthogonal, one_mul]
 
+/-- A common full-strength normalized delta write contracts squared row
+distance by the squared retention factor. The key need not be normalized. -/
+theorem associationNormalizedDeltaWrite_difference_energy {n : ℕ} (r value : ℝ)
+    (left right key : Fin n → ℝ) :
+    associationDistanceSq (associationNormalizedDeltaWrite r value left key)
+      (associationNormalizedDeltaWrite r value right key) ≤
+      r ^ 2 * associationDistanceSq left right := by
+  let difference := fun i => left i - right i
+  let overlap := associationRead difference key
+  let divisor := max 1 (associationRead key key)
+  have hd : 0 < divisor := lt_of_lt_of_le zero_lt_one (le_max_left _ _)
+  have hdiff : (fun i => associationNormalizedDeltaWrite r value left key i -
+      associationNormalizedDeltaWrite r value right key i) =
+      associationWrite r (-(r * overlap) / divisor) difference key := by
+    funext i
+    simp only [associationNormalizedDeltaWrite, associationWrite, difference, overlap,
+      ← show divisor = max 1 (associationRead key key) from rfl, associationRead_sub_left]
+    field_simp [hd.ne']
+    ring
+  unfold associationDistanceSq
+  rw [hdiff, associationWrite_sq]
+  change r ^ 2 * associationRead difference difference +
+    2 * r * (-(r * overlap) / divisor) * overlap +
+    (-(r * overlap) / divisor) ^ 2 * associationRead key key ≤ _
+  have hfactor : 0 ≤ (2 * divisor - associationRead key key) * (r * overlap) ^ 2 := by
+    apply mul_nonneg _ (sq_nonneg _)
+    linarith [le_max_right 1 (associationRead key key)]
+  have heq : 2 * r * (-(r * overlap) / divisor) * overlap +
+      (-(r * overlap) / divisor) ^ 2 * associationRead key key =
+      -((2 * divisor - associationRead key key) * (r * overlap) ^ 2 / divisor ^ 2) := by
+    field_simp [hd.ne']
+    ring
+  rw [add_assoc, heq]
+  exact add_le_of_nonpos_right (neg_nonpos.mpr (div_nonneg hfactor (sq_nonneg _)))
+
+/-- The factor compounds over an arbitrary shared sequence of full-strength
+writes. The statement concerns real-valued rows and identical keys and values. -/
+theorem associationNormalizedDeltaWrite_fold_distance {n : ℕ} (r : ℝ)
+    (writes : List (ℝ × (Fin n → ℝ))) (left right : Fin n → ℝ) :
+    let step := fun row (write : ℝ × (Fin n → ℝ)) =>
+      associationNormalizedDeltaWrite r write.1 row write.2
+    associationDistanceSq (writes.foldl step left) (writes.foldl step right) ≤
+      (r ^ 2) ^ writes.length * associationDistanceSq left right := by
+  dsimp only
+  induction writes generalizing left right with
+  | nil => simp
+  | cons write rest ih =>
+    simp only [List.foldl_cons, List.length_cons]
+    refine (ih _ _).trans ?_
+    rw [pow_succ (r ^ 2) rest.length, mul_assoc]
+    exact mul_le_mul_of_nonneg_left
+      (associationNormalizedDeltaWrite_difference_energy r write.1 left right write.2)
+      (pow_nonneg (sq_nonneg r) _)
+
 end NERVA.Token
