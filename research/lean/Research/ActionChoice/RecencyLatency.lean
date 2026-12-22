@@ -25,6 +25,32 @@ theorem sole_wins (lead deadline base penalty : ℕ) :
     wins lead deadline (some (base + penalty)) none ↔ base + penalty ≤ deadline := by
   simp [wins]
 
+/-- Eligibility under a window measured from the earliest effective quorum,
+as in Baby-1. Adding a latency penalty leaves absent quorums absent. -/
+def inRelativeWindow {Port : Type*} (quorum : Port → Option ℕ)
+    (penalty : Port → ℕ) (width : ℕ) (port : Port) : Prop :=
+  ∃ t, (quorum port).map (· + penalty port) = some t ∧
+    ∀ q u, (quorum q).map (· + penalty q) = some u → t ≤ u + width
+
+theorem relative_window_sole_quorum {Port : Type*} (quorum : Port → Option ℕ)
+    (penalty : Port → ℕ) (width : ℕ) {sole port : Port} {t : ℕ}
+    (observed : quorum sole = some t)
+    (absent : ∀ q, q ≠ sole → quorum q = none) :
+    inRelativeWindow quorum penalty width port ↔ port = sole := by
+  constructor
+  · rintro ⟨u, arrived, _⟩
+    by_contra different
+    simp [absent port different] at arrived
+  · intro selected
+    subst port
+    refine ⟨t + penalty sole, by simp [observed], ?_⟩
+    intro q u arrived
+    by_cases equal : q = sole
+    · subst q
+      simp [observed] at arrived
+      omega
+    · simp [absent q equal] at arrived
+
 def load (cap gain confirmations : ℕ) : ℕ := min cap (confirmations * gain)
 
 theorem load_step (cap gain confirmations : ℕ) :
