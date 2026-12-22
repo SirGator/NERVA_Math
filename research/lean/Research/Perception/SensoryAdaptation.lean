@@ -34,6 +34,42 @@ theorem update_interval {α b x lo hi : ℝ} (rate : α ∈ Set.Icc (0 : ℝ) 1)
     nlinarith [mul_nonneg (sub_nonneg.mpr a1) (sub_nonneg.mpr bh),
       mul_nonneg a0 (sub_nonneg.mpr xh)]
 
+/-! Bounded amplification for a group of brightness receptors. -/
+
+noncomputable def exposureReference (α reference level : ℝ) : ℝ :=
+  max level (update α reference level)
+
+theorem exposure_reference_interval {α reference level lo hi : ℝ}
+    (blend : α ∈ Set.Icc (0 : ℝ) 1) (old : reference ∈ Set.Icc lo hi)
+    (observed : level ∈ Set.Icc lo hi) :
+    exposureReference α reference level ∈ Set.Icc lo hi := by
+  have adapted := update_interval blend old observed
+  exact ⟨le_trans observed.1 (le_max_left _ _), max_le observed.2 adapted.2⟩
+
+noncomputable def exposureGain (limit floor reference level : ℝ) : ℝ :=
+  min limit (max 1 (reference / max floor level))
+
+theorem exposure_gain_interval {limit floor reference level : ℝ} (bounded : 1 ≤ limit) :
+    exposureGain limit floor reference level ∈ Set.Icc (1 : ℝ) limit :=
+  ⟨le_min bounded (le_max_left _ _), min_le_left _ _⟩
+
+noncomputable def exposureRate (cap gain input : ℝ) : ℝ := min cap (gain * input)
+
+theorem exposure_rate_interval {cap limit gain input : ℝ}
+    (signal : input ∈ Set.Icc (0 : ℝ) cap) (amplification : gain ∈ Set.Icc (1 : ℝ) limit) :
+    exposureRate cap gain input ∈ Set.Icc input (min cap (limit * input)) := by
+  have lower := mul_le_mul_of_nonneg_right amplification.1 signal.1
+  rw [one_mul] at lower
+  exact ⟨le_min signal.2 lower,
+    le_min (min_le_left _ _)
+      ((min_le_right _ _).trans (mul_le_mul_of_nonneg_right amplification.2 signal.1))⟩
+
+theorem exposure_rate_lt_reference {cap limit gain input reference : ℝ}
+    (signal : input ∈ Set.Icc (0 : ℝ) cap) (amplification : gain ∈ Set.Icc (1 : ℝ) limit)
+    (too_dark : limit * input < reference) : exposureRate cap gain input < reference :=
+  lt_of_le_of_lt ((exposure_rate_interval signal amplification).2.trans (min_le_right _ _))
+    too_dark
+
 theorem trace_interval {α lo hi b : ℝ} {x : ℕ → ℝ}
     (rate : α ∈ Set.Icc (0 : ℝ) 1) (state : b ∈ Set.Icc lo hi)
     (input : ∀ t, x t ∈ Set.Icc lo hi) (t : ℕ) : trace α x b t ∈ Set.Icc lo hi := by

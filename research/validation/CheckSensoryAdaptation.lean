@@ -42,3 +42,12 @@ example : mean2 0 1 = mean2 1 0 ∧ (0 : ℝ) ≠ 1 :=
 example : ¬ (∃ cut : ℝ, 971/1000 < cut ∧ cut ≤ 953/1000) := by
   rw [common_threshold_iff]
   norm_num
+
+example : exposureRate 120 (exposureGain 2 2.4 90 45) 45 = 90 := by
+  norm_num [exposureRate, exposureGain, max_def, min_def]
+
+example : exposureRate 120 (exposureGain 2 2.4 90 25) 25 < 90 := by
+  apply exposure_rate_lt_reference (limit := 2)
+  · norm_num
+  · exact exposure_gain_interval (by norm_num)
+  · norm_num
