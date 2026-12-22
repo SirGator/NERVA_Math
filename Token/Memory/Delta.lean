@@ -39,6 +39,31 @@ theorem associationRead_delta_orthogonal {n : ℕ} (r value : ℝ)
   unfold associationDeltaWrite
   exact associationRead_write_orthogonal _ _ _ _ _ h
 
+/-- A soft write gate interpolates between the unchanged row and the
+normalized delta write, including the retention applied by that write. -/
+noncomputable def gatedAssociationDeltaWrite {n : ℕ} (a r value : ℝ)
+    (row key : Fin n → ℝ) : Fin n → ℝ :=
+  associationWrite ((1 - a) + a * r)
+    (a * ((value - r * associationRead row key) / associationDeltaDivisor key)) row key
+
+theorem gatedAssociationDeltaWrite_zero {n : ℕ} (r value : ℝ) (row key : Fin n → ℝ) :
+    gatedAssociationDeltaWrite 0 r value row key = row := by
+  funext i
+  simp [gatedAssociationDeltaWrite, associationWrite]
+
+theorem gatedAssociationDeltaWrite_one {n : ℕ} (r value : ℝ) (row key : Fin n → ℝ) :
+    gatedAssociationDeltaWrite 1 r value row key = associationDeltaWrite r value row key := by
+  simp [gatedAssociationDeltaWrite, associationDeltaWrite]
+
+/-- An orthogonal query sees the effective retention, independently of
+the written value. -/
+theorem associationRead_gated_delta_orthogonal {n : ℕ} (a r value : ℝ)
+    (row key query : Fin n → ℝ) (h : associationRead key query = 0) :
+    associationRead (gatedAssociationDeltaWrite a r value row key) query =
+      ((1 - a) + a * r) * associationRead row query := by
+  unfold gatedAssociationDeltaWrite
+  exact associationRead_write_orthogonal _ _ _ _ _ h
+
 private theorem associationRead_comm {n : ℕ} (left right : Fin n → ℝ) :
     associationRead left right = associationRead right left := by
   unfold associationRead
@@ -60,6 +85,53 @@ private theorem associationWrite_sq {n : ℕ} (r v : ℝ) (row key : Fin n → �
   rw [associationRead_write, associationRead_write]
   rw [associationRead_comm key row]
   ring
+
+/-- A shared gate and candidate write contract differences in the previous
+row by at least the squared effective retention factor. -/
+theorem gatedAssociationDeltaWrite_difference_energy {n : ℕ} (a r value : ℝ)
+    (ha₀ : 0 ≤ a) (ha₁ : a ≤ 1) (hr : 0 ≤ r)
+    (left right key : Fin n → ℝ) :
+    let difference := fun i => left i - right i
+    let updated := fun i =>
+      gatedAssociationDeltaWrite a r value left key i -
+      gatedAssociationDeltaWrite a r value right key i
+    associationRead updated updated ≤ ((1 - a) + a * r) ^ 2 * associationRead difference difference := by
+  dsimp only
+  let difference := fun i => left i - right i
+  let overlap := associationRead difference key
+  let divisor := associationDeltaDivisor key
+  let carry := (1 - a) + a * r
+  let update := a * r
+  have hd : 0 < divisor := associationDeltaDivisor_pos key
+  have hdiff : (fun i => gatedAssociationDeltaWrite a r value left key i -
+      gatedAssociationDeltaWrite a r value right key i) =
+      associationWrite carry (-(update * overlap) / divisor) difference key := by
+    funext i
+    simp only [gatedAssociationDeltaWrite, associationWrite, carry, update, difference, overlap,
+      divisor, associationRead_sub_left]
+    field_simp [(associationDeltaDivisor_pos key).ne']
+    ring
+  rw [hdiff, associationWrite_sq]
+  change carry ^ 2 * associationRead difference difference +
+    2 * carry * (-(update * overlap) / divisor) * overlap +
+    (-(update * overlap) / divisor) ^ 2 * associationRead key key ≤ _
+  have hu : 0 ≤ update := mul_nonneg ha₀ hr
+  have hcu : update ≤ carry := by dsimp [update, carry]; linarith
+  have hc : 0 ≤ carry := hu.trans hcu
+  have hcoefficient : 0 ≤ 2 * carry * divisor - update * associationRead key key := by
+    have hq := associationRead_self_nonneg key
+    have hproduct := mul_nonneg (show 0 ≤ 2 * carry - update by linarith) hq
+    dsimp [divisor, associationDeltaDivisor]
+    nlinarith
+  have hnonnegative : 0 ≤
+      update * overlap ^ 2 * (2 * carry * divisor - update * associationRead key key) / divisor ^ 2 :=
+    div_nonneg (mul_nonneg (mul_nonneg hu (sq_nonneg _)) hcoefficient) (sq_nonneg _)
+  have heq : 2 * carry * (-(update * overlap) / divisor) * overlap +
+      (-(update * overlap) / divisor) ^ 2 * associationRead key key =
+      -(update * overlap ^ 2 * (2 * carry * divisor - update * associationRead key key) / divisor ^ 2) := by
+    field_simp [hd.ne']
+    ring
+  linarith
 
 /-- With the same write on both states, the delta step contracts
 their squared distance by at least the squared retention factor.
