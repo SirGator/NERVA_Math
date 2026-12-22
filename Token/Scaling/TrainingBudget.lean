@@ -61,4 +61,30 @@ theorem pruningTrainingEdgeSlots_delay (retained removed updates before delay ta
 example : pruningTrainingEdgeSlots 115_800 115_800 32 16 96 2 =
     pruningTrainingEdgeSlots 115_800 115_800 32 1 96 2 + 333_504_000 := by decide
 
+/-- Block-mean key width for positive block size. The zero feature case
+has no blocks, and the final nonempty block may be smaller than the others. -/
+def associativeBlockKeys (features block : ℕ) : ℕ :=
+  if features = 0 then 0 else (features - 1) / block + 1
+
+/-- Bytes in the FP32 associative matrix of one session, excluding workspace
+and any simultaneously retained snapshots. -/
+def associativeMatrixBytes (features block : ℕ) : ℕ :=
+  4 * features * associativeBlockKeys features block
+
+theorem associativeBlockKeys_antitone (features : ℕ) {small large : ℕ}
+    (hsmall : 0 < small) (hle : small ≤ large) :
+    associativeBlockKeys features large ≤ associativeBlockKeys features small := by
+  unfold associativeBlockKeys
+  split
+  · exact Nat.le_refl _
+  · exact Nat.add_le_add_right (Nat.div_le_div_left hle hsmall) 1
+
+theorem associativeMatrixBytes_block_le (features : ℕ) {small large : ℕ}
+    (hsmall : 0 < small) (hle : small ≤ large) :
+    associativeMatrixBytes features large ≤ associativeMatrixBytes features small :=
+  Nat.mul_le_mul_left _ (associativeBlockKeys_antitone features hsmall hle)
+
+example : associativeMatrixBytes 2413 16 = 1_457_452 := by decide
+example : associativeMatrixBytes 2413 64 = 366_776 := by decide
+
 end NERVA.Token
