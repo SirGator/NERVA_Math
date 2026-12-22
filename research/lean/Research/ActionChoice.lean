@@ -1,6 +1,7 @@
 import Research.ActionChoice.History
 import Research.ActionChoice.ActionCopy
 import Research.ActionChoice.MotorRace
+import Research.ActionChoice.DesktopArbitration
 import Research.ActionChoice.MotorInput
 import Research.ActionChoice.PairedTiming
 import Research.ActionChoice.QuorumInterference
