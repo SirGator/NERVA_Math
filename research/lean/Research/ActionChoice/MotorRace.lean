@@ -43,4 +43,25 @@ theorem single_passive_pulse_quiet {threshold impulse retention : ℝ}
   have retained := mul_le_mul_of_nonneg_right passive nonnegative
   linarith
 
+/-- Desktop direction scores use sixteen units per observed spike.
+The decoder considers only channels with observed spikes. -/
+def directionCountScore (count penalty : ℕ) : ℤ :=
+  16 * (count : ℤ) - (penalty : ℤ)
+
+/-- Penalties can reverse a one-spike lead when their difference
+is greater than the value of that spike. -/
+theorem one_spike_lead_reversed (count leaderPenalty otherPenalty : ℕ)
+    (difference : otherPenalty + 16 < leaderPenalty) :
+    directionCountScore (count + 1) leaderPenalty < directionCountScore count otherPenalty := by
+  unfold directionCountScore
+  omega
+
+/-- After decay, penalties are at most 31. They cannot change
+a strict lead of two or more spikes into a tie. -/
+theorem two_spike_lead_preserved {leading other leaderPenalty otherPenalty : ℕ}
+    (lead : other + 2 ≤ leading) (bounded : leaderPenalty ≤ 31) :
+    directionCountScore other otherPenalty < directionCountScore leading leaderPenalty := by
+  unfold directionCountScore
+  omega
+
 end Research.ActionChoice.MotorRace
