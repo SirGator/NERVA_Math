@@ -37,6 +37,52 @@ theorem memoryStep_fold_error_le (r bound : ℝ) (hr₀ : 0 ≤ r) (hr₁ : r �
       _ = bound := by ring
 
 open scoped BigOperators in
+/-- Sharing or rounding a retention changes an isolated memory coordinate
+by at most the initial-state error plus the geometrically accumulated
+per-step retention error. The reference state and the common inputs
+stay in the given interval. The bound also applies at unit retention. -/
+theorem memoryStep_fold_retention_error_le (r q lo hi s t : ℝ)
+    (hr₀ : 0 ≤ r) (hq₀ : 0 ≤ q) (hq₁ : q ≤ 1)
+    (inputs : List ℝ) (bounded : ∀ x ∈ inputs, x ∈ Set.Icc lo hi)
+    (initial : t ∈ Set.Icc lo hi) :
+    |inputs.foldl (memoryStep r) s - inputs.foldl (memoryStep q) t| ≤
+      r ^ inputs.length * |s - t| +
+        (∑ i ∈ Finset.range inputs.length, r ^ i) * (|r - q| * (hi - lo)) := by
+  induction inputs generalizing s t with
+  | nil => simp
+  | cons x tail ih =>
+    have hx := bounded x (List.mem_cons_self ..)
+    have reference := memoryStep_mem_Icc q t x lo hi hq₀ hq₁ initial hx
+    have separation : |t - x| ≤ hi - lo :=
+      abs_le.mpr ⟨by linarith [initial.1, hx.2], by linarith [initial.2, hx.1]⟩
+    have step :
+        |memoryStep r s x - memoryStep q t x| ≤
+          r * |s - t| + |r - q| * (hi - lo) := by
+      calc
+        |memoryStep r s x - memoryStep q t x| =
+            |r * (s - t) + (r - q) * (t - x)| := by
+              congr 1
+              unfold memoryStep
+              ring
+        _ ≤ |r * (s - t)| + |(r - q) * (t - x)| := abs_add_le _ _
+        _ = r * |s - t| + |r - q| * |t - x| := by
+          rw [abs_mul, abs_mul, abs_of_nonneg hr₀]
+        _ ≤ _ := add_le_add (le_refl _) (mul_le_mul_of_nonneg_left separation (abs_nonneg _))
+    have tailBound : ∀ y ∈ tail, y ∈ Set.Icc lo hi :=
+      fun y member => bounded y (List.mem_cons_of_mem _ member)
+    simp only [List.foldl_cons, List.length_cons]
+    calc
+      _ ≤ r ^ tail.length * |memoryStep r s x - memoryStep q t x| +
+          (∑ i ∈ Finset.range tail.length, r ^ i) * (|r - q| * (hi - lo)) :=
+        ih (memoryStep r s x) (memoryStep q t x) tailBound reference
+      _ ≤ r ^ tail.length * (r * |s - t| + |r - q| * (hi - lo)) +
+          (∑ i ∈ Finset.range tail.length, r ^ i) * (|r - q| * (hi - lo)) :=
+        add_le_add (mul_le_mul_of_nonneg_left step (pow_nonneg hr₀ _)) (le_refl _)
+      _ = _ := by
+        rw [Finset.sum_range_succ, pow_succ]
+        ring
+
+open scoped BigOperators in
 /-- Uniform averaging followed by a convex mix with the raw coordinate
 preserves the shared error bound across all scales and the raw readout. -/
 theorem multiScale_readout_error_le (n : ℕ) (hn : 0 < n)
