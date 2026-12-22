@@ -88,6 +88,35 @@ theorem two_packets (retention : ℕ → ℝ) {firstTime deadline : ℕ} (a b : 
   simp [packetMass, Fintype.sum_bool, packetAt, early, atZero, Perception.PulseIntegration.drive]
   ring
 
+/-- For a fixed passive prefix, assume the decision potential is affine in
+the motor current with nonnegative coefficient `response`. After a loss
+of retained input, a nondecreasing current capped at `cap` can still
+reach the threshold exactly when the loss fits within the initial
+threshold margin plus the available current reserve. -/
+theorem current_reserve_iff {current cap response potential threshold loss : ℝ}
+    (ordered : current ≤ cap) (response_nonneg : 0 ≤ response) :
+    (∃ next ∈ Set.Icc current cap,
+      threshold ≤ potential - loss + response * (next - current)) ↔
+      loss ≤ potential - threshold + response * (cap - current) := by
+  constructor
+  · rintro ⟨next, bounds, fires⟩
+    have gained := mul_le_mul_of_nonneg_left (sub_le_sub_right bounds.2 current) response_nonneg
+    linarith
+  · intro enough
+    refine ⟨cap, ⟨ordered, le_rfl⟩, ?_⟩
+    linarith
+
+/-- At the current ceiling a cell has only its existing passive margin
+available to absorb lost retained input. -/
+theorem current_reserve_at_cap {cap response potential threshold loss : ℝ}
+    (response_nonneg : 0 ≤ response) :
+    (∃ next ∈ Set.Icc cap cap,
+      threshold ≤ potential - loss + response * (next - cap)) ↔
+      loss ≤ potential - threshold := by
+  simpa using
+    (current_reserve_iff (current := cap) (cap := cap) (potential := potential)
+      (threshold := threshold) (loss := loss) le_rfl response_nonneg)
+
 open scoped Classical in
 /-- Moving the same two positive amplitudes between the two arrival
 slots preserves charge and nonzero support count. Both first arrivals
