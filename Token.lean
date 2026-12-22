@@ -24,6 +24,7 @@ import Token.Complexity.GenerationProjection
 import Token.Complexity.PackedContinuation
 import Token.Scaling.LoopGain
 import Token.Scaling.ModelSize
+import Token.Scaling.TrainingBudget
 import Token.Stability.Contraction
 import Token.Stability.ExcitationInhibition
 import Token.Stability.IntervalMatrix
