@@ -46,6 +46,23 @@ theorem associationDeltaRead_fold_orthogonal {n : ℕ} (retention : ℝ)
       associationRead_delta_orthogonal retention write.1 initial write.2 query
         (orthogonal write (List.mem_cons_self ..)), pow_succ, mul_assoc]
 
+/-- A value substitution changes the final read by the initial key-query
+overlap times the retention of a shared suffix orthogonal to the query. -/
+theorem associationDeltaRead_fold_value_difference_orthogonal {n : ℕ}
+    (retention gate first second : ℝ) (row initialKey query : Fin n → ℝ)
+    (writes : List (ℝ × (Fin n → ℝ)))
+    (orthogonal : ∀ write ∈ writes, associationRead write.2 query = 0) :
+    let step := fun state (write : ℝ × (Fin n → ℝ)) =>
+      associationDeltaWrite retention write.1 state write.2
+    associationRead (writes.foldl step (gatedAssociationDeltaWrite gate retention first row initialKey)) query -
+      associationRead (writes.foldl step (gatedAssociationDeltaWrite gate retention second row initialKey)) query =
+      retention ^ writes.length *
+        ((gate * (first - second) / associationDeltaDivisor initialKey) * associationRead initialKey query) := by
+  dsimp only
+  rw [associationDeltaRead_fold_orthogonal retention writes _ query orthogonal,
+    associationDeltaRead_fold_orthogonal retention writes _ query orthogonal,
+    ← mul_sub, associationRead_gated_delta_value_difference]
+
 /-- With a query of squared norm at most one, the raw read difference
 has no larger squared magnitude than the retained state distance. -/
 theorem associationDeltaRead_unit_query_bound {n : ℕ} (retention : ℝ)

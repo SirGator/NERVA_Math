@@ -64,6 +64,16 @@ theorem associationRead_gated_delta_orthogonal {n : ℕ} (a r value : ℝ)
   unfold gatedAssociationDeltaWrite
   exact associationRead_write_orthogonal _ _ _ _ _ h
 
+/-- Changing only the value of a gated write changes an independent query
+in proportion to its overlap with the written key. -/
+theorem associationRead_gated_delta_value_difference {n : ℕ} (a r first second : ℝ)
+    (row key query : Fin n → ℝ) :
+    associationRead (gatedAssociationDeltaWrite a r first row key) query -
+      associationRead (gatedAssociationDeltaWrite a r second row key) query =
+      (a * (first - second) / associationDeltaDivisor key) * associationRead key query := by
+  simp only [gatedAssociationDeltaWrite, associationRead_write, div_eq_mul_inv]
+  ring
+
 private theorem associationRead_comm {n : ℕ} (left right : Fin n → ℝ) :
     associationRead left right = associationRead right left := by
   unfold associationRead
