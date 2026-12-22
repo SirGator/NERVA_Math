@@ -272,6 +272,24 @@ theorem associationRead_normalized_delta_orthogonal {n : ℕ} (value : ℝ)
   unfold associationNormalizedDeltaWrite
   rw [associationRead_write_orthogonal _ _ _ _ _ orthogonal, one_mul]
 
+/-- At retention one, the difference between the two write orders is
+proportional to key overlap, with both corrections evaluated at the same row. -/
+theorem associationNormalizedDeltaWrite_order_difference {n : ℕ}
+    (first second : ℝ) (row left right : Fin n → ℝ) (i : Fin n) :
+    associationNormalizedDeltaWrite 1 second
+          (associationNormalizedDeltaWrite 1 first row left) right i -
+        associationNormalizedDeltaWrite 1 first
+          (associationNormalizedDeltaWrite 1 second row right) left i =
+      associationRead left right *
+        (((second - associationRead row right) / max 1 (associationRead right right)) /
+            max 1 (associationRead left left) * left i -
+          ((first - associationRead row left) / max 1 (associationRead left left)) /
+            max 1 (associationRead right right) * right i) := by
+  unfold associationNormalizedDeltaWrite
+  simp only [associationRead_write, associationRead_comm right left, one_mul]
+  simp only [associationWrite, one_mul, div_eq_mul_inv]
+  ring
+
 /-- With retention one, two full-strength normalized delta writes at
 orthogonal keys commute, independently of their lengths and values. -/
 theorem associationNormalizedDeltaWrite_comm_of_orthogonal {n : ℕ}
