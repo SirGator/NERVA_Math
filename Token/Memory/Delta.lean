@@ -251,4 +251,25 @@ theorem repeated_delta_orthogonal_read {n : ℕ} (r value : ℝ)
       ih, pow_succ]
     ring
 
+/-- The clamped divisor used by the full-strength normalized delta write. -/
+noncomputable def associationNormalizedDeltaWrite {n : ℕ} (r value : ℝ)
+    (row key : Fin n → ℝ) : Fin n → ℝ :=
+  associationWrite r
+    ((value - r * associationRead row key) / max 1 (associationRead key key)) row key
+
+/-- A unit write key retrieves the new value independently of the old row. -/
+theorem associationRead_normalized_delta_unit {n : ℕ} (r value : ℝ)
+    (row key : Fin n → ℝ) (unit : associationRead key key = 1) :
+    associationRead (associationNormalizedDeltaWrite r value row key) key = value := by
+  rw [associationNormalizedDeltaWrite, associationRead_write, unit]
+  simp
+
+/-- With retention one, queries orthogonal to the write key are preserved. -/
+theorem associationRead_normalized_delta_orthogonal {n : ℕ} (value : ℝ)
+    (row key query : Fin n → ℝ) (orthogonal : associationRead key query = 0) :
+    associationRead (associationNormalizedDeltaWrite 1 value row key) query =
+      associationRead row query := by
+  unfold associationNormalizedDeltaWrite
+  rw [associationRead_write_orthogonal _ _ _ _ _ orthogonal, one_mul]
+
 end NERVA.Token
