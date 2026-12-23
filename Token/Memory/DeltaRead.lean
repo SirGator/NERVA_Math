@@ -10,6 +10,53 @@ theorem associationRead_difference_sq_le {n : ℕ} (left right query : Fin n →
   · simp only [associationRead, sub_mul, Finset.sum_sub_distrib]
   · simp only [associationDistanceSq, associationRead, pow_two]
 
+/-- Arbitrary shared keys and values preserve at most the product of the
+squared effective retention factors in the state difference. -/
+theorem gatedAssociationDeltaWrite_fold_distance {n : ℕ} (retention : ℝ)
+    (writes : List (ℝ × ℝ × (Fin n → ℝ))) (left right : Fin n → ℝ)
+    (retention_nonneg : 0 ≤ retention)
+    (valid : ∀ write ∈ writes, 0 ≤ write.1 ∧ write.1 ≤ 1) :
+    let step := fun row (write : ℝ × ℝ × (Fin n → ℝ)) =>
+      gatedAssociationDeltaWrite write.1 retention write.2.1 row write.2.2
+    associationDistanceSq (writes.foldl step left) (writes.foldl step right) ≤
+      ((writes.map fun write => ((1 - write.1) + write.1 * retention) ^ 2).prod) *
+        associationDistanceSq left right := by
+  dsimp only
+  induction writes generalizing left right with
+  | nil => simp
+  | cons write rest ih =>
+    have gate := valid write (List.mem_cons_self ..)
+    have tail := fun entry member => valid entry (List.mem_cons_of_mem write member)
+    simp only [List.foldl_cons, List.map_cons, List.prod_cons]
+    refine (ih _ _ tail).trans ?_
+    have factor_nonneg :
+        0 ≤ (rest.map fun entry => ((1 - entry.1) + entry.1 * retention) ^ 2).prod := by
+      apply List.prod_nonneg
+      intro factor member
+      obtain ⟨entry, _, rfl⟩ := List.mem_map.mp member
+      exact sq_nonneg ((1 - entry.1) + entry.1 * retention)
+    have step := gatedAssociationDeltaWrite_difference_energy write.1 retention write.2.1
+      gate.1 gate.2 retention_nonneg left right write.2.2
+    simpa only [associationDistanceSq, ← mul_assoc, mul_comm _ (((1 - write.1) + write.1 * retention) ^ 2)] using
+      mul_le_mul_of_nonneg_left step factor_nonneg
+
+/-- The retained difference bounds the read at any fixed shared query. -/
+theorem gatedAssociationDeltaRead_fold_difference_sq_le {n : ℕ} (retention : ℝ)
+    (writes : List (ℝ × ℝ × (Fin n → ℝ))) (left right query : Fin n → ℝ)
+    (retention_nonneg : 0 ≤ retention)
+    (valid : ∀ write ∈ writes, 0 ≤ write.1 ∧ write.1 ≤ 1) :
+    let step := fun row (write : ℝ × ℝ × (Fin n → ℝ)) =>
+      gatedAssociationDeltaWrite write.1 retention write.2.1 row write.2.2
+    (associationRead (writes.foldl step left) query -
+        associationRead (writes.foldl step right) query) ^ 2 ≤
+      ((writes.map fun write => ((1 - write.1) + write.1 * retention) ^ 2).prod) *
+        associationDistanceSq left right * associationRead query query := by
+  dsimp only
+  exact (associationRead_difference_sq_le _ _ _).trans
+    (mul_le_mul_of_nonneg_right
+      (gatedAssociationDeltaWrite_fold_distance retention writes left right retention_nonneg valid)
+      (associationRead_self_nonneg query))
+
 /-- Under a common write suffix, a subsequent shared read can retain at
 most a geometric fraction of the initial state difference. The bound is
 for the real-valued associative map, with no restriction on the shared
