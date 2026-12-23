@@ -23,6 +23,7 @@ import Token.Complexity.Parameters
 import Token.Complexity.Operations
 import Token.Complexity.GenerationProjection
 import Token.Complexity.PackedContinuation
+import Token.Complexity.BackwardScratch
 import Token.Scaling.LoopGain
 import Token.Scaling.ModelSize
 import Token.Scaling.TrainingBudget
