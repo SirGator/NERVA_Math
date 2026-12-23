@@ -65,6 +65,29 @@ theorem associationRead_gated_write_fold_orthogonal {n : ℕ} (retention : ℝ)
       associationRead_write_orthogonal _ _ _ _ _ (orthogonal write (List.mem_cons_self ..))]
     ring
 
+/-- The cumulative gate mass supplies an upper bound on the retention
+product. For orthogonal writes this bounds the retained fraction of a read. -/
+theorem gatedRetention_prod_le_exp_neg (retention : ℝ) (gates : List ℝ)
+    (retention_nonneg : 0 ≤ retention)
+    (valid : ∀ gate ∈ gates, 0 ≤ gate ∧ gate ≤ 1) :
+    (gates.map fun gate => (1 - gate) + gate * retention).prod ≤
+      Real.exp (-(1 - retention) * gates.sum) := by
+  induction gates with
+  | nil => simp
+  | cons gate rest ih =>
+    have gate_valid := valid gate (List.mem_cons_self ..)
+    have gain_nonneg : 0 ≤ (1 - gate) + gate * retention :=
+      add_nonneg (sub_nonneg.mpr gate_valid.2) (mul_nonneg gate_valid.1 retention_nonneg)
+    have step : (1 - gate) + gate * retention ≤ Real.exp (-(1 - retention) * gate) := by
+      calc
+        (1 - gate) + gate * retention = -(1 - retention) * gate + 1 := by ring
+        _ ≤ Real.exp (-(1 - retention) * gate) := Real.add_one_le_exp _
+    simp only [List.map_cons, List.prod_cons, List.sum_cons]
+    rw [mul_add, Real.exp_add]
+    exact (mul_le_mul_of_nonneg_left
+      (ih (fun g member => valid g (List.mem_cons_of_mem _ member))) gain_nonneg).trans
+      (mul_le_mul_of_nonneg_right step (Real.exp_pos _).le)
+
 /-- A value substitution changes the final read by the initial key-query
 overlap times the retention of a shared suffix orthogonal to the query. -/
 theorem associationDeltaRead_fold_value_difference_orthogonal {n : ℕ}
