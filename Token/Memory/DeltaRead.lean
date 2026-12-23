@@ -31,6 +31,21 @@ theorem gatedNormalizedDeltaRead_single_aligned {n : ℕ} (retention gate value 
         (fun _ => 0) key) key = gate * value := by
   rw [gatedNormalizedDeltaRead_single_empty retention gate value key key unit, unit, mul_one]
 
+/-- At unit retention a shared write changes a read difference only
+through the histories' discrepancy on the write key and its overlap
+with the query. The shared incoming value cancels. -/
+theorem gatedNormalizedDeltaRead_unit_retention_difference {n : ℕ} (gate value : ℝ)
+    (left right key query : Fin n → ℝ) (unit : associationRead key key = 1) :
+    let write := fun row =>
+      gatedDeltaWriteWithDivisor gate 1 value (max 1 (associationRead key key)) row key
+    associationRead (write left) query - associationRead (write right) query =
+      (associationRead left query - associationRead right query) -
+        gate * (associationRead left key - associationRead right key) *
+          associationRead key query := by
+  simp only [gatedDeltaWriteWithDivisor, associationRead_write, unit, max_self,
+    mul_one, one_mul, div_one]
+  ring
+
 /-- A unit-key delta update interpolates on its own address even at unit
 retention, so a fully open write replaces the previous aligned read. -/
 theorem gatedNormalizedDeltaRead_unit_retention_aligned {n : ℕ} (gate value : ℝ)
