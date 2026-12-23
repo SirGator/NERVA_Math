@@ -29,6 +29,41 @@ theorem gatedAdditiveRead_fold_difference {n : ℕ} (retention : ℝ)
     rw [ih, associationRead_write, associationRead_write]
     ring
 
+/-- A bound on each gated additive entry survives arbitrarily many writes
+when the magnitude of the incoming ungated outer-product entry is at most
+the gap between the entry bound and the retained entry bound. -/
+theorem gatedAdditiveWrite_fold_entry_bound {n : ℕ} (retention bound : ℝ)
+    (writes : List (ℝ × ℝ × (Fin n → ℝ))) (initial : Fin n → ℝ) (index : Fin n)
+    (retention_nonneg : 0 ≤ retention) (initial_bounded : |initial index| ≤ bound)
+    (valid : ∀ write ∈ writes,
+      (0 ≤ write.1 ∧ write.1 ≤ 1) ∧ |write.2.1 * write.2.2 index| ≤ (1 - retention) * bound) :
+    let step := fun row (write : ℝ × ℝ × (Fin n → ℝ)) =>
+      associationWrite ((1 - write.1) + write.1 * retention) (write.1 * write.2.1) row write.2.2
+    |(writes.foldl step initial) index| ≤ bound := by
+  dsimp only
+  induction writes generalizing initial with
+  | nil => exact initial_bounded
+  | cons write rest ih =>
+    obtain ⟨⟨gate_nonneg, gate_le_one⟩, incoming_bounded⟩ :=
+      valid write (List.mem_cons_self ..)
+    have gain_nonneg : 0 ≤ (1 - write.1) + write.1 * retention :=
+      add_nonneg (sub_nonneg.mpr gate_le_one) (mul_nonneg gate_nonneg retention_nonneg)
+    simp only [List.foldl_cons]
+    apply ih
+    · unfold associationWrite
+      rw [mul_assoc (write.1)]
+      calc
+        _ ≤ |((1 - write.1) + write.1 * retention) * initial index| +
+            |write.1 * (write.2.1 * write.2.2 index)| := abs_add_le _ _
+        _ ≤ ((1 - write.1) + write.1 * retention) * bound +
+            write.1 * ((1 - retention) * bound) := by
+          rw [abs_mul, abs_mul, abs_of_nonneg gain_nonneg, abs_of_nonneg gate_nonneg]
+          exact add_le_add (mul_le_mul_of_nonneg_left initial_bounded gain_nonneg)
+            (mul_le_mul_of_nonneg_left incoming_bounded gate_nonneg)
+        _ = bound := by ring
+    · intro entry member
+      exact valid entry (List.mem_cons_of_mem _ member)
+
 /-- Arbitrary shared keys and values preserve at most the product of the
 squared effective retention factors in the state difference. -/
 theorem gatedDeltaWriteWithDivisor_fold_distance {n : ℕ} (retention : ℝ)
