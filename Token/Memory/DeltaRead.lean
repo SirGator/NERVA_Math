@@ -10,6 +10,27 @@ theorem associationRead_difference_sq_le {n : ℕ} (left right query : Fin n →
   · simp only [associationRead, sub_mul, Finset.sum_sub_distrib]
   · simp only [associationDistanceSq, associationRead, pow_two]
 
+/-- From an empty row, a single clamped delta write with a unit key
+contributes the gated value multiplied by key-query overlap. -/
+theorem gatedNormalizedDeltaRead_single_empty {n : ℕ} (retention gate value : ℝ)
+    (key query : Fin n → ℝ) (unit : associationRead key key = 1) :
+    associationRead
+      (gatedDeltaWriteWithDivisor gate retention value (max 1 (associationRead key key))
+        (fun _ => 0) key) query =
+      gate * value * associationRead key query := by
+  have zero_read (address : Fin n → ℝ) :
+      associationRead (fun _ => 0) address = 0 := by simp [associationRead]
+  simp [gatedDeltaWriteWithDivisor, associationRead_write, zero_read, unit]
+
+/-- Reading with the written key removes the overlap factor in the
+single-write control. No intervening writes are assumed. -/
+theorem gatedNormalizedDeltaRead_single_aligned {n : ℕ} (retention gate value : ℝ)
+    (key : Fin n → ℝ) (unit : associationRead key key = 1) :
+    associationRead
+      (gatedDeltaWriteWithDivisor gate retention value (max 1 (associationRead key key))
+        (fun _ => 0) key) key = gate * value := by
+  rw [gatedNormalizedDeltaRead_single_empty retention gate value key key unit, unit, mul_one]
+
 /-- Additive writes with the same keys, values and gates cancel in a read
 difference. Only the product of effective retention factors remains. -/
 theorem gatedAdditiveRead_fold_difference {n : ℕ} (retention : ℝ)
