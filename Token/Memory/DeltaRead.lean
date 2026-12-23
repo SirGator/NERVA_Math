@@ -135,6 +135,55 @@ theorem gatedRetention_prod_le_exp_neg (retention : ℝ) (gates : List ℝ)
       (ih (fun g member => valid g (List.mem_cons_of_mem _ member))) gain_nonneg).trans
       (mul_le_mul_of_nonneg_right step (Real.exp_pos _).le)
 
+/-- The measured sum of gate strengths bounds the remaining squared read
+difference when both histories share the subsequent keys, values and gates.
+Keys need not be orthogonal to the query. -/
+theorem gatedAssociationDeltaRead_fold_difference_sq_le_gate_sum {n : ℕ} (retention : ℝ)
+    (writes : List (ℝ × ℝ × (Fin n → ℝ))) (left right query : Fin n → ℝ)
+    (retention_nonneg : 0 ≤ retention)
+    (valid : ∀ write ∈ writes, 0 ≤ write.1 ∧ write.1 ≤ 1) :
+    let step := fun row (write : ℝ × ℝ × (Fin n → ℝ)) =>
+      gatedAssociationDeltaWrite write.1 retention write.2.1 row write.2.2
+    (associationRead (writes.foldl step left) query -
+        associationRead (writes.foldl step right) query) ^ 2 ≤
+      Real.exp (-(1 - retention) * (writes.map Prod.fst).sum) ^ 2 *
+        associationDistanceSq left right * associationRead query query := by
+  dsimp only
+  let gates := writes.map Prod.fst
+  let gain := fun gate : ℝ => (1 - gate) + gate * retention
+  have gates_valid : ∀ gate ∈ gates, 0 ≤ gate ∧ gate ≤ 1 := by
+    intro gate member
+    change gate ∈ writes.map Prod.fst at member
+    obtain ⟨write, in_writes, rfl⟩ := List.mem_map.mp member
+    exact valid write in_writes
+  have product_nonneg : 0 ≤ (gates.map gain).prod := by
+    apply List.prod_nonneg
+    intro factor member
+    obtain ⟨gate, in_gates, rfl⟩ := List.mem_map.mp member
+    obtain ⟨lower, upper⟩ := gates_valid gate in_gates
+    exact add_nonneg (sub_nonneg.mpr upper) (mul_nonneg lower retention_nonneg)
+  have square_product (values : List ℝ) :
+      (values.map fun value => value ^ 2).prod = values.prod ^ 2 := by
+    induction values with
+    | nil => simp
+    | cons value rest ih => simp [ih, mul_pow]
+  have factors :
+      (writes.map fun write => (gain write.1) ^ 2).prod = (gates.map gain).prod ^ 2 := by
+    simpa only [gates, List.map_map, Function.comp_def] using square_product (gates.map gain)
+  have bound := gatedRetention_prod_le_exp_neg retention gates retention_nonneg gates_valid
+  have squared_bound :
+      (gates.map gain).prod ^ 2 ≤ Real.exp (-(1 - retention) * gates.sum) ^ 2 := by
+    have exponential_nonneg := (Real.exp_pos (-(1 - retention) * gates.sum)).le
+    simpa only [pow_two] using mul_le_mul bound bound product_nonneg exponential_nonneg
+  refine (gatedAssociationDeltaRead_fold_difference_sq_le
+    retention writes left right query retention_nonneg valid).trans ?_
+  change (writes.map fun write => (gain write.1) ^ 2).prod *
+    associationDistanceSq left right * associationRead query query ≤ _
+  rw [factors]
+  exact mul_le_mul_of_nonneg_right
+    (mul_le_mul_of_nonneg_right squared_bound (associationRead_self_nonneg _))
+    (associationRead_self_nonneg _)
+
 /-- A value substitution changes the final read by the initial key-query
 overlap times the retention of a shared suffix orthogonal to the query. -/
 theorem associationDeltaRead_fold_value_difference_orthogonal {n : ℕ}
