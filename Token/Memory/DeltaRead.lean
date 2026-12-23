@@ -46,6 +46,25 @@ theorem associationDeltaRead_fold_orthogonal {n : ℕ} (retention : ℝ)
       associationRead_delta_orthogonal retention write.1 initial write.2 query
         (orthogonal write (List.mem_cons_self ..)), pow_succ, mul_assoc]
 
+/-- Each orthogonal gated write multiplies the read only by its effective
+retention. The list records each realized correction coefficient. -/
+theorem associationRead_gated_write_fold_orthogonal {n : ℕ} (retention : ℝ)
+    (writes : List (ℝ × ℝ × (Fin n → ℝ))) (initial query : Fin n → ℝ)
+    (orthogonal : ∀ write ∈ writes, associationRead write.2.2 query = 0) :
+    let gain := fun gate : ℝ => (1 - gate) + gate * retention
+    let step := fun row (write : ℝ × ℝ × (Fin n → ℝ)) =>
+      associationWrite (gain write.1) write.2.1 row write.2.2
+    associationRead (writes.foldl step initial) query =
+      (writes.map fun write => gain write.1).prod * associationRead initial query := by
+  dsimp only
+  induction writes generalizing initial with
+  | nil => simp
+  | cons write rest ih =>
+    simp only [List.foldl_cons, List.map_cons, List.prod_cons]
+    rw [ih _ (fun entry member => orthogonal entry (List.mem_cons_of_mem _ member)),
+      associationRead_write_orthogonal _ _ _ _ _ (orthogonal write (List.mem_cons_self ..))]
+    ring
+
 /-- A value substitution changes the final read by the initial key-query
 overlap times the retention of a shared suffix orthogonal to the query. -/
 theorem associationDeltaRead_fold_value_difference_orthogonal {n : ℕ}
