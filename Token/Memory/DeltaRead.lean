@@ -46,6 +46,28 @@ theorem gatedNormalizedDeltaRead_unit_retention_difference {n : ℕ} (gate value
     mul_one, one_mul, div_one]
   ring
 
+/-- The gate-weighted squared overlap is the fractional one-step loss
+of a discrepancy initially aligned with the unit query. -/
+theorem gatedNormalizedDeltaRead_aligned_difference_overlap {n : ℕ}
+    (gate value amount : ℝ) (left right key query : Fin n → ℝ)
+    (key_unit : associationRead key key = 1) (query_unit : associationRead query query = 1)
+    (aligned : ∀ i, left i - right i = amount * query i) :
+    let write := fun row =>
+      gatedDeltaWriteWithDivisor gate 1 value (max 1 (associationRead key key)) row key
+    associationRead (write left) query - associationRead (write right) query =
+      (1 - gate * associationRead key query ^ 2) * amount := by
+  have discrepancy (address : Fin n → ℝ) :
+      associationRead left address - associationRead right address =
+        amount * associationRead query address := by
+    simp only [associationRead, Finset.mul_sum, ← Finset.sum_sub_distrib,
+      ← sub_mul, aligned, mul_assoc]
+  have symmetric : associationRead query key = associationRead key query := by
+    simp only [associationRead, mul_comm (query _)]
+  dsimp only
+  rw [gatedNormalizedDeltaRead_unit_retention_difference gate value left right key query key_unit,
+    discrepancy query, discrepancy key, query_unit, symmetric]
+  ring
+
 /-- A unit-key delta update interpolates on its own address even at unit
 retention, so a fully open write replaces the previous aligned read. -/
 theorem gatedNormalizedDeltaRead_unit_retention_aligned {n : ℕ} (gate value : ℝ)
