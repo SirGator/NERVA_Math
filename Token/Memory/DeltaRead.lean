@@ -12,12 +12,15 @@ theorem associationRead_difference_sq_le {n : ℕ} (left right query : Fin n →
 
 /-- Arbitrary shared keys and values preserve at most the product of the
 squared effective retention factors in the state difference. -/
-theorem gatedAssociationDeltaWrite_fold_distance {n : ℕ} (retention : ℝ)
+theorem gatedDeltaWriteWithDivisor_fold_distance {n : ℕ} (retention : ℝ)
     (writes : List (ℝ × ℝ × (Fin n → ℝ))) (left right : Fin n → ℝ)
+    (divisor : (Fin n → ℝ) → ℝ)
+    (divisor_pos : ∀ key, 0 < divisor key)
+    (key_le : ∀ key, associationRead key key ≤ divisor key)
     (retention_nonneg : 0 ≤ retention)
     (valid : ∀ write ∈ writes, 0 ≤ write.1 ∧ write.1 ≤ 1) :
     let step := fun row (write : ℝ × ℝ × (Fin n → ℝ)) =>
-      gatedAssociationDeltaWrite write.1 retention write.2.1 row write.2.2
+      gatedDeltaWriteWithDivisor write.1 retention write.2.1 (divisor write.2.2) row write.2.2
     associationDistanceSq (writes.foldl step left) (writes.foldl step right) ≤
       ((writes.map fun write => ((1 - write.1) + write.1 * retention) ^ 2).prod) *
         associationDistanceSq left right := by
@@ -35,10 +38,44 @@ theorem gatedAssociationDeltaWrite_fold_distance {n : ℕ} (retention : ℝ)
       intro factor member
       obtain ⟨entry, _, rfl⟩ := List.mem_map.mp member
       exact sq_nonneg ((1 - entry.1) + entry.1 * retention)
-    have step := gatedAssociationDeltaWrite_difference_energy write.1 retention write.2.1
-      gate.1 gate.2 retention_nonneg left right write.2.2
+    have step := gatedDeltaWriteWithDivisor_difference_energy write.1 retention write.2.1 (divisor write.2.2)
+      gate.1 gate.2 retention_nonneg left right write.2.2 (divisor_pos _) (key_le _)
     simpa only [associationDistanceSq, ← mul_assoc, mul_comm _ (((1 - write.1) + write.1 * retention) ^ 2)] using
       mul_le_mul_of_nonneg_left step factor_nonneg
+
+/-- Arbitrary shared keys and values preserve at most the product of the
+squared effective retention factors in the state difference. -/
+theorem gatedAssociationDeltaWrite_fold_distance {n : ℕ} (retention : ℝ)
+    (writes : List (ℝ × ℝ × (Fin n → ℝ))) (left right : Fin n → ℝ)
+    (retention_nonneg : 0 ≤ retention)
+    (valid : ∀ write ∈ writes, 0 ≤ write.1 ∧ write.1 ≤ 1) :
+    let step := fun row (write : ℝ × ℝ × (Fin n → ℝ)) =>
+      gatedAssociationDeltaWrite write.1 retention write.2.1 row write.2.2
+    associationDistanceSq (writes.foldl step left) (writes.foldl step right) ≤
+      ((writes.map fun write => ((1 - write.1) + write.1 * retention) ^ 2).prod) *
+        associationDistanceSq left right := by
+  exact gatedDeltaWriteWithDivisor_fold_distance retention writes left right associationDeltaDivisor
+    associationDeltaDivisor_pos (by intro key; simp [associationDeltaDivisor]) retention_nonneg valid
+
+/-- The retained difference bounds the read at any fixed shared query. -/
+theorem gatedDeltaReadWithDivisor_fold_difference_sq_le {n : ℕ} (retention : ℝ)
+    (writes : List (ℝ × ℝ × (Fin n → ℝ))) (left right query : Fin n → ℝ)
+    (divisor : (Fin n → ℝ) → ℝ)
+    (divisor_pos : ∀ key, 0 < divisor key)
+    (key_le : ∀ key, associationRead key key ≤ divisor key)
+    (retention_nonneg : 0 ≤ retention)
+    (valid : ∀ write ∈ writes, 0 ≤ write.1 ∧ write.1 ≤ 1) :
+    let step := fun row (write : ℝ × ℝ × (Fin n → ℝ)) =>
+      gatedDeltaWriteWithDivisor write.1 retention write.2.1 (divisor write.2.2) row write.2.2
+    (associationRead (writes.foldl step left) query -
+        associationRead (writes.foldl step right) query) ^ 2 ≤
+      ((writes.map fun write => ((1 - write.1) + write.1 * retention) ^ 2).prod) *
+        associationDistanceSq left right * associationRead query query := by
+  dsimp only
+  exact (associationRead_difference_sq_le _ _ _).trans
+    (mul_le_mul_of_nonneg_right
+      (gatedDeltaWriteWithDivisor_fold_distance retention writes left right divisor divisor_pos key_le retention_nonneg valid)
+      (associationRead_self_nonneg query))
 
 /-- The retained difference bounds the read at any fixed shared query. -/
 theorem gatedAssociationDeltaRead_fold_difference_sq_le {n : ℕ} (retention : ℝ)
@@ -51,11 +88,8 @@ theorem gatedAssociationDeltaRead_fold_difference_sq_le {n : ℕ} (retention : �
         associationRead (writes.foldl step right) query) ^ 2 ≤
       ((writes.map fun write => ((1 - write.1) + write.1 * retention) ^ 2).prod) *
         associationDistanceSq left right * associationRead query query := by
-  dsimp only
-  exact (associationRead_difference_sq_le _ _ _).trans
-    (mul_le_mul_of_nonneg_right
-      (gatedAssociationDeltaWrite_fold_distance retention writes left right retention_nonneg valid)
-      (associationRead_self_nonneg query))
+  exact gatedDeltaReadWithDivisor_fold_difference_sq_le retention writes left right query associationDeltaDivisor
+    associationDeltaDivisor_pos (by intro key; simp [associationDeltaDivisor]) retention_nonneg valid
 
 /-- Under a common write suffix, a subsequent shared read can retain at
 most a geometric fraction of the initial state difference. The bound is
@@ -138,12 +172,15 @@ theorem gatedRetention_prod_le_exp_neg (retention : ℝ) (gates : List ℝ)
 /-- The measured sum of gate strengths bounds the remaining squared read
 difference when both histories share the subsequent keys, values and gates.
 Keys need not be orthogonal to the query. -/
-theorem gatedAssociationDeltaRead_fold_difference_sq_le_gate_sum {n : ℕ} (retention : ℝ)
+theorem gatedDeltaReadWithDivisor_fold_difference_sq_le_gate_sum {n : ℕ} (retention : ℝ)
     (writes : List (ℝ × ℝ × (Fin n → ℝ))) (left right query : Fin n → ℝ)
+    (divisor : (Fin n → ℝ) → ℝ)
+    (divisor_pos : ∀ key, 0 < divisor key)
+    (key_le : ∀ key, associationRead key key ≤ divisor key)
     (retention_nonneg : 0 ≤ retention)
     (valid : ∀ write ∈ writes, 0 ≤ write.1 ∧ write.1 ≤ 1) :
     let step := fun row (write : ℝ × ℝ × (Fin n → ℝ)) =>
-      gatedAssociationDeltaWrite write.1 retention write.2.1 row write.2.2
+      gatedDeltaWriteWithDivisor write.1 retention write.2.1 (divisor write.2.2) row write.2.2
     (associationRead (writes.foldl step left) query -
         associationRead (writes.foldl step right) query) ^ 2 ≤
       Real.exp (-(1 - retention) * (writes.map Prod.fst).sum) ^ 2 *
@@ -175,14 +212,45 @@ theorem gatedAssociationDeltaRead_fold_difference_sq_le_gate_sum {n : ℕ} (rete
       (gates.map gain).prod ^ 2 ≤ Real.exp (-(1 - retention) * gates.sum) ^ 2 := by
     have exponential_nonneg := (Real.exp_pos (-(1 - retention) * gates.sum)).le
     simpa only [pow_two] using mul_le_mul bound bound product_nonneg exponential_nonneg
-  refine (gatedAssociationDeltaRead_fold_difference_sq_le
-    retention writes left right query retention_nonneg valid).trans ?_
+  refine (gatedDeltaReadWithDivisor_fold_difference_sq_le
+    retention writes left right query divisor divisor_pos key_le retention_nonneg valid).trans ?_
   change (writes.map fun write => (gain write.1) ^ 2).prod *
     associationDistanceSq left right * associationRead query query ≤ _
   rw [factors]
   exact mul_le_mul_of_nonneg_right
     (mul_le_mul_of_nonneg_right squared_bound (associationRead_self_nonneg _))
     (associationRead_self_nonneg _)
+
+/-- The measured sum of gate strengths bounds the remaining squared read
+difference when both histories share the subsequent keys, values and gates.
+Keys need not be orthogonal to the query. -/
+theorem gatedAssociationDeltaRead_fold_difference_sq_le_gate_sum {n : ℕ} (retention : ℝ)
+    (writes : List (ℝ × ℝ × (Fin n → ℝ))) (left right query : Fin n → ℝ)
+    (retention_nonneg : 0 ≤ retention)
+    (valid : ∀ write ∈ writes, 0 ≤ write.1 ∧ write.1 ≤ 1) :
+    let step := fun row (write : ℝ × ℝ × (Fin n → ℝ)) =>
+      gatedAssociationDeltaWrite write.1 retention write.2.1 row write.2.2
+    (associationRead (writes.foldl step left) query -
+        associationRead (writes.foldl step right) query) ^ 2 ≤
+      Real.exp (-(1 - retention) * (writes.map Prod.fst).sum) ^ 2 *
+        associationDistanceSq left right * associationRead query query := by
+  exact gatedDeltaReadWithDivisor_fold_difference_sq_le_gate_sum retention writes left right query associationDeltaDivisor
+    associationDeltaDivisor_pos (by intro key; simp [associationDeltaDivisor]) retention_nonneg valid
+
+/-- Specialization to the clamped divisor used by the NormalizedDelta readout. -/
+theorem gatedAssociationNormalizedDeltaRead_fold_difference_sq_le_gate_sum {n : ℕ} (retention : ℝ)
+    (writes : List (ℝ × ℝ × (Fin n → ℝ))) (left right query : Fin n → ℝ)
+    (retention_nonneg : 0 ≤ retention)
+    (valid : ∀ write ∈ writes, 0 ≤ write.1 ∧ write.1 ≤ 1) :
+    let step := fun row (write : ℝ × ℝ × (Fin n → ℝ)) =>
+      gatedDeltaWriteWithDivisor write.1 retention write.2.1
+        (max 1 (associationRead write.2.2 write.2.2)) row write.2.2
+    (associationRead (writes.foldl step left) query -
+        associationRead (writes.foldl step right) query) ^ 2 ≤
+      Real.exp (-(1 - retention) * (writes.map Prod.fst).sum) ^ 2 *
+        associationDistanceSq left right * associationRead query query := by
+  exact gatedDeltaReadWithDivisor_fold_difference_sq_le_gate_sum retention writes left right query (fun key => max 1 (associationRead key key))
+    (fun _ => lt_of_lt_of_le zero_lt_one (le_max_left _ _)) (fun _ => le_max_right _ _) retention_nonneg valid
 
 /-- A value substitution changes the final read by the initial key-query
 overlap times the retention of a shared suffix orthogonal to the query. -/
