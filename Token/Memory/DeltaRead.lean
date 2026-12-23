@@ -10,6 +10,25 @@ theorem associationRead_difference_sq_le {n : ℕ} (left right query : Fin n →
   · simp only [associationRead, sub_mul, Finset.sum_sub_distrib]
   · simp only [associationDistanceSq, associationRead, pow_two]
 
+/-- Additive writes with the same keys, values and gates cancel in a read
+difference. Only the product of effective retention factors remains. -/
+theorem gatedAdditiveRead_fold_difference {n : ℕ} (retention : ℝ)
+    (writes : List (ℝ × ℝ × (Fin n → ℝ))) (left right query : Fin n → ℝ) :
+    let gain := fun gate : ℝ => (1 - gate) + gate * retention
+    let step := fun row (write : ℝ × ℝ × (Fin n → ℝ)) =>
+      associationWrite (gain write.1) (write.1 * write.2.1) row write.2.2
+    associationRead (writes.foldl step left) query -
+        associationRead (writes.foldl step right) query =
+      (writes.map fun write => gain write.1).prod *
+        (associationRead left query - associationRead right query) := by
+  dsimp only
+  induction writes generalizing left right with
+  | nil => simp
+  | cons write rest ih =>
+    simp only [List.foldl_cons, List.map_cons, List.prod_cons]
+    rw [ih, associationRead_write, associationRead_write]
+    ring
+
 /-- Arbitrary shared keys and values preserve at most the product of the
 squared effective retention factors in the state difference. -/
 theorem gatedDeltaWriteWithDivisor_fold_distance {n : ℕ} (retention : ℝ)
