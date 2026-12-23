@@ -31,6 +31,17 @@ theorem gatedNormalizedDeltaRead_single_aligned {n : ℕ} (retention gate value 
         (fun _ => 0) key) key = gate * value := by
   rw [gatedNormalizedDeltaRead_single_empty retention gate value key key unit, unit, mul_one]
 
+/-- A unit-key delta update interpolates on its own address even at unit
+retention, so a fully open write replaces the previous aligned read. -/
+theorem gatedNormalizedDeltaRead_unit_retention_aligned {n : ℕ} (gate value : ℝ)
+    (row key : Fin n → ℝ) (unit : associationRead key key = 1) :
+    associationRead
+      (gatedDeltaWriteWithDivisor gate 1 value (max 1 (associationRead key key)) row key)
+      key = (1 - gate) * associationRead row key + gate * value := by
+  simp only [gatedDeltaWriteWithDivisor, associationRead_write, unit, max_self,
+    mul_one, one_mul, div_one]
+  ring
+
 /-- Additive writes with the same keys, values and gates cancel in a read
 difference. Only the product of effective retention factors remains. -/
 theorem gatedAdditiveRead_fold_difference {n : ℕ} (retention : ℝ)

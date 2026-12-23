@@ -34,3 +34,11 @@ example (writes : List (ℝ × (Fin 21 → ℝ))) (left right query : Fin 21 →
 
 example : Fintype.card (Fin ((327 + 16 - 1) / 16) × Fin 327) = 6867 := by
   norm_num [Fintype.card_prod]
+
+/-- A fully open write can overwrite an aligned unit-key read at retention one. -/
+example {n : ℕ} (value : ℝ) (row key : Fin n → ℝ)
+    (unit : associationRead key key = 1) :
+    associationRead
+      (gatedDeltaWriteWithDivisor 1 1 value (max 1 (associationRead key key)) row key)
+      key = value := by
+  simpa using gatedNormalizedDeltaRead_unit_retention_aligned 1 value row key unit
