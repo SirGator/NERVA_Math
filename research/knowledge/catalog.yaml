@@ -34,13 +34,13 @@
 
 meta:
   version: 1
-  theorem_total: 2711          # 123 (Bibliothek) + 2588 (Forschungsbereich)
-  research_theorems: 2588
+  theorem_total: 2741          # 123 (Bibliothek) + 2618 (Forschungsbereich)
+  research_theorems: 2618
   library_theorems: 123
   findings: 11
   note: >-
-    Von den 2588 Sätzen des Forschungsbereichs sind 1817 in der Wissenskarte
-    katalogisiert. Die übrigen 771 werden als Hilfssätze (LEM) gezählt.
+    Von den 2618 Sätzen des Forschungsbereichs sind 1817 in der Wissenskarte
+    katalogisiert. Die übrigen 801 werden als Hilfssätze (LEM) gezählt.
     Die Karte enthält 11 dokumentierte Forschungserkenntnisse (F-1 bis F-11)
     und 11 Mechanismen.
 
@@ -689,9 +689,9 @@ lemma_accounting:
     cited: 6
     helper: 0
   - module: "Research.Perception.SensoryAdaptation"
-    theorems: 20
+    theorems: 24
     cited: 10
-    helper: 10
+    helper: 14
   - module: "Research.Perception.SensorimotorPrediction"
     theorems: 4
     cited: 3
@@ -1081,13 +1081,13 @@ lemma_accounting:
     cited: 4
     helper: 7
   - module: "Research.ActionChoice.MotorRace"
-    theorems: 3
+    theorems: 5
     cited: 2
-    helper: 1
+    helper: 3
   - module: "Research.ActionChoice.MotorInput"
-    theorems: 7
+    theorems: 9
     cited: 0
-    helper: 7
+    helper: 9
   - module: "Research.ActionChoice.PairedTiming"
     theorems: 5
     cited: 0
@@ -1117,9 +1117,9 @@ lemma_accounting:
     cited: 3
     helper: 5
   - module: "Research.ActionChoice.RecencyLatency"
-    theorems: 6
+    theorems: 7
     cited: 3
-    helper: 3
+    helper: 4
   - module: "Research.ActionChoice.EffectProtection"
     theorems: 8
     cited: 0
@@ -1269,9 +1269,9 @@ lemma_accounting:
     cited: 5
     helper: 2
   - module: "Research.Perception.PulseIntegration"
-    theorems: 7
+    theorems: 9
     cited: 0
-    helper: 7
+    helper: 9
 
 levels:
   1:
