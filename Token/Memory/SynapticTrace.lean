@@ -708,4 +708,71 @@ theorem contribution_strict (d u y z y' z' : ℝ) (hd : d ∈ Set.Ioc 0 (15 / 16
 
 end ActivityPrediction
 
+/-! H70-O. Local leave-one-out error and matched redistributions between
+two writes of the same sign at one target, after accounting for clipping. -/
+namespace SynapticCredit
+
+open ActivityPrediction
+
+noncomputable def score (y z c : ℝ) : ℝ := |y - clip z| - |y - clip (z - c)|
+
+theorem score_pos_iff (y z c : ℝ) :
+    0 < score y z c ↔ |y - clip (z - c)| < |y - clip z| := sub_pos
+
+theorem score_abs_le (y z c : ℝ) : |score y z c| ≤ |c| := by
+  unfold score
+  refine (abs_abs_sub_abs_le_abs_sub _ _).trans ?_
+  rw [sub_sub_sub_cancel_left, abs_sub_comm]
+  unfold clip
+  refine (abs_max_sub_max_le_max ..).trans ?_
+  rw [sub_self, abs_zero]
+  refine max_le (abs_nonneg _) ((abs_min_sub_min_le_max ..).trans ?_)
+  rw [sub_self, abs_zero, sub_sub_cancel]
+  exact max_le (abs_nonneg _) le_rfl
+
+theorem score_eq_zero_of_same_clip (y z c : ℝ) (h : clip z = clip (z - c)) :
+    score y z c = 0 := by rw [score, h, sub_self]
+
+/-- a and b are the starting magnitudes. w and v are their individual caps. -/
+noncomputable def delta (a b w v : ℝ) : ℝ := min (min a (w - a)) (min b (v - b))
+
+def feasible (a b w v d : ℝ) : Prop :=
+  a + d ∈ Set.Icc 0 w ∧ b - d ∈ Set.Icc 0 v
+
+theorem delta_nonneg {a b w v : ℝ} (ha : a ∈ Set.Icc 0 w) (hb : b ∈ Set.Icc 0 v) :
+    0 ≤ delta a b w v :=
+  le_min (le_min ha.1 (sub_nonneg.mpr ha.2)) (le_min hb.1 (sub_nonneg.mpr hb.2))
+
+/-- Both directions are admissible exactly up to the symmetric radius. -/
+theorem feasible_both_iff (a b w v d : ℝ) :
+    feasible a b w v d ∧ feasible a b w v (-d) ↔ |d| ≤ delta a b w v := by
+  simp only [feasible, Set.mem_Icc, delta, le_min_iff, abs_le]
+  constructor <;> intro h <;> repeat' apply And.intro
+  all_goals linarith
+
+theorem delta_feasible {a b w v : ℝ} (ha : a ∈ Set.Icc 0 w) (hb : b ∈ Set.Icc 0 v) :
+    feasible a b w v (delta a b w v) ∧ feasible a b w v (-(delta a b w v)) :=
+  (feasible_both_iff ..).mpr (abs_of_nonneg (delta_nonneg ha hb)).le
+
+/-- The two controls preserve the sum and have the same L1 displacement. -/
+theorem matched_shifts (a b d : ℝ) :
+    (a + d) + (b - d) = a + b ∧ (a - d) + (b + d) = a + b ∧
+    |(a + d) - a| + |(b - d) - b| = 2 * |d| ∧
+    |(a - d) - a| + |(b + d) - b| = 2 * |d| := by
+  simp [two_mul]
+
+theorem weighted_difference (a b d s₁ s₂ : ℝ) :
+    (s₁ * (a + d) + s₂ * (b - d)) - (s₁ * (a - d) + s₂ * (b + d)) =
+      2 * d * (s₁ - s₂) := by ring
+
+theorem weighted_delta_nonneg {a b w v s₁ s₂ : ℝ}
+    (ha : a ∈ Set.Icc 0 w) (hb : b ∈ Set.Icc 0 v) (hs : s₂ ≤ s₁) :
+    let d := delta a b w v
+    0 ≤ (s₁ * (a + d) + s₂ * (b - d)) - (s₁ * (a - d) + s₂ * (b + d)) := by
+  dsimp only
+  rw [weighted_difference]
+  exact mul_nonneg (mul_nonneg (by norm_num) (delta_nonneg ha hb)) (sub_nonneg.mpr hs)
+
+end SynapticCredit
+
 end NERVA.Token
