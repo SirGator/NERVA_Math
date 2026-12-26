@@ -377,27 +377,32 @@ namespace WriteDepression
 
 noncomputable def contribution (d u : ℝ) : ℝ := (1 - d) * u
 
+noncomputable def load (u : ℝ) : ℝ := |u| / (1 / 100 + |u|)
+
+theorem load_bounds (u : ℝ) : load u ∈ Set.Icc 0 1 := by
+  unfold load
+  refine ⟨by positivity, ?_⟩
+  rw [div_le_iff₀ (by positivity)]
+  linarith
+
 noncomputable def step (d u : ℝ) : ℝ :=
-  let q := |u| / (1 / 100 + |u|)
-  15 / 16 * (d + (1 - d) * q)
+  15 / 16 * (d + (1 - d) * load u)
 
 theorem step_bounds (d u : ℝ) (hd : d ∈ Set.Icc 0 (15 / 16)) :
     step d u ∈ Set.Icc 0 (15 / 16) := by
   have h : 0 ≤ 1 - d := by linarith [hd.2]
-  have hq : |u| / (1 / 100 + |u|) ≤ 1 := by
-    rw [div_le_iff₀ (by positivity)]
-    linarith
+  obtain ⟨lo, hi⟩ := load_bounds u
   unfold step
   constructor
-  · exact mul_nonneg (by norm_num) (add_nonneg hd.1 (mul_nonneg h (by positivity)))
-  · linarith [mul_le_mul_of_nonneg_left hq h]
+  · exact mul_nonneg (by norm_num) (add_nonneg hd.1 (mul_nonneg h lo))
+  · linarith [mul_le_mul_of_nonneg_left hi h]
 
 theorem from_zero_bounds (writes : List ℝ) : writes.foldl step 0 ∈ Set.Icc 0 (15 / 16) := by
   induction writes using List.reverseRecOn with
   | nil => norm_num
   | append_singleton xs u ih => simpa using step_bounds _ u ih
 
-theorem step_pause (d : ℝ) : step d 0 = 15 / 16 * d := by simp [step]
+theorem step_pause (d : ℝ) : step d 0 = 15 / 16 * d := by simp [step, load]
 
 theorem recovery (d : ℝ) (n : ℕ) :
     (fun z => step z 0)^[n] d = (15 / 16 : ℝ) ^ n * d := by
@@ -420,5 +425,127 @@ theorem trace_difference_le (r s u d d' : ℝ) (hr : r ∈ Set.Icc 0 1) :
     abs_mul, abs_sub_comm d' d]
 
 end WriteDepression
+
+/-! H70-M. Novelty restores part of the locally depressed write. -/
+namespace PatternNovelty
+
+open NormedSpace
+
+abbrev Pattern := EuclideanSpace ℝ (Fin 2)
+
+/-- The raw pair (pre, post) and the original gated write before damping.
+The Euclidean normalization maps a zero pair to zero. -/
+structure Event where
+  activity : Pattern
+  u : ℝ
+
+structure State where
+  a : Pattern
+  r : ℝ
+  d : ℝ
+
+def State.valid (v : State) : Prop :=
+  ‖v.a‖ ≤ 1 ∧ v.r ∈ Set.Icc 0 (1 / 2) ∧ v.d ∈ Set.Icc 0 (15 / 16)
+
+noncomputable def step (v : State) (i : Event) : State :=
+  let q := WriteDepression.load i.u
+  ⟨(1 - q / 4) • v.a + (q / 4) • normalize i.activity,
+    (v.r + (1 - v.r) * q) / 2, WriteDepression.step v.d i.u⟩
+
+private theorem direction_bound (x : Pattern) : ‖normalize x‖ ≤ 1 := by
+  by_cases hx : x = 0
+  · simp [hx]
+  · exact (norm_normalize hx).le
+
+theorem step_valid (v : State) (i : Event) (hv : v.valid) : (step v i).valid := by
+  obtain ⟨ha, ⟨rl, ru⟩, hd⟩ := hv
+  obtain ⟨ql, qu⟩ := WriteDepression.load_bounds i.u
+  let q := WriteDepression.load i.u
+  have hl : 0 ≤ q / 4 := by unfold q; linarith
+  have hu : 0 ≤ 1 - q / 4 := by unfold q; linarith
+  refine ⟨?_, ?_, WriteDepression.step_bounds _ _ hd⟩
+  · refine (norm_add_le ((1 - q / 4) • v.a) ((q / 4) • normalize i.activity)).trans ?_
+    simp only [norm_smul, Real.norm_eq_abs, abs_of_nonneg hl, abs_of_nonneg hu]
+    linarith [mul_le_mul_of_nonneg_left ha hu, mul_le_mul_of_nonneg_left (direction_bound i.activity) hl]
+  · simp only [step, Set.mem_Icc]
+    constructor <;> nlinarith
+
+theorem from_zero_valid (events : List Event) :
+    (events.foldl step ⟨0, 0, 0⟩).valid := by
+  induction events using List.reverseRecOn with
+  | nil => norm_num [State.valid]
+  | append_singleton xs i ih => simpa using step_valid _ i ih
+
+noncomputable def novelty (v : State) (x : Pattern) : ℝ := ‖normalize x - v.a‖ ^ 2 / 4
+
+noncomputable def release (v : State) (x : Pattern) : ℝ := (1 - v.r) * novelty v x
+
+/-- Both gates use the state before observing the current write. -/
+noncomputable def contribution (v : State) (i : Event) : ℝ :=
+  (1 - v.d + v.d * release v i.activity) * i.u
+
+theorem release_bounds (v : State) (x : Pattern) (hv : v.valid) :
+    release v x ∈ Set.Icc 0 1 := by
+  have h : ‖normalize x - v.a‖ ≤ 2 := by
+    linarith [norm_sub_le (normalize x) v.a, direction_bound x, hv.1]
+  have hn : novelty v x ∈ Set.Icc 0 1 := by
+    unfold novelty
+    exact ⟨by positivity, by nlinarith [norm_nonneg (normalize x - v.a)]⟩
+  unfold release
+  exact ⟨mul_nonneg (by linarith [hv.2.1.2]) hn.1,
+    (mul_le_of_le_one_left hn.1 (sub_le_self _ hv.2.1.1)).trans hn.2⟩
+
+theorem contribution_bounds (v : State) (i : Event) (hv : v.valid) :
+    |contribution v i| ∈ Set.Icc |WriteDepression.contribution v.d i.u| |i.u| := by
+  obtain ⟨gl, gu⟩ := release_bounds v i.activity hv
+  have hd : 0 ≤ 1 - v.d := by linarith [hv.2.2.2]
+  have hlo := mul_nonneg hv.2.2.1 gl
+  have hhi := mul_le_of_le_one_right hv.2.2.1 gu
+  simp only [contribution, WriteDepression.contribution, abs_mul, abs_of_nonneg hd,
+    abs_of_nonneg (add_nonneg hd hlo)]
+  exact ⟨mul_le_mul_of_nonneg_right (le_add_of_nonneg_right hlo) (abs_nonneg _),
+    mul_le_of_le_one_left (abs_nonneg _) (by linarith)⟩
+
+/-- The pattern can recur at any positive rescaling and each write can
+have its own magnitude. A zero load leaves the mismatch unchanged. -/
+theorem repeated_novelty (v : State) (x : Pattern) (events : List Event)
+    (same : ∀ i ∈ events, normalize i.activity = normalize x) :
+    novelty (events.foldl step v) x =
+      (events.map fun i => (1 - WriteDepression.load i.u / 4) ^ 2).prod * novelty v x := by
+  induction events generalizing v with
+  | nil => simp
+  | cons i xs ih =>
+    have h : normalize x - (step v i).a =
+        (1 - WriteDepression.load i.u / 4) • (normalize x - v.a) := by
+      simp only [step, same i (List.mem_cons_self ..)]
+      module
+    rw [List.foldl_cons, ih _ (fun j hj => same j (List.mem_cons_of_mem _ hj)),
+      List.map_cons, List.prod_cons, novelty, novelty, h, norm_smul, Real.norm_eq_abs, mul_pow,
+      sq_abs]
+    ring
+
+/-- Once depression is positive, two patterns change a common nonzero write
+differently exactly when their distances from the stored direction differ. -/
+theorem contribution_eq_iff (v : State) (x y : Pattern) (u : ℝ)
+    (hv : v.valid) (hd : 0 < v.d) (hu : u ≠ 0) :
+    contribution v ⟨x, u⟩ = contribution v ⟨y, u⟩ ↔ novelty v x = novelty v y := by
+  have hr : 1 - v.r ≠ 0 := by linarith [hv.2.1.2]
+  simp only [contribution, release, mul_left_inj' hu, add_right_inj, mul_right_inj' hd.ne',
+    mul_right_inj' hr]
+
+/-- Magnitude and normalized direction fully determine the novelty state.
+The signed synaptic trace itself is separate and may still differ. -/
+theorem same_local_history (v : State) (xs ys : List Event)
+    (same : List.Forall₂ (fun i j : Event => normalize i.activity = normalize j.activity ∧
+      |i.u| = |j.u|) xs ys) : xs.foldl step v = ys.foldl step v := by
+  induction same generalizing v with
+  | nil => rfl
+  | cons h _ ih =>
+    simp only [List.foldl_cons]
+    rw [ih]
+    congr 1
+    simp only [step, WriteDepression.step, WriteDepression.load, h.1, h.2]
+
+end PatternNovelty
 
 end NERVA.Token
