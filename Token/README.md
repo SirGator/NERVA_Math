@@ -23,6 +23,7 @@ sie zu wiederholen.
 | [Memory/LocalWrite.lean](Memory/LocalWrite.lean) | H82, lokale Schreibfreigabe nach einem Aktivitätswechsel und Grenzen für die Zahl der Freigaben |
 | [Memory/PredictedWrite.lean](Memory/PredictedWrite.lean) | H83, prognoseabhängige Schreibstärke vom letzten lokalen Spitzenwert |
 | [Memory/SilentTrace.lean](Memory/SilentTrace.lean) | H84, multiplikative Spuren in Ruhe und Grenzen der Auslese aus Restaktivität |
+| [Memory/ContextualGeneration.lean](Memory/ContextualGeneration.lean) | H85, erster Einfluss eines früheren Kontexts auf eine autoregressive Fortsetzung |
 | `Complexity/Parameters.lean` | Neuronen-, Verbindungs- und Parameterzahl; Parameterzahl unabhängig von der Schrittzahl |
 | `Complexity/Operations.lean` | Neuron-Updates und Signaloperationen pro Token; Zahlen aus Plan §13 und §7; quadratisches Wachstum bei dichter Vernetzung |
 | `Scaling/LoopGain.lean` | Budget der eingehenden Gewichte, Linearität der gemeinsamen Gewichtsskala, Schranke des Aggregats |
@@ -142,6 +143,27 @@ mit Mindestmarge $γ>0$ aus (`no_margin`, `eventually_no_margin`).
 Bei affiner Auslese genügt als $L$ die Summe der Beträge der Differenzgewichte
 (`affine`). Die Spuren selbst bleiben erhalten. Ein späterer Abfragereiz
 und Entscheidungen ohne Mindestmarge liegen außerhalb dieser Schranke.
+
+## H85 · Kontextwirkung während der Generierung
+
+Zwei Kontexte führen zu den vollständigen Zuständen $s,t$. Beide Läufe
+erhalten dieselbe Eingabefolge und verwenden dieselbe deterministische
+Auslese. Jedes erzeugte Token bestimmt über dieselbe Kodierung die
+Eingaben der nächsten internen Schritte. Stimmen die Zustände nach der
+gemeinsamen Eingabefolge überein, stimmen alle erzeugten Tokens überein
+(`same_continuation`).
+
+Beim **ersten unterschiedlichen Token** sind auch die bisherigen Rückführungen
+identisch (`common_history`, `first_difference`). An diesem Punkt ist ein
+Einfluss des früheren Kontexts auf die Ausgabe nachweisbar. Der Vergleich
+allein zeigt weder den Speicherort noch die Richtigkeit der Fortsetzung.
+
+Für eine feste Logitdifferenz mit Lipschitz-Konstante $L$ und einen gemeinsamen
+Schrittfaktor $q≥0$ erfordern entgegengesetzte Entscheidungen mit Mindestmarge
+$γ>0$ die Schranke $2γ≤Lq^k d(s,t)$ (`first_margin`). Dabei zählt $k$ alle
+gemeinsamen internen Schritte einschließlich der Rückführungen. Die Schranke
+setzt eine Abstandsgrenze für den vollständigen Zustand voraus. Nach der
+ersten Abweichung können die rückgeführten Tokens selbst die Läufe trennen.
 
 ## Zieldefinition des fertigen Modells
 
