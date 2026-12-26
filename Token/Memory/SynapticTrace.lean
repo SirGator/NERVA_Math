@@ -125,4 +125,46 @@ theorem synapticWriteGate_h70f_threshold (e s : ℝ) (hs : 1 / 1000 ≤ |s|) :
     linarith
   linarith
 
+/-- H70-G read strength from the pre-step activities x and y, channel
+polarity p, and stored trace s. Reading leaves the trace unchanged. -/
+noncomputable def synapticReadGate (c₀ c₁ c₂ c₃ c₄ x y p s : ℝ) : ℝ :=
+  let t := s / (9 / 10)
+  Real.sigmoid (c₀ + c₁ * |x| + c₂ * |y| + c₃ * |t| + c₄ * p * x * y * t)
+
+noncomputable def synapticReadGain (c₀ c₁ c₂ c₃ c₄ x y p s : ℝ) : ℝ :=
+  1 + synapticReadGate c₀ c₁ c₂ c₃ c₄ x y p s * s
+
+theorem synapticReadGate_bounds (c₀ c₁ c₂ c₃ c₄ x y p s : ℝ) :
+    synapticReadGate c₀ c₁ c₂ c₃ c₄ x y p s ∈ Set.Ioo 0 1 :=
+  ⟨Real.sigmoid_pos _, Real.sigmoid_lt_one _⟩
+
+theorem synapticReadGain_bounds (c₀ c₁ c₂ c₃ c₄ x y p s : ℝ)
+    (hs : s ∈ Set.Icc (-(9 / 10)) (9 / 10)) :
+    synapticReadGain c₀ c₁ c₂ c₃ c₄ x y p s ∈ Set.Ioo (1 / 10) (19 / 10) := by
+  obtain ⟨hr, hr'⟩ := synapticReadGate_bounds c₀ c₁ c₂ c₃ c₄ x y p s
+  have h : |synapticReadGate c₀ c₁ c₂ c₃ c₄ x y p s * s| < 9 / 10 := by
+    rw [abs_mul, abs_of_pos hr]
+    exact lt_of_le_of_lt (mul_le_mul_of_nonneg_left (abs_le.mpr hs) hr.le)
+      (mul_lt_of_lt_one_left (by norm_num) hr')
+  obtain ⟨lo, hi⟩ := abs_lt.mp h
+  unfold synapticReadGain
+  constructor <;> linarith
+
+/-- A magnitude-only gate is equivalent to scaling each trace once for the
+query, independently of activity and polarity, while the stored trace is fixed. -/
+theorem synapticReadGain_static (c₀ c₃ x y p s : ℝ) :
+    synapticReadGain c₀ 0 0 c₃ 0 x y p s =
+      1 + Real.sigmoid (c₀ + c₃ * |s / (9 / 10)|) * s := by
+  simp [synapticReadGain, synapticReadGate]
+
+/-- On a nonzero trace, only the activity-dependent score determines
+whether two reads of the same edge have different gains. -/
+theorem synapticReadGain_eq_iff (c₀ c₁ c₂ c₃ c₄ x y x' y' p s : ℝ) (hs : s ≠ 0) :
+    let score := fun a b : ℝ => c₁ * |a| + c₂ * |b| + c₄ * p * a * b * (s / (9 / 10))
+    synapticReadGain c₀ c₁ c₂ c₃ c₄ x y p s = synapticReadGain c₀ c₁ c₂ c₃ c₄ x' y' p s ↔
+      score x y = score x' y' := by
+  simp only [synapticReadGain, synapticReadGate, add_right_inj, mul_left_inj' hs,
+    Real.sigmoid_injective.eq_iff]
+  constructor <;> intro h <;> linarith
+
 end NERVA.Token
