@@ -2,10 +2,13 @@ import Mathlib
 
 namespace NERVA.Token
 
+/-- A realized write contribution enters after decay and before clipping. -/
+noncomputable def synapticTraceWrite (r s u : ℝ) : ℝ :=
+  max (-(9 / 10)) (min (9 / 10) (r * s + u))
+
 /-- Real-arithmetic form of one bounded transient edge update. -/
 noncomputable def synapticTraceStep (retention trace write pre post polarity : ℝ) : ℝ :=
-  max (-(9 / 10)) (min (9 / 10)
-    (retention * trace + write * (9 / 40 * polarity * pre * post)))
+  synapticTraceWrite retention trace (write * (9 / 40 * polarity * pre * post))
 
 theorem synapticTraceStep_bounds (r s g pre post p : ℝ) :
     synapticTraceStep r s g pre post p ∈ Set.Icc (-(9 / 10)) (9 / 10) := by
@@ -20,7 +23,7 @@ theorem synapticTraceStep_closed (r s pre post p : ℝ)
   obtain ⟨hs₀, hs₁⟩ := hs
   have hlo := mul_le_mul_of_nonneg_left hs₀ hr₀
   have hhi := mul_le_mul_of_nonneg_left hs₁ hr₀
-  unfold synapticTraceStep
+  unfold synapticTraceStep synapticTraceWrite
   rw [zero_mul, add_zero, min_eq_right (by linarith), max_eq_right (by linarith)]
 
 theorem synapticTrace_gain_bounds (s : ℝ) (hs : s ∈ Set.Icc (-(9 / 10)) (9 / 10)) :
@@ -312,5 +315,60 @@ theorem neutral (v : State) (u : ℝ) (q : Level) :
   · rw [Real.sign_of_pos h, abs_of_pos h, one_mul]
 
 end LocalModulation
+
+/-! H70-J. Differences between realized write histories on one synapse.
+These bounds hold even for arbitrary starting values because clipping is
+nonexpansive. Matching tokens need not induce matching writes. -/
+
+theorem synapticTraceWrite_difference_le (r s t u v : ℝ) (hr : r ∈ Set.Icc 0 1) :
+    |synapticTraceWrite r s u - synapticTraceWrite r t v| ≤ r * |s - t| + |u - v| := by
+  unfold synapticTraceWrite
+  refine (abs_max_sub_max_le_max ..).trans ?_
+  rw [sub_self, abs_zero]
+  have hr₀ := hr.1
+  refine max_le (by positivity) ((abs_min_sub_min_le_max ..).trans ?_)
+  rw [sub_self, abs_zero, show r * s + u - (r * t + v) = r * (s - t) + (u - v) by ring]
+  refine max_le (by positivity) ((abs_add_le ..).trans ?_)
+  rw [abs_mul, abs_of_nonneg hr₀]
+
+/-- Project the two writes from each aligned event, for example with
+`Prod.fst` and `Prod.snd`. Earlier mismatches decay once per subsequent event. -/
+theorem synapticTraceWrite_history_le {α : Type} (r s t : ℝ) (hr : r ∈ Set.Icc 0 1)
+    (events : List α) (u v : α → ℝ) :
+    |(events.map u).foldl (synapticTraceWrite r) s -
+      (events.map v).foldl (synapticTraceWrite r) t| ≤
+      r ^ events.length * |s - t| + events.foldl (fun d i => r * d + |u i - v i|) 0 := by
+  induction events using List.reverseRecOn with
+  | nil => simp
+  | append_singleton xs i ih =>
+    simp only [List.map_append, List.map_singleton, List.foldl_append, List.foldl_cons,
+      List.foldl_nil, List.length_append, List.length_singleton, pow_succ]
+    refine (synapticTraceWrite_difference_le _ _ _ _ _ hr).trans ?_
+    linarith [mul_le_mul_of_nonneg_left ih hr.1]
+
+/-- Equal subsequent writes allow additional contraction through clipping. -/
+theorem synapticTraceWrite_same_suffix (r s t : ℝ) (hr : r ∈ Set.Icc 0 1)
+    (writes : List ℝ) :
+    |writes.foldl (synapticTraceWrite r) s - writes.foldl (synapticTraceWrite r) t| ≤
+      r ^ writes.length * |s - t| := by
+  have hz : writes.foldl (fun d _ => r * d) 0 = 0 := by
+    induction writes with
+    | nil => rfl
+    | cons u us ih => simpa using ih
+  simpa [hz] using synapticTraceWrite_history_le r s t hr writes id id
+
+/-- The filler control starts from the same trace and closes every write. -/
+theorem synapticTraceWrite_vs_closed (r s : ℝ) (hr : r ∈ Set.Icc 0 1) (writes : List ℝ) :
+    |writes.foldl (synapticTraceWrite r) s - (closedTraceStep r)^[writes.length] s| ≤
+      writes.foldl (fun d u => r * d + |u|) 0 := by
+  have hc : (writes.map (fun _ => (0 : ℝ))).foldl (synapticTraceWrite r) s =
+      (closedTraceStep r)^[writes.length] s := by
+    induction writes generalizing s with
+    | nil => rfl
+    | cons u us ih =>
+      simp only [List.map_cons, List.foldl_cons, ih, List.length_cons,
+        Function.iterate_succ_apply, closedTraceStep, synapticTraceStep, zero_mul]
+  rw [← hc]
+  simpa using synapticTraceWrite_history_le r s s hr writes id (fun _ => 0)
 
 end NERVA.Token
