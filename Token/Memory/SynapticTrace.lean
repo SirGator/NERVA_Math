@@ -573,4 +573,99 @@ theorem weighted_release_decomposition (v : State) (x : Pattern) (p h : ℝ) :
 
 end PatternNovelty
 
+/-! H70-N. A local linear predictor learns from the raw residual.
+Only the write gate uses the clipped prediction. -/
+namespace ActivityPrediction
+
+open scoped InnerProductSpace
+abbrev Features (n : ℕ) := EuclideanSpace ℝ (Fin n)
+variable {n : ℕ}
+
+noncomputable def step (x : Features n) (y : ℝ) (b : Features n) : Features n :=
+  b + ((y - ⟪b, x⟫_ℝ) / (1 / 100 + ‖x‖ ^ 2)) • x
+
+noncomputable def factor (x : Features n) : ℝ := (1 / 100) / (1 / 100 + ‖x‖ ^ 2)
+
+theorem factor_bounds (x : Features n) : factor x ∈ Set.Ioc 0 1 := by
+  unfold factor
+  refine ⟨by positivity, ?_⟩
+  rw [div_le_iff₀ (by positivity)]
+  linarith [sq_nonneg ‖x‖]
+
+theorem factor_lt_one (x : Features n) (hx : x ≠ 0) : factor x < 1 := by
+  unfold factor
+  rw [div_lt_iff₀ (by positivity), one_mul]
+  exact lt_add_of_pos_right _ (sq_pos_of_pos (norm_pos_iff.mpr hx))
+
+theorem residual_step (x b : Features n) (y : ℝ) :
+    y - ⟪step x y b, x⟫_ℝ = factor x * (y - ⟪b, x⟫_ℝ) := by
+  rw [step, inner_add_left, real_inner_smul_left, real_inner_self_eq_norm_sq, factor]
+  have h : 0 < 1 / 100 + ‖x‖ ^ 2 := by positivity
+  field_simp
+  ring
+
+/-- This geometric decay is specific to repetitions of the same (x, y). -/
+theorem repeated_residual (x b : Features n) (y : ℝ) (k : ℕ) :
+    y - ⟪(step x y)^[k] b, x⟫_ℝ = factor x ^ k * (y - ⟪b, x⟫_ℝ) := by
+  induction k with
+  | zero => simp
+  | succ k ih => rw [Function.iterate_succ_apply', residual_step, ih, pow_succ', mul_assoc]
+
+noncomputable def clip (z : ℝ) : ℝ := max (-1) (min 1 z)
+
+noncomputable def gate (y z : ℝ) : ℝ := |y - clip z| / 2
+
+theorem gate_bounds (y z : ℝ) (hy : y ∈ Set.Icc (-1) 1) : gate y z ∈ Set.Icc 0 1 := by
+  have lo : -1 ≤ clip z := le_max_left _ _
+  have hi : clip z ≤ 1 := max_le (by norm_num) (min_le_left _ _)
+  unfold gate
+  refine ⟨by positivity, (div_le_iff₀ (by norm_num)).mpr (abs_le.mpr ?_)⟩
+  constructor <;> linarith [hy.1, hy.2]
+
+/-- Clipping can leave the error unchanged when both predictions saturate. -/
+theorem repeated_gate_le (x b : Features n) (y : ℝ) (hy : y ∈ Set.Icc (-1) 1) :
+    gate y ⟪step x y b, x⟫_ℝ ≤ gate y ⟪b, x⟫_ℝ := by
+  have mono : Monotone clip := fun _ _ h => max_le_max le_rfl (min_le_min le_rfl h)
+  have fixed : clip y = y := by rw [clip, min_eq_right hy.2, max_eq_right hy.1]
+  obtain ⟨lo, hi⟩ := factor_bounds x
+  have h := residual_step x b y
+  let z := ⟪b, x⟫_ℝ
+  let z' := ⟪step x y b, x⟫_ℝ
+  change y - z' = factor x * (y - z) at h
+  apply div_le_div_of_nonneg_right _ (by norm_num : (0 : ℝ) ≤ 2)
+  apply abs_le.mpr
+  rcases le_total z y with hz | hz
+  · have a := mono (show z ≤ z' by nlinarith)
+    have b := mono (show z' ≤ y by nlinarith)
+    constructor <;> linarith [abs_nonneg (y - clip z), le_abs_self (y - clip z)]
+  · have a := mono (show z' ≤ z by nlinarith)
+    have b := mono (show y ≤ z' by nlinarith)
+    constructor <;> linarith [abs_nonneg (y - clip z), neg_le_abs (y - clip z)]
+
+noncomputable def contribution (d u y z : ℝ) : ℝ := (1 - d + d * gate y z) * u
+
+private theorem contribution_abs (d u y z : ℝ) (hd : d ∈ Set.Icc 0 (15 / 16)) :
+    |contribution d u y z| = (1 - d + d * gate y z) * |u| := by
+  have hg : 0 ≤ gate y z := by unfold gate; positivity
+  rw [contribution, abs_mul, abs_of_nonneg (add_nonneg (by linarith [hd.2]) (mul_nonneg hd.1 hg))]
+
+theorem contribution_bounds (d u y z : ℝ) (hd : d ∈ Set.Icc 0 (15 / 16))
+    (hy : y ∈ Set.Icc (-1) 1) :
+    |contribution d u y z| ∈ Set.Icc |WriteDepression.contribution d u| |u| := by
+  obtain ⟨gl, gu⟩ := gate_bounds y z hy
+  rw [contribution_abs _ _ _ _ hd, WriteDepression.contribution, abs_mul,
+    abs_of_nonneg (show 0 ≤ 1 - d by linarith [hd.2])]
+  exact ⟨mul_le_mul_of_nonneg_right (le_add_of_nonneg_right (mul_nonneg hd.1 gl)) (abs_nonneg _),
+    mul_le_of_le_one_left (abs_nonneg _) (by linarith [mul_le_of_le_one_right hd.1 gu])⟩
+
+theorem contribution_strict (d u y z y' z' : ℝ) (hd : d ∈ Set.Ioc 0 (15 / 16)) (hu : u ≠ 0)
+    (h : |y - clip z| < |y' - clip z'|) :
+    |contribution d u y z| < |contribution d u y' z'| := by
+  have hd' : d ∈ Set.Icc 0 (15 / 16) := ⟨hd.1.le, hd.2⟩
+  rw [contribution_abs _ _ _ _ hd', contribution_abs _ _ _ _ hd']
+  exact mul_lt_mul_of_pos_right (add_lt_add_right
+    (mul_lt_mul_of_pos_left (div_lt_div_of_pos_right h (by norm_num)) hd.1) _) (abs_pos.mpr hu)
+
+end ActivityPrediction
+
 end NERVA.Token
