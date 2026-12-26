@@ -546,6 +546,20 @@ theorem same_local_history (v : State) (xs ys : List Event)
     congr 1
     simp only [step, WriteDepression.step, WriteDepression.load, h.1, h.2]
 
+/-- With the final pair fixed, rows index its key's original position and
+columns its value's original position. Compare separated with paired cases. -/
+noncomputable def positionContrast (score : Fin 2 → Fin 2 → ℝ) : ℝ :=
+  (score 0 1 + score 1 0 - score 0 0 - score 1 1) / 2
+
+theorem positionContrast_invariant (score : Fin 2 → Fin 2 → ℝ) (row col : Fin 2 → ℝ) :
+    positionContrast (fun i j => score i j + row i + col j) = positionContrast score := by
+  unfold positionContrast
+  ring
+
+theorem positionContrast_additive (row col : Fin 2 → ℝ) :
+    positionContrast (fun i j => row i + col j) = 0 := by
+  simpa [positionContrast] using positionContrast_invariant (fun _ _ => 0) row col
+
 end PatternNovelty
 
 end NERVA.Token
