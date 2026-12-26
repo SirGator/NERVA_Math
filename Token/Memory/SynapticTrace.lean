@@ -100,4 +100,29 @@ theorem synapticWriteGate_zero_agreement (c₀ c₁ c₂ e s : ℝ) :
     synapticWriteGate c₀ c₁ c₂ 0 (-e) s = synapticWriteGate c₀ c₁ c₂ 0 e s := by
   simp [synapticWriteGate]
 
+/-- For the H70-F fit, even conflicting evidence cannot lower the gate
+below its value at zero evidence. This bounds the gate, not the write delta. -/
+theorem synapticWriteGate_h70f_lower (e s : ℝ) :
+    Real.sigmoid (-1 / 2 + 9 * |s / (1 / 1000 + |s|)|) ≤
+      synapticWriteGate (-1 / 2) 12 9 8 e s := by
+  let z := s / (1 / 1000 + |s|)
+  have hz : |z| ≤ 1 := by
+    rw [abs_div, abs_of_pos (show 0 < 1 / 1000 + |s| by positivity),
+      div_le_iff₀ (by positivity)]
+    linarith
+  have h : |e * z| ≤ |e| := by
+    rw [abs_mul]
+    exact mul_le_of_le_one_right (abs_nonneg e) hz
+  apply Real.sigmoid_monotone
+  linarith [neg_le_abs (e * z), abs_nonneg e]
+
+theorem synapticWriteGate_h70f_threshold (e s : ℝ) (hs : 1 / 1000 ≤ |s|) :
+    Real.sigmoid 4 ≤ synapticWriteGate (-1 / 2) 12 9 8 e s := by
+  refine le_trans (Real.sigmoid_monotone ?_) (synapticWriteGate_h70f_lower e s)
+  have hz : 1 / 2 ≤ |s / (1 / 1000 + |s|)| := by
+    rw [abs_div, abs_of_pos (show 0 < 1 / 1000 + |s| by positivity),
+      le_div_iff₀ (by positivity)]
+    linarith
+  linarith
+
 end NERVA.Token
