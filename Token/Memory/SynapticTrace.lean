@@ -75,4 +75,29 @@ theorem synapticTrace_closed_difference (r s t : ℝ) (d : ℕ)
     rw [synapticTraceStep_closed _ _ _ _ _ hr hs, synapticTraceStep_closed _ _ _ _ _ hr ht,
       ← mul_sub, pow_succ, mul_assoc]
 
+/-- H70-D logistic write strength for `synapticTraceStep`, with the same
+feature order as `SynapticWriteGate`. Strict bounds refer to real arithmetic. -/
+noncomputable def synapticWriteGate (c₀ c₁ c₂ c₃ e s : ℝ) : ℝ :=
+  let z := s / (1 / 1000 + |s|)
+  Real.sigmoid (c₀ + c₁ * |e| + c₂ * |z| + c₃ * e * z)
+
+theorem synapticWriteGate_bounds (c₀ c₁ c₂ c₃ e s : ℝ) :
+    synapticWriteGate c₀ c₁ c₂ c₃ e s ∈ Set.Ioo 0 1 :=
+  ⟨Real.sigmoid_pos _, Real.sigmoid_lt_one _⟩
+
+/-- At fixed trace and absolute evidence, a positive agreement coefficient
+favours reinforcement over reversal before the trace update is clipped. -/
+theorem synapticWriteGate_agreement (c₀ c₁ c₂ c₃ e s : ℝ)
+    (hc : 0 < c₃) (hes : 0 < e * s) :
+    synapticWriteGate c₀ c₁ c₂ c₃ (-e) s < synapticWriteGate c₀ c₁ c₂ c₃ e s := by
+  have h : 0 < c₃ * e * (s / (1 / 1000 + |s|)) := by
+    rw [← mul_div_assoc, mul_assoc]
+    exact div_pos (mul_pos hc hes) (by positivity)
+  simp only [synapticWriteGate, abs_neg, Real.sigmoid_lt_iff, mul_neg, neg_mul]
+  linarith
+
+theorem synapticWriteGate_zero_agreement (c₀ c₁ c₂ e s : ℝ) :
+    synapticWriteGate c₀ c₁ c₂ 0 (-e) s = synapticWriteGate c₀ c₁ c₂ 0 e s := by
+  simp [synapticWriteGate]
+
 end NERVA.Token
