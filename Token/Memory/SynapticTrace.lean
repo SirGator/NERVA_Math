@@ -209,4 +209,108 @@ theorem synapticReadGain_h70h (c₁ c₂ x y p s : ℝ) (h₁ : 0 ≤ c₁) (h�
         div_le_div_iff₀ (by positivity) (by positivity)]
       linarith
 
+/-! H70-I. Local modulation before recurrent aggregation, in real arithmetic. -/
+namespace LocalModulation
+
+abbrev Level := Set.Icc (0 : ℝ) 1
+
+structure Input where
+  x : Level
+  y : Level
+  q : Level
+  b : Level
+
+structure State where
+  h : ℝ
+  a : ℝ
+  m : ℝ
+
+def State.valid (v : State) : Prop :=
+  v.h ∈ Level ∧ v.a ∈ Level ∧ v.m ∈ Set.Icc (-1) 1
+
+noncomputable def step (v : State) (i : Input) : State :=
+  ⟨(v.h + i.b) / 2, v.a / 2 + i.x * (1 + (i.y : ℝ)) / 4,
+    3 * v.m / 4 + ((i.q : ℝ) - i.y) / 4⟩
+
+theorem step_valid (v : State) (i : Input) (hv : v.valid) : (step v i).valid := by
+  obtain ⟨⟨hl, hu⟩, ⟨al, au⟩, ⟨ml, mu⟩⟩ := hv
+  obtain ⟨xl, xu⟩ := i.x.property
+  obtain ⟨yl, yu⟩ := i.y.property
+  obtain ⟨ql, qu⟩ := i.q.property
+  obtain ⟨bl, bu⟩ := i.b.property
+  have hlo := mul_nonneg xl (add_nonneg zero_le_one yl)
+  have hhi := mul_le_mul xu (add_le_add_right yu 1) (add_nonneg zero_le_one yl) zero_le_one
+  simp only [State.valid, step, Level, Set.mem_Icc]
+  refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> linarith
+
+theorem from_zero_valid (history : List Input) :
+    (history.foldl step ⟨0, 0, 0⟩).valid := by
+  induction history using List.reverseRecOn with
+  | nil => norm_num [State.valid, Level]
+  | append_singleton xs i ih => simpa using step_valid _ i ih
+
+/-- This comparison fixes all input magnitudes and averages at every step. -/
+theorem history_difference (history : List Input) (v w : State) :
+    let a := history.foldl step v
+    let b := history.foldl step w
+    a.h - b.h = (1 / 2 : ℝ) ^ history.length * (v.h - w.h) ∧
+    a.a - b.a = (1 / 2 : ℝ) ^ history.length * (v.a - w.a) ∧
+    a.m - b.m = (3 / 4 : ℝ) ^ history.length * (v.m - w.m) := by
+  induction history generalizing v w with
+  | nil => simp
+  | cons i xs ih =>
+    obtain ⟨dh, da, dm⟩ := ih (step v i) (step w i)
+    simp only [List.foldl_cons, dh, da, dm, List.length_cons, pow_succ]
+    simp only [step]
+    refine ⟨?_, ?_, ?_⟩ <;> ring
+
+/-- The updated state scales the entire transmission, including its trace. -/
+noncomputable def gain (v : State) (C D E : Level) : ℝ :=
+  (1 + D * v.a) * (1 - C * v.h) * (1 + E * v.m)
+
+theorem gain_bounds (v : State) (hv : v.valid) (C D E : Level) :
+    gain v C D E ∈ Set.Icc 0 4 := by
+  obtain ⟨⟨hl, hu⟩, ⟨al, au⟩, ⟨ml, mu⟩⟩ := hv
+  obtain ⟨cl, cu⟩ := C.property
+  obtain ⟨dl, du⟩ := D.property
+  obtain ⟨el, eu⟩ := E.property
+  have ha : 1 + D * v.a ∈ Set.Icc (0 : ℝ) 2 := by constructor <;> nlinarith
+  have hh : 1 - C * v.h ∈ Set.Icc (0 : ℝ) 1 := by constructor <;> nlinarith
+  have hm : 1 + E * v.m ∈ Set.Icc (0 : ℝ) 2 := by constructor <;> nlinarith
+  have hp := mul_nonneg ha.1 hh.1
+  refine ⟨mul_nonneg hp hm.1, ?_⟩
+  have upper := mul_le_mul ha.2 hh.2 hh.1 (by norm_num)
+  simpa only [gain, mul_one, show (2 : ℝ) * 2 = 4 by norm_num] using
+    mul_le_mul upper hm.2 hm.1 (by norm_num)
+
+theorem transmission_bounds (v : State) (hv : v.valid) (C D E : Level)
+    (s : ℝ) (hs : s ∈ Set.Icc (-(9 / 10)) (9 / 10)) :
+    gain v C D E * (1 + s) ∈ Set.Icc 0 (38 / 5) := by
+  obtain ⟨hl, hu⟩ := gain_bounds v hv C D E
+  obtain ⟨sl, su⟩ := synapticTrace_gain_bounds s hs
+  have h : 0 ≤ 1 + s := by linarith
+  exact ⟨mul_nonneg hl h, (mul_le_mul hu su h (by norm_num)).trans (by norm_num)⟩
+
+/-- Applied to the recurrent sum before adding the external drive. -/
+noncomputable def threshold (u : ℝ) (F q : Level) : ℝ :=
+  Real.sign u * max 0 (|u| - (F : ℝ) * q)
+
+theorem threshold_abs_le (u : ℝ) (F q : Level) : |threshold u F q| ≤ |u| := by
+  have h := mul_nonneg F.property.1 q.property.1
+  have hs : |Real.sign u| ≤ 1 := by
+    rcases Real.sign_apply_eq u with h | h | h <;> simp [h]
+  rw [threshold, abs_mul, abs_of_nonneg (le_max_left 0 (|u| - (F : ℝ) * q))]
+  exact (mul_le_of_le_one_left (le_max_left _ _) hs).trans
+    (max_le (abs_nonneg u) (sub_le_self |u| h))
+
+theorem neutral (v : State) (u : ℝ) (q : Level) :
+    gain v 0 0 0 = 1 ∧ threshold u 0 q = u := by
+  simp [gain, threshold]
+  rcases lt_trichotomy u 0 with h | h | h
+  · rw [Real.sign_of_neg h, abs_of_neg h, neg_one_mul, neg_neg]
+  · simp [h]
+  · rw [Real.sign_of_pos h, abs_of_pos h, one_mul]
+
+end LocalModulation
+
 end NERVA.Token
