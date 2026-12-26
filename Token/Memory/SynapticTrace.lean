@@ -611,6 +611,46 @@ theorem repeated_residual (x b : Features n) (y : ℝ) (k : ℕ) :
   | zero => simp
   | succ k ih => rw [Function.iterate_succ_apply', residual_step, ih, pow_succ', mul_assoc]
 
+/-- On a shared example the target cancels from the coefficient difference. -/
+theorem step_difference (x b c : Features n) (y : ℝ) :
+    step x y b - step x y c = b - c - (⟪b - c, x⟫_ℝ / (1 / 100 + ‖x‖ ^ 2)) • x := by
+  rw [step, step, inner_sub_left]
+  module
+
+theorem step_difference_sq (x b c : Features n) (y : ℝ) :
+    ‖step x y b - step x y c‖ ^ 2 = ‖b - c‖ ^ 2 -
+      (2 / 100 + ‖x‖ ^ 2) / (1 / 100 + ‖x‖ ^ 2) ^ 2 * ⟪b - c, x⟫_ℝ ^ 2 := by
+  rw [step_difference, norm_sub_sq_real, real_inner_smul_right, norm_smul,
+    Real.norm_eq_abs, mul_pow, sq_abs]
+  have h : 0 < 1 / 100 + ‖x‖ ^ 2 := by positivity
+  field_simp
+  ring
+
+noncomputable def learn (events : List (Features n × ℝ)) (b : Features n) : Features n :=
+  events.foldl (fun w i => step i.1 i.2 w) b
+
+/-- Two predictors see the same local vectors and targets in the same order. -/
+theorem learn_distance_le (events : List (Features n × ℝ)) (b c : Features n) :
+    ‖learn events b - learn events c‖ ≤ ‖b - c‖ := by
+  induction events generalizing b c with
+  | nil => exact le_rfl
+  | cons i xs ih =>
+    refine (ih (step i.1 i.2 b) (step i.1 i.2 c)).trans (le_of_sq_le_sq ?_ (norm_nonneg _))
+    rw [step_difference_sq]
+    exact sub_le_self _ (by positivity)
+
+/-- A difference orthogonal to every observed input persists unchanged. -/
+theorem learn_difference_orthogonal (events : List (Features n × ℝ)) (b c : Features n)
+    (orth : ∀ i ∈ events, ⟪b - c, i.1⟫_ℝ = 0) :
+    learn events b - learn events c = b - c := by
+  induction events using List.reverseRecOn with
+  | nil => rfl
+  | append_singleton xs i ih =>
+    have same := ih (fun j hj => orth j (List.mem_append_left _ hj))
+    unfold learn at same ⊢
+    simp only [List.foldl_append, List.foldl_cons, List.foldl_nil, step_difference,
+      same, orth i (by simp), zero_div, zero_smul, sub_zero]
+
 noncomputable def clip (z : ℝ) : ℝ := max (-1) (min 1 z)
 
 noncomputable def gate (y z : ℝ) : ℝ := |y - clip z| / 2
