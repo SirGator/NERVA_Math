@@ -22,6 +22,7 @@ sie zu wiederholen.
 | [Memory/ContinuousDynamics.lean](Memory/ContinuousDynamics.lean) | H75–H81, fortlaufende interne Schritte, reine Beobachtung, Pfadstabilität und zeitlich verteilte Reize |
 | [Memory/LocalWrite.lean](Memory/LocalWrite.lean) | H82, lokale Schreibfreigabe nach einem Aktivitätswechsel und Grenzen für die Zahl der Freigaben |
 | [Memory/PredictedWrite.lean](Memory/PredictedWrite.lean) | H83, prognoseabhängige Schreibstärke vom letzten lokalen Spitzenwert |
+| [Memory/SilentTrace.lean](Memory/SilentTrace.lean) | H84, multiplikative Spuren in Ruhe und Grenzen der Auslese aus Restaktivität |
 | `Complexity/Parameters.lean` | Neuronen-, Verbindungs- und Parameterzahl; Parameterzahl unabhängig von der Schrittzahl |
 | `Complexity/Operations.lean` | Neuron-Updates und Signaloperationen pro Token; Zahlen aus Plan §13 und §7; quadratisches Wachstum bei dichter Vernetzung |
 | `Scaling/LoopGain.lean` | Budget der eingehenden Gewichte, Linearität der gemeinsamen Gewichtsskala, Schranke des Aggregats |
@@ -117,6 +118,30 @@ Bei gleicher Ausgangsspur kann die Begrenzung diesen Unterschied aufheben,
 aber die Reihenfolge der Änderungsbeträge bleibt erhalten (`clipped_le`).
 Rückkopplung kann die späteren Aktivitätsfolgen verändern. Die Sätze setzen
 die Prognosen voraus und treffen keine Aussage über die Abrufleistung.
+
+## H84 · Was kann eine ruhende Spur bewirken?
+
+Das Modell multipliziert jeden eingehenden Beitrag $w_{ij} h_j$ mit einem
+spurabhängigen Faktor. In vollständiger Ruhe verschwindet jeder Beitrag.
+Ohne Eingabe, Bias, Rauschen oder sonstigen Antrieb bleibt der Zustand bei
+null, sofern die Aktivierung null auf null abbildet (`Network.rest`).
+Auch langsame Zustände, die eine Zelle anregen könnten, müssen ruhen.
+
+Ein gemeinsamer Reiz erzeugt aus Ruhe dieselbe erste Antwort für alle
+Spuren (`Network.first_response`). Danach können die Antworten auseinanderlaufen.
+Bei einer linearen Rückkopplung mit Gewicht $w$, Faktor $1+s$ und konstantem
+Reiz $u$ beträgt die Differenz für zwei Spuren $s,t$ nach dem zweiten Schritt
+exakt $wu(s-t)$ (`second_response`).
+
+Für die **reizfreie** Pause nehmen wir an, dass die Aktivitätsdynamik für
+jede der beiden festen Spuren mit $0≤q<1$ kontrahiert. Der feste Lesekopf
+sieht nur die Aktivität. Für seine Logitdifferenz mit Lipschitz-Konstante
+$L$ und die Anfangsaktivitäten $x,y$ schließt
+$Lq^n(‖x‖_∞+‖y‖_∞)<2γ$ nach $n$ Schritten zwei entgegengesetzte Entscheidungen
+mit Mindestmarge $γ>0$ aus (`no_margin`, `eventually_no_margin`).
+Bei affiner Auslese genügt als $L$ die Summe der Beträge der Differenzgewichte
+(`affine`). Die Spuren selbst bleiben erhalten. Ein späterer Abfragereiz
+und Entscheidungen ohne Mindestmarge liegen außerhalb dieser Schranke.
 
 ## Zieldefinition des fertigen Modells
 
