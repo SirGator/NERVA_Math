@@ -167,4 +167,17 @@ theorem synapticReadGain_eq_iff (c₀ c₁ c₂ c₃ c₄ x y x' y' p s : ℝ) (
     Real.sigmoid_injective.eq_iff]
   constructor <;> intro h <;> linarith
 
+/-- The fitted H70-G read gate falls below half strength exactly when
+the source activity magnitude exceeds this target-dependent threshold. -/
+theorem synapticReadGate_h70g_below_half_iff (x y p s : ℝ) :
+    synapticReadGate 6 (-12) 16 0 0 x y p s < 1 / 2 ↔ |x| > 1 / 2 + 4 / 3 * |y| := by
+  conv_lhs => rw [one_div, ← Real.sigmoid_zero]
+  simp only [synapticReadGate, zero_mul, add_zero, Real.sigmoid_lt_iff]
+  constructor <;> intro h <;> linarith
+
+theorem synapticReadGate_h70g_target_bound (x y p s : ℝ) (hx : |x| ≤ 1)
+    (h : synapticReadGate 6 (-12) 16 0 0 x y p s < 1 / 2) : |y| < 3 / 8 := by
+  rw [synapticReadGate_h70g_below_half_iff] at h
+  linarith
+
 end NERVA.Token
