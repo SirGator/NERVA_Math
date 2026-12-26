@@ -371,4 +371,54 @@ theorem synapticTraceWrite_vs_closed (r s : ℝ) (hr : r ∈ Set.Icc 0 1) (write
   rw [← hc]
   simpa using synapticTraceWrite_history_le r s s hr writes id (fun _ => 0)
 
+/-! H70-L. The current write uses the prior depression d. Its already
+gated contribution u drives the depression for the next write. -/
+namespace WriteDepression
+
+noncomputable def contribution (d u : ℝ) : ℝ := (1 - d) * u
+
+noncomputable def step (d u : ℝ) : ℝ :=
+  let q := |u| / (1 / 100 + |u|)
+  15 / 16 * (d + (1 - d) * q)
+
+theorem step_bounds (d u : ℝ) (hd : d ∈ Set.Icc 0 (15 / 16)) :
+    step d u ∈ Set.Icc 0 (15 / 16) := by
+  have h : 0 ≤ 1 - d := by linarith [hd.2]
+  have hq : |u| / (1 / 100 + |u|) ≤ 1 := by
+    rw [div_le_iff₀ (by positivity)]
+    linarith
+  unfold step
+  constructor
+  · exact mul_nonneg (by norm_num) (add_nonneg hd.1 (mul_nonneg h (by positivity)))
+  · linarith [mul_le_mul_of_nonneg_left hq h]
+
+theorem from_zero_bounds (writes : List ℝ) : writes.foldl step 0 ∈ Set.Icc 0 (15 / 16) := by
+  induction writes using List.reverseRecOn with
+  | nil => norm_num
+  | append_singleton xs u ih => simpa using step_bounds _ u ih
+
+theorem step_pause (d : ℝ) : step d 0 = 15 / 16 * d := by simp [step]
+
+theorem recovery (d : ℝ) (n : ℕ) :
+    (fun z => step z 0)^[n] d = (15 / 16 : ℝ) ^ n * d := by
+  induction n with
+  | zero => simp
+  | succ n ih => rw [Function.iterate_succ_apply', ih, step_pause, pow_succ', mul_assoc]
+
+theorem contribution_bounds (d u : ℝ) (hd : d ∈ Set.Icc 0 (15 / 16)) :
+    |contribution d u| ∈ Set.Icc (|u| / 16) |u| := by
+  rw [contribution, abs_mul, abs_of_nonneg (show 0 ≤ 1 - d by linarith [hd.2])]
+  constructor <;> nlinarith [hd.1, hd.2, abs_nonneg u]
+
+/-- Setting d' to zero compares with the original gated write on the same trace. -/
+theorem trace_difference_le (r s u d d' : ℝ) (hr : r ∈ Set.Icc 0 1) :
+    |synapticTraceWrite r s (contribution d u) - synapticTraceWrite r s (contribution d' u)| ≤
+      |d - d'| * |u| := by
+  refine (synapticTraceWrite_difference_le _ _ _ _ _ hr).trans ?_
+  rw [sub_self, abs_zero, mul_zero, zero_add,
+    show contribution d u - contribution d' u = (d' - d) * u by unfold contribution; ring,
+    abs_mul, abs_sub_comm d' d]
+
+end WriteDepression
+
 end NERVA.Token
