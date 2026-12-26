@@ -376,6 +376,30 @@ theorem fixed_head_argmax_preserved {ι κ : Type}
   dsimp only at h
   linarith [(abs_le.mp h).2, hmargin i hi hne]
 
+/-- H70-K. For a fixed standardized affine head, a change of filler can move
+the raw response from x to x'. The signed drift is the rival's gain relative
+to the target. Shared means and fixed biases cancel in that drift.
+For a sufficient absolute budget, `fixed_head_argmax_preserved` takes the
+coordinate error `|(x' j - x j) * scale j|` on the standardized features. -/
+theorem standardized_head_strict_iff_drift {ι κ : Type}
+    (candidates : Finset ι) (coordinates : Finset κ)
+    (weight : ι → κ → ℝ) (bias : ι → ℝ)
+    (mean scale x x' : κ → ℝ) (target : ι) :
+    let score := fun (z : κ → ℝ) i =>
+      linearProjection coordinates (weight i) (fun j => (z j - mean j) * scale j) + bias i
+    (∀ i ∈ candidates, i ≠ target → score x' i < score x' target) ↔
+      ∀ i ∈ candidates, i ≠ target →
+        (∑ j ∈ coordinates, (weight i j - weight target j) * ((x' j - x j) * scale j)) <
+          score x target - score x i := by
+  intro score
+  refine forall_congr' fun i => imp_congr_right fun _ => imp_congr_right fun _ => ?_
+  have drift : (∑ j ∈ coordinates, (weight i j - weight target j) * ((x' j - x j) * scale j)) =
+      (score x target - score x i) - (score x' target - score x' i) := by
+    simp only [score, linearProjection, sub_mul, mul_sub, Finset.sum_sub_distrib]
+    ring
+  rw [drift]
+  constructor <;> intro h <;> linarith
+
 /-- The pairwise bound is no larger than the sum of the two uniform
 head budgets when every coordinate error is bounded by the same radius. -/
 theorem pairwise_margin_budget_le_uniform {κ : Type} (coordinates : Finset κ)
