@@ -19,6 +19,7 @@ sie zu wiederholen.
 | `Neurons/StateTransitions.lean` | `transition` = `decayTowards`; Fixpunkt, Kontraktion, Zeit-Splitting, `unroll_contract` über `k` Schritte, Stabilität |
 | `Routing/Gating.lean` | weiche Gates in `[0,1]`, gated Aggregat, termweise Schranke, statisches Routing als Spezialfall |
 | `Execution/Termination.lean` | hartes Schrittlimit in allen Modi (`execute_steps_le`), Fixed-Modus exakt am Limit |
+| [Memory/ContinuousDynamics.lean](Memory/ContinuousDynamics.lean) | H75–H81, fortlaufende interne Schritte, reine Beobachtung, Pfadstabilität und zeitlich verteilte Reize |
 | `Complexity/Parameters.lean` | Neuronen-, Verbindungs- und Parameterzahl; Parameterzahl unabhängig von der Schrittzahl |
 | `Complexity/Operations.lean` | Neuron-Updates und Signaloperationen pro Token; Zahlen aus Plan §13 und §7; quadratisches Wachstum bei dichter Vernetzung |
 | `Scaling/LoopGain.lean` | Budget der eingehenden Gewichte, Linearität der gemeinsamen Gewichtsskala, Schranke des Aggregats |
@@ -27,6 +28,42 @@ sie zu wiederholen.
 | `Optimization/Pareto.lean` | Mehrziel-Bewertung (Plan §5): Dominanz, Pareto-Optimalität, Nichtleere der Pareto-Front |
 | `Research/Variants.lean` | Variantenraum A–I (Plan §2) als Katalog mit `decide`-Beweisen für Länge, Vollständigkeit und Duplikatfreiheit |
 | `Research/Series.lean` | Forschungsreihen R01–R15, Testaufgaben und mathematische Forschungsbereiche (Plan §4, §6) |
+
+## H75–H81 · Fortlaufende Verarbeitung
+
+Im Modell `NERVA.Token.ContinuousDynamics` bedeutet „fortlaufend“, dass der
+vollständige Zustand $Z=(H,S,A,M)$ von einem diskreten Schritt zum nächsten
+erhalten bleibt. Ein `tick` führt $Z' = F_θ(Z,X)$ aus. Ein `observe` gibt
+$R_θ(Z)$ aus und lässt $Z$ unverändert. Die Parameter bleiben fest.
+Alle für die Fortsetzung relevanten Größen, auch Zähler und Zufallszustand,
+gehören zu $Z$. Schreibvorgänge, Pausen mit Eigendynamik und Rücksetzungen
+müssen in der Übergangsfolge berücksichtigt werden.
+
+- **H75 und H79.** `System.segmented` erhält bei beliebiger Aufteilung derselben
+  Ereignisfolge den Endzustand und alle Ausgaben. `observe_at_cut` und
+  `same_path` erlauben zusätzliche Abfragen ohne Änderung des Zustandspfads.
+  Führt eine Grenzoperation zwei Zustände zusammen, lassen sich zwei verschiedene
+  Zielwerte nach identischer Fortsetzung nicht mehr beide treffen (`merged_no_recall`).
+- **H76 und H80.** Bei gemeinsamem Eingang und Lipschitz-Konstanten $q$ für
+  die Übergänge und $L$ für das Auslesen begrenzt `path_bound` den
+  Ausgabeabstand durch $L q^k d(Z_1,Z_2)$. Für $q<1$ schrumpft auch die
+  erreichbare Trennung früherer Kontexte. Liegt der Abstand zur Schwelle
+  an jedem Schritt über der Schranke, bleiben alle aktiven Zeitpunkte und
+  damit die erste mögliche Abfrage gleich (`activeTicks_stable`).
+- **H77 und H78.** Für die lineare Kontrolle $z'=rz+u$ mit $0≤r≤1$ zählt
+  `Scalar.equal_budget` die gesamte Reizstärke. Gleichmäßiges Verteilen kann
+  die Spitze senken und gleichzeitig den Endabstand zur ungestörten Bahn
+  erhöhen. Für $r=1/2$ liefert ein früher Einheitsimpuls die Abstände
+  $1,1/2$, zwei halbe Impulse liefern $1/2,3/4$ (`two_ticks`). Um nach
+  $K≥1$ Schritten genau die Wirkung eines einzelnen **späten** Beitrags $u$
+  zu erreichen, genügt pro Schritt $u/(1+r+⋯+r^{K-1})$ (`match_late_write`).
+  Diese Rechnung setzt additive Beiträge ohne Begrenzung oder Rückkopplung
+  der Spur auf die Schreibstärke voraus.
+- **H81.** `cost_eq` zählt Schritte und Abfragen zu festen Einzelkosten.
+  Laufzeit, Speicherbedarf und Abrufqualität sind separat zu messen.
+
+Die Sätze geben Bedingungen für die Experimente an. Ob die Rust-Ausführung
+sie erfüllt und welche Variante besser abschneidet, bleibt empirisch zu prüfen.
 
 ## Zieldefinition des fertigen Modells
 
