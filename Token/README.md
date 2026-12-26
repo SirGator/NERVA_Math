@@ -21,6 +21,7 @@ sie zu wiederholen.
 | `Execution/Termination.lean` | hartes Schrittlimit in allen Modi (`execute_steps_le`), Fixed-Modus exakt am Limit |
 | [Memory/ContinuousDynamics.lean](Memory/ContinuousDynamics.lean) | H75–H81, fortlaufende interne Schritte, reine Beobachtung, Pfadstabilität und zeitlich verteilte Reize |
 | [Memory/LocalWrite.lean](Memory/LocalWrite.lean) | H82, lokale Schreibfreigabe nach einem Aktivitätswechsel und Grenzen für die Zahl der Freigaben |
+| [Memory/PredictedWrite.lean](Memory/PredictedWrite.lean) | H83, prognoseabhängige Schreibstärke vom letzten lokalen Spitzenwert |
 | `Complexity/Parameters.lean` | Neuronen-, Verbindungs- und Parameterzahl; Parameterzahl unabhängig von der Schrittzahl |
 | `Complexity/Operations.lean` | Neuron-Updates und Signaloperationen pro Token; Zahlen aus Plan §13 und §7; quadratisches Wachstum bei dichter Vernetzung |
 | `Scaling/LoopGain.lean` | Budget der eingehenden Gewichte, Linearität der gemeinsamen Gewichtsskala, Schranke des Aggregats |
@@ -95,6 +96,27 @@ Der Spitzenwert bleibt erhalten. Kleinere Änderungen können deshalb trotz
 Die Aussagen betreffen reelle Werte bei vorgegebenen Aktivitätsverläufen.
 Bitgleichheit, Zahl tatsächlich geänderter Kanten und Abrufleistung erfordern
 separate Prüfungen der Laufzeitumgebung.
+
+## H83 · Prognose und lokale Schreibstärke
+
+Für die vorab prognostizierte Bewegung $p$ und die tatsächliche, vorzeichenbehaftete
+Änderung $d=h_t-h_{t-1}$ berechnet die Quelle mit $ε>0$ den Faktor
+
+$$q(d,p)=\frac34+\frac{|d-p|-|d+p|}{4(|d|+|p|+ε)}.$$
+
+Der Detektor aus H82 verwendet weiterhin $|d|$. Beim letzten Spitzenwert
+oberhalb seiner Schwelle speichert er $q$. Erst bei der Freigabe skaliert
+dieser Wert den Beitrag der ausgehenden Kanten (`capture`, `hold`, `released`).
+
+In reeller Arithmetik gilt $1/2<q<1$. Bei gleicher Aktivitätsfolge ergibt
+die Kontrollprognose $-p$ mit der ursprünglichen Prognose stets den mittleren
+Faktor $3/4$ (`mirror_history`). Für denselben Grundbeitrag ungleich null
+ist der Betrag vor der Begrenzung bei entgegengesetzten Vorzeichen von $d$
+und $p$ strikt größer als bei gleichen Vorzeichen (`contribution_iff`).
+Bei gleicher Ausgangsspur kann die Begrenzung diesen Unterschied aufheben,
+aber die Reihenfolge der Änderungsbeträge bleibt erhalten (`clipped_le`).
+Rückkopplung kann die späteren Aktivitätsfolgen verändern. Die Sätze setzen
+die Prognosen voraus und treffen keine Aussage über die Abrufleistung.
 
 ## Zieldefinition des fertigen Modells
 
