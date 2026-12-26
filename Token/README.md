@@ -20,6 +20,7 @@ sie zu wiederholen.
 | `Routing/Gating.lean` | weiche Gates in `[0,1]`, gated Aggregat, termweise Schranke, statisches Routing als Spezialfall |
 | `Execution/Termination.lean` | hartes Schrittlimit in allen Modi (`execute_steps_le`), Fixed-Modus exakt am Limit |
 | [Memory/ContinuousDynamics.lean](Memory/ContinuousDynamics.lean) | H75–H81, fortlaufende interne Schritte, reine Beobachtung, Pfadstabilität und zeitlich verteilte Reize |
+| [Memory/LocalWrite.lean](Memory/LocalWrite.lean) | H82, lokale Schreibfreigabe nach einem Aktivitätswechsel und Grenzen für die Zahl der Freigaben |
 | `Complexity/Parameters.lean` | Neuronen-, Verbindungs- und Parameterzahl; Parameterzahl unabhängig von der Schrittzahl |
 | `Complexity/Operations.lean` | Neuron-Updates und Signaloperationen pro Token; Zahlen aus Plan §13 und §7; quadratisches Wachstum bei dichter Vernetzung |
 | `Scaling/LoopGain.lean` | Budget der eingehenden Gewichte, Linearität der gemeinsamen Gewichtsskala, Schranke des Aggregats |
@@ -64,6 +65,36 @@ müssen in der Übergangsfolge berücksichtigt werden.
 
 Die Sätze geben Bedingungen für die Experimente an. Ob die Rust-Ausführung
 sie erfüllt und welche Variante besser abschneidet, bleibt empirisch zu prüfen.
+
+## H82 · Lokale Schreibfreigabe
+
+Jede Quelle misst nach jedem internen Schritt $d=|h_t-h_{t-1}|$ und
+aktualisiert ihren Spitzenwert auf $p'=\max(d,ρp)$ mit $0<ρ≤1$.
+Bei $d>ε>0$ und $d=p'$ wird sie schreibbereit. Eine bereits bereite Quelle
+gibt bei $d≤αp'$ mit $0<α<1$ genau einmal frei und verliert ihre Bereitschaft.
+Der Spitzenwert bleibt erhalten. Kleinere Änderungen können deshalb trotz
+Überschreitens von $ε$ zum erneuten Aktivieren zu schwach sein (`blocked`).
+
+- Ein ausreichend großer neuer Spitzenwert mit anschließendem Stillstand
+  löst im ersten ruhigen Schritt aus (`peak_then_pause`). Während konstanter
+  Aktivität kommt keine weitere Freigabe hinzu (`quiet`). Ab dem unbereiten
+  Start sind pro Quelle in $n$ Schritten höchstens $⌊n/2⌋$ Freigaben möglich
+  (`no_adjacent`, `initial_bound`).
+- Bei gleicher anfänglicher Bereitschaft und gleichem Spitzenwert führen
+  identische Änderungsbeträge zur gleichen Folge von Freigaben (`same_timing`).
+  Der Zeitpunkt allein kann insbesondere keinen Vorzeichenwechsel der gesamten
+  Aktivitätsfolge erkennen.
+- Bei Freigabe lesen die ausgehenden Kanten die **bisherige** Referenz und
+  verwenden `synapticTraceStep` mit Erhaltung eins. Die aktuelle Aktivität
+  dient als nächste Referenz. Die Spuren bleiben in $[-0{,}9,0{,}9]$.
+  Ohne Freigabe bleiben Referenz und Spur unverändert (`commit`, `keep`,
+  `write_bounds`). Bei geschlossenem Kantengatter oder einer Referenz von
+  null bleibt die Spur auch bei Freigabe unverändert (`zero_drive`). Das
+  betrifft insbesondere die erste Freigabe nach einem Start bei null.
+
+Die Aussagen betreffen reelle Werte bei vorgegebenen Aktivitätsverläufen.
+Bitgleichheit, Zahl tatsächlich geänderter Kanten und Abrufleistung erfordern
+separate Prüfungen der Laufzeitumgebung.
 
 ## Zieldefinition des fertigen Modells
 
