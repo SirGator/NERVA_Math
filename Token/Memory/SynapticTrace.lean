@@ -560,6 +560,17 @@ theorem positionContrast_additive (row col : Fin 2 → ℝ) :
     positionContrast (fun i j => row i + col j) = 0 := by
   simpa [positionContrast] using positionContrast_invariant (fun _ _ => 0) row col
 
+open scoped InnerProductSpace in
+/-- With raw and depressed magnitude weights p and h, the last two terms
+isolate reweighting by depression and attenuation by refractoriness. -/
+theorem weighted_release_decomposition (v : State) (x : Pattern) (p h : ℝ) :
+    let y := normalize x
+    h * release v x =
+      p * ‖y‖ ^ 2 / 4 + p * ‖v.a‖ ^ 2 / 4 - p * ⟪y, v.a⟫_ℝ / 2 +
+      (h - p) * novelty v x - h * v.r * novelty v x := by
+  simp only [release, novelty, norm_sub_sq_real]
+  ring
+
 end PatternNovelty
 
 end NERVA.Token
