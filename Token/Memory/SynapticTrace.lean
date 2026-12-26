@@ -180,4 +180,33 @@ theorem synapticReadGate_h70g_target_bound (x y p s : ℝ) (hx : |x| ≤ 1)
   rw [synapticReadGate_h70g_below_half_iff] at h
   linarith
 
+/-- H70-H uses (8, 4) for the activity coefficients and (0, 0) in the
+static control. Both gains stay close to fully open reading on every edge. -/
+theorem synapticReadGain_h70h (c₁ c₂ x y p s : ℝ) (h₁ : 0 ≤ c₁) (h₂ : 0 ≤ c₂) :
+    Real.sigmoid 6 ≤ synapticReadGate 6 c₁ c₂ 6 0 x y p s ∧
+    |synapticReadGain 6 c₁ c₂ 6 0 x y p s - (1 + s)| ≤ (9 / 10) / (6 * Real.exp 7) := by
+  let u := 6 * |s / (9 / 10)|
+  let r := synapticReadGate 6 c₁ c₂ 6 0 x y p s
+  have hr : Real.sigmoid (6 + u) ≤ r := by
+    apply Real.sigmoid_monotone
+    simp only [u, zero_mul, add_zero]
+    linarith [mul_nonneg h₁ (abs_nonneg x), mul_nonneg h₂ (abs_nonneg y)]
+  refine ⟨le_trans (Real.sigmoid_monotone (le_add_of_nonneg_right (by positivity))) hr, ?_⟩
+  have hu : 6 * |s| ≤ 9 / 10 * Real.exp (u - 1) := by
+    have he := Real.add_one_le_exp (u - 1)
+    simp only [u, abs_div, abs_of_pos (show (0 : ℝ) < 9 / 10 by norm_num)] at he ⊢
+    linarith
+  have h := mul_le_mul_of_nonneg_right hu (Real.exp_pos 7).le
+  rw [mul_assoc (9 / 10), ← Real.exp_add, show u - 1 + 7 = 6 + u by ring] at h
+  calc
+    _ = (1 - r) * |s| := by
+      change |1 + r * s - (1 + s)| = _
+      rw [abs_sub_comm, show 1 + s - (1 + r * s) = (1 - r) * s by ring, abs_mul,
+        abs_of_nonneg (sub_nonneg.mpr (show r ≤ 1 from Real.sigmoid_le_one _))]
+    _ ≤ (1 - Real.sigmoid (6 + u)) * |s| := by gcongr
+    _ ≤ _ := by
+      rw [← Real.sigmoid_neg, Real.sigmoid_def, neg_neg, inv_mul_eq_div,
+        div_le_div_iff₀ (by positivity) (by positivity)]
+      linarith
+
 end NERVA.Token
