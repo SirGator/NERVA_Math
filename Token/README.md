@@ -26,6 +26,7 @@ sie zu wiederholen.
 | [Memory/ContextualGeneration.lean](Memory/ContextualGeneration.lean) | H85, erster Einfluss eines früheren Kontexts auf eine autoregressive Fortsetzung |
 | [Memory/IntegratedOutput.lean](Memory/IntegratedOutput.lean) | H99, integrierte Ausgabeneuronen, reine Auslese und synchroner Rückkopplungspfad |
 | [Memory/FixedInput.lean](Memory/FixedInput.lean) | H100, eindeutige Eingabemuster, Energie und Rekonstruktion aus ON/OFF-Paaren |
+| [Memory/DirectPorts.lean](Memory/DirectPorts.lean) | H101, feste Ein- und Ausgabezellen, Taktfolge und obere Grenze für direkte Softmax-Werte |
 | `Complexity/Parameters.lean` | Neuronen-, Verbindungs- und Parameterzahl; Parameterzahl unabhängig von der Schrittzahl |
 | `Complexity/Operations.lean` | Neuron-Updates und Signaloperationen pro Token; Zahlen aus Plan §13 und §7; quadratisches Wachstum bei dichter Vernetzung |
 | `Scaling/LoopGain.lean` | Budget der eingehenden Gewichte, Linearität der gemeinsamen Gewichtsskala, Schranke des Aggregats |
@@ -256,6 +257,39 @@ verschiedene Zustände (`changed_transition`).
 
 Die Rechnungen gelten über den reellen Zahlen vor der gemeinsamen
 Eingangsskalierung. Sie liefern keine Vorhersage zur Sprachqualität.
+
+## H101 · Direkte Token-Ports
+
+Für jedes der $V$ Tokens reserviert `DirectPorts` eine eigene Eingabe-
+und eine eigene Ausgabezelle. Das erfordert mindestens $2V$ vorhandene
+Zellen (`port_budget`). Bei 32.768 Tokens sind das mindestens 65.536.
+Die Entwicklung kann weitere Relais unter festen IDs aktivieren und
+Kanten hinzufügen oder entfernen. Die Stabilisierung erlaubt nur das
+Entfernen von Kanten. Die Portbelegung bleibt erhalten. Nach Ablauf
+der beiden H96-Fensterbudgets ist die Topologie eingefroren
+(`stable_ports`). Der Beweis setzt einen gemeinsamen ID-Raum voraus.
+Er überprüft weder die Wahl der Änderungen noch ihre Implementierung.
+
+Ein Token liefert vier interne Schritte lang einen Impuls der Höhe
+0,9 an seiner Eingabezelle. Keine Ausgabezelle erhält diesen Impuls
+direkt (`input_only`). Nach Schritt vier liest das Netz die Aktivität
+der Ausgabezellen aus. Der vollständige Zustand geht in den weiteren
+Verlauf ein (`token_continuation`). Auch Schritte mit Eingabe null
+führen die Dynamik fort (`ticks`).
+
+Die direkte Auslese berechnet $p=\operatorname{softmax}(o/T)$ über alle
+Ausgabezellen. Eine globale Temperatur $T>0$ erhält die Rangfolge samt
+Gleichständen (`ranking`). Bei $|o_i|\le1$ für alle $i$ gilt
+
+$$
+p_i \le \frac{1}{1+(V-1)\exp(-2/T)}.
+$$
+
+Der Abstand zu jeder anderen Zelle ist vor der Skalierung höchstens
+zwei (`confidence`). Für 32.768 Ausgaben mit $o_i=\tanh(z_i)$ und
+$T=1/8$ beweist Lean $p_i<0{,}996327$ (`tanh_ceiling`). Diese Grenze
+betrifft reelle Softmax-Werte. Sie begrenzt weder die Trefferquote der
+jeweils größten Ausgabe noch die Genauigkeit der Gleitkommaberechnung.
 
 ## Zieldefinition des fertigen Modells
 
