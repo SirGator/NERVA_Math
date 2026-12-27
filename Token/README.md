@@ -24,6 +24,7 @@ sie zu wiederholen.
 | [Memory/PredictedWrite.lean](Memory/PredictedWrite.lean) | H83, prognoseabhängige Schreibstärke vom letzten lokalen Spitzenwert |
 | [Memory/SilentTrace.lean](Memory/SilentTrace.lean) | H84, multiplikative Spuren in Ruhe und Grenzen der Auslese aus Restaktivität |
 | [Memory/ContextualGeneration.lean](Memory/ContextualGeneration.lean) | H85, erster Einfluss eines früheren Kontexts auf eine autoregressive Fortsetzung |
+| [Memory/IntegratedOutput.lean](Memory/IntegratedOutput.lean) | H99, integrierte Ausgabeneuronen, reine Auslese und synchroner Rückkopplungspfad |
 | `Complexity/Parameters.lean` | Neuronen-, Verbindungs- und Parameterzahl; Parameterzahl unabhängig von der Schrittzahl |
 | `Complexity/Operations.lean` | Neuron-Updates und Signaloperationen pro Token; Zahlen aus Plan §13 und §7; quadratisches Wachstum bei dichter Vernetzung |
 | `Scaling/LoopGain.lean` | Budget der eingehenden Gewichte, Linearität der gemeinsamen Gewichtsskala, Schranke des Aggregats |
@@ -193,6 +194,37 @@ Die Schranke setzt durchgesetzte Grenzen pro **Fenster** voraus. Eine
 Schwelle für den Phasenwechsel oder ein Limit pro Optimiererschritt allein
 garantiert diese Grenzen nicht. Der Beweis betrifft ein Zählmodell. Er
 trifft keine Aussage über die Güte der Änderungen oder die Implementierung.
+
+## H99 · Integrierte Ausgabeneuronen
+
+Im Modell `IntegratedOutput.Network` enthält $h$ den übrigen Netzzustand
+und $o$ die Aktivität der Ausgabeneuronen. Beide Populationen verwenden im
+selben internen Schritt die alten Zustände
+
+$$
+h' = f(h,x,\beta o), \qquad
+o' = \phi(g(h,x,o)-\lambda I o).
+$$
+
+Die Matrix $I$ beschreibt die Hemmung mit Stärke $\lambda$. Alle drei
+Varianten lesen Merkmale $r(o)$ der vorhandenen Ausgabeneuronen.
+A berechnet $Wr(o)+b$, B liest $r(o)$ direkt und C verwendet die feste
+Dekodierung $Dr(o)$. Mit der Einheitsmatrix ergibt C genau B
+(`identity_decoder`). C verdeckt genau die Merkmalsunterschiede im
+Kern von $D$ (`same_decoding`). Bei identischem Netz, Anfangszustand
+und vorgegebenen Eingaben ändert ein Wechsel der Auslese keinen
+Zustand (`same_state`). Unterschiedlich rückgeführte Tokens oder
+getrennt trainierte Netze fallen außerhalb dieser Aussage.
+
+Ist $\beta o$ der einzige Rückweg, schirmt $\beta=0$ den Backbone bei
+gleichen Eingaben vollständig gegen Unterschiede im anfänglichen $o$ ab
+(`no_feedback`). Beim Abschalten dieses Pfads aus demselben Zustand
+kann sich $h$ sofort ändern. Die Ausgabeneuronen stimmen nach einem
+Schritt überein. Bei injektivem $\phi$ unterscheiden sie sich im zweiten
+Schritt genau dann, wenn das veränderte $h$ dort den Antrieb $g$ ändert
+(`feedback_delay`). Eine Sättigung kann den Unterschied auslöschen.
+Die Sätze vergleichen reelle Modellgleichungen und treffen keine Aussage
+über die Vorhersagequalität der Varianten.
 
 ## Zieldefinition des fertigen Modells
 

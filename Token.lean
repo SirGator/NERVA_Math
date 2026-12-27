@@ -17,6 +17,7 @@ import Token.Memory.LocalWrite
 import Token.Memory.PredictedWrite
 import Token.Memory.SilentTrace
 import Token.Memory.ContextualGeneration
+import Token.Memory.IntegratedOutput
 import Token.Memory.InputSensitivity
 import Token.Memory.Reverse
 import Token.Memory.Window
