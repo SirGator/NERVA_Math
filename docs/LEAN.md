@@ -85,8 +85,9 @@ Weitere Festlegungen:
 ## Aufbau der Module
 
 Der produktive Bibliothekscode liegt unter [`src/NERVA/`](../src/NERVA/).
-Die Sammlermodule `NERVA.Core`, `NERVA.Dynamics`, `NERVA.Learning` und
-`NERVA.Runtime` erlauben gezielte Importe. `import NERVA` bündelt alle vier.
+Die Sammlermodule `NERVA.Core`, `NERVA.Development`, `NERVA.Dynamics`,
+`NERVA.Learning` und `NERVA.Runtime` erlauben gezielte Importe.
+`import NERVA` bündelt alle fünf.
 
 ```mermaid
 flowchart TD
@@ -98,6 +99,8 @@ flowchart TD
     D --> H[NERVA.Learning.Homeostasis]
     B --> C[NERVA.Learning.Competition]
     B --> E[NERVA.Runtime.Events]
+    P[NERVA.Development.Ports] --> G[NERVA.Development]
+    R[NERVA.Development.RelayPaths] --> G
     S --> I[NERVA.Learning.Improvements]
     W --> I
 ```
@@ -105,6 +108,8 @@ flowchart TD
 | Modul | Rust-Gegenstück | Inhalt |
 | --- | --- | --- |
 | `NERVA.Core.Basic` | `src/primitives/*`, `src/config/*` | Zeit, Polarität, Gewichtsmagnitude, Grenzwerte, Konfigurationsaxiome |
+| `NERVA.Development.Ports` | Portbelegung im jeweiligen Modell | Mindestzahl vorhandener Zellen bei eindeutigen Port-IDs |
+| `NERVA.Development.RelayPaths` | `src/training/neurogenesis.rs`, `src/training/pruning.rs` | Erreichbarkeit bei parallelen Relais und Kantenentfernung |
 | `NERVA.Dynamics.Decay` | `src/math/decay.rs` | `exp(-Δt/τ)`, LIF-Schritt, räumliche Dämpfung |
 | `NERVA.Dynamics.Membrane` | `src/core/dynamics.rs` | Gleichgewicht, Membranfortschreibung, Schwelle, Refraktärzeit |
 | `NERVA.Learning.STDP` | `src/learning/pair_stdp.rs` | STDP-Kern, stetige Fenstermaske, maskierte Ratenkorrektur und ihre Erwartungswertanalyse |
@@ -115,12 +120,11 @@ flowchart TD
 | `NERVA.Runtime.Events` | `src/runtime/scheduler.rs`, `src/runtime/simulation.rs` | Ereignisordnung, Kausalität, gleichzeitige Beiträge |
 | `NERVA.Learning.Improvements` | — | die Eigenschaften der umgesetzten Verbesserungen |
 
-**Namenskonvention.** Die erste Spalte nennt die *Module* (die Dateien unter
-`src/NERVA/`). Alle Deklarationen liegen im *einen* Namespace `NERVA`. Ein Zitat
-wie `NERVA.Learning.STDP.expectedUpdate_eq` bedeutet daher: die Deklaration
-`expectedUpdate_eq` aus dem Modul `src/NERVA/Learning/STDP.lean`; der auflösbare
-Lean-Name lautet `NERVA.expectedUpdate_eq`. Die Modul-Präfixe in diesem
-Dokument sind Lesekonvention, keine Namespaces.
+**Namenskonvention.** Die erste Spalte nennt die Module unter `src/NERVA/`.
+Die bisherigen Grund-, Dynamik-, Lern- und Laufzeitregeln verwenden den
+Namespace `NERVA`. Der Satz `expectedUpdate_eq` aus `NERVA.Learning.STDP`
+heißt in Lean `NERVA.expectedUpdate_eq`. Die Strukturregeln verwenden
+`NERVA.Development` und `NERVA.Development.RelayPaths`.
 
 Die Module bilden die **am 25.11.2026 umgesetzten** Regeln ab: die weiche Landung
 (`NERVA.Learning.WeightUpdate.softUpdate`), die stetige Fenstermaske
@@ -209,6 +213,30 @@ vollständig bewiesen.
 | `Event.lt_time_le` | **Zeitmonotonie** der Verarbeitung | `runtime/scheduler.rs` |
 | `arrivalTime_strict` | **Kausalität**: Ankunft strikt nach der Emission | `runtime/propagation.rs` |
 | `batchSum_swap`, `batchSum_comm` | **Reihenfolge gleichzeitig eingetroffener Beiträge ist bedeutungslos** | `runtime/simulation.rs::process_batch` |
+
+### Strukturänderungen (`NERVA.Development`)
+
+`NERVA.Development.port_budget` gilt für beliebige Porttypen. Ordnet das
+Modell jedem Port eine eigene vorhandene Zelle zu, gibt es mindestens so
+viele Zellen wie Ports. Token wendet diesen Satz auf die disjunkte Summe
+von Eingängen und Ausgängen an.
+
+[`NERVA.Development.RelayPaths`](../src/NERVA/Development/RelayPaths.lean)
+arbeitet mit gerichteten Kanten und festen IDs. Für ein bereits verbundenes
+Paar $u\to v$ kommt ein frisches Relais $u\to r\to v$ hinzu. Start und Ziel
+der betrachteten Wege sind bestehende Zellen.
+
+| Satz | Aussage |
+| --- | --- |
+| `reachable_iff` | Erreichbarkeit entspricht einem Weg mit endlicher Kantenzahl. |
+| `parallel_iff` | Bleiben die alten Kanten erhalten, ist die Erreichbarkeit über höchstens $k$ Kanten für jedes $k$ unverändert. |
+| `Edit.no_shortcut`, `no_shorter_paths` | Bei zusätzlichem Pruning entstehen auch über mehrere Schritte keine kürzeren Wege. |
+| `no_new_reachability` | Zuvor getrennte Ports bleiben in der betrachteten Richtung unerreichbar. |
+
+Token und Sensory können diese Sätze unter denselben Voraussetzungen
+verwenden. Neue Verbindungen zwischen frei gewählten Endpunkten fallen
+außerhalb des Modells. Die Sätze zählen Kanten und sagen nichts über
+Signalstärken, Verzögerungen oder Aufgabenerfolg aus.
 
 ## Befunde
 

@@ -1,3 +1,4 @@
+import NERVA.Development.Ports
 import Token.Memory.FixedInput
 import Token.Memory.IntegratedOutput
 import Token.Scaling.TrainingBudget
@@ -31,9 +32,7 @@ namespace Wiring
 variable (w : Wiring V N)
 
 theorem port_budget [Fintype V] : 2 * Fintype.card V ≤ w.active.card := by
-  let assigned : (V ⊕ V) ↪ ↥w.active :=
-    ⟨fun p => ⟨w.port p, w.assigned p⟩, fun _ _ e => w.port.injective (congrArg Subtype.val e)⟩
-  simpa [two_mul] using Fintype.card_le_of_embedding assigned
+  simpa [two_mul] using NERVA.Development.port_budget w.port w.active w.assigned
 
 def outputs (cells : Activity N) : Activity V := fun i => cells (w.port (.inr i))
 

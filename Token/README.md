@@ -27,7 +27,7 @@ sie zu wiederholen.
 | [Memory/IntegratedOutput.lean](Memory/IntegratedOutput.lean) | H99, integrierte Ausgabeneuronen, reine Auslese und synchroner Rückkopplungspfad |
 | [Memory/FixedInput.lean](Memory/FixedInput.lean) | H100, eindeutige Eingabemuster, Energie und Rekonstruktion aus ON/OFF-Paaren |
 | [Memory/DirectPorts.lean](Memory/DirectPorts.lean) | H101, feste Ein- und Ausgabezellen, Taktfolge und obere Grenze für direkte Softmax-Werte |
-| [Memory/RelayPaths.lean](Memory/RelayPaths.lean) | H102, Erreichbarkeit bei parallelen Relais und statische Referenz für bedingte Verteilungen |
+| [Memory/RelayPaths.lean](Memory/RelayPaths.lean) | H102, Reexport der gemeinsamen Pfadsätze und statische Token-Referenz für bedingte Verteilungen |
 | `Complexity/Parameters.lean` | Neuronen-, Verbindungs- und Parameterzahl; Parameterzahl unabhängig von der Schrittzahl |
 | `Complexity/Operations.lean` | Neuron-Updates und Signaloperationen pro Token; Zahlen aus Plan §13 und §7; quadratisches Wachstum bei dichter Vernetzung |
 | `Scaling/LoopGain.lean` | Budget der eingehenden Gewichte, Linearität der gemeinsamen Gewichtsskala, Schranke des Aggregats |
@@ -263,7 +263,9 @@ Eingangsskalierung. Sie liefern keine Vorhersage zur Sprachqualität.
 
 Für jedes der $V$ Tokens reserviert `DirectPorts` eine eigene Eingabe-
 und eine eigene Ausgabezelle. Das erfordert mindestens $2V$ vorhandene
-Zellen (`port_budget`). Bei 32.768 Tokens sind das mindestens 65.536.
+Zellen (`port_budget`). Diese Rechnung verwendet die
+[gemeinsame Portschranke](../src/NERVA/Development/Ports.lean).
+Bei 32.768 Tokens sind das mindestens 65.536.
 Die Entwicklung kann weitere Relais unter festen IDs aktivieren und
 Kanten hinzufügen oder entfernen. Die Stabilisierung erlaubt nur das
 Entfernen von Kanten. Die Portbelegung bleibt erhalten. Nach Ablauf
@@ -293,6 +295,11 @@ betrifft reelle Softmax-Werte. Sie begrenzt weder die Trefferquote der
 jeweils größten Ausgabe noch die Genauigkeit der Gleitkommaberechnung.
 
 ## H102 · Was ein zusätzliches Relais verbinden kann
+
+Die [allgemeinen Pfadsätze](../src/NERVA/Development/RelayPaths.lean)
+liegen in `NERVA.Development.RelayPaths`. Der Import
+`Token.Memory.RelayPaths` stellt sie auch unter den bisherigen Namen in
+`NERVA.Token.RelayPaths` bereit. Die Matrixreferenz bleibt im Token-Modul.
 
 `GradientGrowth` ergänzt an einer vorhandenen Kante $u\to v$ einen
 neuen Knoten $r$ mit $u\to r\to v$. Die direkte Kante bleibt beim
