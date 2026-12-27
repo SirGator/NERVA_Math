@@ -1,6 +1,6 @@
 module
 
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring
 
@@ -61,6 +61,46 @@ theorem margin {m : ℝ}
     4 * m ≤ mixed x y u v a b := by
   unfold mixed
   linarith
+
+/-! ## Exchange of two components of a live state
+
+Use x, y, u, v for observations on (A,A), (A,B), (B,A), (B,B).
+The first component may consist of all cell and release states, the
+second of edge traces. The same continuation is applied to every corner.
+The natural comparison runs along the diagonal. -/
+
+/-- Mean effect of changing the second component from B to A, holding
+the first one fixed at each of its two values. -/
+def secondEffect : ℝ := ((x a - x b - (y a - y b)) + (u a - u b - (v a - v b))) / 2
+
+/-- Mean effect of the first component, averaging over the second. -/
+def firstEffect : ℝ := secondEffect x u y v a b
+
+/-- The diagonal contrast is exactly the sum of both effects even when
+the two components interact. Either effect can have the opposite sign. -/
+theorem diagonal :
+    firstEffect x y u v a b + secondEffect x y u v a b = (x a - x b) - (v a - v b) := by
+  unfold firstEffect secondEffect
+  ring
+
+/-- Interaction is twice the departure from the mean at the first state. -/
+theorem conditional_second :
+    (x a - x b) - (y a - y b) = secondEffect x y u v a b + mixed x y u v a b / 2 ∧
+    (u a - u b) - (v a - v b) = secondEffect x y u v a b - mixed x y u v a b / 2 := by
+  unfold secondEffect mixed
+  constructor <;> ring
+
+/-- The donor wins *both* crossed binary comparisons with margin m
+exactly when its effect exceeds the remaining effect by the required
+margin and the absolute sum of crossed logit differences. Positive m
+gives strict comparisons. Other vocabulary rivals still require checks. -/
+theorem exchange_iff (m : ℝ) :
+    (m ≤ y b - y a ∧ m ≤ u a - u b) ↔
+      2 * m + |(y a - y b) + (u a - u b)| ≤
+        secondEffect x y u v a b - firstEffect x y u v a b := by
+  rw [← le_sub_iff_add_le', abs_le]
+  unfold firstEffect secondEffect
+  constructor <;> rintro ⟨hl, hr⟩ <;> constructor <;> linarith
 
 end
 end NERVA.Dynamics.Interaction
