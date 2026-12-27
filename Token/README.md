@@ -25,6 +25,7 @@ sie zu wiederholen.
 | [Memory/SilentTrace.lean](Memory/SilentTrace.lean) | H84, multiplikative Spuren in Ruhe und Grenzen der Auslese aus Restaktivität |
 | [Memory/ContextualGeneration.lean](Memory/ContextualGeneration.lean) | H85, erster Einfluss eines früheren Kontexts auf eine autoregressive Fortsetzung |
 | [Memory/IntegratedOutput.lean](Memory/IntegratedOutput.lean) | H99, integrierte Ausgabeneuronen, reine Auslese und synchroner Rückkopplungspfad |
+| [Memory/FixedInput.lean](Memory/FixedInput.lean) | H100, eindeutige Eingabemuster, Energie und Rekonstruktion aus ON/OFF-Paaren |
 | `Complexity/Parameters.lean` | Neuronen-, Verbindungs- und Parameterzahl; Parameterzahl unabhängig von der Schrittzahl |
 | `Complexity/Operations.lean` | Neuron-Updates und Signaloperationen pro Token; Zahlen aus Plan §13 und §7; quadratisches Wachstum bei dichter Vernetzung |
 | `Scaling/LoopGain.lean` | Budget der eingehenden Gewichte, Linearität der gemeinsamen Gewichtsskala, Schranke des Aggregats |
@@ -225,6 +226,36 @@ Schritt genau dann, wenn das veränderte $h$ dort den Antrieb $g$ ändert
 (`feedback_delay`). Eine Sättigung kann den Unterschied auslöschen.
 Die Sätze vergleichen reelle Modellgleichungen und treffen keine Aussage
 über die Vorhersagequalität der Varianten.
+
+## H100 · Feste Token-Reize
+
+Im Modell `FixedInput` gelangt die Tokenidentität ausschließlich über
+das Rezeptormuster ins Netz. Liefern zwei Tokens dasselbe Muster, sind
+bei gleichem vollständigem Start, gleicher Dynamik und gleichem Reizplan
+alle Zustände und Beobachtungen identisch (`indistinguishable`). Zwischen
+Trainingsständen sichert eine feste Tabelle nur die Gleichheit der Reize.
+Schon $z'=z+g x$ liefert bei $z=0$, $x=1$ für verschiedene Gewichte $g$
+verschiedene Zustände (`changed_transition`).
+
+* **C** platziert pro Token einen Einheitsvektor. Bei $W\ge V$ weist
+  $i\mapsto\lfloor i W/V\rfloor$ den $V$ Tokens verschiedene der $W$
+  Kanäle zu (`spaced_injective`).
+* **D und E** verwenden $m$ aktive Kanäle mit Werten $\pm a$. Die
+  quadratische Norm beträgt $m a^2$ (`signed_energy`). Bei fest gewählten
+  aktiven Kanälen und $a>0$ gibt es mit $k$ positiven Werten genau
+  $\binom{m}{k}$ unterscheidbare Muster (`signed_capacity`). Für D mit
+  251 Kanälen gilt $(m,k)=(250,125)$, für E $(16,8)$. Die Zählung gilt
+  pro Kanalmenge. Sie garantiert keine eindeutige konkrete Zuweisung.
+* **F** trennt die Differenz $d$ eines Grauwerts zur festen Referenz
+  $1/2$ in zwei nichtnegative Raten. Es gilt $d=\mathrm{ON}-\mathrm{OFF}$
+  und $d^2=\mathrm{ON}^2+\mathrm{OFF}^2$ (`onOff_law`). Bei Grauwerten
+  aus $\{0,1\}$ haben $n$ Paare die gemeinsame Norm $\sqrt{n/4}$.
+  Damit lassen sich die Grauwerte auch nach der Normierung auf Länge
+  eins rekonstruieren (`binary_recovery`). Eine zeitlich veränderliche
+  Referenz oder die Eindeutigkeit der Grauwertzuweisung ist hier offen.
+
+Die Rechnungen gelten über den reellen Zahlen vor der gemeinsamen
+Eingangsskalierung. Sie liefern keine Vorhersage zur Sprachqualität.
 
 ## Zieldefinition des fertigen Modells
 
