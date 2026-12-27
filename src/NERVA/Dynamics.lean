@@ -1,4 +1,5 @@
 import NERVA.Dynamics.Decay
+import NERVA.Dynamics.Feedback
 import NERVA.Dynamics.Membrane
 
-/-! # Abklingen und Membrandynamik -/
+/-! # Abklingen, Rückkopplung und Membrandynamik -/

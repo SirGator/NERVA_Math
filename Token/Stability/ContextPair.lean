@@ -1,3 +1,4 @@
+import NERVA.Dynamics.Feedback
 import Token.Memory.DirectPorts
 import Token.Stability.SparseAttention
 
@@ -55,6 +56,8 @@ theorem winners_iff [Fintype V] [DecidableEq V] (different : a ≠ b) :
       · rw [ja]; linarith
       exact (others j ja (by simpa using hj)).2
 
+section
+
 variable [Fintype V]
 
 private theorem rival (T : ℝ) (different : a ≠ b) :
@@ -95,6 +98,33 @@ theorem nonpositive_bound {T : ℝ} (pos : 0 < T) (different : a ≠ b)
   refine (joint_bound x y a b T different).trans ?_
   have e := Real.one_le_exp_iff.mpr (div_nonneg (neg_nonneg.mpr weak) (by positivity : 0 ≤ 2*T))
   exact one_div_le_one_div_of_le (by norm_num) (by nlinarith)
+
+end
+
+/-- A common shift of the output population cancels. Only the residual
+movement of the two rivals can support a changed decision. -/
+theorem contrast_le {z ε : ℝ} (h : ∀ i, |x i - y i - z| ≤ ε) :
+    contrast x y a b ≤ 2 * ε := by
+  unfold contrast
+  linarith [(abs_le.mp (h a)).2, (abs_le.mp (h b)).1]
+
+open NERVA.Dynamics.Feedback
+
+/-- If two histories get the same future drive and satisfy the comparison
+bounds, keeping *both* correct decisions apart from their swapped rivals
+by a fixed positive margin eventually becomes impossible. This does not
+rule out different winners at arbitrarily small margins. -/
+theorem eventually_loses_margin {α β γ δ ρ R m : ℝ}
+    {X Y z : ℕ → ℝ} (s : Comparison α β γ δ X Y)
+    (h : Contracts α β γ δ ρ) (hR : 0 ≤ R) (hx : X 0 ≤ R) (hy : Y 0 ≤ ρ * R)
+    (u v : ℕ → V → ℝ) (residual : ∀ t i, |u t i - v t i - z t| ≤ Y t)
+    (positive : 0 < m) :
+    ∀ᶠ t in Filter.atTop, ¬ (m ≤ u t a - u t b ∧ m ≤ v t b - v t a) := by
+  filter_upwards [s.eventually_small h hR hx hy positive] with t small
+  have bound := contrast_le (u t) (v t) a b (residual t)
+  unfold contrast at bound
+  rintro ⟨hl, hr⟩
+  linarith [small.2]
 
 end
 end NERVA.Token.ContextPair
