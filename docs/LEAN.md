@@ -101,6 +101,8 @@ flowchart TD
     B --> E[NERVA.Runtime.Events]
     P[NERVA.Development.Ports] --> G[NERVA.Development]
     R[NERVA.Development.RelayPaths] --> G
+    R --> A[NERVA.Development.EdgeInsertion]
+    A --> G
     S --> I[NERVA.Learning.Improvements]
     W --> I
 ```
@@ -110,6 +112,7 @@ flowchart TD
 | `NERVA.Core.Basic` | `src/primitives/*`, `src/config/*` | Zeit, Polarität, Gewichtsmagnitude, Grenzwerte, Konfigurationsaxiome |
 | `NERVA.Development.Ports` | Portbelegung im jeweiligen Modell | Mindestzahl vorhandener Zellen bei eindeutigen Port-IDs |
 | `NERVA.Development.RelayPaths` | `src/training/neurogenesis.rs`, `src/training/pruning.rs` | Erreichbarkeit bei parallelen Relais und Kantenentfernung |
+| `NERVA.Development.EdgeInsertion` | Abstraktes Graphmodell H104 | Erreichbarkeit beim Einfügen einer gerichteten Kante |
 | `NERVA.Dynamics.Decay` | `src/math/decay.rs` | `exp(-Δt/τ)`, LIF-Schritt, räumliche Dämpfung |
 | `NERVA.Dynamics.Membrane` | `src/core/dynamics.rs` | Gleichgewicht, Membranfortschreibung, Schwelle, Refraktärzeit |
 | `NERVA.Learning.STDP` | `src/learning/pair_stdp.rs` | STDP-Kern, stetige Fenstermaske, maskierte Ratenkorrektur und ihre Erwartungswertanalyse |
@@ -124,7 +127,7 @@ flowchart TD
 Die bisherigen Grund-, Dynamik-, Lern- und Laufzeitregeln verwenden den
 Namespace `NERVA`. Der Satz `expectedUpdate_eq` aus `NERVA.Learning.STDP`
 heißt in Lean `NERVA.expectedUpdate_eq`. Die Strukturregeln verwenden
-`NERVA.Development` und `NERVA.Development.RelayPaths`.
+`NERVA.Development` sowie die Unterräume `RelayPaths` und `EdgeInsertion`.
 
 Die Module bilden die **am 25.11.2026 umgesetzten** Regeln ab: die weiche Landung
 (`NERVA.Learning.WeightUpdate.softUpdate`), die stetige Fenstermaske
@@ -233,10 +236,28 @@ der betrachteten Wege sind bestehende Zellen.
 | `Edit.no_shortcut`, `no_shorter_paths` | Bei zusätzlichem Pruning entstehen auch über mehrere Schritte keine kürzeren Wege. |
 | `no_new_reachability` | Zuvor getrennte Ports bleiben in der betrachteten Richtung unerreichbar. |
 
+[`NERVA.Development.EdgeInsertion`](../src/NERVA/Development/EdgeInsertion.lean)
+untersucht in H104 das Einfügen genau einer gerichteten Kante $u\to v$.
+Bleiben die bisherigen Kanten erhalten, ist $o$ von $i$ aus in höchstens
+$k$ Kanten erreichbar, wenn und nur wenn eine der folgenden Bedingungen
+gilt (`within_iff`).
+
+* Schon der alte Graph enthält einen solchen Weg.
+* Im alten Graphen gibt es Teilwege $i\leadsto u$ und $v\leadsto o$ mit
+  höchstens $a$ und $b$ Kanten für ein Budget $a+1+b=k$. Ein Teilweg darf
+  Länge null haben. Schleifen erfordern keine mehrfache Nutzung der neuen
+  Kante, um das Ziel innerhalb des Budgets zu erreichen.
+
+War $o$ vorher unerreichbar, sind die beiden Teilwege zusammen notwendig
+und hinreichend für die neue Erreichbarkeit (`new_connection_iff`).
+Selbst wenn gleichzeitig alte Kanten entfernt werden, muss jeder
+Teilgraph, der die neue Verbindung ermöglicht, die zuvor fehlende Kante
+$u\to v$ enthalten (`edge_required`). Das Entfernen eines Teilwegs kann
+die Verbindung allerdings verhindern.
+
 Token und Sensory können diese Sätze unter denselben Voraussetzungen
-verwenden. Neue Verbindungen zwischen frei gewählten Endpunkten fallen
-außerhalb des Modells. Die Sätze zählen Kanten und sagen nichts über
-Signalstärken, Verzögerungen oder Aufgabenerfolg aus.
+verwenden. Gezählt werden gerichtete Kanten. Signalstärken, Verzögerungen
+und Aufgabenerfolg liegen außerhalb der beiden Graphmodelle.
 
 ## Befunde
 

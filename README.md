@@ -7,7 +7,7 @@ Lean-4-Projekt zur formalen Prüfung der Regeln aus [NERVA](https://github.com/S
 > Erweitern. Dieses README enthält nur den technischen Überblick.
 
 * Lean 4 `v4.36.0` mit Mathlib `v4.36.0`
-* 135 öffentlich deklarierte Sätze und Lemmata in der NERVA-Regelbibliothek, alle ohne `sorry` oder `admit`
+* 138 öffentlich deklarierte Sätze und Lemmata in der NERVA-Regelbibliothek, alle ohne `sorry` oder `admit`
   (`#print axioms` zeigt nur `propext`, `Classical.choice`, `Quot.sound`)
 
 ## Bauen und Prüfen
@@ -54,7 +54,7 @@ werden weiter unterstützt.
 [`NERVA.Development`](src/NERVA/Development.lean) stellt Token und Sensory
 gemeinsame Aussagen zu reservierten Neuronen und gerichteten Pfaden bereit.
 Die [Voraussetzungen der Pfadsätze](docs/LEAN.md#strukturänderungen-nervadevelopment)
-grenzen paralleles Relaiswachstum von freier Neuverdrahtung ab.
+unterscheiden paralleles Relaiswachstum vom Einfügen einer neuen Kante.
 
 ## Wissensbibliothek und Beweistests
 
