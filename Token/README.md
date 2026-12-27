@@ -33,6 +33,7 @@ sie zu wiederholen.
 | `Scaling/LoopGain.lean` | Budget der eingehenden Gewichte, Linearität der gemeinsamen Gewichtsskala, Schranke des Aggregats |
 | `Scaling/ModelSize.lean` | die Grundvariablen `M(N, L, d, K, C, V)`, `P_synapses = O(N·d)`, `C_backbone = O(N·d·K)`, Kostentabelle für `d = 64` und `K = 4` |
 | [Scaling/TrainingBudget.lean](Scaling/TrainingBudget.lean) | Speicher- und Pruning-Kosten sowie H96, Strukturänderungen im dreiphasigen Training |
+| [Stability/RestLogits.lean](Stability/RestLogits.lean) | H107, Streuung der Ruhelogits, Gradient und Schutz der stärksten Reizantwort |
 | `Stability/Contraction.lean` | Kontraktion der ganzen Schleife, geometrische Schranke über `k` Schritte, Konvergenz, Eindeutigkeit des Fixpunkts, `L_φ · ‖W‖ < 1` in der skalaren Fassung, Brücke zur bestehenden NERVA-Zelle |
 | `Optimization/Pareto.lean` | Mehrziel-Bewertung (Plan §5): Dominanz, Pareto-Optimalität, Nichtleere der Pareto-Front |
 | `Research/Variants.lean` | Variantenraum A–I (Plan §2) als Katalog mit `decide`-Beweisen für Länge, Vollständigkeit und Duplikatfreiheit |
@@ -333,6 +334,34 @@ $$
 Annahmen. Ob der dynamische Kern passende Aktivitäten innerhalb von
 vier Schritten lernt und nach einem Präfix erhält, bleibt experimentell
 zu prüfen.
+
+## H107 · Streuung der Ruhelogits
+
+Für $V>0$ Ausgaben seien $z_i$ die Logits bei ausbleibendem Reiz und
+$\bar z$ ihr Mittelwert. Das Modell `RestLogits` untersucht pro Messzeitpunkt
+den Zusatzverlust
+
+$$
+P(z)=\frac{1}{2V}\sum_i(z_i-\bar z)^2,
+\qquad \frac{\partial P}{\partial z_i}=\frac{z_i-\bar z}{V}.
+$$
+
+Der Verlust ist nichtnegativ und bleibt unter einem gemeinsamen Versatz
+aller Logits gleich. Sein Minimum null wird genau bei gleichen Logits
+erreicht. Ihr gemeinsamer Wert darf von null abweichen. Bei der Ableitung
+hebt sich der Beitrag der Mittelwertänderung auf, da die zentrierten
+Logits in Summe null ergeben (`directional`, `coordinate`). Für
+$z_i=o_i/T$ folgt bei festem $T>0$ per Kettenregel ein weiterer Faktor
+$1/T$ in der Ableitung nach der Zellaktivität $o_i$.
+
+Für jedes Paar gilt $(z_i-z_j)^2\le4VP(z)$ (`gap_sq`). Als Reizantwort
+verwenden wir die Differenz zwischen den Logits mit und ohne Reiz zum
+gleichen Zeitpunkt. Führt eine Antwort mit einem Abstand von mindestens
+$\delta>0$ vor allen übrigen und gilt $4VP(z)<\delta^2$, bleibt diese
+Ausgabe auch nach Addition der Ruhelogits strikt vorn
+(`winner_preserved`). Die Bedingung ist hinreichend. Sie setzt einen
+Vorsprung voraus und sagt weder die richtige Klasse noch die Wirkung
+eines Trainingsschritts voraus.
 
 ## Zieldefinition des fertigen Modells
 

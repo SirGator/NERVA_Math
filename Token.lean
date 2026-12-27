@@ -43,6 +43,7 @@ import Token.Stability.IntervalMatrix
 import Token.Stability.Continuous
 import Token.Stability.Attention
 import Token.Stability.SparseAttention
+import Token.Stability.RestLogits
 import Token.Stability.Perturbation
 import Token.Stability.HardRouting
 import Token.Stability.SoftRouting
