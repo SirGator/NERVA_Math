@@ -44,6 +44,7 @@ import Token.Stability.Continuous
 import Token.Stability.Attention
 import Token.Stability.SparseAttention
 import Token.Stability.RestLogits
+import Token.Stability.ContextPair
 import Token.Stability.Perturbation
 import Token.Stability.HardRouting
 import Token.Stability.SoftRouting
@@ -89,6 +90,8 @@ und keine eigene Iterationsdefinition.
   kausale Softmax-Fenster und die Readout-Mischung.
 * `Token.Stability.SparseAttention` — Randabstand für stabile Top-k-Auswahl
   und beliebig kleine Rangwechsel bei Gleichstand.
+* `Token.Stability.ContextPair` — exakte Bedingung für zwei korrekte
+  Kontextentscheidungen und Schranke für ihre gemeinsame Wahrscheinlichkeit.
 * `Token.Stability.Perturbation` — Fehlerfortpflanzung über
   zeitabhängige Übergänge und lokale Schranken für Gewichtsabweichungen.
 * `Token.Optimization.Pareto` — Mehrziel-Bewertung und Pareto-Optimalität.
