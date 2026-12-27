@@ -27,6 +27,7 @@ sie zu wiederholen.
 | [Memory/IntegratedOutput.lean](Memory/IntegratedOutput.lean) | H99, integrierte Ausgabeneuronen, reine Auslese und synchroner Rückkopplungspfad |
 | [Memory/FixedInput.lean](Memory/FixedInput.lean) | H100, eindeutige Eingabemuster, Energie und Rekonstruktion aus ON/OFF-Paaren |
 | [Memory/DirectPorts.lean](Memory/DirectPorts.lean) | H101, feste Ein- und Ausgabezellen, Taktfolge und obere Grenze für direkte Softmax-Werte |
+| [Memory/RelayPaths.lean](Memory/RelayPaths.lean) | H102, Erreichbarkeit bei parallelen Relais und statische Referenz für bedingte Verteilungen |
 | `Complexity/Parameters.lean` | Neuronen-, Verbindungs- und Parameterzahl; Parameterzahl unabhängig von der Schrittzahl |
 | `Complexity/Operations.lean` | Neuron-Updates und Signaloperationen pro Token; Zahlen aus Plan §13 und §7; quadratisches Wachstum bei dichter Vernetzung |
 | `Scaling/LoopGain.lean` | Budget der eingehenden Gewichte, Linearität der gemeinsamen Gewichtsskala, Schranke des Aggregats |
@@ -290,6 +291,41 @@ zwei (`confidence`). Für 32.768 Ausgaben mit $o_i=\tanh(z_i)$ und
 $T=1/8$ beweist Lean $p_i<0{,}996327$ (`tanh_ceiling`). Diese Grenze
 betrifft reelle Softmax-Werte. Sie begrenzt weder die Trefferquote der
 jeweils größten Ausgabe noch die Genauigkeit der Gleitkommaberechnung.
+
+## H102 · Was ein zusätzliches Relais verbinden kann
+
+`GradientGrowth` ergänzt an einer vorhandenen Kante $u\to v$ einen
+neuen Knoten $r$ mit $u\to r\to v$. Die direkte Kante bleibt beim
+Wachstum erhalten. Im Modell `RelayPaths` erreicht ein alter Startknoten
+ein altes Ziel nach dem Wachstum über höchstens $k$ Kanten genau dann,
+wenn das schon vorher möglich war (`parallel_iff`). Im Beweis wird
+$r$ auf $u$ abgebildet. Der erste neue Schritt entfällt, der zweite
+entspricht der alten Kante.
+
+Auch über viele Wachstums- und Pruning-Schritte können die kürzesten
+Wege zwischen bestehenden Ports gleich lang bleiben, länger werden
+oder ganz wegfallen (`no_shorter_paths`, `no_new_reachability`). Die Aussage
+betrifft gerichtete, aktivierte Kanten für die Amplitudenübertragung.
+Neue Wege mit anderer Länge können entstehen. Kantenzahl und interne
+Taktzahl sind verschiedene Größen. Die Beweise erfassen weder
+Aktivierungsstärken noch Änderungen der Gewichte oder der Laufzeiten.
+
+Die **gezielte Verdrahtung** der Matrixaufgabe darf zusätzliche
+Verbindungen zu allen Ausgängen herstellen. Als statische Referenz
+aktiviert jeder Eingang $i$ nur sein eigenes Relais mit Wert eins.
+Für jede Zielmatrix $P$ mit Spaltensummen eins und Einträgen zwischen
+0,04 und 0,40 gilt dann bei linearer Übertragung
+
+$$
+W_{ji}=\tfrac18\log(50P_{ji}),\qquad
+0<W_{ji}<\tfrac38,\qquad
+\operatorname{softmax}(W e_i/(1/8))=P e_i.
+$$
+
+`routed_reference` belegt die exakte Darstellbarkeit unter diesen
+Annahmen. Ob der dynamische Kern passende Aktivitäten innerhalb von
+vier Schritten lernt und nach einem Präfix erhält, bleibt experimentell
+zu prüfen.
 
 ## Zieldefinition des fertigen Modells
 

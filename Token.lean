@@ -20,6 +20,7 @@ import Token.Memory.ContextualGeneration
 import Token.Memory.IntegratedOutput
 import Token.Memory.FixedInput
 import Token.Memory.DirectPorts
+import Token.Memory.RelayPaths
 import Token.Memory.InputSensitivity
 import Token.Memory.Reverse
 import Token.Memory.Window
