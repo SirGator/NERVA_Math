@@ -28,6 +28,7 @@ sie zu wiederholen.
 | `Complexity/Operations.lean` | Neuron-Updates und Signaloperationen pro Token; Zahlen aus Plan §13 und §7; quadratisches Wachstum bei dichter Vernetzung |
 | `Scaling/LoopGain.lean` | Budget der eingehenden Gewichte, Linearität der gemeinsamen Gewichtsskala, Schranke des Aggregats |
 | `Scaling/ModelSize.lean` | die Grundvariablen `M(N, L, d, K, C, V)`, `P_synapses = O(N·d)`, `C_backbone = O(N·d·K)`, Kostentabelle für `d = 64` und `K = 4` |
+| [Scaling/TrainingBudget.lean](Scaling/TrainingBudget.lean) | Speicher- und Pruning-Kosten sowie H96, Strukturänderungen im dreiphasigen Training |
 | `Stability/Contraction.lean` | Kontraktion der ganzen Schleife, geometrische Schranke über `k` Schritte, Konvergenz, Eindeutigkeit des Fixpunkts, `L_φ · ‖W‖ < 1` in der skalaren Fassung, Brücke zur bestehenden NERVA-Zelle |
 | `Optimization/Pareto.lean` | Mehrziel-Bewertung (Plan §5): Dominanz, Pareto-Optimalität, Nichtleere der Pareto-Front |
 | `Research/Variants.lean` | Variantenraum A–I (Plan §2) als Katalog mit `decide`-Beweisen für Länge, Vollständigkeit und Duplikatfreiheit |
@@ -165,6 +166,34 @@ gemeinsamen internen Schritte einschließlich der Rückführungen. Die Schranke
 setzt eine Abstandsgrenze für den vollständigen Zustand voraus. Nach der
 ersten Abweichung können die rückgeführten Tokens selbst die Läufe trennen.
 
+## H96 · Strukturänderungen im dreiphasigen Training
+
+Im Modell `NERVA.Token.PhaseBudget` stehen anfangs höchstens $D$ Auswertungsfenster
+für die Entwicklung und $C$ für die Konsolidierung zur Verfügung. Am Ende
+jedes Fensters kann die aktuelle Phase vorzeitig enden. Ohne Neustart
+kann der Phasenrang nur steigen oder gleich bleiben (`rank_monotone`).
+Spätestens nach $D+C$ Fenstern beginnt die Feinabstimmung (`fine_tuning`).
+
+Begrenzt die Anwendung die Zahl tatsächlicher Strukturänderungen pro Fenster
+auf $a$ bzw. $b$ und friert in der Feinabstimmung die Topologie ein, gilt
+an jeder Fenstergrenze mit $d,c$ verbleibenden Fenstern
+
+$$
+\text{bisherige Strukturänderungen} + d a + c b \le D a + C b.
+$$
+
+Nach Beginn der Feinabstimmung bleibt die Summe exakt konstant
+(`prefix_bound`, `frozen_tail`). Bei voller Ausschöpfung ohne vorzeitigen
+Wechsel ist die Schranke scharf (`full_budget`). Beispielsweise erlauben
+zwei Entwicklungsfenster mit je sieben und drei Konsolidierungsfenster
+mit je drei Änderungen zusammen 23. Endet die Entwicklung nach dem ersten
+Fenster, bleiben insgesamt höchstens 16 Änderungen möglich.
+
+Die Schranke setzt durchgesetzte Grenzen pro **Fenster** voraus. Eine
+Schwelle für den Phasenwechsel oder ein Limit pro Optimiererschritt allein
+garantiert diese Grenzen nicht. Der Beweis betrifft ein Zählmodell. Er
+trifft keine Aussage über die Güte der Änderungen oder die Implementierung.
+
 ## Zieldefinition des fertigen Modells
 
 Das Modell ist ein vollwertiges, theoretisch skalierbares LLM mit alternativer
@@ -288,7 +317,7 @@ innerhalb eines Schritts (`step_withLearning`, `step_withDevelopment`).
 | Learning | offen — exakte Gradienten der Zellendynamik fehlen |
 | Neurogenesis | offen |
 | Plasticity | offen |
-| Consolidation | offen — Phasen sind im Katalog, nicht formalisiert |
+| Consolidation | `Scaling/TrainingBudget.lean` begrenzt Strukturänderungen je Phase unter expliziten Annahmen |
 | Stability | `Stability/Contraction.lean`, `Scaling/LoopGain.lean` |
 | Expressivity | offen |
 | Complexity | `Complexity/Parameters.lean`, `Complexity/Operations.lean` |

@@ -105,4 +105,126 @@ theorem associativeMatrixBytes_block_le (features : ℕ) {small large : ℕ}
 example : associativeMatrixBytes 2413 16 = 1_457_452 := by decide
 example : associativeMatrixBytes 2413 64 = 366_776 := by decide
 
+/-! ### H96. Structural edits in three training phases
+
+Each evaluation closes one window. An early transition discards the unused
+windows of the current phase only. There are no scheduler resets. The host
+supplies bounds on actual edits per window, independently of any thresholds
+that trigger evaluation. Only the topology is frozen during fine-tuning. -/
+namespace PhaseBudget
+
+structure Windows where
+  development : ℕ
+  consolidation : ℕ
+
+/-- Ranks 0, 1, 2 stand for development, consolidation and fine-tuning. -/
+def rank : Windows → ℕ
+  | ⟨_ + 1, _⟩ => 0
+  | ⟨0, _ + 1⟩ => 1
+  | ⟨0, 0⟩ => 2
+
+def advance : Windows → Bool → Windows
+  | ⟨d + 1, c⟩, stop => ⟨if stop then 0 else d, c⟩
+  | ⟨0, c⟩, stop => ⟨0, if stop then 0 else c - 1⟩
+
+/-- State just before window number t, indexed from zero. The actual
+early-stop decisions can depend on all preceding evidence. -/
+def schedule (w : Windows) (early : ℕ → Bool) : ℕ → Windows
+  | 0 => w
+  | t + 1 => advance (schedule w early t) (early t)
+
+variable (w : Windows) (early : ℕ → Bool)
+
+theorem rank_monotone : Monotone (fun t => rank (schedule w early t)) := by
+  apply monotone_nat_of_le_succ
+  intro t
+  rw [schedule]
+  obtain ⟨_ | d, _ | c⟩ := schedule w early t
+  · simp [advance, rank]
+  · cases early t <;> cases c <;> simp [advance, rank]
+  · simp [rank]
+  · simp [rank]
+
+theorem fine_tuning {t : ℕ} (ht : w.development + w.consolidation ≤ t) :
+    schedule w early t = ⟨0, 0⟩ := by
+  have countdown (n : ℕ) :
+      (schedule w early n).development + (schedule w early n).consolidation ≤
+        w.development + w.consolidation - n := by
+    induction n with
+    | zero => simp [schedule]
+    | succ n ih =>
+      rw [schedule]
+      generalize schedule w early n = s at ih ⊢
+      obtain ⟨_ | d, c⟩ := s <;> cases early n <;> simp [advance] at ih ⊢ <;> omega
+  have h := countdown t
+  generalize schedule w early t = s at h ⊢
+  obtain ⟨d, c⟩ := s
+  simp at h
+  have hd : d = 0 := by omega
+  have hc : c = 0 := by omega
+  rw [hd, hc]
+
+/-- Per-window caps in the two mutable phases. -/
+def cap (a b : ℕ) : Windows → ℕ
+  | ⟨_ + 1, _⟩ => a
+  | ⟨0, _ + 1⟩ => b
+  | ⟨0, 0⟩ => 0
+
+def remaining (a b : ℕ) (s : Windows) : ℕ :=
+  s.development * a + s.consolidation * b
+
+variable (a b : ℕ)
+
+private theorem charge (s : Windows) (stop : Bool) :
+    cap a b s + remaining a b (advance s stop) ≤ remaining a b s ∧
+    (stop = false → cap a b s + remaining a b (advance s stop) = remaining a b s) := by
+  obtain ⟨_ | d, _ | c⟩ := s <;> cases stop <;>
+    simp [cap, advance, remaining, Nat.succ_mul] <;> omega
+
+/-- The bound accounts for both the realized edits in every prefix and
+the entire remaining allowance, including windows after early transitions. -/
+theorem prefix_bound (edits : ℕ → ℕ)
+    (h : ∀ t, edits t ≤ cap a b (schedule w early t)) (n : ℕ) :
+    (∑ t ∈ Finset.range n, edits t) + remaining a b (schedule w early n) ≤
+      remaining a b w := by
+  induction n with
+  | zero => simp [schedule]
+  | succ n ih =>
+    rw [Finset.sum_range_succ, schedule, Nat.add_assoc]
+    have bound := (charge a b (schedule w early n) (early n)).1
+    exact (Nat.add_le_add_left ((Nat.add_le_add_right (h n) _).trans bound) _).trans ih
+
+/-- No additional edits once fine-tuning has begun, even for an
+arbitrarily long suffix. -/
+theorem frozen_tail (edits : ℕ → ℕ)
+    (h : ∀ t, edits t ≤ cap a b (schedule w early t))
+    {n : ℕ} (hn : schedule w early n = ⟨0, 0⟩) (k : ℕ) :
+    ∑ t ∈ Finset.range (n + k), edits t = ∑ t ∈ Finset.range n, edits t := by
+  have fixed (i : ℕ) : schedule w early (n + i) = ⟨0, 0⟩ := by
+    induction i with
+    | zero => exact hn
+    | succ i ih => simp [schedule, ih, advance]
+  rw [Finset.sum_range_add]
+  simp [show ∀ i, edits (n + i) = 0 from fun i => by simpa [fixed, cap] using h (n + i)]
+
+/-- The counting bound is sharp if every window is taken and its cap
+is fully used. This does not assert that any graph admits all those edits. -/
+theorem full_budget {n : ℕ} (hn : w.development + w.consolidation ≤ n) :
+    ∑ t ∈ Finset.range n, cap a b (schedule w (fun _ => false) t) = remaining a b w := by
+  have balance (m : ℕ) :
+      (∑ t ∈ Finset.range m, cap a b (schedule w (fun _ => false) t)) +
+        remaining a b (schedule w (fun _ => false) m) = remaining a b w := by
+    induction m with
+    | zero => simp [schedule]
+    | succ m ih =>
+      rw [Finset.sum_range_succ, schedule, Nat.add_assoc, (charge a b _ false).2 rfl, ih]
+  simpa [fine_tuning w _ hn, remaining] using balance n
+
+/-- Ending development after one of two windows still leaves all three
+consolidation windows. The remaining tail contributes no structural edits. -/
+example : ∑ i ∈ Finset.range 8, cap 7 3 (schedule ⟨2, 3⟩ (fun t => t == 0) i) = 16 := by
+  decide
+
+end PhaseBudget
+
 end NERVA.Token
