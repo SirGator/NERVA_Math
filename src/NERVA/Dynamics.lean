@@ -4,5 +4,6 @@ import NERVA.Dynamics.Interaction
 import NERVA.Dynamics.SignalDelay
 import NERVA.Dynamics.SpikeDecision
 import NERVA.Dynamics.Membrane
+import NERVA.Dynamics.WriteWindows
 
 /-! # Abklingen, Rückkopplung und Membrandynamik -/
