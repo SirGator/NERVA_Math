@@ -58,20 +58,36 @@ def mass (τ : ℝ) : ℝ → List (ℕ × ℝ) → ℝ
   | _, [] => 0
   | r, (d,u) :: xs => emitted r d τ u + mass τ (afterSpike r d τ u) xs
 
+/-- Remaining resource after the final emission. -/
+def remaining (τ : ℝ) : ℝ → List (ℕ × ℝ) → ℝ
+  | r, [] => r
+  | r, (d,u) :: xs => remaining τ (afterSpike r d τ u) xs
+
+/-- No double counting of recovered resources. The budget includes both
+the amount spent in the train and what is left at its endpoint. -/
+theorem budget {τ : ℝ} (hτ : 0 < τ) (xs : List (ℕ × ℝ))
+    (hu : ∀ x ∈ xs, x.2 ∈ Set.Icc (0:ℝ) 1) {r : ℝ}
+    (hr : r ∈ Set.Icc (0:ℝ) 1) :
+    remaining τ r xs ∈ Set.Icc (0:ℝ) 1 ∧
+    mass τ r xs + remaining τ r xs ≤ r + ((xs.map Prod.fst).sum:ℕ) / τ := by
+  induction xs generalizing r with
+  | nil => simpa [mass, remaining] using hr
+  | cons x xs ih =>
+    obtain ⟨d,u⟩ := x
+    obtain ⟨hl, h⟩ := ih (fun y hy => hu y (List.mem_cons_of_mem _ hy))
+      (bounds hr (hu (d,u) (by simp)) hτ d).2
+    have hd := replenishment hr hτ d
+    refine ⟨hl, ?_⟩
+    simp only [mass, remaining, List.map_cons, List.sum_cons, Nat.cast_add, add_div]
+    simp only [afterSpike] at h ⊢
+    linarith
+
 theorem mass_le {τ : ℝ} (hτ : 0 < τ) (xs : List (ℕ × ℝ))
     (hu : ∀ x ∈ xs, x.2 ∈ Set.Icc (0:ℝ) 1) {r : ℝ}
     (hr : r ∈ Set.Icc (0:ℝ) 1) :
     mass τ r xs ≤ r + ((xs.map Prod.fst).sum:ℕ) / τ := by
-  induction xs generalizing r with
-  | nil => simpa [mass] using hr.1
-  | cons x xs ih =>
-    obtain ⟨d,u⟩ := x
-    have h := ih (fun y hy => hu y (List.mem_cons_of_mem _ hy))
-      (bounds hr (hu (d,u) (by simp)) hτ d).2
-    have hd := replenishment hr hτ d
-    simp only [mass, List.map_cons, List.sum_cons, Nat.cast_add, add_div]
-    simp only [afterSpike] at h ⊢
-    linarith
+  obtain ⟨hs,hb⟩ := budget hτ xs hu hr
+  exact (le_add_of_nonneg_right hs.1).trans hb
 
 /-- The sensor experiment uses full utilization. Only the current gap
 influences the strength of emissions after the first one. -/

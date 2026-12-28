@@ -12,8 +12,9 @@ und eine Erholungszeit τ > 0 gilt vor der nächsten Abgabe
 
 Die aktuelle Nutzung u darf sich bei jeder Abgabe im Intervall [0, 1]
 ändern. Die Ressource bleibt in [0, 1]. Der neue Zugewinn R − r
-ist höchstens d/τ. Die Gesamtabgabe einer beliebigen Folge ist damit
-höchstens die anfängliche Ressource plus die Summe der Pausen geteilt
+ist höchstens d/τ. Die Gesamtabgabe einer beliebigen Folge **einschließlich der letzten
+verbleibenden Ressource** ist damit höchstens die anfängliche
+Ressource plus die Summe der Pausen geteilt
 durch τ. Das gilt auch bei wechselnder Nutzung. Die erste Abgabe einer
 frischen Synapse startet mit r = 1 und Pause null.
 
