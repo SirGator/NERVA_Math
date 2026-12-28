@@ -9,6 +9,8 @@ import NERVA.Development.UpdateLevel
 import NERVA.Development.LocalDecorrelation
 import NERVA.Development.Sensitivity
 import NERVA.Development.Recovery
+import NERVA.Development.VariableRelease
+import NERVA.Development.LocalSeparation
 import NERVA.Development.PairedEvidence
 import NERVA.Development.MixedRecruitment
 import NERVA.Development.EdgeInsertion
