@@ -57,3 +57,6 @@ prüfen die Funktion nach dem tatsächlichen Einbau.
 lake build NERVA Token
 lake env lean -DwarningAsError=true src/NERVA/Development/Complementary.lean
 ~~~
+
+Eine weitere Ursache für eine veränderte Zulassung ist die
+[gemeinsame Zentrierung über verschiedene Vorgeschichten](exposure.md).
