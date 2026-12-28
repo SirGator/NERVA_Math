@@ -3,6 +3,7 @@ import NERVA.Dynamics.CellSelectivity
 import NERVA.Dynamics.DelayedInteraction
 import NERVA.Dynamics.Feedback
 import NERVA.Dynamics.Interaction
+import NERVA.Dynamics.MixedMargin
 import NERVA.Dynamics.Projection
 import NERVA.Dynamics.SignalDelay
 import NERVA.Dynamics.SourceTransfer
