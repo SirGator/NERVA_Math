@@ -74,5 +74,34 @@ theorem constant_active : mean 0 (2/3) (2/3) (2/3) = 1/2 ∧
     ¬ ((1:ℝ)/2 < 2/3 ∧ (2:ℝ)/3 < 1/2) := by
   norm_num [mean]
 
+/-- Mass of a value of one Bernoulli channel. -/
+def mass (p : ℝ) (x : Bool) : ℝ := if x then p else 1-p
+
+/-- Two independent samples of each of two independent channels.
+At a simultaneous change, the previous state is uniquely determined by the
+current one. The unconditional mass of each such direction is the same. -/
+def changeMass (p q : ℝ) (x y : Bool) : ℝ :=
+  mass p (!x) * mass q (!y) * mass p x * mass q y
+
+theorem symmetry (p q : ℝ) (x y : Bool) :
+    changeMass p q x y = p*(1-p)*q*(1-q) := by
+  cases x <;> cases y <;> dsimp [changeMass, mass] <;> ring
+
+def changeRate (p q : ℝ) : ℝ :=
+  changeMass p q false false + changeMass p q true false +
+  changeMass p q false true + changeMass p q true true
+
+theorem rate (p q : ℝ) : changeRate p q = 4*(p*(1-p)*q*(1-q)) := by
+  simp only [changeRate, symmetry]
+  ring
+
+theorem balanced_change {p q : ℝ} (hp : 0 < p) (hp' : p < 1)
+    (hq : 0 < q) (hq' : q < 1) (x y : Bool) :
+    changeMass p q x y / changeRate p q = 1/4 := by
+  rw [symmetry,rate]
+  have hv := mul_pos (mul_pos (mul_pos hp (sub_pos.mpr hp')) hq) (sub_pos.mpr hq')
+  apply (div_eq_iff (mul_pos (by norm_num : (0:ℝ) < 4) hv).ne').mpr
+  ring
+
 end
 end NERVA.Development.LocalDecorrelation
