@@ -18,7 +18,7 @@ namespace NERVA.Development.Exposure
 open ActivityFormation Complementary
 noncomputable section
 
-private theorem raw (xs : List Pair) :
+theorem raw (xs : List Pair) :
     (xs.map Prod.fst).sum = (xs.length : ℝ) * (collect xs).mx ∧
     (xs.map Prod.snd).sum = (xs.length : ℝ) * (collect xs).my ∧
     (xs.map (fun p => p.1 * p.2)).sum =

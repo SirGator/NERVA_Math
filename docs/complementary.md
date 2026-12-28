@@ -60,3 +60,6 @@ lake env lean -DwarningAsError=true src/NERVA/Development/Complementary.lean
 
 Eine weitere Ursache für eine veränderte Zulassung ist die
 [gemeinsame Zentrierung über verschiedene Vorgeschichten](exposure.md).
+
+Die [Kosten einer konstanten Korrektur](recruitment-level.md) bestimmen,
+wie weit die Zellmittelwerte bei der Quellwahl berücksichtigt werden.

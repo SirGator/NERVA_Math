@@ -4,6 +4,7 @@ import NERVA.Development.LocalBaseline
 import NERVA.Development.LocalResidual
 import NERVA.Development.Complementary
 import NERVA.Development.Exposure
+import NERVA.Development.RecruitmentLevel
 import NERVA.Development.LocalDecorrelation
 import NERVA.Development.PairedEvidence
 import NERVA.Development.MixedRecruitment
