@@ -77,7 +77,7 @@ private theorem segment (f : ℝ → ℝ) (L : ℝ) (hL : 0 ≤ L)
     div_mul_cancel₀ _ (sub_pos.mpr lt).ne']
   ring
 
-private theorem sigmoid_segment (x y : ℝ) :
+theorem sigmoid_segment (x y : ℝ) :
     ∃ a : ℝ, a ∈ Set.Icc 0 (1/4) ∧ sigmoid x - sigmoid y = a * (x - y) := by
   apply segment sigmoid (1/4) (by norm_num) sigmoid_monotone _ x y
   intro u v h

@@ -27,3 +27,6 @@ folgt aus der gewählten Form von F. Die Rechnung behandelt konstante
 aktive Reize in exakter Arithmetik. Die Anpassung bei veränderlichen
 Amplituden und die Leistung der nachgeschalteten E/I-Schaltung sind
 eigene Fragen.
+
+Die [Schranke nach einem Wechsel](local-recovery.md) behandelt eine
+relative Korrektur von beiden Seiten des Maximums.
