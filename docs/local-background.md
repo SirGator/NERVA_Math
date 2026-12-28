@@ -52,3 +52,6 @@ zusätzliche Anforderung.
 Die erste Schranke garantiert die Voraussetzungen der zweiten
 bei allgemeinem Hintergrund nicht. Keine der beiden Rechnungen
 legt die Antwort der nachgeschalteten E/I-Schaltung fest.
+
+[Zeitlich begrenzte Lernspuren](local-eligibility.md) bestimmen die
+Verteilung der gepaarten Reize bei längeren Vergleichsfenstern.
