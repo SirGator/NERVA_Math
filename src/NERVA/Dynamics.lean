@@ -1,4 +1,5 @@
 import NERVA.Dynamics.Decay
+import NERVA.Dynamics.CellSelectivity
 import NERVA.Dynamics.Feedback
 import NERVA.Dynamics.Interaction
 import NERVA.Dynamics.Projection
