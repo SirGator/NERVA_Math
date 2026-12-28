@@ -3,6 +3,7 @@ import NERVA.Dynamics.Feedback
 import NERVA.Dynamics.Interaction
 import NERVA.Dynamics.Projection
 import NERVA.Dynamics.SignalDelay
+import NERVA.Dynamics.SourceTransfer
 import NERVA.Dynamics.SpikeDecision
 import NERVA.Dynamics.Membrane
 import NERVA.Dynamics.WriteWindows
