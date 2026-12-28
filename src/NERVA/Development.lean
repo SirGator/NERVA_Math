@@ -7,6 +7,7 @@ import NERVA.Development.Exposure
 import NERVA.Development.RecruitmentLevel
 import NERVA.Development.UpdateLevel
 import NERVA.Development.LocalDecorrelation
+import NERVA.Development.Sensitivity
 import NERVA.Development.PairedEvidence
 import NERVA.Development.MixedRecruitment
 import NERVA.Development.EdgeInsertion
