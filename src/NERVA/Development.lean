@@ -2,6 +2,7 @@ import NERVA.Development.ActivityFormation
 import NERVA.Development.LocalCircuit
 import NERVA.Development.LocalBaseline
 import NERVA.Development.LocalResidual
+import NERVA.Development.Complementary
 import NERVA.Development.LocalDecorrelation
 import NERVA.Development.PairedEvidence
 import NERVA.Development.MixedRecruitment
