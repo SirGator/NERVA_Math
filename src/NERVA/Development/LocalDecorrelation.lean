@@ -103,5 +103,25 @@ theorem balanced_change {p q : ℝ} (hp : 0 < p) (hp' : p < 1)
   apply (div_eq_iff (mul_pos (by norm_num : (0:ℝ) < 4) hv).ne').mpr
   ring
 
+/-- Whenever both endpoints of a joint change are counted, each receptor
+is active half of the time. This does not depend on the pair frequencies. -/
+theorem marginal (x : Bool) : mass (1:ℝ) x + mass 1 (!x) = 1 := by
+  cases x <;> norm_num [mass]
+
+/-- Let r be the fraction of changes between (10) and (01), with the rest
+between (00) and (11). The joint-change selection need not be i.i.d.
+Counting both endpoints makes both marginal probabilities exactly 1/2.
+At silent origin, these three hypotheses express mean and zero covariance.
+The magnitude of a single response still depends on the mixture r. -/
+theorem paired_changes {r a b c ρ : ℝ} (hr : 0 < r) (hs : r < 1)
+    (hm : r*(a+b)/2 + (1-r)*c/2 = ρ)
+    (ha : r*a/2 + (1-r)*c/2 = ρ/2)
+    (hb : r*b/2 + (1-r)*c/2 = ρ/2) :
+    r*a = ρ ∧ a=b ∧ c=0 := by
+  have hc : (1-r)*c = 0 := by linarith
+  have hd : r*(a-b) = 0 := by linarith
+  exact ⟨by linarith, sub_eq_zero.mp ((mul_eq_zero.mp hd).resolve_left hr.ne'),
+    (mul_eq_zero.mp hc).resolve_left (sub_pos.mpr hs).ne'⟩
+
 end
 end NERVA.Development.LocalDecorrelation
