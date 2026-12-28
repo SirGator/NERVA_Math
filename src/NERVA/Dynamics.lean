@@ -9,6 +9,7 @@ import NERVA.Dynamics.SignalDelay
 import NERVA.Dynamics.SourceTransfer
 import NERVA.Dynamics.SpikeDecision
 import NERVA.Dynamics.Membrane
+import NERVA.Dynamics.TraceStability
 import NERVA.Dynamics.WriteWindows
 
 /-! # Abklingen, Rückkopplung und Membrandynamik -/

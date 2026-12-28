@@ -21,6 +21,7 @@ sie zu wiederholen.
 | `Execution/Termination.lean` | hartes Schrittlimit in allen Modi (`execute_steps_le`), Fixed-Modus exakt am Limit |
 | [Memory/ContinuousDynamics.lean](Memory/ContinuousDynamics.lean) | H75–H81, fortlaufende interne Schritte, reine Beobachtung, Pfadstabilität und zeitlich verteilte Reize |
 | [Memory/LocalWrite.lean](Memory/LocalWrite.lean) | H82, lokale Schreibfreigabe nach einem Aktivitätswechsel und Grenzen für die Zahl der Freigaben |
+| [Memory/WriteStability.lean](Memory/WriteStability.lean) | [Lokale Nichtausdehnung, Abweichungen zwischen Reizfolgen und ein expandierendes Gegenbeispiel](../docs/trace-stability.md) |
 | [Memory/PredictedWrite.lean](Memory/PredictedWrite.lean) | H83, prognoseabhängige Schreibstärke vom letzten lokalen Spitzenwert |
 | [Memory/SilentTrace.lean](Memory/SilentTrace.lean) | H84, multiplikative Spuren in Ruhe und Grenzen der Auslese aus Restaktivität |
 | [Memory/ContextualGeneration.lean](Memory/ContextualGeneration.lean) | H85, erster Einfluss eines früheren Kontexts auf eine autoregressive Fortsetzung |

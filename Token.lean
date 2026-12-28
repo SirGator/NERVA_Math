@@ -12,6 +12,7 @@ import Token.Composition.AffineCompression
 import Token.Composition.Selection
 import Token.Memory.Diagonal
 import Token.Memory.SynapticTrace
+import Token.Memory.WriteStability
 import Token.Memory.ContinuousDynamics
 import Token.Memory.LocalWrite
 import Token.Memory.PredictedWrite
