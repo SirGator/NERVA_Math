@@ -1,8 +1,10 @@
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
 
 /-!
 # Comparing a prompt substitution with the loss gradient
@@ -11,6 +13,8 @@ The interpolation runs from prompt A at 0 to prompt B at 1.
 The correct label for A is held fixed in f, the one for B in g.
 The derivative observed at B runs in the opposite direction.
 -/
+@[expose] public section
+
 namespace NERVA.Token.PairedSensitivity
 open Real Set
 noncomputable section
