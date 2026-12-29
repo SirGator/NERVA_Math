@@ -122,3 +122,46 @@ den weiteren deterministischen Verlauf bestimmt. Aus dem Beweis
 folgt keine Zuordnung zu einer einzelnen Nervenzelle oder Synapse.
 Die Python-Auswertung prüft die Schranken an gemessenen Antworten.
 Diese Prüfung ersetzt keine Verifikation der Gleitkommaimplementierung.
+
+## Zwei bedeutungsgleiche Ersetzungen
+
+Die [Kombinationsaufgabe](https://github.com/SirGator/Nerva-Token/blob/main/docs/benchmarks/dialog-words-category-pairs.md)
+liefert eine andere Anordnung von vier Antworten. In einer festen
+Lernwelt verändern wir erst den Hinweis am ersten Namen (L), dann
+getrennt den am zweiten (R), dann beide (T). In jeder Variante und
+der Ausgangsfrage (K) ist dasselbe Antwortzeichen richtig. Dazu muss
+die Ersetzung in der jeweiligen Welt bedeutungsgleich sein.
+
+Wir betrachten den Vorsprung des richtigen Ausgabeneurons vor einem
+festen Konkurrenten. Sind die gemessenen Abstände \(k,l,r,t\), dann
+gilt für die additive Schätzung und den gemischten Anteil
+
+\[
+ \hat t=l+r-k,\qquad
+ t-\hat t=(k-l)-(r-t).
+\]
+
+[CategoryTransfer.lean](../src/NERVA/Dynamics/CategoryTransfer.lean)
+beweist die folgenden Aussagen.
+
+* `robust_iff`. Bei einer unabhängig gegebenen Grenze \(\varepsilon\)
+  für den Betrag des gemischten Anteils liegt das richtige Neuron für
+  alle verträglichen vierten Werte genau dann strikt vorn, wenn
+  \(\hat t>\varepsilon\).
+* `three_wins_can_fail`. Drei richtige Entscheidungen mit jeweils
+  mindestens \(m>0\) Vorsprung reichen selbst bei perfekter Additivität
+  nicht aus. Die vier Werte \(3m,m,m,-m\) zeigen das.
+* `preserves_winner` gibt eine hinreichende Bedingung für beliebig
+  viele Konkurrenten. Jeder Ausgangsvorsprung muss die Summe der
+  beiden maximalen Einzeländerungen und des Interaktionsbetrags
+  übertreffen.
+* `with_measurement_error`. Wenn jede der ersten drei Messungen um
+  höchstens \(\delta\) abweicht, kommen in der Schranke für den
+  vierten Wert höchstens \(3\delta\) hinzu.
+
+Der gemessene gemischte Anteil enthält bereits die vierte Antwort.
+Er dient der nachträglichen Fehleranalyse. Eine Vorhersagegarantie
+benötigt eine unabhängig begründete Schranke. Ob das richtige Neuron
+bei Gleichstand ausgewählt wird, hängt von der Implementierung ab.
+Die Aussagen betreffen jeweils eine Entscheidung. Sie prüfen keine
+späteren Zeichen eines frei erzeugten Worts.
