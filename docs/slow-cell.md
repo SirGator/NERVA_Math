@@ -70,3 +70,7 @@ lake build NERVA Token
 lake env lean -DwarningAsError=true src/NERVA/Dynamics/SlowCell.lean
 lake env lean -DwarningAsError=true Token/Memory/SlowInput.lean
 ~~~
+
+Die [Schranke für Parameteränderungen](slow-drift.md) begrenzt den
+Unterschied des langsamen Beitrags nach einem Lernschritt bei beliebig
+langen gemeinsamen Stromfolgen.
