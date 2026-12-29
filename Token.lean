@@ -28,6 +28,7 @@ import Token.Memory.RelayPaths
 import Token.Memory.SignalDelay
 import Token.Memory.AnswerDelay
 import Token.Memory.InputSensitivity
+import Token.Memory.PairedSensitivity
 import Token.Memory.Reverse
 import Token.Memory.Window
 import Token.Memory.Associative
