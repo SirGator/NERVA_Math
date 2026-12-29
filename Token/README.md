@@ -35,6 +35,7 @@ sie zu wiederholen.
 | `Scaling/LoopGain.lean` | Budget der eingehenden Gewichte, Linearität der gemeinsamen Gewichtsskala, Schranke des Aggregats |
 | `Scaling/ModelSize.lean` | die Grundvariablen `M(N, L, d, K, C, V)`, `P_synapses = O(N·d)`, `C_backbone = O(N·d·K)`, Kostentabelle für `d = 64` und `K = 4` |
 | [Scaling/DirectBudget.lean](Scaling/DirectBudget.lean) | Direkte Token-Ports. `minimum_le_iff` leitet die exakte Untergrenze aus den Kontaktbedingungen ab. `limit_spec` beweist die Budgetgrenze mit gemeinsamem oder individuellem Zellbias. `training_within` erhält beide Grenzen über beliebig viele Schritte mit Relaiswachstum und Pruning. |
+| [Scaling/BridgeBudget.lean](Scaling/BridgeBudget.lean) | Bei festem Eingangsgrad erzwingen kleine Hemisphären einen Mindestanteil äußerer Kontakte. `feasible_iff` charakterisiert die möglichen Anzahlen je Zielzelle, `budget` summiert die Schranken über alle Gruppen. [Beispiele und Grenzen](../docs/bridge-budget.md) |
 | [Scaling/VocabularyBudget.lean](Scaling/VocabularyBudget.lean) | `maximumVocabulary_spec` gibt die größte zulässige Zahl direkter Token-Paare an. `merge_limit` sichert den Platz für das Grundalphabet bei zusätzlichen BPE-Regeln. |
 | [Scaling/NeuronBudget.lean](Scaling/NeuronBudget.lean) | Binäre Suche für das zyklische Token-Modell. `fitNeuronBudget_spec` beweist Maximalität oder Unlösbarkeit bei festen Parameter- und Kantenbudgets. |
 | [Scaling/TrainingBudget.lean](Scaling/TrainingBudget.lean) | Speicher- und Pruning-Kosten sowie H96, Strukturänderungen im dreiphasigen Training |
