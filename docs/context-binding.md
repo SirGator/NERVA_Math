@@ -363,3 +363,31 @@ Reiz die jeweilige Zelle wie ein stiller Schritt beeinflusst.
 Die Existenz einer trennenden Funktion sagt nichts darüber aus, ob der
 restliche Graph sie gelernt hat. Frühere Zustände können zudem schon
 vor der Beobachtung an andere Zellen weitergegeben worden sein.
+
+## Wann ein früher Reiz stärker wirkt
+
+[QuietOnset](../src/NERVA/Dynamics/QuietOnset.lean) trennt den Einfluss
+des Ausgangszustands vor dem Reiz vom weiteren Verlauf nach dem Reiz.
+Für die stille Abbildung $Q$, den Puls $P$ und den Zustand $s$ gilt
+
+$$Q(P(s))-P(Q(s)) =
+   [P(s)-P(Q(s))] + [Q(P(s))-P(s)].$$
+
+Links steht **früh minus spät**. In `PulseOrder.gap` war das Vorzeichen
+umgekehrt. Bei einem Fixpunkt der stillen Dynamik verschwindet die
+erste Klammer. Abseits davon kann sie den Abfall nach dem Puls
+übertreffen, sodass der frühere Reiz stärker wirkt (`reversal_iff`).
+
+Für $s_{n+1}=Q(s_n)$ nehme der Abstand aufeinanderfolgender Zustände
+je Schritt höchstens um den Faktor $k$ zu. Sei $L$ eine obere Schranke
+für die Empfindlichkeit von $P$ an genau diesen aufeinanderfolgenden
+Zuständen. Dann hat die erste Klammer bei $s_n$ höchstens den Betrag
+
+$$L k^n |s_1-s_0|.$$
+
+`transient` beweist die endliche Abschätzung. Für $0\leq k<1$ wird sie
+mit der Wartezeit enger. Bei einem positiven Unterschied oberhalb
+der Schranke muss der Pulswert in der zweiten Klammer zunehmen
+(`no_decay`). Die Schranke setzt keine globale Kontraktion des Netzes
+voraus. Ob die Bedingungen an einer bestimmten Zelle gelten, muss
+gesondert geprüft werden.
