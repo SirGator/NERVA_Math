@@ -62,6 +62,7 @@ import Token.Stability.SoftRouting
 import Token.Optimization.Pareto
 import Token.Research.Variants
 import Token.Research.Series
+import Token.Research.GroupRetention
 
 /-!
 # NERVA Token — mathematische Grundlage

@@ -43,6 +43,7 @@ sie zu wiederholen.
 | `Optimization/Pareto.lean` | Mehrziel-Bewertung (Plan §5): Dominanz, Pareto-Optimalität, Nichtleere der Pareto-Front |
 | `Research/Variants.lean` | Variantenraum A–I (Plan §2) als Katalog mit `decide`-Beweisen für Länge, Vollständigkeit und Duplikatfreiheit |
 | `Research/Series.lean` | Forschungsreihen R01–R15, Testaufgaben und mathematische Forschungsbereiche (Plan §4, §6) |
+| [Research/GroupRetention.lean](Research/GroupRetention.lean) | Scharfe Grenzen für vollständig erhaltene Gruppen bei gegebener Zahl richtiger Einzelantworten. Bei 840 von 896 Treffern können zwischen 0 und 52 der 56 Gruppen vollständig sein. |
 
 ## H75–H81 · Fortlaufende Verarbeitung
 
