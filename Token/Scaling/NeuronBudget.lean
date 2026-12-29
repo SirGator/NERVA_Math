@@ -9,13 +9,13 @@ All arithmetic below is over natural numbers. The Rust constructor checks
 the representable dimensions separately.
 -/
 
-namespace NERVA.Token.ModelSize
+namespace NERVA.Token.Budget
 
 /-- Upper midpoint, including the upper endpoint on a two-element interval. -/
 private def middle (lo hi : ℕ) := lo + (hi - lo + 1) / 2
 
 /-- Binary search with a feasible lower endpoint. -/
-private def search (cost : ℕ → ℕ) (budget lo hi : ℕ) : ℕ :=
+def search (cost : ℕ → ℕ) (budget lo hi : ℕ) : ℕ :=
   if h : lo < hi then
     let mid := middle lo hi
     if cost mid ≤ budget then search cost budget mid hi
@@ -24,7 +24,9 @@ private def search (cost : ℕ → ℕ) (budget lo hi : ℕ) : ℕ :=
 termination_by hi - lo
 decreasing_by all_goals unfold middle; omega
 
-private theorem search_spec (cost : ℕ → ℕ) (budget lo hi : ℕ)
+/-- Search never leaves the interval, returns an affordable point and
+dominates every affordable point at or below the upper bound. -/
+theorem search_spec (cost : ℕ → ℕ) (budget lo hi : ℕ)
     (mono : Monotone cost) (ordered : lo ≤ hi) (fits : cost lo ≤ budget) :
     let best := search cost budget lo hi
     lo ≤ best ∧ best ≤ hi ∧ cost best ≤ budget ∧
@@ -45,6 +47,12 @@ private theorem search_spec (cost : ℕ → ℕ) (budget lo hi : ℕ)
   | case3 lo hi h =>
     rw [search, dite_eq_right h]
     exact ⟨le_rfl, ordered, fits, fun _ hn _ => by omega⟩
+
+end NERVA.Token.Budget
+
+namespace NERVA.Token.ModelSize
+
+open Budget
 
 /-- A candidate varies only the neuron count. -/
 def fitsBudget (m : ModelSize) (parameters visits n : ℕ) : Prop :=
