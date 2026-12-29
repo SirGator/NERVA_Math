@@ -12,6 +12,7 @@ import NERVA.Dynamics.MixedMargin
 import NERVA.Dynamics.RoleCycle
 import NERVA.Dynamics.ContextBinding
 import NERVA.Dynamics.SelectiveContext
+import NERVA.Dynamics.MinimalPairs
 import NERVA.Dynamics.CounterfactualTransfer
 import NERVA.Dynamics.BindingInteraction
 import NERVA.Dynamics.CategoryTransfer

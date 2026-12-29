@@ -216,3 +216,43 @@ werden separat geprüft.
 lake env lean -DwarningAsError=true src/NERVA/Dynamics/SelectiveContext.lean
 lake build NERVA Token
 ~~~
+
+## Welche Merkmale erzwingen die Beispiele?
+
+[MinimalPairs.lean](../src/NERVA/Dynamics/MinimalPairs.lean) betrachtet
+jedes geordnete Paar aus einem genannten Namen und einer abzulehnenden
+Alternative. Ein Merkmal kann etwa die Silbe an einer bestimmten
+Position sein.
+
+**`required_iff`.** Angenommen, die vollständigen Merkmalsvektoren
+unterscheiden alle geforderten Paare. Genau dann muss jede trennende
+Auswahl der Merkmale die Stelle \(j\) enthalten, wenn mindestens ein
+getestetes Paar ausschließlich dort verschieden ist. Ohne solches Paar
+kann man \(j\) weglassen und alle übrigen Merkmale behalten. Umgekehrt
+erzwingt ein einziges solches Paar die Aufnahme von \(j\).
+
+Der Satz handelt von Merkmalsauswahl. Ein Graph kann komplexere
+Abbildungen lernen. Deshalb prüfen wir zusätzlich sein Verhalten.
+
+* `responses_differ` verlangt verschiedene Zustände bei zwei korrekten
+  unterschiedlichen Antworten unter deterministischer Fortsetzung.
+* `complete_add_unresponsive_le` zählt jeden Namen höchstens einmal. Wo
+  eine Änderung allein an Stelle \(j\) die Antwort gleich lässt, kann
+  der Name die vollständige Prüfung nicht bestehen.
+* `no_complete_of_invariant` behandelt beliebige Zusammenfassungen der
+  Frage. Wenn zu jedem Namen mindestens eine abzulehnende Alternative mit
+  derselben Zusammenfassung existiert, scheitert jeder vollständig davon
+  abhängige Leser an mindestens einem Fall pro Name. Die bekannte
+  Definition darf ihm dabei vollständig zur Verfügung stehen.
+
+Zum Beispiel ändern einzelne Ersetzungen stets die ungeordnete
+Silbenmenge von `Zafera`. Bei `Zarafe` ist die Menge identisch. Eine
+Prüfung mit allen sechs Anordnungen der drei verschiedenen Silben
+fordert damit zusätzlich eine Unterscheidung der Reihenfolge. Der
+Beweis liefert eine Bedingung für die Testdaten. Er sagt weder
+die tatsächlichen Fehler noch eine bestimmte Schaltung voraus.
+
+~~~sh
+lake env lean -DwarningAsError=true src/NERVA/Dynamics/MinimalPairs.lean
+lake build NERVA Token
+~~~
