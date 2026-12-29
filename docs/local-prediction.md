@@ -55,3 +55,6 @@ separat geprüft.
 lake env lean -DwarningAsError=true src/NERVA/Development/LocalPrediction.lean
 lake build NERVA Token
 ~~~
+
+Für die anschließende [Konsolidierung](local-consolidation.md)
+lässt sich die Stabilität einzelner Entscheidungen getrennt prüfen.

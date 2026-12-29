@@ -15,6 +15,7 @@ import NERVA.Development.Eligibility
 import NERVA.Development.Feedback
 import NERVA.Development.LocalTiming
 import NERVA.Development.LocalPrediction
+import NERVA.Development.LocalConsolidation
 import NERVA.Development.PairedEvidence
 import NERVA.Development.MixedRecruitment
 import NERVA.Development.EdgeInsertion
