@@ -24,10 +24,11 @@ Zentrale Sätze:
   kosten **nichts** im Backbone; sie kommen getrennt hinzu.
 * `ladder_*` — die Kostentabelle der Zieldefinition für `d = 64` und `K = 4`.
 
-Die Zieldefinition nennt zusätzlich Kontextverarbeitung, Embeddings und
-Ausgabeschicht. Deren Kosten hängen von der noch offenen Kontextarchitektur ab
-und stehen deshalb nicht in dieser Datei. Lineare Rechenkomplexität ist außerdem
-kein Nachweis für linear wachsende Modellqualität.
+Für den konkreten Größenkonstruktor zählen wir zusätzlich Embedding,
+Readout und zwei gemeinsame Zellparameter. Kontextabhängige Aktivierungen
+und optionale Attention-Parameter liegen außerhalb dieser Zählung.
+Lineare Rechenkomplexität ist außerdem kein Nachweis für linear wachsende
+Modellqualität.
 -/
 import Mathlib
 import Token.Complexity.Parameters
@@ -60,9 +61,76 @@ def ModelSize.backboneOps (m : ModelSize) : ℕ := m.synapses * m.steps
 /-- Neuron-Updates pro Token: jedes Neuron wird pro Schritt einmal aktualisiert. -/
 def ModelSize.neuronUpdates (m : ModelSize) : ℕ := m.neurons * m.steps
 
+/-- Schichtbreite für gültige Größen und Indizes. Die beiden Endschichten
+erhalten je ein zusätzliches Neuron vor der Restverteilung. -/
+def ModelSize.layerWidth (m : ModelSize) (index : ℕ) : ℕ :=
+  let remaining := m.neurons - m.layers - 2
+  1 + (if index = 0 ∨ index = m.layers - 1 then 1 else 0) +
+    remaining / m.layers + (if index < remaining % m.layers then 1 else 0)
+
+/-- The extra slot assigned by the remainder rule can equivalently be
+computed by shifting the numerator of the layer's quotient. -/
+theorem ModelSize.layerWidth_eq_shifted_div (m : ModelSize) (index : ℕ)
+    (hi : index < m.layers) :
+    m.layerWidth index = 1 + (if index = 0 ∨ index = m.layers - 1 then 1 else 0) +
+      (m.neurons - m.layers - 2 + (m.layers - 1 - index)) / m.layers := by
+  have hoff : m.layers - 1 - index < m.layers := by omega
+  unfold ModelSize.layerWidth
+  rw [Nat.add_div (by omega : 0 < m.layers), Nat.div_eq_of_lt hoff,
+    Nat.mod_eq_of_lt hoff, add_zero]
+  have h : m.layers ≤ (m.neurons - m.layers - 2) % m.layers + (m.layers - 1 - index) ↔
+      index < (m.neurons - m.layers - 2) % m.layers := by omega
+  rw [if_congr h rfl rfl, Nat.add_assoc]
+
+/-- At fixed layer count each layer's allocation is monotone in total neurons. -/
+theorem ModelSize.layerWidth_mono (m : ModelSize) (index n : ℕ)
+    (hi : index < m.layers) (hn : m.neurons ≤ n) :
+    m.layerWidth index ≤ ({m with neurons := n} : ModelSize).layerWidth index := by
+  rw [layerWidth_eq_shifted_div m index hi,
+    layerWidth_eq_shifted_div {m with neurons := n} index hi]
+  apply Nat.add_le_add_left
+  apply Nat.div_le_div_right
+  change m.neurons - m.layers - 2 + (m.layers - 1 - index) ≤
+    n - m.layers - 2 + (m.layers - 1 - index)
+  omega
+
+/-- Standardparameter des Größenkonstruktors inklusive Embedding, Readout
+und der gemeinsamen Memory- und Bias-Parameter. -/
+def ModelSize.tokenParameters (m : ModelSize) : ℕ :=
+  m.synapses + m.vocabSize * (m.layerWidth 0 + m.layerWidth (m.layers - 1) + 1) + 2
+
+/-- The total parameter count used by the budget search is monotone in
+neuron count when the remaining five size variables are fixed. -/
+theorem ModelSize.tokenParameters_mono (m : ModelSize) (n : ℕ)
+    (hl : 2 ≤ m.layers) (hn : m.neurons ≤ n) :
+    m.tokenParameters ≤ ({m with neurons := n} : ModelSize).tokenParameters := by
+  unfold ModelSize.tokenParameters ModelSize.synapses
+  apply Nat.add_le_add_right
+  apply Nat.add_le_add (Nat.mul_le_mul_right _ hn)
+  apply Nat.mul_le_mul_left
+  apply Nat.add_le_add_right
+  exact Nat.add_le_add (m.layerWidth_mono 0 n (by omega) hn)
+    (m.layerWidth_mono (m.layers - 1) n (by omega) hn)
+
+/-- Weitere Ausführungsschritte verwenden dieselben trainierbaren Parameter. -/
+theorem ModelSize.tokenParameters_withSteps (m : ModelSize) (steps : ℕ) :
+    ({m with steps := steps} : ModelSize).tokenParameters = m.tokenParameters := rfl
+
+/-- Das Kontextlimit ändert die Parameter des Standardmodells nicht. -/
+theorem ModelSize.tokenParameters_withContext (m : ModelSize) (context : ℕ) :
+    ({m with contextLength := context} : ModelSize).tokenParameters = m.tokenParameters := rfl
+
 /-- Skaliert die Neuronenanzahl um den Faktor `c` und lässt alles andere fest. -/
 def ModelSize.withNeurons (c : ℕ) (m : ModelSize) : ModelSize :=
   { m with neurons := c * m.neurons }
+
+/-- Ein zusätzliches Vokabelzeichen benötigt genau seine Embedding- und
+Ausgabegewichte sowie einen Bias. -/
+theorem ModelSize.tokenParameters_succVocab (m : ModelSize) :
+    ({m with vocabSize := m.vocabSize + 1} : ModelSize).tokenParameters =
+      m.tokenParameters + m.layerWidth 0 + m.layerWidth (m.layers - 1) + 1 := by
+  simp only [ModelSize.tokenParameters, ModelSize.layerWidth, ModelSize.synapses]
+  ring
 
 /-- Ersetzt die Kontextlänge. -/
 def ModelSize.withContext (c : ℕ) (m : ModelSize) : ModelSize :=
