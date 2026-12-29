@@ -256,3 +256,44 @@ die tatsächlichen Fehler noch eine bestimmte Schaltung voraus.
 lake env lean -DwarningAsError=true src/NERVA/Dynamics/MinimalPairs.lean
 lake build NERVA Token
 ~~~
+
+## Die Reihenfolge zweier direkt aufeinanderfolgender Reize
+
+Was unterscheidet einen Reiz im ersten Takt von einem Reiz im zweiten?
+[PulseOrder.lean](../src/NERVA/Dynamics/PulseOrder.lean) betrachtet die
+[vorhandene Zellgleichung](../src/NERVA/Dynamics/CellUpdate.lean)
+mit Tanh, Start bei null, Zellbias null, ohne zweiten Zustand und
+ohne synaptischen Zustrom. Die Eingangszelle erhält einmal den Strom
+\(z>0\) und einmal null. \(m\) ist der Gedächtnisfaktor, \(r,a,c\)
+sind die Koeffizienten der Aktualisierung für vorherige Aktivität,
+aktuellen Strom und konstanten Anteil.
+
+Die Aktivität direkt nach dem Reiz aus Ruhe ist
+\(x=\sigma(az+c)\tanh z\). Die Differenz nach zwei Takten zwischen
+einem späten und einem frühen Reiz beträgt
+
+\[
+G(r)=u(x-\tanh(mx)),\qquad u=\sigma(rx+c).
+\]
+
+Für \(0\le m<1\) gelten
+\(0<u(1-m)x\le G(r)\le ux\) und
+\(G'(r)=x(1-u)G(r)>0\).
+Die Formeln `pulse` und `gap_eq` liefern den exakten Kontrast,
+`quantitative` die Schranken, `derivative` die Ableitung und
+`increase` die strikte Monotonie. Ein niedriger Aktualisierungsanteil
+bei fehlendem Strom erhält die Erregung und verringert zugleich den
+Unterschied der beiden Reihenfolgen an dieser Zelle.
+
+Bei zwei identischen, unabhängigen Eingangszellen und sonst unveränderten
+Eingängen unterscheiden sich nach einer Vertauschung zwei Komponenten um
+\(\pm G(r)\). Der quadratische Mittelwert der Differenz über \(V\)
+Eingänge beträgt \(G(r)\sqrt{2/V}\). Im trainierten Graphen können
+Zellbias, Gedächtnisparameter und Rückkopplung von den Voraussetzungen
+abweichen. Das Ergebnis gilt lokal und garantiert keine bestimmte
+Ausgabeentscheidung nach einer späteren Frage.
+
+~~~sh
+lake env lean -DwarningAsError=true src/NERVA/Dynamics/PulseOrder.lean
+lake build NERVA Token
+~~~
