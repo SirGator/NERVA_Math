@@ -29,6 +29,7 @@ sie zu wiederholen.
 | [Memory/FixedInput.lean](Memory/FixedInput.lean) | H100, eindeutige Eingabemuster, Energie und Rekonstruktion aus ON/OFF-Paaren |
 | [Memory/DirectPorts.lean](Memory/DirectPorts.lean) | H101, feste Ein- und Ausgabezellen, Taktfolge und obere Grenze für direkte Softmax-Werte |
 | [Memory/RelayPaths.lean](Memory/RelayPaths.lean) | H102, Reexport der gemeinsamen Pfadsätze und statische Token-Referenz für bedingte Verteilungen |
+| [Memory/AnswerDelay.lean](Memory/AnswerDelay.lean) | Gleiche Frühantworten, höchstens ein Treffer und Mindestverlust bei verschiedenen Zielen |
 | `Complexity/Parameters.lean` | Neuronen-, Verbindungs- und Parameterzahl; Parameterzahl unabhängig von der Schrittzahl |
 | `Complexity/Operations.lean` | Neuron-Updates und Signaloperationen pro Token; Zahlen aus Plan §13 und §7; quadratisches Wachstum bei dichter Vernetzung |
 | `Scaling/LoopGain.lean` | Budget der eingehenden Gewichte, Linearität der gemeinsamen Gewichtsskala, Schranke des Aggregats |
