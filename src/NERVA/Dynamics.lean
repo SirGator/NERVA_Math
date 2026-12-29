@@ -2,6 +2,7 @@ import NERVA.Dynamics.Decay
 import NERVA.Dynamics.CellSelectivity
 import NERVA.Dynamics.CellUpdate
 import NERVA.Dynamics.CellSaturation
+import NERVA.Dynamics.SlowCell
 import NERVA.Dynamics.DelayedInteraction
 import NERVA.Dynamics.DriveRange
 import NERVA.Dynamics.Feedback
