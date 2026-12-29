@@ -334,3 +334,32 @@ Die Aussage gilt punktweise pro Eingabepaar und Zeitpunkt.
 Sie garantiert keine Erreichbarkeit der Mischzustände durch natürliche
 Eingaben. Auch eine nichtmonotone Entscheidung kann durch konkurrierende
 Beiträge unterschiedlicher Vorzeichen zustande kommen.
+
+## Zwei Reize und eine verschiebbare Pause
+
+[OrderSpacing](../src/NERVA/Dynamics/OrderSpacing.lean) betrachtet zwei
+getrennte Eingangszellen. Jede erhält genau einen Reiz. Ein dritter
+Zeitplatz bleibt frei. Verglichen wird am Ende aller drei Plätze.
+`responses` erlaubt beliebige stille und stimulierte Übergänge auch
+auf mehrdimensionalen Zuständen. Vorausgesetzt ist, dass der andere
+Reiz die jeweilige Zelle wie ein stiller Schritt beeinflusst.
+
+* `resolves_iff` charakterisiert exakt, wann die beiden Beobachtungen
+  gemeinsam eine eindeutige Reihenfolge erlauben. Bei jeder Zelle
+  müssen sich früher und später Reiz unterscheiden. Für jeden der
+  zwei benachbarten Zeitabstände muss mindestens eine der beiden
+  Zellen einen Unterschied zeigen. Eine einzelne Zelle reicht nie aus.
+  Ihr Reiz kann bei beiden Reihenfolgen in der Mitte liegen.
+* `apart_iff` gibt für skalare Beobachtungen den kleinsten Abstand
+  zwischen entgegengesetzten Folgen in der Maximumsnorm an.
+  Schreiben wir $x_i,y_i$ für die Antworten auf Reize an Stelle
+  $i=0,1,2$ und $D_{ij}=\max(|x_i-x_j|,|y_i-y_j|)$, so ist dieser
+  Abstand $\min(|x_0-x_2|,|y_0-y_2|,D_{01},D_{12})$.
+  Jeder der vier Terme kommt unter den neun Paarvergleichen vor.
+* `robust` schließt eine Kollision bei Messfehlern von höchstens
+  $\varepsilon$ pro Zelle aus, wenn der Abstand größer als
+  $2\varepsilon$ ist.
+
+Die Existenz einer trennenden Funktion sagt nichts darüber aus, ob der
+restliche Graph sie gelernt hat. Frühere Zustände können zudem schon
+vor der Beobachtung an andere Zellen weitergegeben worden sein.
