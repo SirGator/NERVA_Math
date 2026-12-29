@@ -297,3 +297,40 @@ Ausgabeentscheidung nach einer späteren Frage.
 lake env lean -DwarningAsError=true src/NERVA/Dynamics/PulseOrder.lean
 lake build NERVA Token
 ~~~
+
+## Wann entscheidet eine Zellgruppe allein?
+
+[BranchTransfer.lean](../src/NERVA/Dynamics/BranchTransfer.lean)
+behandelt eine feste Frage nach zwei gleich langen Vorgeschichten A
+und B. Zu jeder Menge S übernimmt der Versuch die dort ausgewählten
+Zustandsgruppen aus B und alle übrigen aus A. Die Antwort entsteht
+nach derselben Fortsetzung. Die Menge darf Eingänge, innere Zellen,
+Ausgänge und den verbleibenden Zustand einschließlich Synapsen umfassen.
+Der Beweis gilt für beliebige Gruppen und beliebig viele Antwortwerte.
+
+* `endpoints` und `reverse` beschreiben die beiden natürlichen Verläufe
+  und die Symmetrie bei Umkehr und Komplement der Auswahl.
+* `Switches` fordert, dass der Austausch einer bestimmten Gruppe für
+  sich allein in beiden Richtungen zur jeweils anderen Zielantwort führt.
+  `Follows` verlangt, dass bei **jeder** Kombination die Herkunft dieser
+  Gruppe die Zielantwort festlegt.
+* `Consistent` formuliert eine prüfbare Annahme. Wenn bereits B richtig
+  ausgegeben wird, bleibt B bei weiteren Übernahmen aus B erhalten.
+  Dasselbe gilt in umgekehrter Richtung für A. Unter dieser Annahme
+  sind `Switches` und `Follows` äquivalent. Jede Auswahl mit der Gruppe
+  enthält deren Einermenge. Jede Auswahl ohne sie liegt im Komplement.
+* `follows_unique` und `overlapping_switches` zeigen für verschiedene
+  Ziele, dass höchstens eine Gruppe die gesamte Tabelle festlegen
+  kann. Schalten zwei einzelne Gruppen je in beiden Richtungen um,
+  verletzt die Tabelle die Konsistenzannahme.
+
+Das erklärt die vollständige Prüfung aller 16 Kombinationen bei vier
+Gruppen. Nur die beiden Einzeltests können die stärkere Aussage ohne
+weitere Annahmen nicht tragen. In der endlichen Tabelle genügt zur
+Prüfung der Konsistenz das Hinzufügen jeweils einer Gruppe, da jede
+Mengenerweiterung in solche Schritte zerlegt werden kann.
+
+Die Aussage gilt punktweise pro Eingabepaar und Zeitpunkt.
+Sie garantiert keine Erreichbarkeit der Mischzustände durch natürliche
+Eingaben. Auch eine nichtmonotone Entscheidung kann durch konkurrierende
+Beiträge unterschiedlicher Vorzeichen zustande kommen.
