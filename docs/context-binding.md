@@ -165,3 +165,54 @@ benötigt eine unabhängig begründete Schranke. Ob das richtige Neuron
 bei Gleichstand ausgewählt wird, hängt von der Implementierung ab.
 Die Aussagen betreffen jeweils eine Entscheidung. Sie prüfen keine
 späteren Zeichen eines frei erzeugten Worts.
+
+## Nutzt ein System beim Antworten auch den Namen?
+
+Eine einzelne Aussage ordnet einem Namen eine Eigenschaft zu. Danach
+fragen wir für dieselbe Vorgeschichte alle Namen einzeln ab. Für jeden
+passenden Namen mit korrekter Antwort geben wir einen Punkt, geteilt
+durch die Zahl der Fragen, auf die das Netz **keine** ausdrückliche
+Meldung für fehlenden Kontext ausgibt. Auch fehlerhafte Ausgaben
+vergrößern den Nenner. Eine falsche Antwort auf den passenden Namen
+ergibt null Punkte. Die Bewertung ist eine externe Messung an
+eingefrorenen Netzen. Sie führt keine Auswahl im Netz aus.
+
+[SelectiveContext.lean](../src/NERVA/Dynamics/SelectiveContext.lean)
+beweist eine Schranke für diese Bewertung. Die getesteten Paare
+aus Name und Zielantwort dürfen je einmal vorkommen. Für die Menge
+\(G\) korrekt beantworteter Paare, den Zustand \(z_i\) unmittelbar
+nach der Aussage und die Menge \(B(z_i)\) der Fragen ohne ausdrückliche
+Zurückweisung gilt
+
+\[
+ \sum_{i\in G}\frac{1}{|B(z_i)|} \leq |\{z_i:i\in G\}|.
+\]
+
+Der Nenner enthält mindestens die eigene Frage. Wenn mehrere Treffer
+denselben Zustand besitzen, muss jeder davon einen anderen Namen
+betreffen. Sonst hätte dieselbe Fortsetzung bei gleichem Zustand
+zwei verschiedene korrekte Antworten. Damit kann jeder Zustand
+höchstens eine Einheit zur Summe beitragen. Das Argument gilt auch
+für Zustände, die wir nur durch ihr vollständiges Antwortprofil
+unterscheiden. Die Fortsetzung muss bei gleichem Zustand und gleicher
+Frage deterministisch sein.
+
+* `fibre_le` formalisiert die Injektion in die Menge der beantworteten
+  Fragen. `credit_le_states` summiert über alle beobachteten Zustände.
+* `ignores_name` beschränkt die Summe auf die Zahl der vorkommenden
+  Zielantworten, wenn nur die Eigenschaft in den Zustand eingeht.
+* `full_credit` erreicht genau die Anzahl der Treffer, wenn auf alle
+  jeweils anderen Namen eine Zurückweisung folgt.
+
+Bei zwölf neuen Namen und zwei möglichen Eigenschaften kann ein System
+stets die genannte Eigenschaft ausgeben. Das bringt 24 richtige
+Antworten zu passenden Namen, aber nur zwei Punkte. Die Höchstzahl
+beträgt 24. Eine hohe Punktzahl belegt selektives Verhalten auf diesen
+Eingaben. Sie benennt weder den neuronalen Mechanismus noch eine
+allgemeine Gedächtniskapazität. Fehlende Aussagen und neue Frageformen
+werden separat geprüft.
+
+~~~sh
+lake env lean -DwarningAsError=true src/NERVA/Dynamics/SelectiveContext.lean
+lake build NERVA Token
+~~~
