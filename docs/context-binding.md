@@ -78,3 +78,47 @@ Werten und die Folgetoken werden separat geprüft.
 lake env lean -DwarningAsError=true src/NERVA/Dynamics/BindingInteraction.lean
 lake build NERVA Token
 ~~~
+
+## Welche Schlüsse erlauben zwei verschiedene Lernwelten?
+
+[CounterfactualTransfer.lean](../src/NERVA/Dynamics/CounterfactualTransfer.lean)
+behandelt eine identische Frage nach zwei verschiedenen Lernerfahrungen.
+Die richtige Antwort ist in den beiden Welten verschieden. Für jede
+Frage zählen wir beide einzelnen Treffer, das gemeinsame Gelingen und
+ob die Ausgabe gleich bleibt. Die Ausgabe kann auch außerhalb der beiden
+erwarteten Zeichenfolgen liegen.
+
+Für \(n\) solche Fragen seien \(h\) die Einzeltreffer unter \(2n\)
+Antworten, \(p\) die beidseitig richtigen Paare und \(u\) die Zahl
+unveränderter Antworten. Das Theorem `counts` beweist
+
+\[
+2p \leq h \leq n+p,\qquad p+u\leq n .
+\]
+
+Einzeltreffer erzwingen damit mindestens \(\max(0,h-n)\) richtige Paare.
+Bei unveränderter Ausgabe sind höchstens \(n\) Einzeltreffer und keine
+beidseitig richtigen Paare möglich. Die Aussagen gelten für Listen mit
+Wiederholungen, auch bei abhängigen Fragen und ungültigen Ausgaben.
+Sie dürfen nur auf den Teil mit verschiedenen Zielantworten angewandt
+werden. Bei identischer Lernerfahrung, entsprechend fixiertem Zufall
+und gleichem weiteren Reiz folgt die Grenze schon aus `unidentifiable`.
+
+Zwei weitere Aussagen beziehen sich auf die Funktion des Zustands.
+
+* `equality_separates` zeigt für die [Gleichheitsaufgabe](https://github.com/SirGator/Nerva-Token/blob/main/docs/benchmarks/dialog-words-equality.md),
+  dass zwei verschiedene vollständig gelöste Namen vor der Frage
+  verschiedene Zustände haben müssen. Dieselbe Fortsetzung prüft
+  einen der Namen. Ihre Antwort muss einmal gleich und einmal
+  verschieden lauten.
+* `binding_separates` zeigt bei derselben Vorgeschichte und
+  entgegengesetzten Eigenschaften für `AB` und `BA`, dass die beiden
+  Fragen zu verschiedenen Zuständen vor der gemeinsamen Ausgabe
+  führen müssen. Eine erfolgreiche separate Gleichheitsübung kommt
+  in den Voraussetzungen nicht vor.
+
+Hier bezeichnet Zustand jeweils die Gesamtheit der Informationen, die
+den weiteren deterministischen Verlauf bestimmt. Aus dem Beweis
+folgt keine Zuordnung zu einer einzelnen Nervenzelle oder Synapse.
+Die Python-Auswertung prüft die Schranken an gemessenen Antworten.
+Diese Prüfung ersetzt keine Verifikation der Gleitkommaimplementierung.

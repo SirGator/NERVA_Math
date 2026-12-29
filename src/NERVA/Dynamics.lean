@@ -11,6 +11,7 @@ import NERVA.Dynamics.Interaction
 import NERVA.Dynamics.MixedMargin
 import NERVA.Dynamics.RoleCycle
 import NERVA.Dynamics.ContextBinding
+import NERVA.Dynamics.CounterfactualTransfer
 import NERVA.Dynamics.BindingInteraction
 import NERVA.Dynamics.Projection
 import NERVA.Dynamics.ReleaseRecovery
