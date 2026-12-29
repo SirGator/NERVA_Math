@@ -50,3 +50,6 @@ unterliegt den Ausschlüssen für eine isolierte Zelle nicht automatisch.
 lake env lean -DwarningAsError=true src/NERVA/Dynamics/CellUpdate.lean
 lake build NERVA Token
 ~~~
+
+Die [Grenzen bei hoher Aktivität](output-saturation.md) führen die
+lokale Ableitung bis zur Konkurrenz zweier direkter Ausgänge fort.
