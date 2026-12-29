@@ -97,6 +97,68 @@ theorem limit_spec {v d : ℕ} (hv : 0 < v) (hd : 0 < d)
     obtain ⟨lower, upper⟩ := (feasible_iff hv hd _ _ _ _ n).mp hn
     exact h (lower.trans upper)
 
+/-! ## Training with a changing graph
+
+Once training starts, the degree can vary. Count every current weight,
+one shared memory coefficient, and either a shared bias or one bias per
+live neuron. Only committed removals are available for the next update.
+-/
+
+structure Graph where
+  neurons : ℕ
+  edges : ℕ
+  deriving DecidableEq
+
+def Graph.trainable (g : Graph) (individual : Bool) : ℕ :=
+  g.edges + (if individual then g.neurons else 1) + 1
+
+def Graph.within (g : Graph) (individual : Bool) (budget visits : ℕ) : Prop :=
+  g.trainable individual ≤ budget ∧ g.edges * 4 ≤ visits
+
+theorem seed_within {v d ceiling budget visits n : ℕ} {individual : Bool}
+    (h : feasible v d ceiling budget visits individual n) :
+    (Graph.mk n (n * d)).within individual budget visits := by
+  obtain ⟨_, _, hp, hv⟩ := h
+  refine ⟨?_, hv⟩
+  cases individual <;> simpa [Graph.trainable, parameters, Nat.add_assoc] using hp
+
+/-- One parallel relay adds one cell and two synapses. -/
+def Graph.relay (g : Graph) : Graph := ⟨g.neurons + 1, g.edges + 2⟩
+
+/-- The pre-update check on the current graph is exact before pruning. -/
+theorem Graph.relay_iff (g : Graph) (individual : Bool) (budget visits : ℕ) :
+    g.relay.within individual budget visits ↔
+      g.trainable individual + (if individual then 3 else 2) ≤ budget ∧
+        g.edges * 4 + 8 ≤ visits := by
+  cases individual <;> simp only [within, trainable, relay] <;> split_ifs <;> omega
+
+/-- A batch may apply any removals, but can add only a single relay and
+only when both of its costs have been reserved. -/
+def Graph.update (g : Graph) (individual : Bool) (budget visits : ℕ) (next : Graph) : Prop :=
+  (next.neurons ≤ g.neurons ∧ next.edges ≤ g.edges) ∨
+    (g.trainable individual + (if individual then 3 else 2) ≤ budget ∧
+      g.edges * 4 + 8 ≤ visits ∧
+      next.neurons ≤ g.neurons + 1 ∧ next.edges ≤ g.edges + 2)
+
+theorem Graph.within_of_le {g next : Graph} {individual : Bool} {budget visits : ℕ}
+    (within : g.within individual budget visits)
+    (hn : next.neurons ≤ g.neurons) (he : next.edges ≤ g.edges) :
+    next.within individual budget visits := by
+  unfold Graph.within trainable at *
+  split_ifs at * <;> omega
+
+/-- No limit on the number of training batches is needed. -/
+theorem training_within (trace : ℕ → Graph) (individual : Bool) (budget visits : ℕ)
+    (initial : (trace 0).within individual budget visits)
+    (step : ∀ t, (trace t).update individual budget visits (trace (t + 1))) (t : ℕ) :
+    (trace t).within individual budget visits := by
+  induction t with
+  | zero => exact initial
+  | succ t ih =>
+    rcases step t with ⟨hn, he⟩ | ⟨hp, hv, hn, he⟩
+    · exact Graph.within_of_le ih hn he
+    · exact Graph.within_of_le ((Graph.relay_iff _ _ _ _).mpr ⟨hp, hv⟩) hn he
+
 example : minimum 9 2 = 24 := by decide
 example : minimum 32768 4 = 75775 := by decide
 example : limit 4 1000000 4000002 16000000 false = 1000000 := by decide
