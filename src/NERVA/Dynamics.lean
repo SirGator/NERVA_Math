@@ -13,6 +13,7 @@ import NERVA.Dynamics.SourceTransfer
 import NERVA.Dynamics.SpikeDecision
 import NERVA.Dynamics.Membrane
 import NERVA.Dynamics.TraceStability
+import NERVA.Dynamics.WriteLimit
 import NERVA.Dynamics.WriteWindows
 
 /-! # Abklingen, Rückkopplung und Membrandynamik -/

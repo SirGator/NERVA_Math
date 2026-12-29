@@ -15,6 +15,7 @@ import Token.Memory.SynapticTrace
 import Token.Memory.WriteStability
 import Token.Memory.ContinuousDynamics
 import Token.Memory.LocalWrite
+import Token.Memory.WriteLimit
 import Token.Memory.PredictedWrite
 import Token.Memory.SilentTrace
 import Token.Memory.ContextualGeneration
