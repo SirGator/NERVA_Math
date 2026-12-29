@@ -35,3 +35,46 @@ werden neue Namen separat geprüft.
 lake env lean -DwarningAsError=true src/NERVA/Dynamics/ContextBinding.lean
 lake build NERVA Token
 ~~~
+
+## Welche Änderung der Ausgabe verlangt der Konfliktfall?
+
+[BindingInteraction.lean](../src/NERVA/Dynamics/BindingInteraction.lean)
+verbindet die [gemessene Zuordnung](https://github.com/SirGator/Nerva-Token/blob/main/docs/benchmarks/dialog-words-binding.md)
+mit der Trennbarkeit von vier Aktivitätsmustern. Für dieselben Namen
+A und B seien \(a,b,c,d\) die Differenzen der Logits von Ausgang 1
+und Ausgang 2 vor der ersten Antwort.
+
+| Historie | Frage nach A | Frage nach B |
+|---|---:|---:|
+| `A1B2` | \(a\) | \(b\) |
+| `A2B1` | \(c\) | \(d\) |
+
+Die gemischte Differenz ist \(D = (a-b)-(c-d)\). Der kleinste
+Abstand in der richtigen Richtung ist \(m=\min(a,-b,-c,d)\).
+
+* `additive_iff` zeigt, dass sich diese vier Logitdifferenzen
+  genau dann als Summe aus einem Beitrag der Historie und einem
+  Beitrag der Frage darstellen lassen, wenn \(D=0\) ist.
+* `margin` zeigt \(D\geq 4m\). Bei vier strikt korrekten
+  Entscheidungen ist der Abstand positiv. `separated` verbindet
+  diesen Fall mit `CellSelectivity.separates`.
+* `reversal` schließt die additive Darstellung auch dann aus,
+  wenn bei Gleichstand der zweite Ausgang gewinnt.
+* `perturbation` begrenzt die Änderung von \(D\) durch
+  \(4\varepsilon\), wenn sich jeder Eintrag um höchstens
+  \(\varepsilon\) ändert. Das gilt bei festen Testfällen und
+  gleicher Skalierung der Logits.
+* `insufficient` konstruiert beliebig große positive Werte von
+  \(D\) bei durchgehend gleicher Entscheidung. Deshalb messen wir
+  auch die kleinste vorzeichenrichtige Differenz und die
+  tatsächliche Auswahl unter allen Ausgangszellen.
+
+Die Aussagen gelten für reelle Antworten an diesen vier Punkten.
+Sie identifizieren keine einzelne Zelle und keinen bestimmten
+Speichermechanismus. Die anderen vier Belegungen mit gleichen
+Werten und die Folgetoken werden separat geprüft.
+
+~~~sh
+lake env lean -DwarningAsError=true src/NERVA/Dynamics/BindingInteraction.lean
+lake build NERVA Token
+~~~
