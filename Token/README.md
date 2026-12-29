@@ -34,6 +34,7 @@ sie zu wiederholen.
 | `Complexity/Operations.lean` | Neuron-Updates und Signaloperationen pro Token; Zahlen aus Plan §13 und §7; quadratisches Wachstum bei dichter Vernetzung |
 | `Scaling/LoopGain.lean` | Budget der eingehenden Gewichte, Linearität der gemeinsamen Gewichtsskala, Schranke des Aggregats |
 | `Scaling/ModelSize.lean` | die Grundvariablen `M(N, L, d, K, C, V)`, `P_synapses = O(N·d)`, `C_backbone = O(N·d·K)`, Kostentabelle für `d = 64` und `K = 4` |
+| [Scaling/NeuronBudget.lean](Scaling/NeuronBudget.lean) | Binäre Suche für das zyklische Token-Modell. `fitNeuronBudget_spec` beweist Maximalität oder Unlösbarkeit bei festen Parameter- und Kantenbudgets. |
 | [Scaling/TrainingBudget.lean](Scaling/TrainingBudget.lean) | Speicher- und Pruning-Kosten sowie H96, Strukturänderungen im dreiphasigen Training |
 | [Stability/RestLogits.lean](Stability/RestLogits.lean) | H107, Streuung der Ruhelogits, Gradient und Schutz der stärksten Reizantwort |
 | `Stability/Contraction.lean` | Kontraktion der ganzen Schleife, geometrische Schranke über `k` Schritte, Konvergenz, Eindeutigkeit des Fixpunkts, `L_φ · ‖W‖ < 1` in der skalaren Fassung, Brücke zur bestehenden NERVA-Zelle |

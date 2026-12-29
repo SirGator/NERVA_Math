@@ -43,6 +43,7 @@ import Token.Complexity.PackedContinuation
 import Token.Complexity.BackwardScratch
 import Token.Scaling.LoopGain
 import Token.Scaling.ModelSize
+import Token.Scaling.NeuronBudget
 import Token.Scaling.TrainingBudget
 import Token.Stability.Contraction
 import Token.Stability.ExcitationInhibition
@@ -84,6 +85,7 @@ und keine eigene Iterationsdefinition.
 * `Token.Scaling.LoopGain` — Gewichtsschranke und gemeinsame Gewichtsskalierung.
 * `Token.Scaling.ModelSize` — die Grundvariablen `M(N, L, d, K, C, V)` und die
   linearen Backbone-Kosten `O(N·d)` bzw. `O(N·d·K)`.
+* `Token.Scaling.NeuronBudget` — größte zulässige Neuronenzahl bei zwei Budgets.
 * `Token.Stability.Contraction` — Kontraktion der ganzen Schleife, Eindeutigkeit des
   Fixpunkts, `L_φ · ‖W‖ < 1` in der skalaren Fassung.
 * `Token.Stability.Continuous` — Gain-Schranken für glattes Routing, Tanh,
