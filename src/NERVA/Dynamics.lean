@@ -20,6 +20,7 @@ import NERVA.Dynamics.RoleCycle
 import NERVA.Dynamics.RuleOrder
 import NERVA.Dynamics.InstructionChoice
 import NERVA.Dynamics.DialogueContrast
+import NERVA.Dynamics.RuleCombinations
 import NERVA.Dynamics.ContextBinding
 import NERVA.Dynamics.SelectiveContext
 import NERVA.Dynamics.MinimalPairs
