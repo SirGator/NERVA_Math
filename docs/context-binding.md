@@ -528,3 +528,33 @@ den **Logitwerten**, eine gemeinsame positive Skalierung und unabhängige
 Effekte von Muster und Vergleichsreiz reichen dann auch gemeinsam zur
 Erklärung nicht aus. Welche Zellen oder Übergänge die Veränderung
 bewirken, bleibt eine experimentelle Frage.
+
+## Wann bleibt eine Reaktion ohne neue Eingabe erhalten?
+
+[CellPersistence](../src/NERVA/Dynamics/CellPersistence.lean) betrachtet
+die vorhandene skalare Zellregel mit $u=\sigma(rx+az+c)$ und
+
+$$
+x'=(1-u)x+u\tanh(mx+z+b).
+$$
+
+Da $0<u<1$ gilt, sind die Fixpunkte genau die Lösungen von
+$x=\tanh(mx+z+b)$ (`fixed_iff`). Der Faktor $u$ kann den Verlauf
+und die Geschwindigkeit verändern. Für $m\geq0$ ist bei ausbleibendem
+Strom das Intervall $[p,\infty)$ genau dann invariant, wenn $p\leq\tanh(mp+b)$ (`lower_iff`).
+Dazu muss der ganze Übergang als Funktion von $x$ nicht monoton sein.
+
+`separation` erlaubt auch begrenzte Ströme. Liegt ein Verlauf ab
+$p$ und der andere unter oder auf $q<p$, genügt bei künftigem
+Mindeststrom $l$ für den ersten und Höchststrom $h$ für den zweiten
+
+$$
+p\leq \tanh(mp+l+b), \qquad \tanh(mq+h+b)\leq q.
+$$
+
+Der Abstand beträgt dann nach jeder endlichen Zahl weiterer Schritte
+mindestens $p-q$. Die Anwendung $p=1/2$, $q=0$, $l=h=0$ vergleicht
+eine zuvor stimulierte Zelle und einen Verlauf ohne Reiz. Ein späterer
+Buchstabe an genau diesem Port kann die Stromannahmen verletzen. Der
+Satz setzt reelle Parameter voraus. Er garantiert weder Stabilität unter
+beliebigen Störungen noch korrekte Antworten des ganzen Graphen.
