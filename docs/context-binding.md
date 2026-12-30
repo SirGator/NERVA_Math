@@ -558,3 +558,37 @@ eine zuvor stimulierte Zelle und einen Verlauf ohne Reiz. Ein späterer
 Buchstabe an genau diesem Port kann die Stromannahmen verletzen. Der
 Satz setzt reelle Parameter voraus. Er garantiert weder Stabilität unter
 beliebigen Störungen noch korrekte Antworten des ganzen Graphen.
+
+## Kann die Spur für eine endliche Zeit ausreichen?
+
+[FinitePersistence](../src/NERVA/Dynamics/FinitePersistence.lean)
+lockert die Forderung einer dauerhaft invarianten oberen Aktivität.
+Für $r\le0$, $a,m\ge0$, $l\le z\le h$ und $x\ge p$ seien
+
+$$
+L=\min(p,\tanh(mp+l+b)),\qquad \rho=1-\sigma(rp+ah+c).
+$$
+
+Der Kandidat beträgt mindestens $L$. Der Anteil des alten Zustands
+beträgt mindestens $\rho$. Also ist $x'\ge L+\rho(x-L)$.
+Der Satz `finite_floor` schließt die Induktion über den Zeitraum,
+in dem die Annahme $x\ge p$ benötigt wird. Es genügt bei $X_0\ge p$
+die einzelne Prüfung am gewünschten Horizont $N$
+
+$$
+L+\rho^N(X_0-L)\ge p.
+$$
+
+Dann liegt jeder Zustand bis einschließlich $N$ oberhalb oder auf
+$p$, selbst wenn der Kandidat an der Schwelle unter $p$ liegt.
+Für eine zweite Bahn unterhalb oder auf $q$ mit maximalem Eingang
+$h$ und $\tanh(mq+h+b)\le q$ folgt in `finite_gap` der gemeinsame
+Mindestabstand $p-q$. Die beiden Stromeingänge dürfen sich unterscheiden.
+
+Die Anwendung auf eine Eingabezelle ohne eingehende Synapsen und
+ohne erneuten Reiz setzt $l=h=0$. Bei verschiedenen Buchstaben
+lässt sich so ein zeitlicher Unterschied zum Verlauf ohne diesen
+Buchstaben absichern. Ob das Netz auch die **Reihenfolge** zweier
+anwesender Buchstaben trennen kann, ist eine zusätzliche Frage.
+Eine Auswertung mit gerundeten Parametern hat eigene numerische
+Fehler und ist vom Satz über reelle Zahlen zu unterscheiden.

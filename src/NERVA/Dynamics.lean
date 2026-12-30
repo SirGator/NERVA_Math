@@ -2,6 +2,7 @@ import NERVA.Dynamics.Decay
 import NERVA.Dynamics.CellSelectivity
 import NERVA.Dynamics.CellUpdate
 import NERVA.Dynamics.CellPersistence
+import NERVA.Dynamics.FinitePersistence
 import NERVA.Dynamics.PulseOrder
 import NERVA.Dynamics.OrderSpacing
 import NERVA.Dynamics.OrderCell
