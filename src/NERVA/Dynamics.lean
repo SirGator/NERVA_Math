@@ -21,6 +21,7 @@ import NERVA.Dynamics.MinimalPairs
 import NERVA.Dynamics.CounterfactualTransfer
 import NERVA.Dynamics.BindingInteraction
 import NERVA.Dynamics.DecisionTransfer
+import NERVA.Dynamics.IntervalComparison
 import NERVA.Dynamics.CategoryTransfer
 import NERVA.Dynamics.Projection
 import NERVA.Dynamics.ReleaseRecovery

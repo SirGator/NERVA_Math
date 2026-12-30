@@ -489,3 +489,42 @@ für die gewählte Intervention. Negative Beiträge bleiben in der Summe
 erhalten. Die Differenz lokalisiert keine bestimmte biologische oder
 technische Ursache. Die Beweise betreffen reelle Logitwerte, keine
 Aussage über Rundung, Lernen oder Erreichbarkeit der Mischzustände.
+
+## Kehrt ein verändertes Zeitintervall die Ordnung um?
+
+[IntervalComparison](../src/NERVA/Dynamics/IntervalComparison.lean)
+behandelt zwei Muster und zwei Vergleichsreize. Die Reize sind in beiden
+Dimensionen gleich angeordnet. Jeder Eintrag ist die Differenz der Logits
+für Gleichheit und Ungleichheit. Sei $M=((a,b),(c,d))$ und
+
+$$
+g(M)=\min(a,d)-\max(b,c),\qquad I(M)=a-b-c+d.
+$$
+
+`threshold_iff` zeigt, dass genau für $g(M)>0$ eine gemeinsame Schwelle
+existiert, die beide Treffer und beide Abweichungen streng trennt.
+Das gilt auch bei verschobenem Nullpunkt. Ein weiteres Ausgabeneuron
+kann trotzdem bei allen vier Entscheidungen gewinnen.
+
+Für einen rein additiven Einfluss von Muster und Vergleichsreiz ist
+$I=0$. `fit_iff` bestimmt den kleinsten maximalen Fehler bei einer solchen
+Zerlegung exakt als $|I(M)|/4$. Man erreicht ihn, indem man $I(M)/4$
+von den beiden Diagonaleinträgen abzieht und zu den anderen addiert.
+Der Beweis schließt kleinere Fehler aus.
+
+Sei $N=((u,v),(w,z))$ die neue Tabelle und $N'$ dieselbe Tabelle mit
+vertauschten Spalten. `reversal_error` gibt für jeden gemeinsamen
+Verstärkungsfaktor $k\geq0$ und jede Summe $A$ separater Zeilen- und
+Spalteneffekte die Schranke
+
+$$
+\max_{ij}|N_{ij}-k M_{ij}-A_{ij}|\ \geq\
+\frac{k\,g(M)+g(N')}{2}.
+$$
+
+Wenn die alte Tabelle in der richtigen und die neue in der umgekehrten
+Richtung trennt, ist die Schranke positiv. Ein globaler Zeitversatz in
+den **Logitwerten**, eine gemeinsame positive Skalierung und unabhängige
+Effekte von Muster und Vergleichsreiz reichen dann auch gemeinsam zur
+Erklärung nicht aus. Welche Zellen oder Übergänge die Veränderung
+bewirken, bleibt eine experimentelle Frage.
