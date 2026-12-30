@@ -440,3 +440,52 @@ müssen die Annahmen an den effektiven Signalen geprüft werden.
 Frühere Aktivitäten, weitere Eingänge oder rekurrente Pfade können
 die vereinfachte Schranke aufheben. Das Ergebnis belegt weder das
 Erlernen der Kontakte noch den Erfolg bei einer späteren Abfrage.
+
+## Kann ein Zelltausch beide Antworten umkehren?
+
+[DecisionTransfer](../src/NERVA/Dynamics/DecisionTransfer.lean) führt die
+Wechselwirkung aus `BindingInteraction` mit dem Austausch von Zellen aus
+`BranchTransfer` zusammen. Motiviert ist der Test durch die
+[Intervention im Token-Graphen](https://github.com/SirGator/Nerva-Token/blob/7dfd674/docs/benchmarks/dialog-words-single-cells.md).
+Die Definitionen gelten ebenso für eine motorische Wahl, wenn zwei
+Vorgeschichten und zwei spätere Reize dieselbe Entscheidungsstruktur haben.
+
+Der Eintrag ist die Differenz der Logits für „passt“ gegen „passt nicht“.
+Zeilen wechseln die Vorgeschichte, Spalten den Prüfreiz. Vor dem Eingriff
+stehen die vier Werte in einer Matrix $D$, danach in $D'$. Für eine
+vollständige Umkehr müssen erst beide Diagonaleinträge positiv und beide
+anderen Einträge negativ sein. Danach sollen alle Vorzeichen wechseln.
+Für nichtnegative Mindestabstände $m$ vorher und $n$ nachher verlangt
+`switch_bound`
+
+$$
+G=\frac{I(D)-I(D')}{4}\ \geq\ m+n,\qquad
+I(D)=D_{11}-D_{12}-D_{21}+D_{22}.
+$$
+
+`difference` schreibt $G$ als mittlere Änderung der vier Abstände in
+Richtung der jeweils anderen Vorgeschichte. Eine bloße Verschiebung
+nach Vorgeschichte plus einer zweiten, allein vom Prüfreiz abhängigen
+Verschiebung ergibt $G=0$. `nonadditive` schließt damit eine solche
+Erklärung einer vollständigen Umkehr bei $m+n>0$ aus. Eine große
+Wechselwirkung allein garantiert weder vier korrekte Vorzeichen noch
+den Sieg gegen alle weiteren Ausgabeneuronen.
+
+### Einzelzellen und gemeinsamer Eingriff
+
+Für dieselben Vorgeschichten, Zeitpunkte und Prüfreize sei $G_i$ der
+Wert beim einzelnen Austausch der Zelle $i$ und $G_S$ der Wert beim
+Austausch der gesamten Menge $S$. Bei vollständiger Umkehr durch $S$
+liefert `residual` die untere Schranke
+
+$$
+\left|G_S-\sum_{i\in S}G_i\right| \ \geq\ m+n-\sum_{i\in S}G_i.
+$$
+
+Mit $G_i\leq L$ folgt durch `budget` auch die Schranke $m+n-|S|L$.
+Eine positive rechte Seite zeigt, dass die Summe der Einzeleffekte
+den gemessenen Wechsel nicht allein erklären kann. Das Vorzeichen gilt
+für die gewählte Intervention. Negative Beiträge bleiben in der Summe
+erhalten. Die Differenz lokalisiert keine bestimmte biologische oder
+technische Ursache. Die Beweise betreffen reelle Logitwerte, keine
+Aussage über Rundung, Lernen oder Erreichbarkeit der Mischzustände.
