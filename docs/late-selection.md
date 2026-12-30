@@ -55,6 +55,31 @@ eine Zellzahl noch den Speicherbedarf in Bytes. Bei zufälligen
 Ausgaben reicht die bloße Verschiedenheit zweier Stichproben
 nicht für den Rückschluss auf verschiedene Anfangszustände.
 
+## Wie viel Zeit hat die letzte Anweisung?
+
+Die [Messung an vier Graphen](https://github.com/SirGator/Nerva-Token/blob/1c8eb2b/docs/benchmarks/dialog-words-serial-selection.md)
+zeigt bei einer späten Ziffer denselben Anfang für beide Anforderungen.
+Für diesen Fall verbindet `first_letters` die lokale
+[Signallaufzeit](answer-delay.md) mit dem Ergebnis einer vollständigen
+Auswahl. Vorausgesetzt sind identische Zustände vor dem Reiz, Änderungen
+nur an Eingabeports, lokale Übergänge im Sinne von `Coupled`, getrennte
+Ports, kein direkter Pfad von einem Eingang zu einem Ausgang über eine
+einzige Synapse und dieselbe deterministische Ausgaberegel.
+
+Im Zifferntakt und einem weiteren Takt sind die Ausgabeneuronen dann
+gleich. Damit müssen bei zwei richtigen Antworten in dieser Orientierung
+die Zielwörter mit demselben Zeichen beginnen. Über falsche oder
+unvollständige Antworten ist hier keine Annahme nötig.
+
+Sei `n(a)` die Zahl der Wörter mit Anfang `a`. `shared_initial` beschränkt
+die Zahl beidseitig richtiger **geordneter** Paare auf die Summe von
+`n(a) × (n(a) − 1)`. `group_bound` zählt die beiden Richtungen jeder
+erfolgreichen Vierergruppe getrennt. Damit liefert `six_by_ten` bei
+sechs Anfängen mit je zehn Wörtern höchstens 270 vollständige
+**ungeordnete** Paare pro Netz. Der Schluss gilt unabhängig von der
+Zahl der in der Vorgeschichte unterscheidbaren Zustände. Für einen
+dritten Takt folgt daraus keine Aussage über den Erfolg.
+
 ~~~sh
 lake env lean -DwarningAsError=true Token/Memory/LateSelection.lean
 lake build Token

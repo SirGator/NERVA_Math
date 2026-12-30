@@ -1,4 +1,5 @@
 import Token.Memory.ContextualGeneration
+import Token.Memory.SignalDelay
 
 /-!
 A late choice of either word in an ordered pair requires a common state
@@ -85,5 +86,74 @@ theorem early_witness (words : Finset W) :
   intro cue p hp
   obtain ⟨a,b,_⟩ := Finset.mem_offDiag.mp hp
   cases cue <;> simp [a,b]
+
+/-! ## Applying the port latency to a complete four-query group -/
+
+open NERVA.Development.RelayPaths NERVA.Dynamics.SignalDelay DirectPorts
+
+section Latency
+
+variable {V N H S : Type}
+omit [DecidableEq Z]
+
+omit [DecidableEq W] in
+/-- Under a two-tick deadline, success on both requests in one
+orientation forces both target words to start with the same letter. -/
+theorem first_letters (w : Wiring V N) {E : Edges N}
+    (hidden : ∀ a b, ¬ E (w.port (.inl a)) (w.port (.inr b)))
+    {x y : ℕ → N → X} {h g : ℕ → N → H} {s r : ℕ → N → N → S}
+    (m : Coupled E x y h g s r)
+    (drive : ∀ d i, x d i ≠ y d i → ∃ a : V, i = w.port (.inl a))
+    {t : ℕ} (early : t ≤ 2) (choose : (V → H) → V)
+    (first : W → V) (p : W × W)
+    (left : choose (fun b => h t (w.port (.inr b))) = first p.1)
+    (right : choose (fun b => g t (w.port (.inr b))) = first p.2) :
+    first p.1 = first p.2 := by
+  rw [← left, ← right]
+  exact congrArg choose (funext fun b => w.early_equal hidden m drive early b)
+
+/-- One representative per successfully solved unordered pair. Both
+orientations must have answered *both* requests correctly. -/
+theorem group_bound (groups : Finset (W × W))
+    (unique : Disjoint groups (groups.image Prod.swap))
+    (complete : groups ∪ groups.image Prod.swap ⊆ both pairs state read) :
+    2 * groups.card ≤ (both pairs state read).card := by
+  have h := Finset.card_le_card complete
+  rw [Finset.card_union_of_disjoint unique,
+    Finset.card_image_of_injective _ Prod.swap_injective, ← two_mul] at h
+  exact h
+
+/-- This upper bound also handles unbalanced panels. Only words with
+a common initial can be fully solved when the cue cannot propagate. -/
+theorem shared_initial [DecidableEq V] (words : Finset W) (letters : Finset V)
+    (first : W → V) (covered : ∀ u ∈ words, first u ∈ letters)
+    (agree : ∀ p ∈ both words.offDiag state read, first p.1 = first p.2) :
+    (both words.offDiag state read).card ≤
+      ∑ a ∈ letters, (words.filter (fun u => first u = a)).offDiag.card := by
+  let bucket := fun a => (words.filter (fun u => first u = a)).offDiag
+  have sub : both words.offDiag state read ⊆ letters.biUnion bucket := by
+    intro p hp
+    obtain ⟨hl,hr,ne⟩ := Finset.mem_offDiag.mp (Finset.mem_filter.mp hp).1
+    exact Finset.mem_biUnion.mpr ⟨first p.1, covered _ hl, Finset.mem_offDiag.mpr
+      ⟨Finset.mem_filter.mpr ⟨hl,rfl⟩, Finset.mem_filter.mpr ⟨hr,(agree p hp).symm⟩, ne⟩⟩
+  exact (Finset.card_le_card sub).trans Finset.card_biUnion_le
+
+theorem six_by_ten [DecidableEq V] (words : Finset W) (letters : Finset V)
+    (first : W → V) (covered : ∀ u ∈ words, first u ∈ letters)
+    (six : letters.card = 6)
+    (ten : ∀ a ∈ letters, (words.filter (fun u => first u = a)).card = 10)
+    (agree : ∀ p ∈ both words.offDiag state read, first p.1 = first p.2)
+    (groups : Finset (W × W)) (unique : Disjoint groups (groups.image Prod.swap))
+    (complete : groups ∪ groups.image Prod.swap ⊆ both words.offDiag state read) :
+    groups.card ≤ 270 := by
+  have bound := (group_bound _ state read groups unique complete).trans
+    (shared_initial state read words letters first covered agree)
+  have size (a) (ha : a ∈ letters) :
+      (words.filter (fun u => first u = a)).offDiag.card = 90 := by
+    rw [Finset.offDiag_card, ten a ha]
+  rw [Finset.sum_congr rfl size, Finset.sum_const, six, smul_eq_mul] at bound
+  omega
+
+end Latency
 
 end NERVA.Token.LateSelection
