@@ -66,6 +66,7 @@ import Token.Research.Variants
 import Token.Research.Series
 import Token.Research.GroupRetention
 import Token.Research.ReferenceSwitch
+import Token.Research.OutputInteraction
 
 /-!
 # NERVA Token — mathematische Grundlage
@@ -119,4 +120,5 @@ und keine eigene Iterationsdefinition.
 * `Token.Research.Series` — Forschungsreihen, Testaufgaben und Forschungsfragen.
 * `Token.Research.GroupRetention` — Grenzen für vollständige Gruppen bei festem Einzelerhalt.
 * `Token.Research.ReferenceSwitch` — notwendige Unterscheidungen beim Wechsel des Bezugsnamens.
+* `Token.Research.OutputInteraction` — scharfe Fehlerschranke für Ziffernwerte in zwei Lernwelten.
 -/
