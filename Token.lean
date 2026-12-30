@@ -37,6 +37,7 @@ import Token.Memory.Delta
 import Token.Memory.DeltaRead
 import Token.Memory.OrderedRecall
 import Token.Memory.SerialOrder
+import Token.Memory.LateSelection
 import Token.Complexity.Parameters
 import Token.Complexity.Operations
 import Token.Complexity.GenerationProjection
