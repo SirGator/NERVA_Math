@@ -67,6 +67,34 @@ theorem penalty_strict (x y : ℝ) : joint x y < separate x y ↔ x ≠ y := by
     exact Real.log_lt_log (by positivity) (lt_add_of_pos_right _ hpos)
   exact iff_of_true (by linarith) h
 
+/-- In a quartet with the same per-row alternative, exchanging partners
+from (0,1),(2,3) to (0,2),(1,3) cannot change the separate objective.
+This is equality as functions of all trainable parameters. -/
+theorem separate_partners {Θ : Type} (x y z w : Θ → ℝ) :
+    (fun θ => separate (x θ) (y θ) + separate (z θ) (w θ)) =
+    (fun θ => separate (x θ) (z θ) + separate (y θ) (w θ)) := by
+  funext θ
+  unfold separate
+  ring
+
+private theorem exp_joint (x y : ℝ) :
+    exp (joint x y) = 1 + exp (-x) * exp (-y) := by
+  unfold joint penalty
+  rw [Real.exp_log (by positivity), neg_add, exp_add]
+
+/-- Joint penalties depend on the pairing. Their exponentiated
+difference factors into two comparisons within equal-target rows. -/
+theorem partner_factor (x y z w : ℝ) :
+    exp (joint x y + joint z w) - exp (joint x z + joint y w) =
+    (exp (-x) - exp (-w)) * (exp (-y) - exp (-z)) := by
+  rw [exp_add, exp_add, exp_joint, exp_joint, exp_joint, exp_joint]
+  ring
+
+theorem same_joint_partners (x y z w : ℝ) :
+    joint x y + joint z w = joint x z + joint y w ↔ x = w ∨ y = z := by
+  rw [← Real.exp_eq_exp, ← sub_eq_zero, partner_factor, mul_eq_zero]
+  simp [sub_eq_zero, Real.exp_eq_exp]
+
 theorem derivative (t : ℝ) : HasDerivAt penalty (-strength t) t := by
   have d := (((hasDerivAt_id' t).neg.exp).const_add (1 : ℝ)).log (by positivity)
   change HasDerivAt (fun v => log (1 + exp (-v))) _ _

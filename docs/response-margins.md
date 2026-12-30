@@ -49,6 +49,33 @@ Verbesserung nach einem Optimiererschritt. Zur Beurteilung braucht
 es beide vollständig frei erzeugten Antworten einschließlich Stopp,
 Kontrollen mit gleichem Gewicht und Ergebnisse auf neuen Inhalten.
 
+## Wann spielt der Vergleichspartner eine Rolle?
+
+Im [Versuch zur späten Wortwahl](https://github.com/SirGator/Nerva-Token/blob/5d88ccc/docs/benchmarks/dialog-words-serial-roles-protocol.md)
+haben vier Zeilen die Zielwörter A, B, B, A. Eine Paarung
+vergleicht Zeilen 0/1 und 2/3, die andere 0/2 und 1/3. Jede
+Zeile behält denselben richtigen und falschen Buchstaben.
+Auch der Antwortanfang dieser Zeile bleibt gleich. Bei identischen
+Buchstaben entfällt die Stelle in beiden Paarungen.
+
+`separate_partners` beweist die Gleichheit der beiden getrennten
+Zielfunktionen als Funktionen aller Parameter. Jede einzelne
+Zeile trägt dieselbe Hälfte ihrer eigenen Strafe bei. Wo die
+Gradienten existieren, stimmen sie dadurch ebenfalls überein.
+Für die gemeinsame Strafe liefert `partner_factor` mit
+\(J(x,y)=\log(1+\exp(-(x+y)))\) dagegen
+
+\[
+ e^{J(x,y)+J(z,w)}-e^{J(x,z)+J(y,w)}
+ =(e^{-x}-e^{-w})(e^{-y}-e^{-z}).
+\]
+
+Die beiden Summen am Messpunkt sind nach `same_joint_partners`
+genau dann gleich, wenn \(x=w\) oder \(y=z\). Das ist eine
+punktweise Gleichheit und erzwingt keine identischen Gradienten.
+Die Aussagen setzen identische Gewichte und Temperaturen voraus.
+Sie treffen keine Aussage über Rundung in der Implementierung.
+
 ~~~sh
 lake build Token.Stability.ResponseMargins Token
 lake env lean -DwarningAsError=true Token/Stability/ResponseMargins.lean
