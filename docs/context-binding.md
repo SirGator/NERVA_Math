@@ -592,3 +592,60 @@ Buchstaben absichern. Ob das Netz auch die **Reihenfolge** zweier
 anwesender Buchstaben trennen kann, ist eine zusätzliche Frage.
 Eine Auswertung mit gerundeten Parametern hat eigene numerische
 Fehler und ist vom Satz über reelle Zahlen zu unterscheiden.
+
+## Eine Regel beibehalten oder durch die nächste ersetzen
+
+[RuleOrder.lean](../src/NERVA/Dynamics/RuleOrder.lean) trennt zwei
+Anforderungen. Bei der [einmaligen Anweisung](https://github.com/SirGator/Nerva-Token/blob/5154c82/docs/benchmarks/dialog-words-standing-rule.md)
+unterscheidet sich nur der erste Reiz. Jede spätere Aufgabe kann
+ihre eigene generierte Antwort als Rückkopplung verwenden. Bei
+deterministischer Fortsetzung erzwingt eine unterschiedliche letzte
+Entscheidung verschiedene vollständige Zustände an jeder vorherigen
+Grenze (`distinguish_at_cut`). Die Zwischenantworten dürfen alle
+gleich sein. Der Satz verortet den Unterschied in keiner bestimmten
+Zellgruppe.
+
+Für einen Wechsel betrachtet `order_required` zwei Blöcke $F,G$.
+Ein Block enthält die Anweisung und beliebige weitere Reize. Wenn
+$F(G(x))$ und $G(F(x))$ verschiedene Antworten ermöglichen, können
+die beiden Blöcke an diesem Zustand nicht kommutieren. Für die
+Deutung als reine Anweisungsreihenfolge müssen die sonstigen Reize
+in beiden Blöcken übereinstimmen. Eine unveränderte Punktzahl für
+`11` und `22` allein prüft diese Eigenschaft nicht.
+
+Sei $d$ ein Abstandsmaß, $m$ der geforderte Abstand der signierten
+Entscheidungsgröße von null und $L$ eine Schranke für deren Änderung
+pro Abstand. Wenn die Folgeschritte die Zustandsdifferenz jeweils
+um höchstens den Faktor $\rho\ge 0$ verändern, ergibt `order_budget`
+
+$$
+2m\le L\rho^n d(F(G(x)),G(F(x))).
+$$
+
+Die Voraussetzung muss nur auf den beiden verglichenen Bahnen gelten.
+Auch $\rho>1$ ist zulässig. Keine Kontraktion der Runtime wird
+vorausgesetzt oder aus den Ausgaben geschätzt.
+
+### Exakte Bedingung für ein skalares Teilmodell
+
+Die vorhandene Zellregel lässt sich als $B_u(p,x)=(1-u)x+up$
+schreiben (`cell_update`). Wenn die beiden Anweisungen unabhängig
+von ihrer Reihenfolge die festen Paare $(u,p)$ und $(v,q)$ bewirken,
+beträgt der Unterschied nach beiden Schritten genau $uv(p-q)$
+(`order_gap`). Für Kandidaten $\pm p$, denselben Anteil $u$ und
+nachfolgende Schritte $x_{t+1}=\rho x_t + b_t$ mit gemeinsamen
+Strombeiträgen $b_t$ gilt eine schärfere Aussage. Sei $D_n$ das Ergebnis
+dieser $n$ Schritte ab dem Wert null. Beide Reihenfolgen erfüllen
+die jeweils richtige Entscheidung mit Abstand mindestens $m$ von
+null genau dann, wenn
+
+$$
+|\rho^n(1-u)^2 x+D_n|+m\le \rho^n u^2 p.
+$$
+
+Der bewiesene Satz `latest_iff` zeigt, welchen Abstand der frühere
+Zustand und die spätere gemeinsame Verschiebung beanspruchen.
+Bei einer rekurrenten Zelle können Kandidat, Aktualisierungsanteil
+und synaptische Ströme selbst von der Vorgeschichte abhängen.
+Dann müssen die Annahmen getrennt geprüft werden. Die Gleichung
+beschreibt keine automatisch gültige Grenze des Gesamtmodells.
