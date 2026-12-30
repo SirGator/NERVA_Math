@@ -65,6 +65,7 @@ import Token.Optimization.Pareto
 import Token.Research.Variants
 import Token.Research.Series
 import Token.Research.GroupRetention
+import Token.Research.ReferenceSwitch
 
 /-!
 # NERVA Token — mathematische Grundlage
@@ -116,4 +117,6 @@ und keine eigene Iterationsdefinition.
 * `Token.Optimization.Pareto` — Mehrziel-Bewertung und Pareto-Optimalität.
 * `Token.Research.Variants` — der Variantenraum des Forschungsplans (A–I).
 * `Token.Research.Series` — Forschungsreihen, Testaufgaben und Forschungsfragen.
+* `Token.Research.GroupRetention` — Grenzen für vollständige Gruppen bei festem Einzelerhalt.
+* `Token.Research.ReferenceSwitch` — notwendige Unterscheidungen beim Wechsel des Bezugsnamens.
 -/
