@@ -22,6 +22,7 @@ import NERVA.Dynamics.InstructionChoice
 import NERVA.Dynamics.DialogueContrast
 import NERVA.Dynamics.RuleCombinations
 import NERVA.Dynamics.RulePatterns
+import NERVA.Dynamics.StateExchange
 import NERVA.Dynamics.ContextBinding
 import NERVA.Dynamics.SelectiveContext
 import NERVA.Dynamics.MinimalPairs
