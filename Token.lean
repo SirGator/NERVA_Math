@@ -46,6 +46,7 @@ import Token.Scaling.ModelSize
 import Token.Scaling.NeuronBudget
 import Token.Scaling.DirectBudget
 import Token.Scaling.BridgeBudget
+import Token.Scaling.TissueBalance
 import Token.Scaling.VocabularyBudget
 import Token.Scaling.TrainingBudget
 import Token.Stability.Contraction
@@ -92,6 +93,7 @@ und keine eigene Iterationsdefinition.
 * `Token.Scaling.VocabularyBudget` — Vokabulargrenze und verbleibende BPE-Merges.
 * `Token.Scaling.DirectBudget` — exakte Mindestgröße und Budgetgrenze für direkte Ports.
 * `Token.Scaling.BridgeBudget` — notwendige Brücken und zulässige Quellmengen je Zielzelle.
+* `Token.Scaling.TissueBalance` — Richtungsbilanz an inneren Grenzen und vier Gewebeformen.
 * `Token.Scaling.NeuronBudget` — größte zulässige Neuronenzahl bei zwei Budgets.
 * `Token.Stability.Contraction` — Kontraktion der ganzen Schleife, Eindeutigkeit des
   Fixpunkts, `L_φ · ‖W‖ < 1` in der skalaren Fassung.

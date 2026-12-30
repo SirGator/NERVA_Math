@@ -58,6 +58,10 @@ Wie viele Signale tatsächlich übertragen werden und wie gut Aufgaben
 gelingen, muss der Versuch zeigen. Gemeinsame Ausgabeports können auch
 beim Fehlen direkter Brücken indirekten Austausch erlauben.
 
+Für den Fall **zusätzlich festgehaltener Ausgangsgrade** beschreibt
+die [Richtungsbilanz](tissue-balance.md), welche Rückwege an einer
+inneren Grenze erzwungen sind.
+
 ## Prüfung
 
 ~~~sh
