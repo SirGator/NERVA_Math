@@ -97,6 +97,7 @@ lake env lean research/validation/CheckCoding.lean
 lake env lean research/validation/CheckGraph.lean
 lake env lean research/validation/CheckObservation.lean
 lake env lean -DwarningAsError=true research/validation/CheckSensoryGrowth.lean
+lake env lean -DwarningAsError=true research/validation/CheckSensoryInformation.lean
 lake env lean research/validation/CheckGrounding.lean
 lake env lean -DwarningAsError=true research/validation/CheckFileDisclosure.lean
 lake env lean -DwarningAsError=true research/validation/CheckDelayedReadout.lean
