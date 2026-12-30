@@ -21,5 +21,6 @@ import NERVA.Development.MixedRecruitment
 import NERVA.Development.EdgeInsertion
 import NERVA.Development.Ports
 import NERVA.Development.RelayPaths
+import NERVA.Development.CrossedLearning
 
 /-! # Reservierte Neuronen und Erreichbarkeit bei Strukturänderungen -/
