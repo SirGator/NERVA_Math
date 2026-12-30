@@ -391,3 +391,52 @@ der Schranke muss der Pulswert in der zweiten Klammer zunehmen
 (`no_decay`). Die Schranke setzt keine globale Kontraktion des Netzes
 voraus. Ob die Bedingungen an einer bestimmten Zelle gelten, muss
 gesondert geprüft werden.
+
+## Wann reicht ein einzelnes Folgeneuron?
+
+[OrderCell](../src/NERVA/Dynamics/OrderCell.lean) schränkt die
+Beobachtung aus `OrderSpacing` auf eine vorhandene kontinuierliche
+Zelle mit zwei afferenten Verbindungen ein. Verwendet werden
+die drei gemessenen Antworten $x_E,x_M,x_L$ und $y_E,y_M,y_L$
+für einen frühen, mittleren oder späten Reiz. Ein Platz bleibt
+frei. Gesucht ist ein Schwellenwert, der für jede Lage der Pause
+dieselbe Unterscheidung zwischen XY und YX liefert.
+
+Hat der Strom $g x + h y$ für XY stets höhere Werte als für YX,
+so gilt notwendig
+
+$$g (x_E-x_L)>0,\qquad h (y_L-y_E)>0.$$
+
+Dazu hält `required` jeweils den anderen Reiz mittig.
+Bei gleichgerichteten Zeitverläufen können zwei nichtnegative
+Gewichte diese Anforderung allein nicht erfüllen
+(`same_sign_obstruction`). Insbesondere genügen die Abstände aus
+`OrderSpacing` für sich genommen nicht zum Nachweis einer
+Separierung durch die gegebene Verschaltung.
+
+Eine hinreichende Bedingung ist ein positives $\delta$ mit
+
+$$\min\{g(x_E-x_M),g(x_M-x_L),-h(y_E-y_M),-h(y_M-y_L)\}\ge \delta.$$
+
+Die Schwelle $T=g x_M+h y_M$ liegt dann für beide Reihenfolgen
+mindestens $\delta$ vom jeweiligen Strom entfernt (`current_bound`
+und `reverse_bound`). Streng monotone Verläufe erlauben für jedes
+Paar ein passendes Vorzeichen an beiden Verbindungen. Bei
+entgegengesetztem Verlauf können sich auch zwei positive Gewichte
+eignen. Die Reihenfolge mit höherem Strom hängt dann von den
+beiden Verläufen ab.
+
+`cell` verwendet die deterministische Tanh-Zelle mit einem vorherigen
+Zustand von null und Bias $-T$. Ein additiver Fehler am Summenstrom
+unter $\delta$ im Betrag kann das Vorzeichen der Antwort nicht
+ändern. Das Update-Gate ist für jeden endlichen Wert positiv.
+Bei gemeinsamem Vorzustand $v=\tanh(t)$ und Bias $t-mv-T$ gilt
+dieselbe Richtung für die Änderung gegenüber $v$ (`signed_change`).
+
+Dies ist eine Aussage über eine konkrete lokale Berechnung. Die Werte
+$x,y$ bezeichnen das am gewichteten Kontakt anliegende Signal.
+Verändern Routing oder synaptische Spuren den übertragenen Strom,
+müssen die Annahmen an den effektiven Signalen geprüft werden.
+Frühere Aktivitäten, weitere Eingänge oder rekurrente Pfade können
+die vereinfachte Schranke aufheben. Das Ergebnis belegt weder das
+Erlernen der Kontakte noch den Erfolg bei einer späteren Abfrage.
