@@ -98,6 +98,30 @@ Die Zuordnung verwendet die vier Mitgliederlisten im Kopf der
 Messung. Aus der Anzahl der Kontakte folgt keine Wirkung auf Verhalten
 oder funktionale Spezialisierung.
 
+## Fünfter Zugang nach späterem Bildbeginn
+
+Im [vorab geplanten Folgeversuch](https://github.com/SirGator/NERVA_Modell/blob/7dd7c3a5ebbd244b130dc92206f3d995eb6648d6/research/observatory/OPEN_GROWTH_PLAN.md)
+sahen acht frische Netze je Bedingung dieselben 40 Bilder ohne
+Aktionskopie. Während der vorgeschalteten Dunkelzeit entstanden keine
+Kontakte. Beim fünften Entwicklungstermin nach Bildbeginn erhielten
+nach 0, 1 und 2 s Dunkelzeit **0, 1 und 677 von jeweils 2.048 Zellen**
+ihren fünften Eingang seit dem Start. Nach 2 s war die Zahl in allen
+acht Paaren höher als bei sofortigem Beginn. Nur bei Startwert 33039
+lag die mittlere Bedingung strikt dazwischen. In den sieben übrigen
+Paaren ergab sie ebenfalls null.
+
+`fifth_residual` beweist $D_n=C_n>0$ unmittelbar nach der fünften
+Abbuchung. Das kleinste gespeicherte Minimum betrug rund
+$9{,}954\cdot10^{-6}$. Der Prüfer gleicht die 24 Zusammenfassungen ab.
+Die einzelnen Wartungsfolgen sind darin nicht enthalten.
+
+Bei einem durchgehenden Eingangsdefizit von mindestens $g\ge0$ und
+ohne Neubildungen liefert `deficit_floor` für $k$ ideale Wartungen
+$d_k\ge\min(3,d_0+g\sum_{j<k}\Delta t_j/500)$.
+Bei Eingangsrate null und zwei angerechneten Sekunden steigt der
+Bedarf von 2,5 auf 2,7. Die Messung isoliert diesen Einfluss nicht.
+Auch Netzalter und Poisson-Ziehungen können sich unterscheiden.
+
 ## Reproduktion
 
 Im eingerichteten Lean-Projekt genügt für den formalen Teil
@@ -107,13 +131,15 @@ lake build NERVA.Learning.Homeostasis
 lake env lean -DwarningAsError=true research/validation/CheckSensoryGrowth.lean
 ```
 
-Der zweite, empirische Teil braucht lokal das ursprüngliche Verzeichnis
+Die Prüfung des Startlaufs braucht lokal das ursprüngliche Verzeichnis
 mit `meta.json`, `header.json.gz`, `journal.jsonl` und `windows/*.json.gz`.
 Das Skript vergleicht die Prüfsummen von Journal und benutzten
-Strukturdaten. Bilder und Gastdateien werden nicht gelesen.
+Strukturdaten. Der Folgeversuch wird separat über die Ergebnisdatei
+`onset.json` geprüft. Bilder und Gastdateien werden nicht gelesen.
 
 ```bash
 python3 -B -S research/validation/check_sensory_growth.py /pfad/zu/free01/start
+python3 -B -S research/validation/check_sensory_growth.py --onset /pfad/zu/free01/onset.json
 ```
 
 Lean prüft die mathematischen Folgerungen. Der Python-Lauf prüft die

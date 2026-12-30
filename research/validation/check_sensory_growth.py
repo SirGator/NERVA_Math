@@ -1,4 +1,4 @@
-"""Check the real-valued growth hypotheses on the first 200 sealed Sensory windows."""
+"""Check structural growth in the sealed Sensory start or the delayed-image experiment."""
 
 import gzip
 import json
@@ -122,7 +122,53 @@ def check(folder):
     }
 
 
+def check_onset(path):
+    """Check the 24 aggregate records, not the unarchived individual trajectories."""
+    report = json.loads(path.read_bytes())
+    starts = report["starts"]
+    require(report["windows"] == 40 and set(starts) == {str(s) for s in range(33033, 33041)},
+            "onset panel")
+    totals = [0, 0, 0]
+    strict_middle = []
+    minima = []
+    for seed, arms in starts.items():
+        require(set(arms) == {"0", "20", "40"}, "unpaired starts")
+        counts = []
+        for j, delay in enumerate((0, 20, 40)):
+            arm = arms[str(delay)]
+            require(arm["delay_windows"] == delay and arm["during_dark"] == arm["lost"] == 0,
+                    "unexpected delay, early growth or pruning")
+            hist = arm["per_cell"]
+            require(set(hist) <= {"4", "5"} and sum(hist.values()) == 256, "target histogram")
+            fifth = hist.get("5", 0)
+            require(arm["fifth"] == fifth and arm["new"] == 1024 + fifth, "fifth count")
+            require(arm["first_six_deadlines"] == [256] * 4 + [fifth, 0], "formation times")
+            residual = arm["lowest_fifth_residual"]
+            if fifth:
+                require(residual is not None and drive(residual) > 0, "nonpositive fifth residual")
+                minima.append(drive(residual))
+            else:
+                require(residual is None, "minimum without a fifth formation")
+            counts.append(fifth)
+            totals[j] += fifth
+        first, middle, last = counts
+        require(first < last and first <= middle <= last, "paired ordering")
+        if first < middle < last:
+            strict_middle.append(int(seed))
+    canonical = json.dumps(report, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
+    require(sha256(canonical).hexdigest() == "150c277b3b89bad3d35bb9b817317f63e218b1cc509c76652652735439fd6435",
+            "different onset archive")
+    return {
+        "targets_per_delay": 256 * len(starts),
+        "fifth_by_delay": totals,
+        "strict_middle": sorted(strict_middle),
+        "minimum_fifth_residual": float(min(minima)),
+    }
+
+
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument("folder", type=Path)
-    print(json.dumps(check(parser.parse_args().folder), indent=2))
+    parser.add_argument("source", type=Path)
+    parser.add_argument("--onset", action="store_true", help="read onset.json instead of a run")
+    args = parser.parse_args()
+    print(json.dumps((check_onset if args.onset else check)(args.source), indent=2))

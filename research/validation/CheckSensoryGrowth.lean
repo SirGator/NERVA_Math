@@ -49,6 +49,17 @@ theorem fifth (i : ℕ) (four : births x i = 4) :
   rw [deadline, four]
   norm_num
 
+/-- The measured residual immediately after the fifth debit is the
+cumulative net adjustment itself, including any earlier clipping. -/
+theorem fifth_residual (i : ℕ) (four : births x i = 4) (hit : x.added i = 1) :
+    x.residual (i + 1) = net x (i + 1) ∧ 0 < x.residual (i + 1) := by
+  have step : births x (i + 1) = births x i + x.added i := sum_range_succ _ _
+  have h := balance x (i + 1)
+  rw [step, four, hit] at h
+  norm_num at h
+  have pos := ((fifth x i four).mp hit).2
+  constructor <;> linarith
+
 /-- Exact necessary and sufficient conditions for the first four additions
 and then a plateau up to the specified finite horizon. -/
 theorem plateau_iff (n : ℕ) :
@@ -156,6 +167,30 @@ theorem refill {d rate dt : ℝ} (hd : 0 ≤ d) (hr : 0 ≤ rate) (ht : 0 ≤ dt
   · apply min_le_of_right_le
     dsimp
     nlinarith [mul_nonneg hr ht]
+
+/-- Before any formation, a sustained rate deficit yields a lower bound
+on drive after k ideal maintenance updates. The local intervals may vary.
+The cap at three still applies even for a long silent period. -/
+theorem deficit_floor (d rate dt : ℕ → ℝ) (k : ℕ) {gap : ℝ} (nonneg : 0 ≤ gap)
+    (clock : ∀ i < k, 0 ≤ dt i)
+    (deficit : ∀ i < k, gap ≤ 50 - rate i)
+    (step : ∀ i < k, d (i + 1) = NERVA.maintainStructural visual (d i) (rate i) (dt i)) :
+    min 3 (d 0 + gap * (∑ i ∈ range k, dt i) / 500) ≤ d k := by
+  induction k with
+  | zero => simp
+  | succ k ih =>
+    have prev := ih (fun i hi => clock i (by omega)) (fun i hi => deficit i (by omega))
+      (fun i hi => step i (by omega))
+    have time := clock k (by omega)
+    have inc := mul_le_mul_of_nonneg_right (deficit k (by omega)) time
+    rw [step k (by omega), sum_range_succ]
+    unfold NERVA.maintainStructural NERVA.structuralRate visual
+    apply le_max_of_le_right
+    refine le_min (min_le_left _ _) ?_
+    dsimp
+    rcases min_le_iff.mp prev with cap | below
+    · exact (min_le_left _ _).trans (by linarith [mul_nonneg nonneg time])
+    · exact (min_le_right _ _).trans (by linarith)
 
 /-- A horizon bound even with positive replenishment. Let seconds i be
 the sum of maintenance intervals charged to this target in period i.
