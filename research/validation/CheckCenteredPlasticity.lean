@@ -276,5 +276,47 @@ theorem gated_flip :
   rw [delayed _ _ _ _ _ 0, delayed_tail _ _ _ _ _ 0]
   norm_num [pulse, write, update, target, rate]
 
+/-- Even a conditionally symmetric distribution of centered products can
+move the mean weight. Decompose each step before taking any averages. -/
+theorem drift_split {p : ℝ} (hp : p = 1 ∨ p = -1) (W η M E w : ℝ) :
+    write p W η M E w - w =
+      η * M * (W / 2) * (p * E) + rate η M E * (W / 2 - w) := by
+  rcases hp with rfl | rfl <;> rcases lt_trichotomy E 0 with h | h | h
+  all_goals simp [write, update, target, rate, h, h.not_gt]
+  all_goals first | rw [abs_of_neg h] | rw [abs_of_pos h]
+  all_goals ring
+
+/-- Two possible updates from the same state, not two consecutive steps. -/
+theorem mirrored_inputs {p : ℝ} (hp : p = 1 ∨ p = -1) (W η M E w : ℝ) :
+    ((write p W η M E w - w) + (write p W η M (-E) w - w)) / 2 =
+      rate η M E * (W / 2 - w) := by
+  rw [drift_split hp, drift_split hp]
+  simp only [rate, abs_neg]
+  ring
+
+/-- Equal room on both sides removes this one-step background bias.
+At exactly zero and W the contact cannot recover by this rule alone. -/
+def symmetricStep (W w signed : ℝ) : ℝ := w + signed * min w (W - w)
+
+theorem symmetric_bounds {W w signed : ℝ} (hw : w ∈ Set.Icc 0 W)
+    (hs : |signed| ≤ 1) : symmetricStep W w signed ∈ Set.Icc 0 W := by
+  have hn := le_min hw.1 (sub_nonneg.mpr hw.2)
+  have bound := mul_le_mul_of_nonneg_right hs hn
+  rw [one_mul, ← abs_of_nonneg hn, ← abs_mul, abs_of_nonneg hn] at bound
+  have h := abs_le.mp bound
+  have low := min_le_left w (W - w)
+  have high := min_le_right w (W - w)
+  unfold symmetricStep
+  constructor <;> linarith
+
+theorem symmetric_mirror (W w signed : ℝ) :
+    (symmetricStep W w signed + symmetricStep W w (-signed)) / 2 = w := by
+  unfold symmetricStep
+  ring
+
+theorem symmetric_absorbing {W : ℝ} (h : 0 ≤ W) (signed : ℝ) :
+    symmetricStep W 0 signed = 0 ∧ symmetricStep W W signed = W := by
+  simp [symmetricStep, min_eq_left h, min_eq_right h]
+
 end
 end Research.CenteredPlasticity

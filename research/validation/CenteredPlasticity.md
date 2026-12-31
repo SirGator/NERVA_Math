@@ -97,3 +97,37 @@ leeren Schritt verändern oder ganz auslassen. Ob die Änderung dem Verhalten
 lake build Research.Perception.SensoryAdaptation
 lake env lean -DwarningAsError=true research/validation/CheckCenteredPlasticity.lean
 ```
+
+## Hintergrundaktivität und die Mitte des Gewichtsintervalls
+
+Die erste Beobachtung in den Sensory-Kopien war ein Anstieg der Sehgewichte
+bei D und E. Daraus entstand eine zusätzliche Frage. Können sich die
+Gewichte auch unter symmetrischem Rauschen systematisch verschieben?
+
+Die bewiesene Identität `drift_split` gilt für jeden Schritt und beide
+Polaritäten $p=\pm1$. Sie benötigt keine Unabhängigkeitsannahme.
+
+$$
+\Delta w =
+\underbrace{\eta M\, W p e'/2}_{\text{vorzeichenabhängiger Beitrag}}
++\underbrace{\eta M\, |e'|\,(W/2-w)}_{\text{Beitrag der Gewichtsgrenzen}}.
+$$
+
+Bei einem Paar von Messungen aus demselben Zustand mit demselben $M$
+und den Werten $e'$ und $-e'$ hebt sich nur der erste Beitrag auf
+(`mirrored_inputs`). Bei bedingt symmetrischen Vorzeichen mit festem
+Betrag $q=\eta M|e'|$ wird der mittlere Abstand zur Mitte nach einem
+Schritt mit $1-q$ multipliziert, wobei der Abstand hier vorzeichenbehaftet
+gemeint ist. Zwei aufeinanderfolgende Messungen können bereits verschiedene
+Zustände haben. Eine nur im Gesamtmittel symmetrische Verteilung garantiert
+diesen Effekt unter Rückkopplung nicht. Der erste Beitrag kann auch bei
+selbst ausgelöster Entladung oder einem gemeinsamen Reiz entstehen.
+
+Eine mathematische Gegenprobe verwendet $s=\eta M p e'$ und
+$w'=w+s\min(w,W-w)$. Für $|s|\le1$ bleibt sie beschränkt, und zwei
+gespiegelte Proben aus demselben Zustand mitteln sich auf den Anfangswert
+(`symmetric_bounds` und `symmetric_mirror`). Beide Intervallgrenzen sind
+allerdings absorbierend (`symmetric_absorbing`). Gerade die in free01
+beobachteten Nullgewichte könnten damit nicht aus eigener Kraft wieder
+ansteigen. Das ist eine Einschränkung für die Regeneration. Diese Alternative
+ist kein Bestandteil der acht vorab festgelegten Arme.
