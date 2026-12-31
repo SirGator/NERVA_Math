@@ -131,3 +131,6 @@ allerdings absorbierend (`symmetric_absorbing`). Gerade die in free01
 beobachteten Nullgewichte könnten damit nicht aus eigener Kraft wieder
 ansteigen. Das ist eine Einschränkung für die Regeneration. Diese Alternative
 ist kein Bestandteil der acht vorab festgelegten Arme.
+
+Die [zeitliche Erweiterung mit Eingangsspur](CenteredTiming.md) bestimmt die
+Vorzeichengrenze für isolierte Paare und den Einfluss der eigenen Restspannung.
