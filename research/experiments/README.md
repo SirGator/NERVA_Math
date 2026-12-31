@@ -83,3 +83,21 @@ Messpunkte. Sie sind **nicht** validiert — die Angabe ersetzt kein Experiment.
 | STDP-Kopplung | `pair_stdp.rs` |
 
 Die Rust-Bibliothek liegt in `main/NERVA/` (Git-Stand `455a1e4`).
+
+[E-9 · Plastizität einer einzelnen Synapse](E-9-intrinsic-synapse.md) prüft lokale Evidenz, Gewichtsgrenzen und Erholung im reduzierten Modell.
+
+[E-10 · Zeitliche Assoziation mit zwei Neuronen](E-10-delayed-synapse.md) prüft verzögerte lokale Evidenz gegen zeitversetzte und eingefrorene Kontrollen.
+
+[E-11 · Erregung, Hemmung und Rückkehr eines Eigenimpulses](E-11-relay-feedback.md) prüft drei Neuronen sowie die lokale Mehrdeutigkeit rekurrenter Evidenz.
+
+[E-12 · Überlagerte Hinweise in einem Netz aus zwölf Neuronen](E-12-overlapping-cues.md) prüft die Trennung gleichzeitig aktiver Hinweise und ihre Identifizierbarkeit.
+
+[E-13 · Zeitliche Spezialisierung zweier Gewebe](E-13-tissue-specialization.md) prüft getrennte zeitliche Funktionen, gekoppelte Gewichte und reversiblen Rollentausch.
+
+[E-14 · Fortlaufendes Lernen unter Debian 13](E-14-debian-continuity.md) prüft Langzeitfortsetzung und Wiederanlauf in einem isolierten Gast.
+
+[E-15 · Lokale Evidenz im nativen Ereigniskern](E-15-native-evidence.md) prüft explizite Quellmarkierungen, physische Schnitte und die native Gewichtsfolge.
+
+[E-16 · Kontaktmessung im H275-Beobachter](E-16-h275-telemetry.md) prüft Nachlaufparität und Verfügbarkeit einer lokalen visuellen Referenz.
+
+[E-17 · Vorhersage im festen H275-Nachlauf](E-17-h275-shadow-learning.md) prüft chronologisch getrenntes Lernen und lokale Schwellenänderungen.

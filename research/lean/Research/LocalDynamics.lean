@@ -9,3 +9,10 @@ import Research.LocalDynamics.Relay
 import Research.LocalDynamics.Motor
 import Research.LocalDynamics.Habituation
 import Research.LocalDynamics.Exploration
+import Research.LocalDynamics.IntrinsicSynapse
+import Research.LocalDynamics.TemporalAssociation
+import Research.LocalDynamics.RelayFeedback
+import Research.LocalDynamics.OverlapIdentification
+import Research.LocalDynamics.TissueSpecialization
+import Research.LocalDynamics.TaggedEvidence
+import Research.LocalDynamics.FixedTraceLearning
