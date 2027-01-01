@@ -127,3 +127,5 @@ Die Rust-Bibliothek liegt in `main/NERVA/` (Git-Stand `455a1e4`).
 [E-29 · Fehlertoleranz beim Lernen der Laufzeit](E-29-delay-tolerance.md) prüft die Grenze für falsche und fehlende Referenzen sowie die Verwechslung eines Laufzeitwechsels mit Sensorfehlern.
 
 [E-30 · Zeitliche Konsistenz vor der Konsolidierung](E-30-delay-consistency.md) prüft, wann lokale Widersprüche eine Übernahme verhindern und welchen Preis das beim Umlernen hat.
+
+[E-31 · Aktive Informationsgewinnung durch Prüfimpulse](E-31-active-information.md) prüft die Auswahl eigener Impulse aus widersprüchlichen Vorhersagen und die Trennung von äußerer Wirkung und eigenem Echo.
