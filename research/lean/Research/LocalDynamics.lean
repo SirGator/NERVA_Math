@@ -31,3 +31,8 @@ import Research.LocalDynamics.DelayAmbiguity
 import Research.LocalDynamics.DecayingTrace
 import Research.LocalDynamics.TraceMoment
 import Research.LocalDynamics.TraceReadback
+import Research.LocalDynamics.DelayTolerance
+import Research.LocalDynamics.DelayBoundary
+import Research.LocalDynamics.DelayConsistency
+import Research.LocalDynamics.DelayWitness
+import Research.LocalDynamics.DelayAlias

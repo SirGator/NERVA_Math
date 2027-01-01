@@ -123,3 +123,7 @@ Die Rust-Bibliothek liegt in `main/NERVA/` (Git-Stand `455a1e4`).
 [E-27 · Den Zeitpunkt der sensorischen Rückmeldung lernen](E-27-delay-identification.md) prüft, wann sich äußere Laufzeiten eindeutig aus lokalen Beobachtungen bestimmen lassen.
 
 [E-28 · Laufzeiten aus einer abklingenden Spur](E-28-decaying-trace.md) vergleicht eine 8-Bit-Spur mit einem Drei-Bit-Register bei wechselnden Laufzeiten und Ruhephasen.
+
+[E-29 · Fehlertoleranz beim Lernen der Laufzeit](E-29-delay-tolerance.md) prüft die Grenze für falsche und fehlende Referenzen sowie die Verwechslung eines Laufzeitwechsels mit Sensorfehlern.
+
+[E-30 · Zeitliche Konsistenz vor der Konsolidierung](E-30-delay-consistency.md) prüft, wann lokale Widersprüche eine Übernahme verhindern und welchen Preis das beim Umlernen hat.
