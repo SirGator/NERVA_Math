@@ -101,3 +101,25 @@ Die Rust-Bibliothek liegt in `main/NERVA/` (Git-Stand `455a1e4`).
 [E-16 · Kontaktmessung im H275-Beobachter](E-16-h275-telemetry.md) prüft Nachlaufparität und Verfügbarkeit einer lokalen visuellen Referenz.
 
 [E-17 · Vorhersage im festen H275-Nachlauf](E-17-h275-shadow-learning.md) prüft chronologisch getrenntes Lernen und lokale Schwellenänderungen.
+
+[E-18 · Vorhersage und Übertragung getrennt](E-18-h275-prediction-channel.md) prüft einen getrennten Informationskoeffizienten im H275-Nachlauf.
+
+[E-19 · Selektive Konsolidierung](E-19-selective-consolidation.md) prüft den Schutz vor Ausreißern sowie den Preis strenger Bestätigung.
+
+[E-20 · Abklingende Bestätigung](E-20-decaying-confirmation.md) prüft den Erhalt kurzer Evidenzspuren über Messlücken.
+
+[E-21 · Äußere Korrektur bei eigener Rückkopplung](E-21-external-validation.md) prüft unabhängig variierte Reize und Handlungen.
+
+[E-22 · Funktionale Hemmung bei gleicher Ausgabeaktivität](E-22-functional-inhibition.md) vergleicht gezielte und gleichmäßige Hemmung im nativen Ereigniskern.
+
+[E-23 · Strukturelle Entwicklung aus bestätigter Evidenz](E-23-structural-evidence.md) prüft Aufbau, Rückbau und den Erhalt redundanter Pfade.
+
+[E-24 · Hemmwege nach Schwellenabstand auswählen](E-24-learned-inhibition-margin.md) prüft erworbene Hemmwege unter Störungen.
+
+[E-25 · Hemmstärken aus lokalen Potenzialen lernen](E-25-inhibitory-gain.md) prüft reversible Anpassung und die Verwechslung einer Störquelle mit ihrer Kopie.
+
+[E-26 · Eine Lernreferenz aus dem späteren Sensorsignal](E-26-delayed-sensor.md) prüft die Korrektur der eigenen Rückwirkung und das Umlernen nach einem Spurwechsel.
+
+[E-27 · Den Zeitpunkt der sensorischen Rückmeldung lernen](E-27-delay-identification.md) prüft, wann sich äußere Laufzeiten eindeutig aus lokalen Beobachtungen bestimmen lassen.
+
+[E-28 · Laufzeiten aus einer abklingenden Spur](E-28-decaying-trace.md) vergleicht eine 8-Bit-Spur mit einem Drei-Bit-Register bei wechselnden Laufzeiten und Ruhephasen.
