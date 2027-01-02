@@ -49,3 +49,4 @@ import Research.LocalDynamics.ProbeRevision
 import Research.LocalDynamics.ProbePauses
 import Research.LocalDynamics.ProbeSwitch
 import Research.LocalDynamics.ProbeBalance
+import Research.LocalDynamics.ParallelProgram

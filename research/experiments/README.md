@@ -143,3 +143,5 @@ Die Rust-Bibliothek liegt in `main/NERVA/` (Git-Stand `455a1e4`).
 [E-37 · Was verrät die Pause zwischen zwei Handlungen?](E-37-probe-pauses.md) vergleicht eigene Handlungen und selbst erzeugte Pausen bei gleich häufigen Sensorsignalen und prüft die Grenze zwischen direktem und indirektem Rücklauf.
 
 [E-38 · Kann derselbe Kontext seinen Prüfrhythmus wechseln?](E-38-probe-switch.md) prüft rückmeldungsabhängige Hemmverzögerungen, die Bestätigung über mehrere Prüfblöcke und die Erholung nach ausbleibender Rückmeldung.
+
+[E-39 · Lernen im Verbund](E-39-parallel-program.md) verbindet die mathematische Vorauswahl, sechs Lernmodelle, gekoppelte Gewebe, eine Debian-Fortsetzung und die Token-Kontrolle in einer [gemeinsamen Versuchsumgebung](program/README.md).
