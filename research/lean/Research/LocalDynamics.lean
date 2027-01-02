@@ -50,3 +50,4 @@ import Research.LocalDynamics.ProbePauses
 import Research.LocalDynamics.ProbeSwitch
 import Research.LocalDynamics.ProbeBalance
 import Research.LocalDynamics.ParallelProgram
+import Research.LocalDynamics.Continual

@@ -145,3 +145,5 @@ Die Rust-Bibliothek liegt in `main/NERVA/` (Git-Stand `455a1e4`).
 [E-38 · Kann derselbe Kontext seinen Prüfrhythmus wechseln?](E-38-probe-switch.md) prüft rückmeldungsabhängige Hemmverzögerungen, die Bestätigung über mehrere Prüfblöcke und die Erholung nach ausbleibender Rückmeldung.
 
 [E-39 · Lernen im Verbund](E-39-parallel-program.md) verbindet die mathematische Vorauswahl, sechs Lernmodelle, gekoppelte Gewebe, eine Debian-Fortsetzung und die Token-Kontrolle in einer [gemeinsamen Versuchsumgebung](program/README.md).
+
+[E-40 · Ein Netz lernt weiter](E-40-continual.md) führt Kontextbildung, intrinsische Plastizität, Nachprüfung und Motorlernen in einem fortsetzbaren Netz zusammen. Der [Versuchsstart](program/Continual.md) umfasst den Zeichenstrom, echte Prozessneustarts und einen geschlossenen Rundgang.

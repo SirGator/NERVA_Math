@@ -1,4 +1,8 @@
-# Versuchsumgebung für E-39
+# Versuchsumgebung für E-39 und E-40
+
+Für das fortlaufende Netz gibt es eine [Anleitung zu E-40](Continual.md) mit Start, Zustandsübergabe und Auswertung.
+
+## E-39 · Paralleles Programm
 
 [Ergebnisse](../E-39-parallel-program.md) · [Prüfplan](Protocol.md) ·
 [Sensory](Sensory.md) · [Token](Tokens.md)
