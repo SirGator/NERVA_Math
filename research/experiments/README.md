@@ -137,3 +137,9 @@ Die Rust-Bibliothek liegt in `main/NERVA/` (Git-Stand `455a1e4`).
 [E-34 · Kontext oder Häufigkeit?](E-34-balanced-context.md) prüft gegensätzliche Zuordnungen bei gleichen Zeichenhäufigkeiten im kleinen Tokenmodell.
 
 [E-35 · Kann das Gewebe eine offene Frage selbst auslösen?](E-35-endogenous-probe.md) prüft in zehn Spiking-Neuronen die lokale Entstehung und Beendigung von Prüfimpulsen, die Unterdrückung eines Echos und das Lernen aus der Antwort.
+
+[E-36 · Wann öffnet ein Widerspruch die eigene Prüfung wieder?](E-36-probe-revision.md) untersucht die gezielte Wiederaufnahme einer Prüfung nach widersprechenden Sensorsignalen und die Korrektur durch eigene Prüfimpulse.
+
+[E-37 · Was verrät die Pause zwischen zwei Handlungen?](E-37-probe-pauses.md) vergleicht eigene Handlungen und selbst erzeugte Pausen bei gleich häufigen Sensorsignalen und prüft die Grenze zwischen direktem und indirektem Rücklauf.
+
+[E-38 · Kann derselbe Kontext seinen Prüfrhythmus wechseln?](E-38-probe-switch.md) prüft rückmeldungsabhängige Hemmverzögerungen, die Bestätigung über mehrere Prüfblöcke und die Erholung nach ausbleibender Rückmeldung.

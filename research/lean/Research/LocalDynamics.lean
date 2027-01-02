@@ -45,3 +45,7 @@ import Research.LocalDynamics.ActiveScaling
 import Research.LocalDynamics.IntrinsicUncertainty
 import Research.LocalDynamics.BalancedContext
 import Research.LocalDynamics.EndogenousProbe
+import Research.LocalDynamics.ProbeRevision
+import Research.LocalDynamics.ProbePauses
+import Research.LocalDynamics.ProbeSwitch
+import Research.LocalDynamics.ProbeBalance
