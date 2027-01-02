@@ -41,3 +41,5 @@ import Research.LocalDynamics.ActiveProbe
 import Research.LocalDynamics.ActivePolicy
 import Research.LocalDynamics.ProbeContrast
 import Research.LocalDynamics.ProbeDrive
+import Research.LocalDynamics.ActiveScaling
+import Research.LocalDynamics.IntrinsicUncertainty

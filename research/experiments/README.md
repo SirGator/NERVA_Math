@@ -129,3 +129,7 @@ Die Rust-Bibliothek liegt in `main/NERVA/` (Git-Stand `455a1e4`).
 [E-30 · Zeitliche Konsistenz vor der Konsolidierung](E-30-delay-consistency.md) prüft, wann lokale Widersprüche eine Übernahme verhindern und welchen Preis das beim Umlernen hat.
 
 [E-31 · Aktive Informationsgewinnung durch Prüfimpulse](E-31-active-information.md) prüft die Auswahl eigener Impulse aus widersprüchlichen Vorhersagen und die Trennung von äußerer Wirkung und eigenem Echo.
+
+[E-32 · Aktive Auswahl im Netz und beim Tokenlernen](E-32-active-scaling.md) prüft die Portauswahl bis 262.144 Sensoren und die Präfixauswahl beim Zeichenlernen bis 32.768 Neuronen pro Modell.
+
+[E-33 · Welche Zeichen sollte ein einzelnes Modell erfragen?](E-33-intrinsic-uncertainty.md) vergleicht die Unsicherheit eines einzelnen Modells mit dem Widerspruch dreier Modelle, Zufall und der Wiederholung derselben Lernziele.
