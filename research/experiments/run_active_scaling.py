@@ -56,6 +56,7 @@ def sources(work, kind):
     else:
         shutil.copy(ADAPTER / "direct.rs", dest / "main.rs")
         shutil.copy(ADAPTER / "single.rs", dest)
+        shutil.copy(ADAPTER / "balanced.rs", dest)
 
 
 def build(repo, example, *options):

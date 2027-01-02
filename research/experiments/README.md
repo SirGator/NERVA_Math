@@ -133,3 +133,7 @@ Die Rust-Bibliothek liegt in `main/NERVA/` (Git-Stand `455a1e4`).
 [E-32 · Aktive Auswahl im Netz und beim Tokenlernen](E-32-active-scaling.md) prüft die Portauswahl bis 262.144 Sensoren und die Präfixauswahl beim Zeichenlernen bis 32.768 Neuronen pro Modell.
 
 [E-33 · Welche Zeichen sollte ein einzelnes Modell erfragen?](E-33-intrinsic-uncertainty.md) vergleicht die Unsicherheit eines einzelnen Modells mit dem Widerspruch dreier Modelle, Zufall und der Wiederholung derselben Lernziele.
+
+[E-34 · Kontext oder Häufigkeit?](E-34-balanced-context.md) prüft gegensätzliche Zuordnungen bei gleichen Zeichenhäufigkeiten im kleinen Tokenmodell.
+
+[E-35 · Kann das Gewebe eine offene Frage selbst auslösen?](E-35-endogenous-probe.md) prüft in zehn Spiking-Neuronen die lokale Entstehung und Beendigung von Prüfimpulsen, die Unterdrückung eines Echos und das Lernen aus der Antwort.
